@@ -3,3 +3,5 @@
 2026-11-16T14:50Z git commit  e2de34d  fichiers d'équipe (AGENTS.md, AGENT_HANDOFF.md, revue de suivi, README) conservés tels quels
 2026-11-16T14:51Z git show b5a6386:cases/benguerir-surface-study/output/study.json > baseline/study_20261116T131850Z.json  (point de comparaison conservé)
 2026-11-16T14:56Z git commit  (protocole 1.1.0 + erratum, avant tout nouveau calcul)
+15:07Z study-run --no-publish (recalcul réel, code 4c88191)
+15:09Z python -B -W ignore -m unittest discover -s tests
