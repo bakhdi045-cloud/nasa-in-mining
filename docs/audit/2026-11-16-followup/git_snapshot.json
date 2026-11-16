@@ -1,0 +1,34 @@
+{
+  "head": [
+    "b5a6386d0dc9a18bf5f3ad9cabb8272999eba401"
+  ],
+  "branch": [
+    "feature/benguerir-surface-study"
+  ],
+  "remote": [
+    "https://github.com/bakhdi045-cloud/nasa-in-mining.git"
+  ],
+  "branches": [
+    "refs/heads/feature/benguerir-mining-case 1a151713bd73988414bf5adebaaef64aa5edb6ca",
+    "refs/heads/feature/benguerir-robustness-v2 22c6ed951463bdb965a7557d57c19f88ec90c545",
+    "refs/heads/feature/benguerir-surface-study b5a6386d0dc9a18bf5f3ad9cabb8272999eba401",
+    "refs/heads/main 6a3690791e120c5a37cf10749fb9f50604004694",
+    "refs/remotes/origin/feature/benguerir-robustness-v2 22c6ed951463bdb965a7557d57c19f88ec90c545",
+    "refs/remotes/origin/feature/benguerir-surface-study b5a6386d0dc9a18bf5f3ad9cabb8272999eba401",
+    "refs/remotes/origin/main 6a3690791e120c5a37cf10749fb9f50604004694"
+  ],
+  "commits_since_v2": [
+    "b5a6386d0dc9a18bf5f3ad9cabb8272999eba401 2026-11-16T13:22:06Z Republish the surface study (run 20261116T131850Z, verified) with the French report; tables and validation report updated",
+    "edea32b91a04b4332241d7178e97158d427d868a 2026-11-16T13:18:48Z Report: French sentences for limits, states, reasons and layers (no raw keys)",
+    "07671f004149c8136d83b691be91378b1c8b2ab7 2026-11-16T13:18:12Z Report: French sentences for limits, states and layers (no raw keys)",
+    "088134fe57f3baf8d021b0fdee0d3bda26b14c1e 2026-11-16T13:15:41Z Publish the surface study (run 20261116T131053Z, verified): GCOV gamma-0 change, quality layers, optical groups, reference packet, report; docs",
+    "9ba8835b37cda0810ca8aae38e122e6bdfb249ac 2026-11-16T13:10:51Z Boundary review file is deterministic; table wrappers focusable; tags wrap on narrow screens",
+    "f123f81ce9215f85f5ba75141a45b8513be4ddf1 2026-11-16T13:00:36Z Surface study: P05036 validity bits are not anomalies, int16 delta export, optical pairs from development windows flagged, OPERA inventory, docs",
+    "19d6eb54b62d4c11e0728e6ddda81160d8b540db 2026-11-16T12:22:11Z API /api/studies, study contract schema, surface-study interface (Site, Changes, Quality, Comparison, Conclusion; FR/EN/AR), Playwright launcher, masked coherence preview",
+    "88d469d907a066b8aaae2e079cb81cdc8e13258b 2026-11-16T12:09:11Z P2/P3: surface-study pipeline (GCOV gamma-0 change, quality bits, temporal reference, optical groups, zone conclusions, reference protocol, report)",
+    "0b90f3f49b5fdaf429a6d8a538507113f594a514 2026-11-16T11:59:51Z P1/P2: frozen protocol, boundary dossier (state: historical map, review pending), GCOV extractor, backscatter and temporal modules",
+    "0fe1a517a1b55504db895497dc6057d2a8fec53f 2026-11-16T11:57:49Z P0: count optical support per distinct optical pair; structured references required for a validation",
+    "629cd3271f559cc45a913671c3ec522c67dfc54a 2026-11-16T11:57:49Z Audit 2026-11-16: branches, evidence, live CMR catalogue, execution plan"
+  ],
+  "v2_changed_files": []
+}

@@ -1,0 +1,103 @@
+{
+  "reviewed_commit": "b5a6386d0dc9a18bf5f3ad9cabb8272999eba401",
+  "reviewed_branch": "feature/benguerir-surface-study",
+  "created_utc": "2026-11-16T14:36:11+00:00",
+  "checks": [
+    {
+      "name": "python",
+      "command": ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/python.log",
+      "notes": "105 tests; 29.824 s; deprecation warnings retained."
+    },
+    {
+      "name": "vitest",
+      "command": "npm.cmd test",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/web.log",
+      "notes": "21 tests, 2 files."
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/build.log",
+      "notes": "TypeScript and Vite; build completed."
+    },
+    {
+      "name": "e2e_assertions",
+      "command": "npm.cmd run e2e",
+      "cwd": "web",
+      "status": "passed_with_intervention",
+      "exit_code": 0,
+      "log": "logs/e2e.log",
+      "notes": "22 browser journeys passed against the real local service; server teardown hung after last test at 14:22:07 UTC. Targeted taskkill of this review server process tree (PID 52228, command and ownership checked) was needed before exit. Reported total 6.0 minutes includes hang. Autonomous teardown NOT passed."
+    },
+    {
+      "name": "scientific_reproduction",
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore::DeprecationWarning -W ignore::PendingDeprecationWarning -m nasa_in_mining study-run --case cases/benguerir-surface-study --data data --no-publish",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/rerun.log",
+      "notes": "No publication. 18 windows, 16 computed. See evidence.json for byte and scientific comparison."
+    },
+    {
+      "name": "audit_counterchecks",
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/audit/2026-11-16-followup/reproduce_checks.py --rerun 20261116T142048Z --out docs/audit/2026-11-16-followup/evidence.json",
+      "cwd": ".",
+      "status": "completed_findings",
+      "exit_code": 0,
+      "log": "evidence.json",
+      "notes": "Read-only audit, no fake annotation files; reproduces defects, not evidence of validation."
+    },
+    {
+      "name": "remote_heads",
+      "command": "git ls-remote --heads origin",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/remote-heads.log",
+      "notes": "Remote surface-study head equals reviewed local b5a6386; main and v2 heads also recorded."
+    },
+    {
+      "name": "review_artifacts",
+      "command": "git diff --check; local Markdown link and JSON parse checks",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "No whitespace errors or broken local links in new Markdown; review JSON files parse. No new production code tests required for documentation-only handoff."
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261116T142048Z",
+      "published": false,
+      "code_commit": "b5a6386d0dc9a18bf5f3ad9cabb8272999eba401",
+      "code_dirty": false,
+      "comparison_base": "20261116T131850Z",
+      "comparison": "507 of 508 declared outputs byte identical; report differs only by run ID. study.json differs outside manifest only by run_id and exported report hash."
+    }
+  ],
+  "limitations": [
+    "No human annotation or boundary review performed",
+    "No new Earthdata download in this review; existing local inputs hashed and reprocessed",
+    "E2E teardown required intervention",
+    "Manifest completeness not established by declared-file hashing",
+    "Actual native support diagnostic covers HH only",
+    "No clean-clone reinstall in this review"
+  ],
+  "delivery": {
+    "pipeline_changed": false,
+    "published_outputs_changed": false,
+    "git_commit_created": false,
+    "pushed": false
+  }
+}

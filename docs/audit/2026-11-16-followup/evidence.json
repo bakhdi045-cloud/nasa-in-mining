@@ -1,0 +1,386 @@
+{
+  "reviewed_utc": "2026-11-16T14:35:12+00:00",
+  "branch": "feature/benguerir-surface-study",
+  "head": "b5a6386d0dc9a18bf5f3ad9cabb8272999eba401",
+  "baseline_commit": "22c6ed951463bdb965a7557d57c19f88ec90c545",
+  "published_run": "20261116T131850Z",
+  "v2_published_changes_since_baseline": [],
+  "inputs": {
+    "declared_files": 286,
+    "failures": [],
+    "scope": "Declared files only; not a proof of manifest completeness or external scientific validity."
+  },
+  "outputs": {
+    "declared_files": 508,
+    "failures": [],
+    "scope": "Declared files only; not a proof of manifest completeness or external scientific validity."
+  },
+  "reproduction": {
+    "run": "20261116T142048Z",
+    "published": false,
+    "identical_declared_outputs": 507,
+    "different_declared_outputs": [
+      "report/report.html"
+    ],
+    "report_identical_after_normalizing_run_id": true,
+    "study_identical_except_manifest_and_run_id": false,
+    "study_different_fields_outside_manifest": [
+      "/exports/76/sha256",
+      "/run_id"
+    ]
+  },
+  "boundary_state": "historical_map",
+  "reference_status": "awaiting_annotations",
+  "annotation": {
+    "units": 188,
+    "ids_revealing_stratum": 188,
+    "control_units": 73,
+    "control_units_touching_calibration": 40,
+    "control_units_entirely_in_calibration": 34,
+    "optical_modes": {
+      "exploratory": 117,
+      "strict": 71
+    },
+    "optical_groups": {
+      "S2A_29SPR_20260626_1_L2A|S2C_29SPR_20260714_0_L2A": 48,
+      "S2C_29SPR_20260704_0_L2A|S2B_29SPR_20260729_0_L2A": 45,
+      "S2C_29SPR_20260813_0_L2A|S2B_29SPR_20260828_0_L2A": 48,
+      "S2C_29SPR_20260614_0_L2A|S2B_29SPR_20260629_0_L2A": 23,
+      "S2A_29SPR_20260825_1_L2A|S2C_29SPR_20260912_0_L2A": 24
+    },
+    "units_on_development_windows": 46
+  },
+  "baselines": [
+    {
+      "window_id": "GCOV_044A_F018_20260617_20260629_P05023",
+      "direction": "ascending",
+      "declared_pairs": 6,
+      "mutually_disjoint": {
+        "count": 4,
+        "example": [
+          "GCOV_044A_F018_20260711_20260723_P05023",
+          "GCOV_044A_F018_20260816_20260828_P05023",
+          "GCOV_044A_F018_20260909_20260921_P05023",
+          "GCOV_044A_F018_20261003_20261015_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_044A_F018_20260629_20260711_P05023",
+      "direction": "ascending",
+      "declared_pairs": 5,
+      "mutually_disjoint": {
+        "count": 3,
+        "example": [
+          "GCOV_044A_F018_20260816_20260828_P05023",
+          "GCOV_044A_F018_20260909_20260921_P05023",
+          "GCOV_044A_F018_20261003_20261015_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_044A_F018_20260711_20260723_P05023",
+      "direction": "ascending",
+      "declared_pairs": 6,
+      "mutually_disjoint": {
+        "count": 4,
+        "example": [
+          "GCOV_044A_F018_20260617_20260629_P05023",
+          "GCOV_044A_F018_20260816_20260828_P05023",
+          "GCOV_044A_F018_20260909_20260921_P05023",
+          "GCOV_044A_F018_20261003_20261015_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_044A_F018_20260816_20260828_P05023",
+      "direction": "ascending",
+      "declared_pairs": 6,
+      "mutually_disjoint": {
+        "count": 4,
+        "example": [
+          "GCOV_044A_F018_20260617_20260629_P05023",
+          "GCOV_044A_F018_20260711_20260723_P05023",
+          "GCOV_044A_F018_20260909_20260921_P05023",
+          "GCOV_044A_F018_20261003_20261015_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_044A_F018_20260828_20260909_P05023",
+      "direction": "ascending",
+      "declared_pairs": 5,
+      "mutually_disjoint": {
+        "count": 3,
+        "example": [
+          "GCOV_044A_F018_20260617_20260629_P05023",
+          "GCOV_044A_F018_20260711_20260723_P05023",
+          "GCOV_044A_F018_20260921_20261003_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_044A_F018_20260909_20260921_P05023",
+      "direction": "ascending",
+      "declared_pairs": 5,
+      "mutually_disjoint": {
+        "count": 4,
+        "example": [
+          "GCOV_044A_F018_20260617_20260629_P05023",
+          "GCOV_044A_F018_20260711_20260723_P05023",
+          "GCOV_044A_F018_20260816_20260828_P05023",
+          "GCOV_044A_F018_20261003_20261015_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_044A_F018_20260921_20261003_P05023",
+      "direction": "ascending",
+      "declared_pairs": 5,
+      "mutually_disjoint": {
+        "count": 3,
+        "example": [
+          "GCOV_044A_F018_20260617_20260629_P05023",
+          "GCOV_044A_F018_20260711_20260723_P05023",
+          "GCOV_044A_F018_20260816_20260828_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_044A_F018_20261003_20261015_P05023",
+      "direction": "ascending",
+      "declared_pairs": 6,
+      "mutually_disjoint": {
+        "count": 4,
+        "example": [
+          "GCOV_044A_F018_20260617_20260629_P05023",
+          "GCOV_044A_F018_20260711_20260723_P05023",
+          "GCOV_044A_F018_20260816_20260828_P05023",
+          "GCOV_044A_F018_20260909_20260921_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_023D_F072_20260627_20260709_P05023",
+      "direction": "descending",
+      "declared_pairs": 3,
+      "mutually_disjoint": {
+        "count": 2,
+        "example": [
+          "GCOV_023D_F072_20260814_20260826_P05023",
+          "GCOV_023D_F072_20260919_20261001_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_023D_F072_20260709_20260721_P05023",
+      "direction": "descending",
+      "declared_pairs": 3,
+      "mutually_disjoint": {
+        "count": 2,
+        "example": [
+          "GCOV_023D_F072_20260814_20260826_P05023",
+          "GCOV_023D_F072_20260919_20261001_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_023D_F072_20260814_20260826_P05023",
+      "direction": "descending",
+      "declared_pairs": 4,
+      "mutually_disjoint": {
+        "count": 2,
+        "example": [
+          "GCOV_023D_F072_20260627_20260709_P05023",
+          "GCOV_023D_F072_20260919_20261001_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_023D_F072_20260919_20261001_P05023",
+      "direction": "descending",
+      "declared_pairs": 3,
+      "mutually_disjoint": {
+        "count": 2,
+        "example": [
+          "GCOV_023D_F072_20260627_20260709_P05023",
+          "GCOV_023D_F072_20260814_20260826_P05023"
+        ]
+      }
+    },
+    {
+      "window_id": "GCOV_023D_F072_20261001_20261013_P05023",
+      "direction": "descending",
+      "declared_pairs": 3,
+      "mutually_disjoint": {
+        "count": 2,
+        "example": [
+          "GCOV_023D_F072_20260627_20260709_P05023",
+          "GCOV_023D_F072_20260814_20260826_P05023"
+        ]
+      }
+    }
+  ],
+  "synthetic_checks": {
+    "unequal_native_support": {
+      "surface_unchanged": true,
+      "before_mean": 1.0,
+      "after_mean": 34.0,
+      "reported_delta_db": 15.314788818359375,
+      "reported_quality_before": 0,
+      "reported_quality_after": 0,
+      "common_native_samples": 2,
+      "required_native_samples": 3,
+      "expected_with_common_support": "insufficient_subpixel_coverage"
+    },
+    "unevaluable_group_counted": {
+      "synthetic_only": true,
+      "evaluable_groups": 2,
+      "reported_groups": 3,
+      "reported_status": "evaluated"
+    },
+    "string_false_reviewer_independent": {
+      "input": "false",
+      "reported_boolean": true
+    }
+  },
+  "native_support": {
+    "scope": "HH, complete exported analysis rectangle (mine AND surroundings), per-window cells; not unique ground area. No baseline/flag recomputation.",
+    "windows": [
+      {
+        "window_id": "GCOV_044A_F018_20260617_20260629_P05023",
+        "published_valid_hh_cells": 910017,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20260629_20260711_P05023",
+        "published_valid_hh_cells": 909911,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20260711_20260723_P05023",
+        "published_valid_hh_cells": 909703,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20260723_20260816_P05023",
+        "published_valid_hh_cells": 909826,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20260816_20260828_P05023",
+        "published_valid_hh_cells": 909932,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20260828_20260909_P05023",
+        "published_valid_hh_cells": 909898,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20260909_20260921_P05023",
+        "published_valid_hh_cells": 910032,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20260921_20261003_P05023",
+        "published_valid_hh_cells": 910033,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_044A_F018_20261003_20261015_P05023",
+        "published_valid_hh_cells": 909946,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_023D_F072_20260627_20260709_P05023",
+        "published_valid_hh_cells": 909077,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_023D_F072_20260709_20260721_P05023",
+        "published_valid_hh_cells": 909018,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_023D_F072_20260721_20260814_P05023",
+        "published_valid_hh_cells": 909163,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_023D_F072_20260814_20260826_P05023",
+        "published_valid_hh_cells": 909277,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_023D_F072_20260919_20261001_P05023",
+        "published_valid_hh_cells": 909173,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_023D_F072_20261001_20261013_P05023",
+        "published_valid_hh_cells": 910194,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      },
+      {
+        "window_id": "GCOV_023D_F072_20261025_20261106_P05036",
+        "published_valid_hh_cells": 909690,
+        "different_native_support_cells": 0,
+        "would_fail_common_coverage": 0,
+        "max_abs_delta_difference_db_where_common_enough": null,
+        "delta_difference_gt_0_1_db_cells": 0
+      }
+    ]
+  },
+  "chronology": {
+    "declared_protocol_freeze": "2026-11-16T14:00:00Z",
+    "published_created_utc": "2026-11-16T13:20:21+00:00",
+    "first_protocol_commit": "0b90f3f49b5fdaf429a6d8a538507113f594a514 2026-11-16T11:59:51Z",
+    "note": "Declared freeze is later than published output; earlier Git commit is evidence of prior protocol text, not proof of no prior local analysis."
+  }
+}

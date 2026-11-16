@@ -13,6 +13,11 @@ optique distinct, protocole de références indépendantes) : [docs/SURFACE_STUD
 validée** : le périmètre est une carte historique (revue humaine en attente) et aucune référence indépendante n'a été évaluée.
 L'interface s'ouvre sur cette étude ; la v2 (cohérence) reste accessible en « Cas historique v2 ». Les résultats ci-dessous sont ceux de la v2.
 
+**Revue après réalisation :** [évaluation du 16 novembre](docs/audit/2026-11-16-followup/REVIEW.md) et
+[prochain prompt d'exécution](docs/audit/2026-11-16-followup/PROMPT_AGENT.md). Le calcul a été reproduit ; le paquet
+d'annotation et les critères d'évaluation nécessitent des corrections avant une revue indépendante.
+Chaque agent doit désormais laisser une [trace de passation](docs/AGENT_HANDOFF.md), conformément à [AGENTS.md](AGENTS.md).
+
 ## Question et observable
 
 Pour chaque paire d'acquisitions NISAR, quelles parties du périmètre cartographié de la mine présentent une cohérence
