@@ -1,0 +1,13 @@
+{
+ "reference_id": null,
+ "reviewer": null,
+ "reviewer_independent": null,
+ "annotators": [],
+ "blind_attestation": null,
+ "method": null,
+ "rights": null,
+ "source": null,
+ "date_start": null,
+ "date_end": null,
+ "note": "booleans must be JSON true/false (not strings); the reviewer must be independent of the project team"
+}

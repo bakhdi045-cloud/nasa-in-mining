@@ -1,0 +1,1595 @@
+{
+ "old_run": "20261116T131850Z",
+ "new_run": "20261116T151130Z",
+ "old_schema": "3.0",
+ "new_schema": "3.1",
+ "old_protocol": [
+  "1.0.0",
+  "fb78392cd275ce7170af698f9968c80b3543b0de6f55844f1419d5ecd6f92396"
+ ],
+ "new_protocol": [
+  "1.1.0",
+  "4c2369d839f5e5fc3d605fed76109c54526624375249042199595c9de796ffba"
+ ],
+ "windows": {
+  "GCOV_044A_F018_20260617_20260629_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 6,
+    "method": null,
+    "study_observed_fraction": 0.9971373949282326,
+    "study_aggregate_db": -0.1118795511043149,
+    "study_minus_control_db": -0.025641561998225468,
+    "study_flag_fraction": 0.021014161717679305,
+    "control_flag_fraction": 0.009825291816071408,
+    "ratio": 2.138782451560987,
+    "ratio_ci": [
+     1.5639711240184715,
+     2.934251152138068
+    ],
+    "flagged_km2": 0.8280000000000001,
+    "darker_km2": 0.39880000000000004,
+    "brighter_km2": 0.4292,
+    "sigma_db": 1.131856942731142,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 4,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9971373949282326,
+    "study_aggregate_db": -0.1118795511043149,
+    "study_minus_control_db": -0.025641561998225468,
+    "study_flag_fraction": 0.019452486159784652,
+    "control_flag_fraction": 0.00959377795230927,
+    "ratio": 2.027614799558952,
+    "ratio_ci": [
+     1.4629956470334655,
+     2.7968873902476776
+    ],
+    "flagged_km2": 0.766,
+    "darker_km2": 0.3668,
+    "brighter_km2": 0.3992,
+    "sigma_db": 1.209793856061995,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 6,
+      "ratio": 2.138782451560987
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20260629_20260711_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 5,
+    "method": null,
+    "study_observed_fraction": 0.9975420034189417,
+    "study_aggregate_db": -0.025651475005811386,
+    "study_minus_control_db": -0.040064825712181985,
+    "study_flag_fraction": 0.014446700507614213,
+    "control_flag_fraction": 0.008914599769910636,
+    "ratio": 1.620566360856269,
+    "ratio_ci": [
+     1.0201819636887222,
+     2.385345373237916
+    ],
+    "flagged_km2": 0.5692,
+    "darker_km2": 0.2584,
+    "brighter_km2": 0.3108,
+    "sigma_db": 1.1416335031874478,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 3,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9975420034189417,
+    "study_aggregate_db": -0.025651475005811386,
+    "study_minus_control_db": -0.040064825712181985,
+    "study_flag_fraction": 0.014093106079877894,
+    "control_flag_fraction": 0.009071425830816538,
+    "ratio": 1.553571218319639,
+    "ratio_ci": [
+     0.9599711010267323,
+     2.2947306265460328
+    ],
+    "flagged_km2": 0.554,
+    "darker_km2": 0.2484,
+    "brighter_km2": 0.30560000000000004,
+    "sigma_db": 1.2634900589346885,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 5,
+      "ratio": 1.620566360856269
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20260711_20260723_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 6,
+    "method": null,
+    "study_observed_fraction": 0.9974105056594612,
+    "study_aggregate_db": 0.03897121712155144,
+    "study_minus_control_db": -0.007665225198314279,
+    "study_flag_fraction": 0.01834713427504465,
+    "control_flag_fraction": 0.011493375497519219,
+    "ratio": 1.5963225319667647,
+    "ratio_ci": [
+     0.8395224404695704,
+     2.6531016987316622
+    ],
+    "flagged_km2": 0.7232000000000001,
+    "darker_km2": 0.4132,
+    "brighter_km2": 0.31,
+    "sigma_db": 1.0672130359210072,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 4,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9974105056594612,
+    "study_aggregate_db": 0.03897121712155144,
+    "study_minus_control_db": -0.007665225198314279,
+    "study_flag_fraction": 0.018106853794518183,
+    "control_flag_fraction": 0.010999923611641586,
+    "ratio": 1.6460890487780384,
+    "ratio_ci": [
+     0.9024824084076432,
+     2.644790112597398
+    ],
+    "flagged_km2": 0.7132000000000001,
+    "darker_km2": 0.4052,
+    "brighter_km2": 0.308,
+    "sigma_db": 1.156399392029643,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 6,
+      "ratio": 1.5963225319667647
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 1,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20260723_20260816_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 0,
+    "method": null,
+    "study_observed_fraction": 0.9975015425698708,
+    "study_aggregate_db": 0.2937586962305523,
+    "study_minus_control_db": -0.00975584147923031,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 0,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9975015425698708,
+    "study_aggregate_db": 0.2937586962305523,
+    "study_minus_control_db": -0.00975584147923031,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20260816_20260828_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 6,
+    "method": null,
+    "study_observed_fraction": 0.9977645380888318,
+    "study_aggregate_db": 0.016906731939721704,
+    "study_minus_control_db": 0.01733462708258672,
+    "study_flag_fraction": 0.014674690725311305,
+    "control_flag_fraction": 0.01140711350432195,
+    "ratio": 1.286450837869837,
+    "ratio_ci": [
+     0.6967237181483839,
+     2.1020485102145092
+    ],
+    "flagged_km2": 0.5784,
+    "darker_km2": 0.3664,
+    "brighter_km2": 0.21200000000000002,
+    "sigma_db": 1.0458184365347027,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 4,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9977645380888318,
+    "study_aggregate_db": 0.016906731939721704,
+    "study_minus_control_db": 0.01733462708258672,
+    "study_flag_fraction": 0.013599569363897663,
+    "control_flag_fraction": 0.010571216617210683,
+    "ratio": 1.286471544037477,
+    "ratio_ci": [
+     0.7101049701824942,
+     2.047507809945769
+    ],
+    "flagged_km2": 0.5356000000000001,
+    "darker_km2": 0.33640000000000003,
+    "brighter_km2": 0.19920000000000002,
+    "sigma_db": 1.138199434389174,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 6,
+      "ratio": 1.286450837869837
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 2,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20260828_20260909_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 5,
+    "method": null,
+    "study_observed_fraction": 0.9974408512962645,
+    "study_aggregate_db": -0.1359330467479209,
+    "study_minus_control_db": -0.21353140063042275,
+    "study_flag_fraction": 0.014184613197680912,
+    "control_flag_fraction": 0.010858183721995594,
+    "ratio": 1.3063522925060587,
+    "ratio_ci": [
+     0.8428028340688581,
+     1.8864032415421
+    ],
+    "flagged_km2": 0.5588000000000001,
+    "darker_km2": 0.332,
+    "brighter_km2": 0.2268,
+    "sigma_db": 1.1143129737909883,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 3,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9974408512962645,
+    "study_aggregate_db": -0.1359330467479209,
+    "study_minus_control_db": -0.21353140063042275,
+    "study_flag_fraction": 0.015356277858058738,
+    "control_flag_fraction": 0.010072155452232652,
+    "ratio": 1.5246267723811568,
+    "ratio_ci": [
+     1.014502090988081,
+     2.153862227698195
+    ],
+    "flagged_km2": 0.6036,
+    "darker_km2": 0.35400000000000004,
+    "brighter_km2": 0.24960000000000002,
+    "sigma_db": 1.2362315182238817,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 5,
+      "ratio": 1.3063522925060587
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 2,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20260909_20260921_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 5,
+    "method": null,
+    "study_observed_fraction": 0.9970767036546262,
+    "study_aggregate_db": -0.08446014440848428,
+    "study_minus_control_db": -0.0651748982743034,
+    "study_flag_fraction": 0.012380536456058744,
+    "control_flag_fraction": 0.010336593503647247,
+    "ratio": 1.1977385442980122,
+    "ratio_ci": [
+     0.7370362211249586,
+     1.8356959820299108
+    ],
+    "flagged_km2": 0.48760000000000003,
+    "darker_km2": 0.21880000000000002,
+    "brighter_km2": 0.26880000000000004,
+    "sigma_db": 1.1357579633206127,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 4,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9970767036546262,
+    "study_aggregate_db": -0.08446014440848428,
+    "study_minus_control_db": -0.0651748982743034,
+    "study_flag_fraction": 0.013147734200365779,
+    "control_flag_fraction": 0.010031255625194324,
+    "ratio": 1.3106768177000856,
+    "ratio_ci": [
+     0.7984978654805477,
+     2.011648688395511
+    ],
+    "flagged_km2": 0.5176000000000001,
+    "darker_km2": 0.2336,
+    "brighter_km2": 0.28400000000000003,
+    "sigma_db": 1.1784873798921705,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 5,
+      "ratio": 1.1977385442980122
+     },
+     "past_only_mutually_disjoint": {
+      "status": "ok",
+      "n_pairs": 3,
+      "ratio": 1.367399575185825
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20260921_20261003_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 5,
+    "method": null,
+    "study_observed_fraction": 0.9967125560129879,
+    "study_aggregate_db": 0.22350938393965517,
+    "study_minus_control_db": 0.2429818780617957,
+    "study_flag_fraction": 0.016443392681217563,
+    "control_flag_fraction": 0.010194680230497903,
+    "ratio": 1.6129385433813137,
+    "ratio_ci": [
+     0.9975309445661883,
+     2.4294038050722997
+    ],
+    "flagged_km2": 0.6476000000000001,
+    "darker_km2": 0.2816,
+    "brighter_km2": 0.366,
+    "sigma_db": 1.0931169856343417,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 3,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9967125560129879,
+    "study_aggregate_db": 0.22350938393965517,
+    "study_minus_control_db": 0.2429818780617957,
+    "study_flag_fraction": 0.016180571102924715,
+    "control_flag_fraction": 0.00986380384244232,
+    "ratio": 1.6403987104145754,
+    "ratio_ci": [
+     1.007090663830446,
+     2.4847028378400053
+    ],
+    "flagged_km2": 0.636,
+    "darker_km2": 0.2712,
+    "brighter_km2": 0.3648,
+    "sigma_db": 1.2036122140936554,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 5,
+      "ratio": 1.6129385433813137
+     },
+     "past_only_mutually_disjoint": {
+      "status": "ok",
+      "n_pairs": 3,
+      "ratio": 1.6403987104145754
+     }
+    }
+   }
+  },
+  "GCOV_044A_F018_20261003_20261015_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 6,
+    "method": null,
+    "study_observed_fraction": 0.9968845146215394,
+    "study_aggregate_db": 0.1840837505415453,
+    "study_minus_control_db": 0.012323500990083947,
+    "study_flag_fraction": 0.013013510907189914,
+    "control_flag_fraction": 0.008040075004360719,
+    "ratio": 1.6185807843996154,
+    "ratio_ci": [
+     0.9501152324926748,
+     2.5330442942106166
+    ],
+    "flagged_km2": 0.5128,
+    "darker_km2": 0.2136,
+    "brighter_km2": 0.2992,
+    "sigma_db": 1.1872263292282819,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 4,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9968845146215394,
+    "study_aggregate_db": 0.1840837505415453,
+    "study_minus_control_db": 0.012323500990083947,
+    "study_flag_fraction": 0.012798114817372933,
+    "control_flag_fraction": 0.007953739566853963,
+    "ratio": 1.6090688800909687,
+    "ratio_ci": [
+     0.9332075087785211,
+     2.5236728452759047
+    ],
+    "flagged_km2": 0.504,
+    "darker_km2": 0.2024,
+    "brighter_km2": 0.30160000000000003,
+    "sigma_db": 1.2704448542118072,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 6,
+      "ratio": 1.6185807843996154
+     },
+     "past_only_mutually_disjoint": {
+      "status": "ok",
+      "n_pairs": 4,
+      "ratio": 1.6090688800909687
+     }
+    }
+   }
+  },
+  "GCOV_023D_F072_20260627_20260709_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 3,
+    "method": null,
+    "study_observed_fraction": 0.9928991209880539,
+    "study_aggregate_db": 0.0374653084927909,
+    "study_minus_control_db": -0.03633491522785625,
+    "study_flag_fraction": 0.030060243432646204,
+    "control_flag_fraction": 0.01180161910124029,
+    "ratio": 2.547128760450083,
+    "ratio_ci": [
+     2.021310346687898,
+     3.2547582555408012
+    ],
+    "flagged_km2": 1.1736,
+    "darker_km2": 0.6188,
+    "brighter_km2": 0.5548000000000001,
+    "sigma_db": 1.3657345234662293,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 2,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9928991209880539,
+    "study_aggregate_db": 0.0374653084927909,
+    "study_minus_control_db": -0.03633491522785625,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 3,
+      "ratio": 2.547128760450083
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_023D_F072_20260709_20260721_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 3,
+    "method": null,
+    "study_observed_fraction": 0.9922820930397225,
+    "study_aggregate_db": 0.01339216366653953,
+    "study_minus_control_db": 0.017877954645405474,
+    "study_flag_fraction": 0.039429461431264856,
+    "control_flag_fraction": 0.01191680104955312,
+    "ratio": 3.3087286820772643,
+    "ratio_ci": [
+     2.600744497195195,
+     4.2450399586496035
+    ],
+    "flagged_km2": 1.5392000000000001,
+    "darker_km2": 0.8412000000000001,
+    "brighter_km2": 0.6980000000000001,
+    "sigma_db": 1.32498866751194,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 2,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9922820930397225,
+    "study_aggregate_db": 0.01339216366653953,
+    "study_minus_control_db": 0.017877954645405474,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 3,
+      "ratio": 3.3087286820772643
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_023D_F072_20260721_20260814_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 0,
+    "method": null,
+    "study_observed_fraction": 0.9934655728750468,
+    "study_aggregate_db": 0.2299812721594789,
+    "study_minus_control_db": 0.001147913553782104,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 0,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9934655728750468,
+    "study_aggregate_db": 0.2299812721594789,
+    "study_minus_control_db": 0.001147913553782104,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_023D_F072_20260814_20260826_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 4,
+    "method": null,
+    "study_observed_fraction": 0.9939308726393623,
+    "study_aggregate_db": -0.08680555360991404,
+    "study_minus_control_db": -0.08649923070310771,
+    "study_flag_fraction": 0.03297096632338955,
+    "control_flag_fraction": 0.012590320679342487,
+    "ratio": 2.6187550867935014,
+    "ratio_ci": [
+     1.9869412581285237,
+     3.4805454309159627
+    ],
+    "flagged_km2": 1.2896,
+    "darker_km2": 0.6748000000000001,
+    "brighter_km2": 0.6148,
+    "sigma_db": 1.2436460355341434,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 2,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9939308726393623,
+    "study_aggregate_db": -0.08680555360991404,
+    "study_minus_control_db": -0.08649923070310771,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 4,
+      "ratio": 2.6187550867935014
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 1,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_023D_F072_20260826_20260907_P05023": {
+   "old": {
+    "status": "rejected",
+    "baseline": "not_applicable",
+    "n_pairs": 0,
+    "method": null,
+    "study_observed_fraction": 0.0,
+    "study_aggregate_db": null,
+    "study_minus_control_db": null,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "rejected",
+    "baseline": "not_applicable",
+    "n_pairs": 0,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.0,
+    "study_aggregate_db": null,
+    "study_minus_control_db": null,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {}
+   }
+  },
+  "GCOV_023D_F072_20260907_20260919_P05023": {
+   "old": {
+    "status": "rejected",
+    "baseline": "not_applicable",
+    "n_pairs": 0,
+    "method": null,
+    "study_observed_fraction": 0.0,
+    "study_aggregate_db": null,
+    "study_minus_control_db": null,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "rejected",
+    "baseline": "not_applicable",
+    "n_pairs": 0,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.0,
+    "study_aggregate_db": null,
+    "study_minus_control_db": null,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {}
+   }
+  },
+  "GCOV_023D_F072_20260919_20261001_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 3,
+    "method": null,
+    "study_observed_fraction": 0.992261862615187,
+    "study_aggregate_db": 0.15987413848424223,
+    "study_minus_control_db": 0.09197010544269123,
+    "study_flag_fraction": 0.014663207653579155,
+    "control_flag_fraction": 0.013309555199369806,
+    "ratio": 1.1017053112543869,
+    "ratio_ci": [
+     0.687984005975593,
+     1.6810712206746543
+    ],
+    "flagged_km2": 0.5720000000000001,
+    "darker_km2": 0.2752,
+    "brighter_km2": 0.2968,
+    "sigma_db": 1.1604270797476173,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 2,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.992261862615187,
+    "study_aggregate_db": 0.15987413848424223,
+    "study_minus_control_db": 0.09197010544269123,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 3,
+      "ratio": 1.1017053112543869
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 2,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_023D_F072_20261001_20261013_P05023": {
+   "old": {
+    "status": "computed",
+    "baseline": "ok",
+    "n_pairs": 3,
+    "method": null,
+    "study_observed_fraction": 0.9948007808943871,
+    "study_aggregate_db": 0.2472305874445015,
+    "study_minus_control_db": -0.12992295577682428,
+    "study_flag_fraction": 0.031283290994017866,
+    "control_flag_fraction": 0.01120690126446647,
+    "ratio": 2.791430945609137,
+    "ratio_ci": [
+     2.152580406565431,
+     3.6780237290909548
+    ],
+    "flagged_km2": 1.2216,
+    "darker_km2": 0.45320000000000005,
+    "brighter_km2": 0.7684000000000001,
+    "sigma_db": 1.5674713283121584,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 2,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9948007808943871,
+    "study_aggregate_db": 0.2472305874445015,
+    "study_minus_control_db": -0.12992295577682428,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "ok",
+      "n_pairs": 3,
+      "ratio": 2.791430945609137
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 2,
+      "ratio": null
+     }
+    }
+   }
+  },
+  "GCOV_023D_F072_20261025_20261106_P05036": {
+   "old": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 0,
+    "method": null,
+    "study_observed_fraction": 0.9935161489363854,
+    "study_aggregate_db": 0.7010908950496229,
+    "study_minus_control_db": 0.1430325941660835,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {}
+   },
+   "new": {
+    "status": "computed",
+    "baseline": "insufficient_baseline",
+    "n_pairs": 0,
+    "method": "mutually_disjoint",
+    "study_observed_fraction": 0.9935161489363854,
+    "study_aggregate_db": 0.7010908950496229,
+    "study_minus_control_db": 0.1430325941660835,
+    "study_flag_fraction": null,
+    "control_flag_fraction": null,
+    "ratio": null,
+    "ratio_ci": null,
+    "flagged_km2": null,
+    "darker_km2": null,
+    "brighter_km2": null,
+    "sigma_db": null,
+    "alternatives": {
+     "v1_shared_among_references": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     },
+     "past_only_mutually_disjoint": {
+      "status": "insufficient_baseline",
+      "n_pairs": 0,
+      "ratio": null
+     }
+    }
+   }
+  }
+ },
+ "zones": {
+  "N1": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 13,
+     "median_flagged_fraction": 0.6263736263736264,
+     "median_darker_share_of_flags": 0.4435483870967742,
+     "median_study_minus_control_db": -0.6250787632047565,
+     "n_windows_descriptive": 14,
+     "selection": "recurrence_of_the_same_flags",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "corroborated_two_or_more_optical_pairs",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 2,
+     "n_elevated_pairs_with_a_window_outside_development": 1,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.061
+   },
+   "new": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 8,
+     "n_windows_elevated": 8,
+     "median_flagged_fraction": 0.6677343985529092,
+     "median_darker_share_of_flags": 0.40088183421516754,
+     "median_study_minus_control_db": -0.6943803181195588,
+     "n_windows_descriptive": 14,
+     "selection": "recurrence_of_the_same_flags",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "corroborated_two_or_more_optical_pairs",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 2,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.051
+   }
+  },
+  "N2": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 12,
+     "median_flagged_fraction": 0.45614035087719296,
+     "median_darker_share_of_flags": 0.5625,
+     "median_study_minus_control_db": -0.22008939606790828,
+     "n_windows_descriptive": 14,
+     "selection": "recurrence_of_the_same_flags",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "corroborated_two_or_more_optical_pairs",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 2,
+     "n_elevated_pairs_with_a_window_outside_development": 1,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.023
+   },
+   "new": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 8,
+     "n_windows_elevated": 8,
+     "median_flagged_fraction": 0.6464646464646464,
+     "median_darker_share_of_flags": 0.479684265010352,
+     "median_study_minus_control_db": -0.40879540093672173,
+     "n_windows_descriptive": 14,
+     "selection": "recurrence_of_the_same_flags",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "corroborated_two_or_more_optical_pairs",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 2,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.04
+   }
+  },
+  "N3": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 13,
+     "median_flagged_fraction": 0.54,
+     "median_darker_share_of_flags": 0.4166666666666667,
+     "median_study_minus_control_db": 0.36940535568531574,
+     "n_windows_descriptive": 14,
+     "selection": "recurrence_of_the_same_flags",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "one_optical_pair",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 1,
+     "n_elevated_pairs_with_a_window_outside_development": 1,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.02
+   },
+   "new": null
+  },
+  "N4": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 12,
+     "median_flagged_fraction": 0.45714285714285713,
+     "median_darker_share_of_flags": 0.6,
+     "median_study_minus_control_db": -0.361556388637589,
+     "n_windows_descriptive": 14,
+     "selection": "recurrence_of_the_same_flags",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "one_optical_pair",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 1,
+     "n_elevated_pairs_with_a_window_outside_development": 1,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.014
+   },
+   "new": null
+  },
+  "Z1": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 13,
+     "median_flagged_fraction": 0.23717948717948717,
+     "median_darker_share_of_flags": 0.5348837209302325,
+     "median_study_minus_control_db": -0.5527969432939642,
+     "n_windows_descriptive": 14,
+     "selection": "v2_coherence_recurrence",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "corroborated_two_or_more_optical_pairs",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 2,
+     "n_elevated_pairs_with_a_window_outside_development": 1,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.306
+   },
+   "new": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 8,
+     "n_windows_elevated": 8,
+     "median_flagged_fraction": 0.20841156919794052,
+     "median_darker_share_of_flags": 0.4899509803921569,
+     "median_study_minus_control_db": -0.5527969432939642,
+     "n_windows_descriptive": 14,
+     "selection": "v2_coherence_recurrence",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "corroborated_two_or_more_optical_pairs",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 2,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 0.306
+   }
+  },
+  "control_1_2km": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 0,
+     "median_flagged_fraction": 0.009252232794349426,
+     "median_darker_share_of_flags": 0.4916256157635468,
+     "median_study_minus_control_db": -0.0030105507471585996,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "not_elevated",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 0,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 41.303
+   },
+   "new": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 8,
+     "n_windows_elevated": 0,
+     "median_flagged_fraction": 0.00834702628073621,
+     "median_darker_share_of_flags": 0.4975653408522807,
+     "median_study_minus_control_db": -0.0030105507471585996,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "not_elevated",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 0,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 41.303
+   }
+  },
+  "control_2_4km": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 0,
+     "median_flagged_fraction": 0.011365500612340667,
+     "median_darker_share_of_flags": 0.4996549344375431,
+     "median_study_minus_control_db": 0.0011517993504073024,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "not_elevated",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 0,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 105.156
+   },
+   "new": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 8,
+     "n_windows_elevated": 0,
+     "median_flagged_fraction": 0.010399278574032503,
+     "median_darker_share_of_flags": 0.5056218206392261,
+     "median_study_minus_control_db": 0.0011517993504073024,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "not_elevated",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 0,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 105.156
+   }
+  },
+  "panels_outside": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 3,
+     "median_flagged_fraction": 0.015306122448979591,
+     "median_darker_share_of_flags": 0.5222222222222223,
+     "median_study_minus_control_db": -0.03227378014106553,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "one_optical_pair",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 1,
+     "n_elevated_pairs_with_a_window_outside_development": 1,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 2.389
+   },
+   "new": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 8,
+     "n_windows_elevated": 1,
+     "median_flagged_fraction": 0.0136638712767644,
+     "median_darker_share_of_flags": 0.5212765957446808,
+     "median_study_minus_control_db": -0.03227378014106553,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "one_optical_pair",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 1,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 2.389
+   }
+  },
+  "study": {
+   "old": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 13,
+     "n_windows_elevated": 5,
+     "median_flagged_fraction": 0.016443392681217563,
+     "median_darker_share_of_flags": 0.4816425120772947,
+     "median_study_minus_control_db": -0.016653393598269874,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "one_optical_pair",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 1,
+     "n_elevated_pairs_with_a_window_outside_development": 1,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 39.544
+   },
+   "new": {
+    "radar_variation": "measured",
+    "radar_params": {
+     "n_windows_with_baseline": 8,
+     "n_windows_elevated": 1,
+     "median_flagged_fraction": 0.014724691968968317,
+     "median_darker_share_of_flags": 0.46508246536535364,
+     "median_study_minus_control_db": -0.016653393598269874,
+     "n_windows_descriptive": 14,
+     "selection": "perimeter_definition",
+     "elevated_rule": "flagged fraction >= 2.0 x control rate and >= 10 cells"
+    },
+    "optical_visible_change": "one_optical_pair",
+    "optical_params": {
+     "n_distinct_optical_pairs_assessed": 2,
+     "n_distinct_optical_pairs_elevated": 1,
+     "n_elevated_pairs_with_a_window_outside_development": 0,
+     "optical_pairs": [
+      [
+       "S2C_29SPR_20260614_0_L2A",
+       "S2B_29SPR_20260629_0_L2A"
+      ],
+      [
+       "S2C_29SPR_20260813_0_L2A",
+       "S2B_29SPR_20260828_0_L2A"
+      ]
+     ]
+    },
+    "area_km2": 39.544
+   }
+  }
+ },
+ "references": {
+  "old": {
+   "status": "awaiting_annotations",
+   "n_units_sampled": {
+    "flagged_study": 40,
+    "unflagged_study": 40,
+    "flagged_control": 33,
+    "unflagged_control": 40,
+    "not_observable": 35
+   },
+   "n_annotated": 0
+  },
+  "new": {
+   "status": "awaiting_annotations",
+   "n_units_sampled": {
+    "flagged_study": 82,
+    "unflagged_study": 82,
+    "flagged_control": 2,
+    "unflagged_control": 82,
+    "not_observable": 39
+   },
+   "n_annotated": 0,
+   "lots": [
+    {
+     "lot_id": "exploratory_reserve",
+     "can_support_validation": false,
+     "n_windows": 3,
+     "n_groups": 3,
+     "n_sites": 155,
+     "n_units_sampled": {
+      "flagged_study": 42,
+      "unflagged_study": 42,
+      "flagged_control": 2,
+      "unflagged_control": 42,
+      "not_observable": 27
+     },
+     "frame_sizes": {
+      "flagged_study": 132,
+      "unflagged_study": 10294,
+      "flagged_control": 2,
+      "unflagged_control": 16155,
+      "not_observable": 27
+     },
+     "status": "awaiting_annotations",
+     "missing": [
+      "annotations_filled_by_an_independent_person"
+     ]
+    },
+    {
+     "lot_id": "strict_development",
+     "can_support_validation": false,
+     "n_windows": 2,
+     "n_groups": 2,
+     "n_sites": 132,
+     "n_units_sampled": {
+      "flagged_study": 40,
+      "unflagged_study": 40,
+      "flagged_control": 0,
+      "unflagged_control": 40,
+      "not_observable": 12
+     },
+     "frame_sizes": {
+      "flagged_study": 96,
+      "unflagged_study": 10256,
+      "flagged_control": 0,
+      "unflagged_control": 16163,
+      "not_observable": 12
+     },
+     "status": "awaiting_annotations",
+     "missing": [
+      "annotations_filled_by_an_independent_person"
+     ]
+    },
+    {
+     "lot_id": "strict_reserve",
+     "can_support_validation": true,
+     "n_windows": 0,
+     "n_groups": 0,
+     "n_sites": 0,
+     "n_units_sampled": {
+      "flagged_study": 0,
+      "unflagged_study": 0,
+      "flagged_control": 0,
+      "unflagged_control": 0,
+      "not_observable": 0
+     },
+     "frame_sizes": {
+      "flagged_study": 0,
+      "unflagged_study": 0,
+      "flagged_control": 0,
+      "unflagged_control": 0,
+      "not_observable": 0
+     },
+     "status": "awaiting_annotations",
+     "missing": [
+      "no strict optical pair outside the development windows and their shared scenes",
+      "independent_groups>=3 (frame holds 0)"
+     ]
+    }
+   ]
+  }
+ },
+ "optical": {
+  "old": {
+   "strict": [
+    3,
+    2,
+    2
+   ],
+   "exploratory": [
+    8,
+    5,
+    5
+   ]
+  },
+  "new": {
+   "strict": [
+    2,
+    2,
+    2
+   ],
+   "exploratory": [
+    5,
+    5,
+    5
+   ]
+  }
+ },
+ "outputs": {
+  "old": 508,
+  "new": 701,
+  "unchanged": 97,
+  "changed": 21,
+  "only_old": 390,
+  "only_new": 583,
+  "changed_examples": [
+   "annotation/README.md",
+   "exports/optical_groups.csv",
+   "exports/verification_zones.geojson",
+   "exports/windows.csv",
+   "layers/flags_HH_GCOV_044A_F018_20260617_20260629_P05023.png",
+   "layers/flags_HH_GCOV_044A_F018_20260629_20260711_P05023.png",
+   "layers/flags_HH_GCOV_044A_F018_20260711_20260723_P05023.png",
+   "layers/flags_HH_GCOV_044A_F018_20260816_20260828_P05023.png",
+   "layers/flags_HH_GCOV_044A_F018_20260828_20260909_P05023.png",
+   "layers/flags_HH_GCOV_044A_F018_20260909_20260921_P05023.png",
+   "layers/flags_HH_GCOV_044A_F018_20260921_20261003_P05023.png",
+   "layers/flags_HH_GCOV_044A_F018_20261003_20261015_P05023.png"
+  ]
+ },
+ "windows_with_reference": {
+  "old": 13,
+  "new": 8
+ }
+}

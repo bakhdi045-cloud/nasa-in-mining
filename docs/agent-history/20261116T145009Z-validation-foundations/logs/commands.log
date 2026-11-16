@@ -5,3 +5,5 @@
 2026-11-16T14:56Z git commit  (protocole 1.1.0 + erratum, avant tout nouveau calcul)
 15:07Z study-run --no-publish (recalcul réel, code 4c88191)
 15:09Z python -B -W ignore -m unittest discover -s tests
+15:11Z study-run (publication locale après vérification) code 3f83a4a
+15:13Z study-run --no-publish (reproduction)

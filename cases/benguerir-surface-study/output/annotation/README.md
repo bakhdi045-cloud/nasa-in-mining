@@ -1,3 +1,6 @@
-# Blind annotation packet
+# Dossier d'annotation
 
-For each unit (60 m x 60 m) look at the `before` and `after` chips (Sentinel-2 true colour, 10 m native) and fill `annotation_template.csv`: `label` in {change_visible, no_change_visible, indeterminate}; `source` = human; `annotator`; `blind_to_radar` = true only if you did not see any radar product; `annotated_utc`. Add `annotation_meta.json` (reference_id, reviewer, reviewer_independent, method, rights, source, date_start, date_end, geometry_ref). Put both files in `cases/<case>/annotations/` and re-run. Proposals made by an agent or an algorithm must use source = agent / automated: they are counted but never support a validation.
+- `annotator/` et `annotator_package.zip` : paquet en aveugle (identifiants opaques, images datées, consignes, formulaire).
+- `analyst/` : plan d'échantillonnage, correspondance des identifiants, table d'éligibilité. **Ne pas transmettre.**
+
+Le paquet de l'exécution 20261116T131850Z révélait la strate dans chaque identifiant : il est déclaré impropre à une revue en aveugle.
