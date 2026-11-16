@@ -59,7 +59,7 @@ def crop(data: Path, date: str, track: int, frame: int, direction: str, power_hh
 
 
 def series(data: Path, dates: list[str], track: int, frame: int, direction: str, change_from: int | None = None,
-           bad_date: int | None = None, shift_date: int | None = None, crid: str = "P05023") -> None:
+           bad_date: int | None = None, shift_date: int | None = None, crid: str = "P05023", hetero: bool = False) -> None:
     for i, d in enumerate(dates):
         rng = np.random.default_rng(1000 * track + i)
         noise = lambda: np.exp(rng.normal(0, 0.1, (N10, N10)))   # noqa: E731
@@ -68,23 +68,63 @@ def series(data: Path, dates: list[str], track: int, frame: int, direction: str,
         if change_from is not None and i >= change_from:
             hh[BLOCK] *= 0.4                                     # -3.98 dB
         mask = None
+        if hetero:                                   # strong sub-pixel contrast and a different 5 % of native samples masked on each date
+            pattern = np.ones((N10, N10))
+            pattern[::2, ::2] = 100.0
+            hh, hv = hh * pattern, hv * pattern
+            mask = np.ones((N10, N10), "uint8")
+            mask[rng.random((N10, N10)) < 0.05] = 0
         if bad_date == i:
             mask = np.zeros((N10, N10), "uint8")                  # not fully focused everywhere
         crop(data, d, track, frame, direction, hh, hv, mask=mask, crid=crid, grid_shift=10.0 if shift_date == i else 0.0)
 
 
-def write_case(case_dir: Path, batches: list[dict]) -> Path:
+def s2_scenes(data: Path, scenes: list[tuple[str, bool]]) -> None:
+    """SYNTHETIC Sentinel-2 scenes (clear, 6 bands on the 20 m analysis grid): (date, bright). In a `bright` scene the
+    25 x 25 cell block is brighter in every band, so a dark -> bright scene pair is an optical change in that block."""
+    import rasterio
+    t20 = from_origin(fx.X0, fx.Y0, 20, 20)
+    for i, (d, bright) in enumerate(scenes):
+        item = f"S2X_TEST_{d.replace('-', '')}_{i}_L2A"
+        folder = data / "S2" / item
+        folder.mkdir(parents=True)
+        stack = np.full((6, fx.N20, fx.N20), 0.2, "float32")
+        stack[:, 1:, 1:] += np.random.default_rng(i).normal(0, 0.002, (fx.N20 - 1, fx.N20 - 1)).astype("float32")
+        if bright:
+            stack[:, fx.CHANGE_ROWS, fx.CHANGE_COLS] += 0.2
+        scl = np.full((fx.N20, fx.N20), 4, "uint8")
+        for name, arr, dtype in (("stack.tif", stack, "float32"), ("scl.tif", scl, "uint8")):
+            with rasterio.open(folder / name, "w", driver="GTiff", width=fx.N20, height=fx.N20, count=arr.shape[0] if arr.ndim == 3 else 1,
+                               dtype=dtype, crs=f"EPSG:{fx.EPSG}", transform=t20) as dst:
+                dst.write(arr if arr.ndim == 3 else arr[None])
+        prov = {"item_id": item, "datetime": f"{d}T10:30:00Z", "platform": "synthetic", "processing_baseline": "0", "cloud_cover_pct_tile": 0.0,
+                "files": {"stack.tif": _sha(folder / "stack.tif"), "scl.tif": _sha(folder / "scl.tif")}}
+        (folder / "provenance.json").write_text(json.dumps(prov), encoding="utf-8")
+
+
+def optical_pairs(dates: list[str], bright_from: int = 4, windows: tuple = ((0, 1), (3, 4), (8, 9))) -> list[tuple[str, bool]]:
+    """Scenes bracketing the given radar windows by one day (before <= start, after >= end): one pair per window, no scene shared."""
+    from datetime import date, timedelta
+    out = []
+    for i, j in windows:
+        out.append(((date.fromisoformat(dates[i]) - timedelta(days=1)).isoformat(), i >= bright_from))
+        out.append(((date.fromisoformat(dates[j]) + timedelta(days=1)).isoformat(), j >= bright_from))
+    return out
+
+
+def write_case(case_dir: Path, batches: list[dict], development_windows: list | None = None) -> Path:
     case_dir.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).resolve().parents[1] / "cases" / "benguerir-surface-study"
     cfg = json.loads((root / "study_config.json").read_text(encoding="utf-8"))
-    cfg.update(study_id="synthetic-surface-test", data_nature="synthetic", batches=batches, development_windows=[],
+    cfg.update(study_id="synthetic-surface-test", data_nature="synthetic", batches=batches, development_windows=development_windows or [],
                site={**cfg["site"], "id": "synthetic", "name": "SYNTHETIC test site"}, v2_case="none.json", v2_verification_zones="none.geojson")
     (case_dir / "study_config.json").write_text(json.dumps(cfg), encoding="utf-8")
-    shutil.copy(root / "protocol.json", case_dir / "protocol.json")
+    shutil.copy(root / cfg["protocol_file"], case_dir / cfg["protocol_file"])
     (case_dir / "zones.geojson").write_text(json.dumps(fx._zones()), encoding="utf-8")
     return case_dir
 
 
-DATES_8 = [f"2026-{m:02d}-{d:02d}" for m, d in ((1, 1), (1, 13), (1, 25), (2, 6), (2, 18), (3, 2), (3, 14), (3, 26), (4, 7))]
+DATES_8 = [f"2026-{m:02d}-{d:02d}" for m, d in ((1, 1), (1, 13), (1, 25), (2, 6), (2, 18), (3, 2), (3, 14), (3, 26), (4, 7),
+                                                (4, 19), (5, 1), (5, 13), (5, 25), (6, 6))]       # 14 acquisitions, 12 days apart (13 pairs)
 BATCH_ASC = {"id": "asc", "role": "main", "collection": COLLECTION, "crid": "P05023", "track": 44, "frame": 18, "direction": "ascending"}
 BATCH_DESC = {"id": "desc", "role": "main", "collection": COLLECTION, "crid": "P05023", "track": 23, "frame": 72, "direction": "descending"}

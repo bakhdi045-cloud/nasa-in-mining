@@ -15,12 +15,14 @@ from ..mining.contract import (EvidenceSummary, Export, Layer, Manifest, Measure
                                Processing, Reference, ReferenceEvidence, Scalar, Site, Strict, Zone, absent, maybe,
                                measured)
 
-STUDY_SCHEMA_VERSION = "3.0"
+STUDY_SCHEMA_VERSION = "3.1"          # 3.1: mutually disjoint temporal reference, named alternatives, reference lots; 3.0 stays readable
+READABLE_STUDY_VERSIONS = ("3.0", "3.1")
 
 __all__ = ["SurfaceStudy", "STUDY_SCHEMA_VERSION", "absent", "maybe", "measured"]
 
 
 class ProtocolInfo(Strict):
+    supersedes: dict[str, Any] | None = None
     id: str
     version: str
     frozen_utc: str
@@ -97,6 +99,7 @@ class BaselineState(Strict):
     n_pairs: int
     pair_ids: list[str]
     reason: str | None = None
+    method: str | None = None            # selection rule of the reference pairs (named, deterministic, value-independent)
     centre_db: Measurement | None = None
     sigma_db: Measurement | None = None
     k_sigma: float | None = None
@@ -114,6 +117,13 @@ class FlagSummary(Strict):
     ratio_block_sensitivity: dict[str, list[float] | None]
 
 
+class BaselineVariant(Strict):
+    """The same window flagged against another, named reference rule: a comparison, never the primary result."""
+    method: str
+    baseline: BaselineState
+    flags: FlagSummary | None
+
+
 class PolChange(Strict):
     pol: str
     primary: bool
@@ -124,6 +134,7 @@ class PolChange(Strict):
     baseline: BaselineState
     flags: FlagSummary | None
     layer_ids: list[str]
+    alternatives: list[BaselineVariant] = Field(default_factory=list)
 
 
 class ChangeWindow(Strict):
@@ -170,6 +181,25 @@ class QualityRow(Strict):
     reasons: dict[str, Measurement]
 
 
+class ReferenceLot(Strict):
+    """One evaluation lot: a role (reserve or development) and an optical mode (strict or exploratory), kept apart
+    down to the metrics. Only a strict, reserve lot can ever support a validation."""
+    lot_id: str
+    mode: Literal["strict", "exploratory"]
+    role: Literal["reserve", "development"]
+    can_support_validation: bool
+    n_windows: int
+    n_groups: int                                 # dependence groups (windows linked by shared optical scenes) in the frame
+    n_sites: int                                  # distinct 60 m sites (each appears once per lot)
+    n_units_sampled: dict[str, int]
+    frame_sizes: dict[str, int]
+    optical_offset_days: dict[str, float | None]  # largest gap between the optical dates and the radar window
+    status: Literal["awaiting_annotations", "annotated_insufficient", "evaluated", "invalid_input"]
+    n_annotated: int
+    evaluation: dict[str, Any] | None
+    missing: list[str]
+
+
 class ReferenceState(Strict):
     status: Literal["awaiting_annotations", "annotated_insufficient", "evaluated"]
     unit_definition: str
@@ -180,6 +210,10 @@ class ReferenceState(Strict):
     n_indeterminate: int
     evaluation: dict[str, Any] | None
     missing: list[str]
+    lots: list[ReferenceLot] = Field(default_factory=list)
+    eligibility_file: str | None = None
+    annotator_package: str | None = None
+    previous_packet_status: str | None = None
 
 
 class ZoneConclusion(Strict):
@@ -208,7 +242,7 @@ class Finding(Strict):
 
 
 class SurfaceStudy(Strict):
-    schema_version: Literal["3.0"] = STUDY_SCHEMA_VERSION
+    schema_version: Literal["3.0", "3.1"] = STUDY_SCHEMA_VERSION
     study_id: str
     run_id: str
     data_nature: Literal["real", "synthetic"]

@@ -35,6 +35,18 @@
      "default": null,
      "title": "Reason"
     },
+    "method": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Method"
+    },
     "centre_db": {
      "anyOf": [
       {
@@ -98,6 +110,36 @@
     "pair_ids"
    ],
    "title": "BaselineState",
+   "type": "object"
+  },
+  "BaselineVariant": {
+   "additionalProperties": false,
+   "description": "The same window flagged against another, named reference rule: a comparison, never the primary result.",
+   "properties": {
+    "method": {
+     "title": "Method",
+     "type": "string"
+    },
+    "baseline": {
+     "$ref": "#/$defs/BaselineState"
+    },
+    "flags": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/FlagSummary"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "method",
+    "baseline",
+    "flags"
+   ],
+   "title": "BaselineVariant",
    "type": "object"
   },
   "BatchInfo": {
@@ -470,7 +512,8 @@
       "geotiff",
       "json",
       "markdown",
-      "html"
+      "html",
+      "zip"
      ],
      "title": "Format",
      "type": "string"
@@ -1804,6 +1847,13 @@
      },
      "title": "Layer Ids",
      "type": "array"
+    },
+    "alternatives": {
+     "items": {
+      "$ref": "#/$defs/BaselineVariant"
+     },
+     "title": "Alternatives",
+     "type": "array"
     }
    },
    "required": [
@@ -1863,6 +1913,19 @@
   "ProtocolInfo": {
    "additionalProperties": false,
    "properties": {
+    "supersedes": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Supersedes"
+    },
     "id": {
      "title": "Id",
      "type": "string"
@@ -2189,6 +2252,127 @@
    "title": "ReferenceEvidence",
    "type": "object"
   },
+  "ReferenceLot": {
+   "additionalProperties": false,
+   "description": "One evaluation lot: a role (reserve or development) and an optical mode (strict or exploratory), kept apart\ndown to the metrics. Only a strict, reserve lot can ever support a validation.",
+   "properties": {
+    "lot_id": {
+     "title": "Lot Id",
+     "type": "string"
+    },
+    "mode": {
+     "enum": [
+      "strict",
+      "exploratory"
+     ],
+     "title": "Mode",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "reserve",
+      "development"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "can_support_validation": {
+     "title": "Can Support Validation",
+     "type": "boolean"
+    },
+    "n_windows": {
+     "title": "N Windows",
+     "type": "integer"
+    },
+    "n_groups": {
+     "title": "N Groups",
+     "type": "integer"
+    },
+    "n_sites": {
+     "title": "N Sites",
+     "type": "integer"
+    },
+    "n_units_sampled": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "N Units Sampled",
+     "type": "object"
+    },
+    "frame_sizes": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "Frame Sizes",
+     "type": "object"
+    },
+    "optical_offset_days": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Optical Offset Days",
+     "type": "object"
+    },
+    "status": {
+     "enum": [
+      "awaiting_annotations",
+      "annotated_insufficient",
+      "evaluated",
+      "invalid_input"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "n_annotated": {
+     "title": "N Annotated",
+     "type": "integer"
+    },
+    "evaluation": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Evaluation"
+    },
+    "missing": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Missing",
+     "type": "array"
+    }
+   },
+   "required": [
+    "lot_id",
+    "mode",
+    "role",
+    "can_support_validation",
+    "n_windows",
+    "n_groups",
+    "n_sites",
+    "n_units_sampled",
+    "frame_sizes",
+    "optical_offset_days",
+    "status",
+    "n_annotated",
+    "evaluation",
+    "missing"
+   ],
+   "title": "ReferenceLot",
+   "type": "object"
+  },
   "ReferenceState": {
    "additionalProperties": false,
    "properties": {
@@ -2260,6 +2444,49 @@
      },
      "title": "Missing",
      "type": "array"
+    },
+    "lots": {
+     "items": {
+      "$ref": "#/$defs/ReferenceLot"
+     },
+     "title": "Lots",
+     "type": "array"
+    },
+    "eligibility_file": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Eligibility File"
+    },
+    "annotator_package": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Annotator Package"
+    },
+    "previous_packet_status": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Previous Packet Status"
     }
    },
    "required": [
@@ -2782,8 +3009,11 @@
  "additionalProperties": false,
  "properties": {
   "schema_version": {
-   "const": "3.0",
-   "default": "3.0",
+   "default": "3.1",
+   "enum": [
+    "3.0",
+    "3.1"
+   ],
    "title": "Schema Version",
    "type": "string"
   },

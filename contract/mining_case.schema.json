@@ -505,7 +505,8 @@
       "geotiff",
       "json",
       "markdown",
-      "html"
+      "html",
+      "zip"
      ],
      "title": "Format",
      "type": "string"

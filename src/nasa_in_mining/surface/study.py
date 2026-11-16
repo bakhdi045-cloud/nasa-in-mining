@@ -33,9 +33,10 @@ from ..mining.contract import (Export, FileRecord, Layer, Legend, Manifest, Opti
 from ..mining.pipeline import InputLog, PipelineError, _git, _packages, _rasterize, _seed, _lonlat, _same_grid
 from . import backscatter as bs
 from . import boundary as boundary_mod
+from . import packet
 from . import references as refs
 from . import temporal
-from .contract import (BaselineState, BatchInfo, BoundaryInfo, ChangeWindow, Finding, FlagSummary, GcovAcquisition,
+from .contract import (BaselineState, BaselineVariant, BatchInfo, BoundaryInfo, ChangeWindow, Finding, FlagSummary, GcovAcquisition,
                        PolChange, ProtocolInfo, QualityRow, ReferenceState, SurfaceStudy, ZoneChange, ZoneConclusion,
                        absent, maybe, measured)
 
@@ -80,8 +81,9 @@ class Acq:
         self.geometry_id = f"{self.track:03d}{GEOM_LETTER[self.direction]}_F{self.frame:03d}"
         self.acq_id = f"{self.geometry_id}_{self.date.replace('-', '')}"
         self.collection = prov["source_url"].split("/")[-3]
-        self.power: dict[str, np.ndarray] = {}
-        self.bits: dict[str, np.ndarray] = {}
+        self.bits: dict[str, np.ndarray] = {}                  # per-date reason bits on the 20 m grid (date-level quality)
+        self.noise: dict[str, np.ndarray | None] = {}           # noise-equivalent backscatter sampled on the 20 m grid
+        self.validity_bit: dict[str, int | None] = {}           # per-polarisation validity bit of the exception mask, if documented
         self.status, self.reasons = "usable", []
         self.looks = self.incidence = None
         self.noise_db: dict[str, float | None] = {}
@@ -128,10 +130,37 @@ def load_acquisition(folder: Path, prov: dict, log: InputLog, grid: dict | None,
         cell, cbits, _ = bs.aggregate_power(power, sample_bits, 2, cfg_q["min_valid_subpixel_fraction"])
         nname = f"noiseEquivalentBackscatter_{pol}.tif"
         nebs = _sample_coarse(folder / nname, g["transform"], cells, log, files[nname]) if nname in files else None
-        a.power[pol] = cell
         a.bits[pol] = bs.mark_noise(cell, cbits, nebs, cfg_q["noise_margin_linear"])
+        a.noise[pol] = nebs
         a.noise_db[pol] = nebs
+        a.validity_bit[pol] = vbit
     return a, g
+
+
+class NativeSamples:
+    """Native 10 m samples (power and reason bits) of the acquisitions of the window being processed.
+
+    A temporal difference is computed on the native samples valid on BOTH dates (see backscatter.aggregate_pair), so the
+    10 m arrays are read again for each window; a small cache keeps the last acquisitions (windows are consecutive pairs).
+    """
+
+    def __init__(self, log: InputLog, capacity: int = 6):
+        self.log, self.capacity, self._store = log, capacity, {}
+
+    def get(self, a: Acq, pol: str):
+        key = (a.acq_id, pol)
+        if key not in self._store:
+            files = a.prov["files"]
+
+            def read(name):
+                with rasterio.open(self.log(a.folder / name, role="gcov", declared=files[name])) as src:
+                    return src.read(1)
+            power = read(f"{pol}{pol}.tif")
+            bits = bs.sample_reasons(power, read("mask.tif"), read("inputDataExceptionMask.tif"), a.validity_bit.get(pol))
+            if len(self._store) >= self.capacity:
+                self._store.pop(next(iter(self._store)))
+            self._store[key] = (power, bits)
+        return self._store[key]
 
 
 # ----------------------------------------------------------------------------------------------- helpers
@@ -280,9 +309,10 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
             windows_raw.append((b, x, y, span))
         batches.append((b, mem, gaps))
 
-    # ------------------------------------------------------------------ deltas, descriptive statistics, quality
+    # ------------------------------------------------------------------ deltas on the common native support
     W: dict[str, dict] = {}
     quality_rows: list[QualityRow] = []
+    native = NativeSamples(log)
     for b, x, y, span in windows_raw:
         wid = f"GCOV_{x.geometry_id}_{x.date.replace('-', '')}_{y.date.replace('-', '')}_{b['crid']}"
         rec = {"id": wid, "batch": b, "x": x, "y": y, "span": span, "pols": {}, "reasons": []}
@@ -292,77 +322,96 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
                 rec["status"] = "rejected"
                 rec["reasons"] += [f"{a.acq_id}:{r}" for r in a.reasons]
         for pol in POLS:
-            if pol not in x.power or pol not in y.power:
+            if pol not in x.bits or pol not in y.bits:
                 continue
             if rec["status"] == "rejected":
                 bits = x.bits[pol] | y.bits[pol]
                 for a in (x, y):
                     if a.status != "usable":
                         bits = bits | np.where(a.bits[pol] == 0, bs.REASONS["date_not_available"], 0).astype("uint16")
-                rec["pols"][pol] = {"bits": bits, "delta": None, "valid": np.zeros(shape, bool)}
+                rec["pols"][pol] = {"bits": bits, "delta": None, "valid": np.zeros(shape, bool), "before": None, "after": None}
                 continue
-            bits = x.bits[pol] | y.bits[pol]
-            delta = bs.delta_db(x.power[pol], y.power[pol], bits == 0)
-            rec["pols"][pol] = {"bits": bits, "delta": delta, "valid": np.isfinite(delta)}
+            (nat_pa, nat_ba), (nat_pb, nat_bb) = native.get(x, pol), native.get(y, pol)
+            ca, cb, cbits, _ = bs.aggregate_pair(nat_pa, nat_ba, nat_pb, nat_bb, 2, pq["min_valid_subpixel_fraction"])
+            bits = bs.mark_noise(cb, bs.mark_noise(ca, cbits, x.noise.get(pol), pq["noise_margin_linear"]), y.noise.get(pol), pq["noise_margin_linear"])
+            delta = bs.delta_db(ca, cb, bits == 0)
+            rec["pols"][pol] = {"bits": bits, "delta": delta, "valid": np.isfinite(delta), "before": ca, "after": cb}
         W[wid] = rec
+    del native
 
     # ------------------------------------------------------------------ temporal reference and flags
-    for wid, rec in W.items():
+    def reference_for(rec, pol, method):
+        """Reference pairs for one window under a named method (the primary one is mutually disjoint)."""
         b = rec["batch"]
+        key = lambda r: (r["x"].acq_id, r["y"].acq_id)  # noqa: E731
+        cands = {key(r2): r2 for r2 in W.values() if r2["batch"]["id"] == b["id"] and r2["span"] == rec["span"]
+                 and r2["status"] == "computed" and r2["pols"].get(pol, {}).get("delta") is not None and r2 is not rec}
+        target = key(rec)
+        if method == "v1_shared_among_references":      # previous method: disjoint from the target only
+            chosen = [k for k in sorted(cands) if not (set(k) & set(target))]
+        else:
+            chosen = temporal.select_mutually_disjoint(target, rec["x"].date, {k: r["x"].date for k, r in cands.items()},
+                                                       past_only=(method == "past_only_mutually_disjoint"))
+        return [cands[k] for k in chosen]
+
+    def flag_for(rec, pol, method):
+        """(BaselineState, residual result or None, FlagSummary or None, rate or None) for one window, pol and method."""
+        p = rec["pols"][pol]
+        refs_ = reference_for(rec, pol, method)
+        base_ids = [r["id"] for r in refs_]
+        if len(refs_) < pb["min_disjoint_pairs"]:
+            return BaselineState(status="insufficient_baseline", n_pairs=len(refs_), pair_ids=base_ids, method=method,
+                                 reason=f"{len(refs_)} homogeneous {rec['span']}-day pair(s) usable under the rule '{method}' "
+                                        f"(required {pb['min_disjoint_pairs']})"), None, None, None
+        base = temporal.baseline_median([r["pols"][pol]["delta"] for r in refs_], pb["min_pairs_per_cell"])
+        res = temporal.flag_residual(p["delta"], base, Z["control"], calib, pf["k_sigma"], pc["min_control_cells"])
+        if res["status"] != "ok":
+            return BaselineState(status="insufficient_baseline", n_pairs=len(refs_), pair_ids=base_ids, method=method,
+                                 reason=f"control too small for the residual spread ({res['calibration_cells']} / "
+                                        f"{res['evaluation_cells']} cells)"), None, None, None
+        state = BaselineState(
+            status="ok", n_pairs=len(refs_), pair_ids=base_ids, method=method, centre_db=measured(res["centre_db"], "dB"),
+            sigma_db=measured(res["sigma_db"], "dB"), k_sigma=pf["k_sigma"],
+            calibration_rate=measured(res["calibration_rate"], "fraction"), evaluation_rate=measured(res["evaluation_rate"], "fraction"))
+        rr = temporal.rate_ratio(res["flagged"], res["valid"], Z["study"], ctrl_eval, ids[block_m], _seed(rec["id"] + pol))
+        sens = {}
+        for bm in pf["bootstrap_block_sizes_m"]:
+            bb = temporal.rate_ratio(res["flagged"], res["valid"], Z["study"], ctrl_eval, ids[bm], _seed(rec["id"] + pol))["bootstrap"]
+            sens[str(int(bm))] = [bb["ratio_low"], bb["ratio_high"]] if bb.get("ratio_status") == "ok" else None
+        nd = int(((res["direction"] == -1) & Z["study"]).sum())
+        nb = int(((res["direction"] == 1) & Z["study"]).sum())
+        flags = FlagSummary(
+            study_fraction=measured(rr["study_fraction"], "fraction") if rr["study_fraction"] is not None else absent("fraction", "no observed study cell"),
+            control_fraction=measured(rr["control_fraction"], "fraction") if rr["control_fraction"] is not None else absent("fraction", "no observed control cell"),
+            ratio=maybe(rr["ratio"], "ratio", "the control flag rate is zero or the interval is unstable",
+                        uncertainty=_ci_unc(rr["bootstrap"], block_m) if rr["ratio"] is not None else None),
+            study_flagged_area_km2=measured(rr["study_flagged"] * pix_km2, "km2"),
+            darker_area_km2=measured(nd * pix_km2, "km2"), brighter_area_km2=measured(nb * pix_km2, "km2"),
+            ratio_block_sensitivity=sens)
+        return state, res, flags, rr
+
+    PRIMARY = "mutually_disjoint"
+    ALTERNATIVES = ("v1_shared_among_references", "past_only_mutually_disjoint")
+    for wid, rec in W.items():
         for pol, p in rec["pols"].items():
-            p["flags"], p["baseline"] = None, BaselineState(status="not_applicable", n_pairs=0, pair_ids=[],
-                                                             reason="window not computed")
+            p["flags"], p["alternatives"] = None, []
+            p["baseline"] = BaselineState(status="not_applicable", n_pairs=0, pair_ids=[], reason="window not computed", method=PRIMARY)
             if rec["status"] != "computed":
                 continue
-            cands = {w2: r2 for w2, r2 in W.items() if r2["batch"]["id"] == b["id"] and r2["span"] == rec["span"]
-                     and r2["status"] == "computed" and pol in r2["pols"] and r2["pols"][pol]["delta"] is not None}
-            key = lambda r: (r["x"].acq_id, r["y"].acq_id)  # noqa: E731
-            disjoint = temporal.disjoint_baseline(key(rec), [key(r) for r in cands.values()])
-            base_ids = [w2 for w2, r2 in cands.items() if key(r2) in disjoint]
-            obs_s = float(p["valid"][Z["study"]].mean())
-            p["obs_study"] = obs_s
-            if obs_s < pc["min_observed_fraction_study"] or int((p["valid"] & Z["control"]).sum()) < pc["min_control_cells"]:
+            p["obs_study"] = float(p["valid"][Z["study"]].mean())
+            if p["obs_study"] < pc["min_observed_fraction_study"] or int((p["valid"] & Z["control"]).sum()) < pc["min_control_cells"]:
                 p["status"] = "insufficient_coverage"
-                p["baseline"] = BaselineState(status="not_applicable", n_pairs=0, pair_ids=[], reason="insufficient observed coverage")
+                p["baseline"] = BaselineState(status="not_applicable", n_pairs=0, pair_ids=[], reason="insufficient observed coverage", method=PRIMARY)
                 continue
             p["status"] = "computed"
-            if len(base_ids) < pb["min_disjoint_pairs"]:
-                p["baseline"] = BaselineState(
-                    status="insufficient_baseline", n_pairs=len(base_ids), pair_ids=base_ids,
-                    reason=f"{len(base_ids)} homogeneous {rec['span']}-day pair(s) sharing no acquisition "
-                           f"(required {pb['min_disjoint_pairs']})")
-                continue
-            base = temporal.baseline_median([W[w2]["pols"][pol]["delta"] for w2 in base_ids], pb["min_pairs_per_cell"])
-            res = temporal.flag_residual(p["delta"], base, Z["control"], calib, pf["k_sigma"], pc["min_control_cells"])
-            if res["status"] != "ok":
-                p["baseline"] = BaselineState(status="insufficient_baseline", n_pairs=len(base_ids), pair_ids=base_ids,
-                                              reason=f"control too small for the residual spread ({res['calibration_cells']} / "
-                                                     f"{res['evaluation_cells']} cells)")
-                continue
-            p["res"] = res
-            p["baseline"] = BaselineState(
-                status="ok", n_pairs=len(base_ids), pair_ids=base_ids, centre_db=measured(res["centre_db"], "dB"),
-                sigma_db=measured(res["sigma_db"], "dB"), k_sigma=pf["k_sigma"],
-                calibration_rate=measured(res["calibration_rate"], "fraction"),
-                evaluation_rate=measured(res["evaluation_rate"], "fraction"))
-            rr = temporal.rate_ratio(res["flagged"], res["valid"], Z["study"], ctrl_eval, ids[block_m], _seed(wid + pol))
-            sens = {}
-            for bm in pf["bootstrap_block_sizes_m"]:
-                bb = temporal.rate_ratio(res["flagged"], res["valid"], Z["study"], ctrl_eval, ids[bm], _seed(wid + pol))["bootstrap"]
-                sens[str(int(bm))] = [bb["ratio_low"], bb["ratio_high"]] if bb.get("ratio_status") == "ok" else None
-            p["rate"] = rr
-            nd = int(((res["direction"] == -1) & Z["study"]).sum())
-            nb = int(((res["direction"] == 1) & Z["study"]).sum())
-            p["flags"] = FlagSummary(
-                study_fraction=measured(rr["study_fraction"], "fraction") if rr["study_fraction"] is not None else absent("fraction", "no observed study cell"),
-                control_fraction=measured(rr["control_fraction"], "fraction") if rr["control_fraction"] is not None else absent("fraction", "no observed control cell"),
-                ratio=maybe(rr["ratio"], "ratio", "the control flag rate is zero or the interval is unstable",
-                            uncertainty=_ci_unc(rr["bootstrap"], block_m) if rr["ratio"] is not None else None),
-                study_flagged_area_km2=measured(rr["study_flagged"] * pix_km2, "km2"),
-                darker_area_km2=measured(nd * pix_km2, "km2"), brighter_area_km2=measured(nb * pix_km2, "km2"),
-                ratio_block_sensitivity=sens)
+            p["baseline"], p["res"], p["flags"], p["rate"] = flag_for(rec, pol, PRIMARY)
+            if pol == "HH":
+                for m in ALTERNATIVES:
+                    st, _, fl, _ = flag_for(rec, pol, m)
+                    p["alternatives"].append(BaselineVariant(method=m, baseline=st, flags=fl))
     steps.append(Step(name="change_and_baseline", required=True, status="done",
-                      message=f"{len(W)} consecutive windows; temporal reference from disjoint homogeneous pairs only"))
+                      message=f"{len(W)} consecutive windows; deltas on the common native samples; temporal reference from "
+                              f"mutually disjoint homogeneous pairs (previous method and past-only variant kept as named comparisons)"))
 
     # ------------------------------------------------------------------ optical (Sentinel-2) per window
     scenes = optical.index(data_dir / ocfg["dir"], Z, log, ocfg["min_clear_study"], ocfg["min_clear_control"])
@@ -482,7 +531,7 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
             ctrl_agg = None
             for zid in ["control", *zone_masks]:                 # all zones of the conclusions, plus the whole control
                 zm = Z["control"] if zid == "control" else zone_masks[zid]
-                stt = bs.zone_delta_db(x.power[pol], y.power[pol], p["valid"], zm) if p["delta"] is not None else None
+                stt = bs.zone_delta_db(p["before"], p["after"], p["valid"], zm) if p["delta"] is not None else None
                 of = float(p["valid"][zm].mean()) if zm.any() else None
                 if zid == "control" and stt and stt["aggregate_db"] is not None:
                     ctrl_agg = stt["aggregate_db"]
@@ -506,7 +555,8 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
                     "insufficient_coverage" if p.get("status") == "insufficient_coverage" else "unavailable"),
                 reasons=rec["reasons"] if rec["status"] != "computed" else ([] if p.get("status") == "computed" else ["insufficient observed coverage"]),
                 zones=zl, study_minus_control_db=_m(smc, "dB", "window not computed" if p["delta"] is None else "no observed cell"),
-                baseline=p["baseline"], flags=p.get("flags"), layer_ids=lids))
+                baseline=p["baseline"], flags=p.get("flags"), layer_ids=lids,
+                alternatives=p.get("alternatives", [])))
         rec["quality_layer_id"] = qlid
         rec["pol_models"] = pol_models
     # Sentinel-2 layers (shared per scene) and optical change layers
@@ -555,7 +605,7 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
             gunw_context=gctx, development_window=(x.direction, x.date, y.date) in dev))
     optical_ev = [ev.group_comparisons(mode, [(w.window_id, c) for w in windows for c in w.optical if c.mode == mode])
                   for mode in ("strict", "exploratory")]
-    ref_state, sampling_exports = _references(case_dir, cfg, W, opt_extra, opt_comps, Z, grid, epsg, out_dir, ctrl_eval, log, repo_root)
+    ref_state, sampling_exports = packet.build(case_dir, cfg, W, opt_extra, opt_comps, Z, calib, grid, epsg, out_dir, log, dev_wids)
     exports += sampling_exports
     acq_models = [_acq_model(a, cfg) for a in sorted(acqs.values(), key=lambda a: (a.geometry_id, a.time))]
     findings = _findings(windows, optical_ev, acq_models, ref_state)
@@ -617,7 +667,7 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
                             blockers=[] if any(w.status == "computed" for w in windows) else ["blocker.no_window_computed"])
     study = dict(study_id=cfg["study_id"], run_id=run_id, data_nature=cfg["data_nature"], presentation_level_key="presentation.exploratory_surface",
                  site=Site(**cfg["site"]), protocol=ProtocolInfo(
-                     id=proto["protocol_id"], version=proto["version"], frozen_utc=proto["frozen_utc"], status=proto["status"],
+                     supersedes=proto.get("supersedes"), id=proto["protocol_id"], version=proto["version"], frozen_utc=proto["frozen_utc"], status=proto["status"],
                      sha256=export.sha256(proto_path), history_note=proto["history_note"], primary_observable=proto["observable"]["primary"]["id"],
                      parameters={"k_sigma": pf["k_sigma"], "noise_margin_linear": pq["noise_margin_linear"],
                                  "min_disjoint_pairs": pb["min_disjoint_pairs"], "bootstrap_block_m": block_m,
@@ -678,8 +728,8 @@ def _conclusions(zone_masks, W, opt_extra, Z, ctrl_eval, cfg, pix_km2, centroid,
             if of < 0.5:
                 continue
             ctrl = (p.get("zstats") or {}).get("study")
-            st = bs.zone_delta_db(rec["x"].power["HH"], rec["y"].power["HH"], p["valid"], zm)
-            cg = bs.zone_delta_db(rec["x"].power["HH"], rec["y"].power["HH"], p["valid"], Z["control"])
+            st = bs.zone_delta_db(p["before"], p["after"], p["valid"], zm)
+            cg = bs.zone_delta_db(p["before"], p["after"], p["valid"], Z["control"])
             if st["aggregate_db"] is not None and cg["aggregate_db"] is not None:
                 desc.append(st["aggregate_db"] - cg["aggregate_db"])
             if p.get("res") is None:
@@ -786,102 +836,6 @@ def _v2_context(repo_root: Path, cfg: dict, log: InputLog):
     return {"case_id": case["case_id"], "run_id": case["run_id"], "schema_version": case["schema_version"],
             "note": "GUNW low-coherence result kept as context; a different observable, never renamed surface change",
             "pairs": pairs}
-
-
-def _references(case_dir, cfg, W, opt_extra, opt_comps, Z, grid, epsg, out_dir, ctrl_eval, log, repo_root):
-    """Sampling frame, blind annotation packet and, if a person has filled annotations, the evaluation."""
-    from PIL import Image
-    from pyproj import Transformer
-    exports = []
-    frames = {}
-    chips_src = {}
-    for wid, rec in W.items():
-        p = rec["pols"].get("HH")
-        if not p or p.get("res") is None:
-            continue
-        pick = None
-        for mode in ("strict", "exploratory"):
-            if f"{wid}|{mode}" in opt_extra:
-                pick = (mode, opt_extra[f"{wid}|{mode}"])
-                break
-        if pick is None:
-            continue
-        mode, ex_ = pick
-        clear = ex_["before"]["clear"] & ex_["after"]["clear"]
-        fr = refs.frame(p["res"]["flagged"] & clear, p["res"]["valid"] & clear, Z["study"], Z["control"])
-        fr["_group"] = f"{ex_['before']['item_id']}|{ex_['after']['item_id']}"
-        frames[wid] = fr
-        chips_src[wid] = (mode, ex_)
-    units, counts = refs.draw(frames, cfg["reference_per_stratum"], cfg["sampling_seed"]) if frames else ([], {})
-    tr = grid["transform"]
-    to_ll = Transformer.from_crs(epsg, 4326, always_xy=True).transform
-    k = refs.UNIT_CELLS
-    analyst, blind, rows = [], [], []
-    for u in units:
-        r0, c0 = u["block_row"] * k, u["block_col"] * k
-        x0, y0 = tr.c + c0 * tr.a, tr.f + r0 * tr.e
-        x1, y1 = x0 + k * tr.a, y0 + k * tr.e
-        ring = [list(to_ll(x, y)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0))]
-        mode, ex_ = chips_src[u["window_id"]]
-        geom = {"type": "Polygon", "coordinates": [[[round(a, 6), round(b, 6)] for a, b in ring]]}
-        uid = u["unit_id"]
-        safe = uid.replace(":", "_")
-        for tag, stk in (("before", ex_["x0"]), ("after", ex_["x1"])):
-            h = 10
-            rr0, rr1, cc0, cc1 = max(r0 + k // 2 - h, 0), r0 + k // 2 + h + 1, max(c0 + k // 2 - h, 0), c0 + k // 2 + h + 1
-            rgb = np.clip((np.moveaxis(stk[[2, 1, 0], rr0:rr1, cc0:cc1], 0, -1) - 0.03) / 0.47, 0, 1)
-            img = Image.fromarray((np.nan_to_num(rgb) * 255).astype("uint8"), "RGB").resize((rgb.shape[1] * 6, rgb.shape[0] * 6), Image.NEAREST)
-            (out_dir / "annotation" / "chips").mkdir(parents=True, exist_ok=True)
-            img.save(out_dir / "annotation" / "chips" / f"{safe}_{tag}.png", optimize=True)
-        analyst.append({**u, "geometry": geom, "optical_mode": mode})
-        blind.append({"type": "Feature", "id": uid, "geometry": geom,
-                      "properties": {"unit_id": uid, "optical_before": ex_["before"]["datetime"][:10], "optical_after": ex_["after"]["datetime"][:10],
-                                     "chip_before": f"annotation/chips/{safe}_before.png", "chip_after": f"annotation/chips/{safe}_after.png"}})
-        rows.append({"unit_id": uid, "label": "", "source": "", "annotator": "", "blind_to_radar": "", "annotated_utc": "", "notes": ""})
-    seed_info = {"seed": cfg["sampling_seed"], "per_stratum_target": cfg["reference_per_stratum"], "unit_cells": k,
-                 "unit_size_m": k * abs(tr.a), "strata_counts": counts, "n_units": len(units),
-                 "note": "analyst file: it carries the strata (radar status). Annotators receive only units_for_annotators.geojson, the chips and the template."}
-    export.write_json(out_dir / "annotation" / "sampling_frame.json", {**seed_info, "units": [{k_: v for k_, v in a.items() if k_ != "geometry"} for a in analyst]})
-    export.write_json(out_dir / "annotation" / "units_for_annotators.geojson", {"type": "FeatureCollection", "features": blind})
-    export.write_csv(out_dir / "annotation" / "annotation_template.csv", rows)
-    (out_dir / "annotation" / "README.md").write_text(
-        "# Blind annotation packet\n\nFor each unit (60 m x 60 m) look at the `before` and `after` chips (Sentinel-2 true colour, 10 m native) "
-        "and fill `annotation_template.csv`: `label` in {change_visible, no_change_visible, indeterminate}; `source` = human; `annotator`; "
-        "`blind_to_radar` = true only if you did not see any radar product; `annotated_utc`. Add `annotation_meta.json` (reference_id, reviewer, "
-        "reviewer_independent, method, rights, source, date_start, date_end, geometry_ref). Put both files in `cases/<case>/annotations/` and re-run. "
-        "Proposals made by an agent or an algorithm must use source = agent / automated: they are counted but never support a validation.\n",
-        encoding="utf-8", newline="\n")
-    for name, fmt, key in (("sampling_frame.json", "json", "reference_sampling"), ("units_for_annotators.geojson", "geojson", "reference_units"),
-                           ("annotation_template.csv", "csv", "reference_template"), ("README.md", "markdown", "reference_readme")):
-        exports.append(Export(id=key, format=fmt, path=f"annotation/{name}", description_key=f"export.{key}", sha256=export.sha256(out_dir / "annotation" / name)))
-    # evaluation only from a file filled by a person
-    ann_dir = case_dir / cfg["annotation_dir"]
-    n_ann, eval_res, effective, missing = 0, None, [], []
-    if (ann_dir / "annotations.csv").exists() and (ann_dir / "annotation_meta.json").exists():
-        import csv
-        with open(log(ann_dir / "annotations.csv", role="annotations"), encoding="utf-8", newline="") as f:
-            ann = [{**r, "blind_to_radar": str(r.get("blind_to_radar", "")).lower() == "true"} for r in csv.DictReader(f)
-                   if r.get("label")]
-        meta = json.loads(log(ann_dir / "annotation_meta.json", role="annotation_meta").read_text(encoding="utf-8"))
-        n_ann = len(ann)
-        eval_res = refs.evaluate(analyst, ann, seed=cfg["sampling_seed"])
-        missing = eval_res.get("missing", [])
-        meta.setdefault("geometry_ref", "annotation/units_for_annotators.geojson")
-        re_ = refs.to_reference_evidence(eval_res, meta, analyst, "visible_surface_change_at_flagged_cells")
-        if re_ is not None:
-            effective.append(re_)
-            missing = re_.missing()
-    else:
-        missing = ["annotations_filled_by_an_independent_person", "annotation_meta"]
-    status = "awaiting_annotations" if n_ann == 0 else ("evaluated" if effective and effective[0].effective() else "annotated_insufficient")
-    state = ReferenceState(
-        status=status, unit_definition=f"{k} x {k} analysis cells ({k * abs(tr.a):g} m), drawn from a recorded seed, stratified by radar status",
-        sampling_file="annotation/sampling_frame.json", annotation_template="annotation/annotation_template.csv",
-        n_units_sampled={s: counts.get(s, {}).get("sampled", 0) for s in refs.STRATA} if counts else {}, n_annotated=n_ann,
-        n_indeterminate=0 if not eval_res else eval_res.get("n_indeterminate", 0),
-        evaluation=None if not eval_res else {k_: v for k_, v in eval_res.items() if k_ in ("status", "metrics", "intervals", "n_groups", "ignored", "indeterminate_rate", "scope")},
-        missing=missing)
-    return {"state": state, "effective": effective}, exports
 
 
 def _findings(windows, optical_ev, acqs, ref_state) -> list[Finding]:

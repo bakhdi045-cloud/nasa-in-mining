@@ -18,6 +18,42 @@ def disjoint_baseline(target: tuple[str, str], candidates: list[tuple[str, str]]
     return [c for c in candidates if c != target and not (set(c) & set(target))]
 
 
+def select_mutually_disjoint(target: tuple[str, str], target_start: str, candidates: dict[tuple[str, str], str],
+                             past_only: bool = False) -> list[tuple[str, str]]:
+    """Reference pairs that share no acquisition with the target NOR WITH EACH OTHER.
+
+    candidates: {(reference acquisition, secondary acquisition): ISO start date}. The rule uses only identifiers and
+    dates, never the measured values: among all sets of pairwise acquisition-disjoint pairs (none sharing an
+    acquisition with the target) it keeps the largest; ties go to the set closest in time to the target (sum of
+    absolute start-date differences in days), then to the lexicographically smallest identifiers. With `past_only`
+    only pairs that ended before the target started are eligible (what a prospective analysis could have used).
+
+    Not sharing an acquisition does not make references statistically independent: seasonal and regional
+    conditions remain common to neighbouring dates, and a retrospective reference uses dates after the target.
+    """
+    from datetime import date as _d
+    t0 = _d.fromisoformat(target_start[:10])
+    pool = [(k, v) for k, v in sorted(candidates.items()) if k != target and not (set(k) & set(target))]
+    if past_only:
+        pool = [(k, v) for k, v in pool if v[:10] < target_start[:10]]
+    dist = {k: abs((_d.fromisoformat(v[:10]) - t0).days) for k, v in pool}
+    best: tuple | None = None
+
+    def search(i: int, chosen: list, used: set):
+        nonlocal best
+        if i == len(pool):
+            key = (-len(chosen), sum(dist[k] for k in chosen), [list(k) for k in chosen])
+            if best is None or key < best[0]:
+                best = (key, list(chosen))
+            return
+        k = pool[i][0]
+        if not (set(k) & used):
+            search(i + 1, chosen + [k], used | set(k))
+        search(i + 1, chosen, used)
+    search(0, [], set())
+    return best[1] if best else []
+
+
 def baseline_median(stack: list[np.ndarray], min_pairs_per_cell: int) -> np.ndarray:
     """Per-cell median over the baseline pairs, NaN where fewer than `min_pairs_per_cell` pairs observed the cell."""
     a = np.stack(stack).astype("float64")

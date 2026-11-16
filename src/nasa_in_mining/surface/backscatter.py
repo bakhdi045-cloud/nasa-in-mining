@@ -86,6 +86,42 @@ def aggregate_power(power: np.ndarray, bits: np.ndarray, k: int = 2, min_valid_f
     return out, cell_bits, n.astype("int8")
 
 
+def aggregate_pair(power_a: np.ndarray, bits_a: np.ndarray, power_b: np.ndarray, bits_b: np.ndarray, k: int = 2,
+                   min_valid_fraction: float = 0.75):
+    """Linear-power means of two dates over the SAME valid native samples of each k x k cell.
+
+    A temporal difference compares like with like: a cell is observed only if at least `min_valid_fraction` of its
+    native samples are valid on both dates, and both means are taken over those common samples. Averaging each date
+    over its own valid samples would compare different ground supports (a sample masked on one date only changes the
+    mean of that date alone) and can invent a change of several dB over an unchanged surface.
+
+    Returns (cell_a, cell_b, cell_bits, n_common): float32 means (NaN where not observed), the union of the reasons of
+    the samples that are not common (plus `insufficient_subpixel_coverage` when some but too few are common), and the
+    number of common valid samples.
+    """
+    ok = ((bits_a & SAMPLE_BITS) == 0) & ((bits_b & SAMPLE_BITS) == 0)
+    n = block_reduce(ok.astype("int32"), k)
+    need = int(np.ceil(min_valid_fraction * k * k))
+    enough = n >= need
+    out = []
+    for p in (power_a, power_b):
+        total = block_reduce(np.where(ok, p.astype("float64"), 0.0), k)
+        cell = np.full(n.shape, np.nan, dtype="float32")
+        cell[enough] = (total[enough] / n[enough]).astype("float32")
+        out.append(cell)
+    union = np.zeros(n.shape, dtype="uint16")
+    for bit in REASONS.values():
+        if bit & SAMPLE_BITS:
+            any_bit = ((bits_a & bit) != 0) | ((bits_b & bit) != 0)
+            union |= np.where(block_reduce(any_bit.astype("int32"), k) > 0, bit, 0).astype("uint16")
+    cell_bits = np.zeros(n.shape, dtype="uint16")
+    cell_bits[~enough] = union[~enough]
+    cell_bits[(~enough) & (n > 0)] |= REASONS["insufficient_subpixel_coverage"]
+    # samples valid on each date but never together: no reason bit exists yet, the cell is simply not common enough
+    cell_bits[(~enough) & (cell_bits == 0)] |= REASONS["insufficient_subpixel_coverage"]
+    return out[0], out[1], cell_bits, n.astype("int8")
+
+
 def mark_noise(power: np.ndarray, bits: np.ndarray, noise_floor: np.ndarray | None, margin: float) -> np.ndarray:
     """Add `near_noise_floor` where the cell power is below margin x noise-equivalent backscatter (NEBS)."""
     out = bits.copy()
