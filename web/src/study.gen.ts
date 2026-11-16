@@ -1,6 +1,6 @@
 /* Generated from contract/surface_study.schema.json by `npm run contract`. Do not edit. */
 
-export type SchemaVersion = "3.0";
+export type SchemaVersion = "3.0" | "3.1";
 export type StudyId = string;
 export type RunId = string;
 export type DataNature = "real" | "synthetic";
@@ -16,6 +16,9 @@ export type Operator = string | null;
  */
 export type Centroid = [unknown, unknown];
 export type DescriptionKey = string;
+export type Supersedes = {
+  [k: string]: unknown;
+} | null;
 export type Id1 = string;
 export type Version = string;
 export type FrozenUtc = string;
@@ -124,8 +127,11 @@ export type Status5 = "ok" | "insufficient_baseline" | "not_applicable";
 export type NPairs = number;
 export type PairIds = string[];
 export type Reason1 = string | null;
+export type Method1 = string | null;
 export type KSigma = number | null;
 export type LayerIds = string[];
+export type Method2 = string;
+export type Alternatives = BaselineVariant[];
 export type Pols = PolChange[];
 export type QualityLayerId = string | null;
 export type Mode = "strict" | "exploratory";
@@ -190,7 +196,7 @@ export type Source2 = string;
 export type Reviewer = string | null;
 export type ReviewerIndependent = boolean;
 export type BlindToRadar = boolean;
-export type Method1 = string | null;
+export type Method3 = string | null;
 export type Rights = string | null;
 export type DateStart = string | null;
 export type DateEnd = string | null;
@@ -215,6 +221,23 @@ export type Evaluation1 = {
   [k: string]: unknown;
 } | null;
 export type Missing = string[];
+export type LotId = string;
+export type Mode2 = "strict" | "exploratory";
+export type Role3 = "reserve" | "development";
+export type CanSupportValidation = boolean;
+export type NWindows1 = number;
+export type NGroups = number;
+export type NSites = number;
+export type Status8 = "awaiting_annotations" | "annotated_insufficient" | "evaluated" | "invalid_input";
+export type NAnnotated1 = number;
+export type Evaluation2 = {
+  [k: string]: unknown;
+} | null;
+export type Missing1 = string[];
+export type Lots = ReferenceLot[];
+export type EligibilityFile = string | null;
+export type AnnotatorPackage = string | null;
+export type PreviousPacketStatus = string | null;
 export type Id4 = string;
 export type Kind2 = "optical_imagery" | "map" | "land_cover" | "documentation";
 export type Name1 = string;
@@ -269,7 +292,7 @@ export type Export = string | null;
 export type DisplayNoteKey = string | null;
 export type Layers = Layer[];
 export type Id7 = string;
-export type Format = "csv" | "geojson" | "geotiff" | "json" | "markdown" | "html";
+export type Format = "csv" | "geojson" | "geotiff" | "json" | "markdown" | "html" | "zip";
 export type Path = string;
 export type DescriptionKey1 = string;
 export type Sha2561 = string;
@@ -278,11 +301,11 @@ export type Limits1 = string[];
 export type ExternalSources = {
   [k: string]: string;
 }[];
-export type Status8 = "complete" | "partial" | "unavailable" | "failed";
+export type Status9 = "complete" | "partial" | "unavailable" | "failed";
 export type Rule = string;
 export type Name2 = string;
 export type Required = boolean;
-export type Status9 = "done" | "skipped" | "failed" | "unavailable" | "partial";
+export type Status10 = "done" | "skipped" | "failed" | "unavailable" | "partial";
 export type Message = string | null;
 export type Steps = Step[];
 export type Blockers = string[];
@@ -294,7 +317,7 @@ export type Python = string;
 export type ConfigSha256 = string;
 export type Path1 = string;
 export type Sha2562 = string;
-export type Role3 = string;
+export type Role4 = string;
 export type DeclaredSha256 = string | null;
 export type Inputs = FileRecord[];
 export type Outputs = FileRecord[];
@@ -350,6 +373,7 @@ export interface Site {
  * via the `definition` "ProtocolInfo".
  */
 export interface ProtocolInfo {
+  supersedes?: Supersedes;
   id: Id1;
   version: Version;
   frozen_utc: FrozenUtc;
@@ -536,6 +560,7 @@ export interface PolChange {
   baseline: BaselineState;
   flags: FlagSummary | null;
   layer_ids: LayerIds;
+  alternatives?: Alternatives;
 }
 /**
  * This interface was referenced by `SurfaceStudy`'s JSON-Schema
@@ -558,6 +583,7 @@ export interface BaselineState {
   n_pairs: NPairs;
   pair_ids: PairIds;
   reason?: Reason1;
+  method?: Method1;
   centre_db?: Measurement | null;
   sigma_db?: Measurement | null;
   k_sigma?: KSigma;
@@ -579,6 +605,17 @@ export interface FlagSummary {
 }
 export interface RatioBlockSensitivity {
   [k: string]: number[] | null;
+}
+/**
+ * The same window flagged against another, named reference rule: a comparison, never the primary result.
+ *
+ * This interface was referenced by `SurfaceStudy`'s JSON-Schema
+ * via the `definition` "BaselineVariant".
+ */
+export interface BaselineVariant {
+  method: Method2;
+  baseline: BaselineState;
+  flags: FlagSummary | null;
 }
 /**
  * This interface was referenced by `SurfaceStudy`'s JSON-Schema
@@ -695,7 +732,7 @@ export interface ReferenceEvidence {
   reviewer?: Reviewer;
   reviewer_independent?: ReviewerIndependent;
   blind_to_radar?: BlindToRadar;
-  method?: Method1;
+  method?: Method3;
   rights?: Rights;
   date_start?: DateStart;
   date_end?: DateEnd;
@@ -722,9 +759,45 @@ export interface ReferenceState {
   n_indeterminate: NIndeterminate;
   evaluation: Evaluation1;
   missing: Missing;
+  lots?: Lots;
+  eligibility_file?: EligibilityFile;
+  annotator_package?: AnnotatorPackage;
+  previous_packet_status?: PreviousPacketStatus;
 }
 export interface NUnitsSampled {
   [k: string]: number;
+}
+/**
+ * One evaluation lot: a role (reserve or development) and an optical mode (strict or exploratory), kept apart
+ * down to the metrics. Only a strict, reserve lot can ever support a validation.
+ *
+ * This interface was referenced by `SurfaceStudy`'s JSON-Schema
+ * via the `definition` "ReferenceLot".
+ */
+export interface ReferenceLot {
+  lot_id: LotId;
+  mode: Mode2;
+  role: Role3;
+  can_support_validation: CanSupportValidation;
+  n_windows: NWindows1;
+  n_groups: NGroups;
+  n_sites: NSites;
+  n_units_sampled: NUnitsSampled1;
+  frame_sizes: FrameSizes;
+  optical_offset_days: OpticalOffsetDays;
+  status: Status8;
+  n_annotated: NAnnotated1;
+  evaluation: Evaluation2;
+  missing: Missing1;
+}
+export interface NUnitsSampled1 {
+  [k: string]: number;
+}
+export interface FrameSizes {
+  [k: string]: number;
+}
+export interface OpticalOffsetDays {
+  [k: string]: number | null;
 }
 /**
  * This interface was referenced by `SurfaceStudy`'s JSON-Schema
@@ -833,7 +906,7 @@ export interface Export1 {
  * via the `definition` "Processing".
  */
 export interface Processing {
-  status: Status8;
+  status: Status9;
   rule: Rule;
   steps: Steps;
   blockers?: Blockers;
@@ -845,7 +918,7 @@ export interface Processing {
 export interface Step {
   name: Name2;
   required: Required;
-  status: Status9;
+  status: Status10;
   message?: Message;
 }
 /**
@@ -874,6 +947,6 @@ export interface Packages {
 export interface FileRecord {
   path: Path1;
   sha256: Sha2562;
-  role: Role3;
+  role: Role4;
   declared_sha256?: DeclaredSha256;
 }

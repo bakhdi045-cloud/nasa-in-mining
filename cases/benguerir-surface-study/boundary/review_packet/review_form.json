@@ -1,0 +1,366 @@
+{
+ "state": null,
+ "state_choices": [
+  "historical_map",
+  "draft_interpretation",
+  "remote_sensing_reviewed",
+  "operator_confirmed"
+ ],
+ "required_for_remote_sensing_reviewed": [
+  "reviewer",
+  "review_date",
+  "imagery_date",
+  "imagery_source",
+  "evidence"
+ ],
+ "required_for_operator_confirmed": [
+  "operator_contact_role",
+  "confirmation_date",
+  "evidence"
+ ],
+ "reviewer": null,
+ "review_date": null,
+ "imagery_date": null,
+ "imagery_source": null,
+ "evidence": null,
+ "operator_contact_role": null,
+ "confirmation_date": null,
+ "segments": [
+  {
+   "segment": "S01",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S02",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S03",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S04",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S05",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S06",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S07",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S08",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S09",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S10",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S11",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S12",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S13",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S14",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S15",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S16",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S17",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S18",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S19",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S20",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S21",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S22",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S23",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S24",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S25",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S26",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S27",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S28",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S29",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S30",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S31",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S32",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S33",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S34",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S35",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S36",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S37",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S38",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S39",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S40",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S41",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S42",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S43",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S44",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S45",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S46",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S47",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S48",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S49",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S50",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  },
+  {
+   "segment": "S51",
+   "decision": null,
+   "position_error_m": null,
+   "comment": null
+  }
+ ],
+ "decision_choices": [
+  "follows_a_visible_limit",
+  "inside_the_visible_limit",
+  "outside_the_visible_limit",
+  "no_visible_limit",
+  "cannot_decide"
+ ],
+ "classes": {
+  "installations": {
+   "seen": null,
+   "comment": null
+  },
+  "visible_excavations": {
+   "seen": null,
+   "comment": null
+  },
+  "waste_dumps": {
+   "seen": null,
+   "comment": null
+  },
+  "ponds_basins": {
+   "seen": null,
+   "comment": null
+  },
+  "outside_not_mine": {
+   "seen": null,
+   "comment": null
+  }
+ },
+ "note": "copy the filled values into boundary/boundary_review_input.json; the code refuses states without the required fields. A person's outline must be marked as a proposal until independently reviewed."
+}

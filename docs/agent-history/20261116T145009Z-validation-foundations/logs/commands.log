@@ -2,3 +2,4 @@
 2026-11-16T14:50Z git checkout -b fix/benguerir-validation-foundations   (départ : b5a6386d0dc9a18bf5f3ad9cabb8272999eba401)
 2026-11-16T14:50Z git commit  e2de34d  fichiers d'équipe (AGENTS.md, AGENT_HANDOFF.md, revue de suivi, README) conservés tels quels
 2026-11-16T14:51Z git show b5a6386:cases/benguerir-surface-study/output/study.json > baseline/study_20261116T131850Z.json  (point de comparaison conservé)
+2026-11-16T14:56Z git commit  (protocole 1.1.0 + erratum, avant tout nouveau calcul)

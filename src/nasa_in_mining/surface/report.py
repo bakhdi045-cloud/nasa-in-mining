@@ -39,6 +39,10 @@ LIMITS_FR = {
     "limit.p05036_separate": "La période du 25 octobre au 6 novembre (CRID P05036) est analysée séparément et n'est jamais mêlée à P05023 ni à l'autre orbite.",
     "limit.instrument_gap": "Aucune donnée n'a été collectée par la plateforme du 27 juillet au 10 août 2026 : la lacune reste visible et n'est pas interpolée.",
     "limit.no_data_is_not_no_change": "Une donnée absente ou une référence insuffisante n'est ni zéro ni « stable ».",
+    "limit.retrospective_reference": "La référence temporelle principale emploie aussi des dates postérieures à la fenêtre : analyse rétrospective, pas une surveillance validée. Ne pas partager d'acquisition ne rend pas les références statistiquement indépendantes (saison et conditions régionales communes).",
+    "limit.reserve_not_holdout": "Le lot « réserve » n'est pas un jeu de test temporel : toutes les dates ont été examinées dans l'étude v2 et servent de référence à d'autres fenêtres ; seul un lot strict de réserve avec au moins trois groupes indépendants et un relecteur indépendant en aveugle pourrait étayer une validation.",
+    "limit.packet_superseded": "Le paquet d'annotation de l'exécution 20261116T131850Z révélait la strate dans les identifiants : il est impropre à une revue en aveugle ; les annotations faites dessus ne doivent pas être utilisées comme aveugles.",
+    "limit.protocol_amended": "Le protocole 1.1.0 a été amendé après la revue et après les résultats de la version 1.0.0 : ce n'est pas un pré-enregistrement. La date de gel de 14:00 UTC saisie dans la version 1.0.0 était erronée (erratum dans le protocole).",
     "limit.not_ore_or_hazard": "Ni minerai, ni teneur, ni volume, ni production, ni danger de digue, ni vitesse annuelle, ni déplacement vertical ne sont déduits de ces résultats.",
 }
 STATE_FR = {"historical_map": "carte historique", "draft_interpretation": "interprétation provisoire",
@@ -87,9 +91,9 @@ def write(folder: Path, s: SurfaceStudy) -> str:
     h.append("</table><p class='mut'>Chaque pixel porte des raisons de non-observation (bits) : hors acquisition, non focalisé, anomalie instrumentale, valeur invalide, "
              "proche du plancher de bruit, couverture insuffisante des sous-pixels. Les couches sont exportées en GeoTIFF (<code>rasters/quality_*.tif</code>).</p>")
     h += ["<h2>3. Variation de rétrodiffusion</h2><p>Observable principal : Δγ⁰ (HH) = 10·log₁₀(γ⁰ après / γ⁰ avant), moyenne en puissance linéaire avant conversion en dB, "
-          "grille de 20 m (échantillons natifs de 10 m). Le signalement compare un couple à la médiane de couples homogènes de même durée qui ne partagent aucune acquisition ; "
-          "sinon : « référence temporelle insuffisante ».</p>",
-          "<table><tr><th>Fenêtre</th><th>Orbite</th><th>Durée</th><th>Δ périmètre − témoin (dB)</th><th>Référence</th><th>Rapport signalé (IC 95 %)</th><th>Dév.</th></tr>"]
+          "grille de 20 m (échantillons natifs de 10 m). Le signalement compare un couple à la médiane de couples homogènes de même durée qui ne partagent aucune acquisition ni avec lui ni entre eux (au moins trois, choisis par une règle déterministe sans lire les valeurs) ; "
+          "sinon : « référence temporelle insuffisante », et la variation descriptive est conservée. La différence est calculée sur les sous-pixels natifs valides aux deux dates.</p>",
+          "<table><tr><th>Fenêtre</th><th>Orbite</th><th>Durée</th><th>Δ périmètre − témoin (dB)</th><th>Référence</th><th>Rapport signalé (IC 95 %)</th><th>Méthode précédente (v1.0.0)</th><th>Dév.</th></tr>"]
     for w in s.windows:
         p = next((x for x in w.pols if x.pol == "HH"), None)
         if p is None:
@@ -99,9 +103,14 @@ def write(folder: Path, s: SurfaceStudy) -> str:
             u = p.flags.ratio.uncertainty
             ratio = _f(p.flags.ratio.value, 2)
             ic = f" [{_f(u.low, 2)} ; {_f(u.high, 2)}]" if u and u.kind == "block_bootstrap_interval" else " (intervalle non estimé)"
-        status = {"ok": f"{p.baseline.n_pairs} couples", "insufficient_baseline": "insuffisante", "not_applicable": "—"}[p.baseline.status]
+        status = {"ok": f"{p.baseline.n_pairs} couples disjoints", "insufficient_baseline": f"insuffisante ({p.baseline.n_pairs} disjoint(s))", "not_applicable": "—"}[p.baseline.status]
+        v1 = next((a for a in p.alternatives if a.method == "v1_shared_among_references"), None)
+        old = "—"
+        if v1 and v1.flags and v1.flags.ratio.value is not None:
+            uu = v1.flags.ratio.uncertainty
+            old = f"{_f(v1.flags.ratio.value, 2)}" + (f" [{_f(uu.low, 2)} ; {_f(uu.high, 2)}]" if uu and uu.kind == "block_bootstrap_interval" else "") + f" ({v1.baseline.n_pairs} couples partageant des acquisitions)"
         h.append(f"<tr><td>{e(w.before_date)} → {e(w.after_date)}{' <i>(rejetée)</i>' if w.status == 'rejected' else ''}</td><td>{e(w.direction)}</td><td>{w.span_days} j</td>"
-                 f"<td>{_m(p.study_minus_control_db, 2)}</td><td>{status}</td><td>{ratio}{ic}</td><td>{'oui' if w.development_window else ''}</td></tr>")
+                 f"<td>{_m(p.study_minus_control_db, 2)}</td><td>{status}</td><td>{ratio}{ic}</td><td>{old}</td><td>{'oui' if w.development_window else ''}</td></tr>")
     h.append("</table><p class='mut'>« Dév. » : fenêtre déjà examinée dans l'étude v2 (données de développement, pas un échantillon d'évaluation indépendant). "
              "Les intervalles sont conditionnels au protocole (blocs de 1 km) ; ils ne couvrent ni le choix du témoin, ni la géométrie, ni l'interprétation.</p>")
     if pilot:
@@ -122,10 +131,21 @@ def write(folder: Path, s: SurfaceStudy) -> str:
             h.append("<table><tr><th>Groupe</th><th>Avant</th><th>Après</th><th>Fenêtres radar</th></tr>" + "".join(
                 f"<tr><td>{e(g.group_id)}</td><td>{e(g.before_item)}</td><td>{e(g.after_item)}</td><td>{e(', '.join(g.pair_ids))}</td></tr>" for g in ev.groups) + "</table>")
     r = s.references
-    h.append(f"<p><b>Références indépendantes :</b> état <b>{e(REF_FR[r.status])}</b>. Unités de 3 × 3 cellules d'analyse (60 m), tirées d'une graine enregistrée, "
-             f"stratifiées selon le statut radar. Échantillon tiré : "
-             f"{', '.join(f'{STRATA_FR[k]} = {v}' for k, v in r.n_units_sampled.items()) or 'aucun'}. Annotations comptées : {r.n_annotated}. "
-             f"Manque : {e('; '.join(MISSING_FR.get(k, k) for k in r.missing)) or 'rien'}. Sans référence évaluée, aucune précision ni validation n'est annoncée.</p>")
+    LOT_FR = {"strict": "stricte (≤ 3 j)", "exploratory": "exploratoire (≤ 8 j)", "reserve": "réserve", "development": "développement"}
+    ST_FR = {"awaiting_annotations": "en attente d'annotations", "annotated_insufficient": "annotations insuffisantes", "evaluated": "évaluée", "invalid_input": "entrée invalide"}
+    h.append(f"<p><b>Références indépendantes :</b> état <b>{e(REF_FR[r.status])}</b>. Unités de 3 × 3 cellules d'analyse (60 m), homogènes et éligibles (témoin hors calibration et hors marge de 20 m, "
+             f"observées aux deux dates radar et claires aux deux dates optiques), un site au plus une fois par lot, tirage depuis une graine enregistrée. "
+             f"Annotations comptées : {r.n_annotated}. Sans références suffisantes, aucune précision ni validation n'est annoncée ; les métriques ne concerneraient que ces unités homogènes, pas toute la mine. "
+             f"Le paquet de l'exécution 20261116T131850Z laissait deviner la strate dans chaque identifiant : il est impropre à une revue en aveugle ; le paquet actuel (identifiants opaques) "
+             f"est livré dans <code>annotation/</code> et n'a été transmis à personne.</p>")
+    h.append("<table><tr><th>Lot</th><th>Peut étayer une validation</th><th>Fenêtres</th><th>Groupes de dépendance</th><th>Sites</th><th>Unités tirées</th><th>Décalage optique max.</th><th>État</th><th>Manque</th></tr>")
+    for lot in r.lots:
+        off = lot.optical_offset_days.get("max")
+        h.append(f"<tr><td>{e(LOT_FR[lot.mode])} · {e(LOT_FR[lot.role])}</td><td>{'oui' if lot.can_support_validation else 'non'}</td><td>{lot.n_windows}</td><td>{lot.n_groups}</td><td>{lot.n_sites}</td>"
+                 f"<td>{', '.join(f'{STRATA_FR[k]} {v}' for k, v in lot.n_units_sampled.items() if v) or 'aucune'}</td><td>{'—' if off is None else f'{off:.1f} j'}</td>"
+                 f"<td>{e(ST_FR[lot.status])}</td><td>{e('; '.join(MISSING_FR.get(k, k) for k in lot.missing)) or '—'}</td></tr>")
+    h.append("</table><p class='mut'>« Réserve » n'est pas un jeu de test temporel : toutes les dates ont été examinées dans l'étude v2 et servent de référence à d'autres fenêtres. "
+             "Les lots strict/exploratoire et réserve/développement ne sont jamais mélangés dans une métrique.</p>")
     h += ["<h2>5. Conclusion par zone</h2><table><tr><th>Zone</th><th>Surface</th><th>Variation radar mesurée</th><th>Changement optique visible</th><th>Cause</th></tr>"]
     for c in s.conclusions:
         rp, op = c.radar_params, c.optical_params

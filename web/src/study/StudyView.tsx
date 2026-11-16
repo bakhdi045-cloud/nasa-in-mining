@@ -169,9 +169,32 @@ export function StudyView({ data, run }: { data: SurfaceStudy; run?: string }) {
                 <p>{t("s.flags.explain", { k: p.baseline.k_sigma ?? null, sigma: p.baseline.sigma_db?.value ?? null, centre: p.baseline.centre_db?.value ?? null,
                   ctrl: p.flags.control_fraction.value, study: p.flags.study_fraction.value })}</p>
                 <p>{t("s.flags.areas", { area: p.flags.study_flagged_area_km2.value, dark: p.flags.darker_area_km2.value, bright: p.flags.brighter_area_km2.value })}</p>
+                <p className="small muted">{t("s.flags.method", { n: p.baseline.n_pairs })}</p>
+                {p.alternatives?.length ? (
+                  <ul className="versions">
+                    {p.alternatives.map((a) => (
+                      <li key={a.method}>{t(`s.alt.${a.method}`)} : {a.baseline.status === "ok" && a.flags
+                        ? `${t("s.baseline.ok", { n: a.baseline.n_pairs })} · ${t("s.col.ratio")} ${formatMeasurement(a.flags.ratio as Meas, "ratio", f, t)} ${intervalText(a.flags.ratio as Meas, "ratio", f) ?? ""}`
+                        : `${t("s.baseline.insufficient_baseline")} (${a.baseline.n_pairs})`}</li>
+                    ))}
+                  </ul>
+                ) : null}
                 <p className="small muted">{t("s.flags.sensitivity")} : {Object.entries(p.flags.ratio_block_sensitivity).map(([bm, v]) => `${bm} m ${v ? `[${f.num(v[0], 2)} – ${f.num(v[1], 2)}]` : "—"}`).join(" · ")}</p>
               </>
-            ) : <p className="notice">{t("s.baseline.insufficient_baseline")} — {t("s.baseline.n_detail", { n: p.baseline.n_pairs, need: proto.min_disjoint_pairs })}</p>}
+            ) : (
+              <>
+                <p className="notice">{t("s.baseline.insufficient_baseline")} — {t("s.baseline.n_detail", { n: p.baseline.n_pairs, need: proto.min_disjoint_pairs })}</p>
+                {p.alternatives?.length ? (
+                  <ul className="versions">
+                    {p.alternatives.map((a) => (
+                      <li key={a.method}>{t(`s.alt.${a.method}`)} : {a.baseline.status === "ok" && a.flags
+                        ? `${t("s.baseline.ok", { n: a.baseline.n_pairs })} · ${t("s.col.ratio")} ${formatMeasurement(a.flags.ratio as Meas, "ratio", f, t)}`
+                        : `${t("s.baseline.insufficient_baseline")} (${a.baseline.n_pairs})`}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )}
             {w.pols.some((x) => x.pol === "HV") ? <p className="small muted">{t("s.hv.note")}</p> : null}
           </>
         ) : null}
@@ -284,9 +307,29 @@ export function StudyView({ data, run }: { data: SurfaceStudy; run?: string }) {
           <dt>{t("s.ref.unit")}</dt><dd>{t("s.ref.unit_text", { k: 3, m: 60 })}</dd>
           <dt>{t("s.ref.sampled")}</dt><dd>{Object.entries(data.references.n_units_sampled).map(([k, v]) => `${t(`s.ref.stratum.${k}`)} : ${v}`).join(" · ") || "—"}</dd>
           <dt>{t("s.ref.annotated")}</dt><dd>{data.references.n_annotated}</dd>
-          <dt>{t("s.ref.missing")}</dt><dd>{data.references.missing.map((k) => t(`missing.${k}`)).join(" ; ") || "—"}</dd>
+          <dt>{t("s.ref.missing")}</dt><dd>{data.references.missing.map((k) => t(`missing.${k.split(" (")[0]}`)).join(" ; ") || "—"}</dd>
         </dl>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={t("s.table")}>
+          <table>
+            <caption className="sr-only">{t("s.ref.lots")}</caption>
+            <thead><tr><th scope="col">{t("s.ref.lot")}</th><th scope="col">{t("s.ref.can_validate")}</th><th scope="col">{t("s.cmp.windows")}</th><th scope="col">{t("s.ref.groups")}</th><th scope="col">{t("s.ref.sites")}</th>
+              <th scope="col">{t("s.ref.sampled")}</th><th scope="col">{t("s.ref.offset")}</th><th scope="col">{t("s.ref.lot_status")}</th><th scope="col">{t("s.ref.missing")}</th></tr></thead>
+            <tbody>
+              {(data.references.lots ?? []).map((l) => (
+                <tr key={l.lot_id}>
+                  <th scope="row">{t(`s.lot.${l.mode}`)} · {t(`s.lot.${l.role}`)}</th>
+                  <td>{l.can_support_validation ? t("s.yes") : t("s.no")}</td><td>{l.n_windows}</td><td>{l.n_groups}</td><td>{l.n_sites}</td>
+                  <td>{Object.entries(l.n_units_sampled).filter(([, v]) => v > 0).map(([k, v]) => `${t(`s.ref.stratum.${k}`)} ${v}`).join(" · ") || "—"}</td>
+                  <td>{l.optical_offset_days.max == null ? "—" : `${f.num(l.optical_offset_days.max, 1)} d`}</td>
+                  <td>{t(`s.ref.${l.status}`)}</td><td className="small">{l.missing.map((k) => t(`missing.${k.split(" (")[0]}`)).join(" ; ") || "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {data.references.previous_packet_status ? <p className="notice">{t("s.ref.previous_packet")}</p> : null}
         <p className="small muted">{t("s.ref.rule")}</p>
+        <p className="small muted">{t("s.ref.reserve_note")}</p>
         <p className="small">{t("s.ref.packet")} : {data.exports.filter((e) => e.id.startsWith("reference_")).map((e) => <a key={e.id} className="filelink" href={file(e.path)}>{e.path.split("/").pop()} </a>)}</p>
       </Section>
 

@@ -1,0 +1,39 @@
+{
+ "scenes_read_locally": 41,
+ "criterion": "clear fraction >= 0.95 over the crop, three most recent",
+ "scenes": [
+  {
+   "item": "S2C_29SPR_20261012_0_L2A",
+   "datetime": "2026-10-12T11:22:27.206000Z",
+   "platform": "sentinel-2c",
+   "processing_baseline": "05.13",
+   "clear_fraction_tile_crop": 1.0,
+   "image": "imagery/S2C_29SPR_20261012_0_L2A_outline.png",
+   "provider": "ESA / Copernicus Sentinel-2 L2A, distributed by Earth Search (Element 84, AWS Open Data)",
+   "rights": "Copernicus Sentinel data terms: free, full and open; 'Contains modified Copernicus Sentinel data 2026'",
+   "resolution_note": "local analysis grid of 20 m derived from the Sentinel-2 bands (native 10 m for B02-B04, 20 m for the SWIR bands); not a very-high-resolution image"
+  },
+  {
+   "item": "S2A_29SPR_20261024_1_L2A",
+   "datetime": "2026-10-24T11:22:33.639000Z",
+   "platform": "sentinel-2a",
+   "processing_baseline": "05.13",
+   "clear_fraction_tile_crop": 1.0,
+   "image": "imagery/S2A_29SPR_20261024_1_L2A_outline.png",
+   "provider": "ESA / Copernicus Sentinel-2 L2A, distributed by Earth Search (Element 84, AWS Open Data)",
+   "rights": "Copernicus Sentinel data terms: free, full and open; 'Contains modified Copernicus Sentinel data 2026'",
+   "resolution_note": "local analysis grid of 20 m derived from the Sentinel-2 bands (native 10 m for B02-B04, 20 m for the SWIR bands); not a very-high-resolution image"
+  },
+  {
+   "item": "S2C_29SPR_20261101_0_L2A",
+   "datetime": "2026-11-01T11:22:22.501000Z",
+   "platform": "sentinel-2c",
+   "processing_baseline": "05.13",
+   "clear_fraction_tile_crop": 1.0,
+   "image": "imagery/S2C_29SPR_20261101_0_L2A_outline.png",
+   "provider": "ESA / Copernicus Sentinel-2 L2A, distributed by Earth Search (Element 84, AWS Open Data)",
+   "rights": "Copernicus Sentinel data terms: free, full and open; 'Contains modified Copernicus Sentinel data 2026'",
+   "resolution_note": "local analysis grid of 20 m derived from the Sentinel-2 bands (native 10 m for B02-B04, 20 m for the SWIR bands); not a very-high-resolution image"
+  }
+ ]
+}

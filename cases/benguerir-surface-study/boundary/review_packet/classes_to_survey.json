@@ -1,0 +1,7 @@
+{
+ "installations": "buildings, plant, workshops, rail/conveyor corridors, stockpile areas, fixed infrastructure",
+ "visible_excavations": "open pits / benches / ramps / freshly disturbed ground contiguous with the pit",
+ "waste_dumps": "overburden and tailings dumps (regular, elevated spoil heaps)",
+ "ponds_basins": "settling ponds, water or wet-looking basins",
+ "outside_not_mine": "agriculture, villages, natural ground (to confirm what lies just outside)"
+}

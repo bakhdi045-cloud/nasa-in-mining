@@ -12,11 +12,12 @@ export type {
 
 const ajv = new Ajv2020({ allErrors: false, strict: false });
 const validate = ajv.compile(schema);
-export const STUDY_SCHEMA_VERSION = "3.0";
+export const STUDY_SCHEMA_VERSION = "3.1";
+export const READABLE_STUDY_VERSIONS = ["3.0", "3.1"];   // 3.1 adds optional fields only
 
 export function assertSurfaceStudy(data: unknown): asserts data is SurfaceStudy {
   const v = (data as { schema_version?: unknown } | null)?.schema_version;
-  if (v !== STUDY_SCHEMA_VERSION) throw new Error(`unsupported schema_version ${String(v)} (expected ${STUDY_SCHEMA_VERSION})`);
+  if (typeof v !== "string" || !READABLE_STUDY_VERSIONS.includes(v)) throw new Error(`unsupported schema_version ${String(v)} (expected ${READABLE_STUDY_VERSIONS.join(" or ")})`);
   if (!validate(data)) {
     const e = validate.errors?.[0];
     throw new Error(`the study does not satisfy the contract at ${e?.instancePath || "/"}: ${e?.message ?? "invalid"}`);
