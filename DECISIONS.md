@@ -199,7 +199,22 @@ vérifiée ; elle est affichée comme limite. Le pilote P05036 est analysé à p
 148 granules (88 couples rafale-date, 44 dates) dédoublonnés ; ni téléchargement ni calcul ; bande C jamais soustraite de la
 bande L.
 
+### DEC-29 — Référence temporelle mutuellement disjointe (protocole 1.1.0)
+Les paires de référence ne partagent d'acquisition ni avec la cible ni entre elles ; sélection déterministe sans lire les valeurs ; minimum de trois conservé ; la méthode 1.0.0 reste une comparaison nommée. Conséquence :
+les fenêtres descendantes passent en `insufficient_baseline` (deux paires disjointes seulement). Analyse rétrospective ; pas d'indépendance statistique revendiquée.
+
+### DEC-30 — Support natif commun
+Une différence temporelle moyenne les mêmes sous-pixels natifs valides aux deux dates avant la couverture ≥ 3/4 (HH et HV). Contre-exemple de la revue (+15,3 dB) testé ; aucun impact sur les cellules HH publiées.
+
+### DEC-31 — Échantillon d'évaluation admissible et paquet aveugle
+Témoin hors calibration et marge, unités homogènes, lots strict/exploratoire × réserve/développement, groupes par scènes partagées, un site une fois par lot, identifiants opaques, dossier analyste séparé, entrées typées strictement.
+Le paquet précédent est déclaré impropre. Aucun lot ne peut étayer une validation avec les données actuelles.
+
+### DEC-32 — Erratum de chronologie
+Le gel déclaré à 14:00 UTC (protocole 1.0.0) était faux ; pas de pré-enregistrement revendiqué ; la version 1.1.0 est un amendement postérieur à la revue.
+
 | Date | Décisions | Changement |
 |---|---|---|
 | 2026-11-15 | DEC-12 à DEC-20 | itération de robustesse ; conclusions v1 corrigées (voir docs/COMPARISON_V1_V2.md) |
 | 2026-11-16 | DEC-21 à DEC-28 | étude de surface GCOV, contrat 3.0, références indépendantes (protocole), périmètre en attente de revue |
+| 2026-11-16 | DEC-29 à DEC-32 | corrections de fondation de l'évaluation (voir docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md) |

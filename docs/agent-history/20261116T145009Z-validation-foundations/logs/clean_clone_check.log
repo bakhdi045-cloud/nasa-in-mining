@@ -1,0 +1,8 @@
+clone HEAD: 75b28b05f15ef52eb1599939616164a7911c6d5a
+token file present in clone: False | data dir present: False
+health: {'status': 'ok', 'schema_version': '2.1', 'study_schema_version': '3.1', 'cases': ['benguerir-2026-low-coherence'], 'studies': ['benguerir-surface-study-2026'], 'web': False}
+studies: [('benguerir-surface-study-2026', '20261116T151130Z', 'awaiting_annotations', 'historical_map', 18)]
+schema 3.1 protocol 1.1.0 windows 18
+manifest outputs verified: 701 / 701 mismatches: []
+all layers served: True
+v2 case readable: benguerir-2026-low-coherence

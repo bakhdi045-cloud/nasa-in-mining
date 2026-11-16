@@ -1,0 +1,11 @@
+ RUN  v5.1.0 C:/Users/Elite/Desktop/EMINES/nasa/codetw2/nasa-in-mining/web
+
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  15:19:24
+   Duration  6.38s (tests 41%, environment 29%, import 18%, setup 9%, transform 2%)
+
+dist/assets/maplibre-gl-CwWYsvXe.js                                1,065.45 kB │ gzip: 290.32 kB
+
+[32m✓ built in 740ms[39m

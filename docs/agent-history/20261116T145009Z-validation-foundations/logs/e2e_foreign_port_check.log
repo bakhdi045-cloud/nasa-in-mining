@@ -1,0 +1,8 @@
+﻿node : run_e2e: port 8799 is already in use by 53996 
+("C:\Users\Elite\AppData\Local\Programs\Python\Python312\python.exe" -m http.serv); not touching it.
+At line:1 char:632
++ ... rt-Sleep 3; node scripts/run_e2e.mjs *> "$H\e2e_foreign_port_check.lo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (run_e2e: port 8...ot touching it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -44,9 +44,11 @@ describe("surface study texts", () => {
       ...s.batches.flatMap((b) => b.note_keys), ...s.acquisitions.flatMap((a) => [...a.calibration_caveat_keys, ...a.reasons.map((r) => `quality.${r}`)]),
       ...Object.keys(s.boundary.classes).map((k) => `s.class.${k}`), ...Object.values(s.boundary.classes).map((v) => `s.class_state.${v}`),
       ...Object.values(s.boundary.needed_for_next_state).flat(), `s.state.${s.boundary.state}`, `s.review.${s.boundary.review_status}`,
-      `s.ref.${s.references.status}`, ...s.references.missing.map((m) => `missing.${m}`), ...Object.keys(s.references.n_units_sampled).map((k) => `s.ref.stratum.${k}`),
+      `s.ref.${s.references.status}`, ...s.references.missing.map((m) => `missing.${m.split(" (")[0]}`), ...Object.keys(s.references.n_units_sampled).map((k) => `s.ref.stratum.${k}`),
       ...s.windows.flatMap((w) => w.pols.map((p) => `s.baseline.${p.baseline.status}`)).map(base),
       ...s.windows.flatMap((w) => [`geometry.${w.direction}`]),
+      ...s.windows.flatMap((w) => w.pols.flatMap((p) => (p.alternatives ?? []).map((a) => `s.alt.${a.method}`))),
+      ...s.references.lots!.flatMap((l) => [`s.lot.${l.mode}`, `s.lot.${l.role}`, `s.ref.${l.status}`, ...l.missing.map((m) => `missing.${m.split(" (")[0]}`)]),
     ];
     for (const l of LANGS) for (const k of keys) expect(DICTS[l][k], `${l}:${k}`).toBeDefined();
   });
@@ -81,6 +83,16 @@ describe("surface study view", () => {
     window.history.replaceState(null, "", `/?pair=${w.window_id}`);
     renderStudy("en");
     expect(screen.getAllByText(/insufficient/i).length).toBeGreaterThan(0);
+  });
+
+  it("states the reference lots, the unfit previous packet and the primary reference method", () => {
+    const s = realStudy();
+    const { container } = renderStudy("fr");
+    const cmp = container.querySelector("#step-comparison") as HTMLElement;
+    expect(within(cmp).getByText(/impropre à une revue en aveugle/)).toBeInTheDocument();
+    expect(cmp.textContent).toContain("réserve");
+    expect(cmp.querySelectorAll("table tbody tr").length).toBeGreaterThanOrEqual(s.references.lots!.length);
+    expect(container.textContent).not.toMatch(/validée? par|validé indépendamment/i);
   });
 
   it("renders in Arabic with the same structure", () => {

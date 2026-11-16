@@ -1,3 +1,18 @@
+# Validation logicielle après correction des fondations — 16 novembre 2026 (soir)
+
+Trace complète, commandes, journaux et identifiants : [docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md](agent-history/20261116T145009Z-validation-foundations/REPORT.md)
+et son `checks.json`. Tests logiciels, reproductibilité et évaluation scientifique restent distincts ; **aucune évaluation indépendante n'a été faite**.
+
+| Contrôle | Résultat |
+|---|---|
+| Python (`unittest discover`) | 122 réussis (dont tests synthétiques de support natif, référence mutuellement disjointe, paquet non vide avec scènes optiques, fuites, calibration, développement, groupes, entrées typées) |
+| Vitest, typage, contrat | 22 réussis ; types générés identiques aux schémas 2.1 et 3.1 |
+| Playwright (22 parcours, FR/EN/AR, bureau et 390 px) | réussis ; `npm run e2e` rend la main seul (code 0, 76 s, aucun serveur ni port résiduel) ; refus vérifié quand le port est occupé par un processus étranger (code 2, processus intact) |
+| Reproductibilité | exécutions réelles `20261116T151130Z` (publiée) et `20261116T151333Z` : 700/701 sorties identiques, seule différence le rapport HTML qui porte l'identifiant ; `study.json` identique hors manifeste |
+| Copie propre | clone du commit 75b28b0, sans `data/` ni jeton : 122 tests Python, API, 701/701 sorties du manifeste vérifiées, toutes les couches servies (npm non refait dans le clone) |
+
+---
+
 # Validation logicielle de l'étude de surface — 16 novembre 2026
 
 Complète le rapport v2 ci-dessous. Tests logiciels, reproductibilité et évaluation scientifique restent trois preuves

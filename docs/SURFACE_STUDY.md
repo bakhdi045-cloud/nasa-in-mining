@@ -11,10 +11,10 @@ Chiffres : [tables générées](generated/surface_tables.md) à partir de `study
 | Notion | Définition (figée dans [protocol.json](../cases/benguerir-surface-study/protocol.json) avant les résultats) |
 |---|---|
 | Observable principal | Δγ⁰ (HH) = 10·log₁₀(γ⁰ après / γ⁰ avant), NISAR L2 GCOV, fréquence A, puissance linéaire |
-| Grille | échantillons natifs de 10 m moyennés **en puissance linéaire** sur la grille de 20 m (celle des GUNW) ; agrégats de zone aussi en linéaire avant conversion en dB |
+| Grille | échantillons natifs de 10 m moyennés **en puissance linéaire**, **sur les mêmes sous-pixels valides aux deux dates** (≥ 3 sur 4 communs, sinon cellule non observée avec sa raison), sur la grille de 20 m (celle des GUNW) ; agrégats de zone aussi en linéaire avant conversion en dB (protocole 1.1.0) |
 | Résolution effective | la grille n'est pas la résolution : nombre de vues médian ≈ 5 ; l'étalement empirique du témoin sert de précision de travail |
 | Variation d'un couple | descriptive : un couple ne dit pas ce qui est habituel |
-| Signalement | écart du couple à la **médiane de couples homogènes de même durée sans acquisition commune** (≥ 3, sinon `insufficient_baseline`) supérieur à 3 σ robustes de la moitié « calibration » du témoin ; taux mesuré sur la moitié « évaluation » |
+| Signalement | écart du couple à la **médiane de couples homogènes de même durée qui ne partagent aucune acquisition avec lui ni entre eux** (≥ 3, choisis par une règle déterministe qui ne lit jamais les valeurs ; sinon `insufficient_baseline`, la variation descriptive est conservée) supérieur à 3 σ robustes de la moitié « calibration » du témoin ; taux mesuré sur la moitié « évaluation ». Comparaisons nommées : méthode v1.0.0 (disjoint de la cible seulement) et variante « références antérieures seulement ». La référence principale utilise des dates postérieures : analyse rétrospective |
 | Intervalle | bootstrap par blocs de 1 km (500 m et 2 km en sensibilité), **conditionnel au protocole** |
 | HV | secondaire ; les cellules à moins de 2 × le plancher de bruit (NEBS) sont exclues et comptées |
 | Cohérence GUNW | contexte seulement (v2) ; jamais rebaptisée « changement de surface » |
@@ -25,39 +25,35 @@ Une grandeur absente est une raison, jamais un zéro ni « stable ». Les raison
 non focalisé, anomalie instrumentale, valeur invalide, proche du plancher de bruit, sous-pixels insuffisants,
 date indisponible. Aucun masque d'ombre ou de repli n'est inventé : le produit ne le fournit pas.
 
-## Résultats de l'exécution publiée (20261116T131850Z)
+## Résultats de l'exécution publiée (20261116T151130Z, protocole 1.1.0)
 
-Calculés par `study-run` sur 21 acquisitions GCOV réelles ; détails dans [generated/surface_tables.md](generated/surface_tables.md).
+Recalcul après la [revue du 16 novembre](audit/2026-11-16-followup/REVIEW.md) ; comparaison chiffrée avec l'exécution précédente
+(`20261116T131850Z`) dans [la trace de passation](agent-history/20261116T145009Z-validation-foundations/COMPARISON.md). Tableaux :
+[generated/surface_tables.md](generated/surface_tables.md).
 
-- **Fenêtres** : 18 (9 ascendantes, 8 descendantes P05023, 1 pilote P05036) ; 16 calculées ; 2 rejetées parce que
-  l'acquisition descendante du 7 septembre est entièrement « non focalisée » (le masque du produit, comme dans la v2). Les
-  fenêtres de 24 jours qui traversent la lacune instrument (27 juillet–10 août) sont gardées à part : sans référence de
-  même durée, `insufficient_baseline`. Pilote P05036 (25 oct.–6 nov.) : une seule fenêtre, décrite sans signalement.
-- **Variation d'ensemble** : Δγ⁰ HH périmètre − témoin entre −0,21 et +0,24 dB sur les fenêtres de 12 jours : pas de
-  changement de rétrodiffusion d'ensemble du périmètre. Un décalage commun d'environ +0,3 dB (24 jours, des deux orbites)
-  et de +0,5 à +0,7 dB (25 oct.–6 nov.) apparaît **dans toutes les zones, témoin compris** : c'est un décalage de fenêtre
-  (lacune, calibration, état de surface régional), qu'une comparaison au témoin retire ; il illustre l'effet possible de
-  la calibration d'avant le 12 novembre (non vérifiable ici).
-- **Signalement** (13 fenêtres de 12 jours avec référence de 3 à 6 couples) : fraction signalée 1,2–3,9 % dans le périmètre
-  contre 0,8–1,3 % dans le témoin d'évaluation ; rapport 1,10–3,31, intervalle par blocs entièrement au-dessus de 1 pour
-  **6/13** fenêtres (2 ascendantes, 4 descendantes). La référence des fenêtres descendantes repose sur 3–4 couples : le
-  rapport plus élevé de cette orbite peut refléter une référence plus bruitée. Un rapport supérieur à 1 n'établit pas un
-  changement de surface.
-- **Où se concentre l'excès** : Z1 (0,306 km²) et quatre petites zones candidates (0,014–0,061 km²) sont signalées dans
-  12–13 des 13 fenêtres (fraction médiane signalée de 24 à 63 % de leurs cellules). Pour Z1, Δγ⁰ HH vaut de −3,4 à +1,4 dB sur les fenêtres de 12 jours
-  (jusqu'à +3,9 dB sur celles de 24 jours) alors que le périmètre reste à ±0,3 dB ; le signe est le même sur 4 des 5
-  fenêtres qui se recouvrent entre les deux orbites. Les zones `N*` sont choisies **par** la récurrence des signalements :
-  leur décompte est circulaire. Z1 provient de la v2 : sa lecture n'est pas indépendante.
-- **Optique** : 3 comparaisons strictes mais **2 couples Sentinel-2 distincts** (14–29 juin ; 13–28 août), tous deux avec un
-  intervalle > 1 ; 8 comparaisons exploratoires, 5 couples. Z1 est élevée sur les 2 couples stricts, mais ces couples
-  viennent de fenêtres de développement ; le couple du 13–28 août soutient aussi une fenêtre descendante hors développement.
-- **Références indépendantes** : aucune annotation ; échantillon tiré (40/40/33/40/35 unités par strate) en attente.
-- **Périmètre** : carte historique, revue humaine en attente.
+- **Fenêtres** : 18 ; 16 calculées ; 2 rejetées (acquisition descendante du 7 septembre entièrement « non focalisée »). **8 fenêtres de 12 jours
+  ont une référence suffisante (13 auparavant)** : toutes les fenêtres descendantes sont maintenant `insufficient_baseline` (deux couples mutuellement
+  disjoints seulement) ; leur variation descriptive est conservée. Les fenêtres de 24 jours et le pilote P05036 restent sans référence.
+- **Variation d'ensemble** : Δγ⁰ HH périmètre − témoin entre −0,21 et +0,24 dB sur les fenêtres de 12 jours ; **identique à l'exécution précédente au millième
+  de dB** (la nouvelle agrégation sur les sous-pixels communs n'a pas changé les cellules HH publiées, comme la revue l'avait mesuré). Décalages communs
+  d'environ +0,3 dB (24 jours) et +0,5 à +0,7 dB (25 oct.–6 nov.) dans toutes les zones, témoin compris.
+- **Signalement** (8 fenêtres ascendantes, 3 à 4 couples de référence mutuellement disjoints) : fraction signalée 1,3–1,9 % dans le périmètre contre 0,8–1,1 % dans
+  le témoin d'évaluation ; rapport 1,29–2,03 (médiane 1,58) ; intervalle par blocs au-dessus de 1 pour **3/8** fenêtres. Avec l'ancienne méthode (références pouvant
+  partager des acquisitions) les mêmes fenêtres donnaient 1,20–2,14 ; les rapports 2,6–3,3 des fenêtres descendantes ne reposaient que sur 3–4 couples dont seulement
+  2 étaient disjoints et ne sont plus publiés comme signalements.
+- **Où se concentre l'excès** : Z1 (0,306 km²) et deux zones candidates N1, N2 (0,05 et 0,04 km²) sont signalées dans les 8 fenêtres (fraction médiane 21–67 %) ; N3 et N4 de
+  l'exécution précédente disparaissent parce que leur récurrence reposait sur les fenêtres descendantes. Δγ⁰ HH de Z1 : −3,4 à +1,4 dB sur les fenêtres de 12 jours, contre ±0,3 dB pour le
+  périmètre ; même signe sur 4 des 5 fenêtres des deux orbites qui se recouvrent (ce calcul descriptif n'utilise pas la référence). Les zones `N*` sont choisies **par** la récurrence
+  des signalements (décompte circulaire) ; Z1 provient de la v2.
+- **Optique** : 2 comparaisons strictes (3 auparavant, car une fenêtre descendante a perdu son signalement) sur **2 couples Sentinel-2 distincts**, tous deux avec un intervalle > 1 ;
+  5 comparaisons exploratoires, 5 couples. L'appui optique de Z1 et des zones N repose **uniquement sur des fenêtres de développement** (0 couple soutenu par une fenêtre hors développement).
+- **Références indépendantes** : aucune annotation ; état `awaiting_annotations`. Échantillon réorganisé : 287 unités éligibles en trois lots (strict·développement 132, exploratoire·réserve 155,
+  **strict·réserve 0**). Aucun lot ne peut étayer une validation : il n'existe aucun couple optique strict hors fenêtres de développement et scènes partagées (3 groupes indépendants requis).
+- **Périmètre** : carte historique, revue humaine en attente ; dossier de revue prêt (`cases/benguerir-surface-study/boundary/review_packet/`).
 
-**Lecture proportionnée** : le radar GCOV montre, dans de petites zones dont Z1, des variations répétées de plusieurs dB
-entre acquisitions, associées dans l'optique à un changement visible sur deux couples ; l'ensemble du périmètre ne varie
-pas de façon mesurable par rapport au témoin. Aucun résultat ne dit si ces variations sont des travaux, de l'humidité,
-de la végétation, de la rugosité ou de la calibration : cause indéterminée, validation en attente.
+**Lecture proportionnée** : le radar GCOV montre, dans de petites zones dont Z1, des variations répétées de plusieurs dB, associées à un changement optique visible sur les deux couples stricts
+(fenêtres de développement) ; l'ensemble du périmètre ne varie pas de façon mesurable par rapport au témoin, et l'excès de signalements est modeste. La cause reste indéterminée ;
+aucune précision, aucun rappel et aucune validation ne sont établis.
 
 ## Données et provenance
 
@@ -83,6 +79,8 @@ La lacune instrument du 27 juillet au 10 août 2026 est visible et n'est jamais 
 
 ## Périmètre
 
+Dossier de revue sur imagerie datée récente : `cases/benguerir-surface-study/boundary/review_packet/` (contour de travail = OSM 2020 inchangé, 3 scènes Sentinel-2 claires avec le contour, segments classés par contraste de part et d'autre du bord, parcelles OSM hors contour, classes à relever, grille de décision, formulaire). Aucune limite n'est dessinée par l'agent.
+
 `boundary/boundary.geojson` + `boundary_review.json` : état **carte historique** (OSM 2020, 39,5 km²), revue humaine
 **en attente**, incertitude de position non estimée, classes « installations, excavations, verses, bassins » non
 identifiées, aucune revendication légale. Contrôles automatiques descriptifs (occupation du sol, contraste optique de
@@ -92,15 +90,22 @@ refuse tout état revu sans ces champs. Rien n'a été envoyé à OCP ou à l'UM
 
 ## Comparaison indépendante
 
-1. **Recoupement Sentinel-2** : comparé par fenêtre, **compté par couple optique distinct** (`evidence.optical`) ; les
-   comparaisons qui partagent les deux mêmes scènes forment un seul appui temporel. L'étude v2 est relue de la même
-   façon (3 comparaisons strictes = **2 couples optiques**).
-2. **Références indépendantes** (`annotation/`) : plan d'échantillonnage tiré **une fois** depuis une graine enregistrée,
-   unités de 60 m, strates signalées/non signalées/non observables dans le périmètre et le témoin, probabilités
-   d'inclusion, paquet d'annotation **en aveugle** (sans résultat radar). Les annotations `agent` ou `automated` sont
-   comptées mais n'étayent jamais une validation. L'évaluation exige ≥ 30 unités déterminées par classe, ≥ 3 groupes
-   indépendants, un relecteur indépendant et aveugle ; sinon `insufficient_reference`. État actuel : **en attente
-   d'annotations**.
+1. **Recoupement Sentinel-2** : comparé par fenêtre, **compté par couple optique distinct** (`evidence.optical`). Les comparaisons qui partagent les deux mêmes scènes forment un seul appui temporel ;
+   les groupes de dépendance de l'évaluation sont définis par les **scènes partagées** (union-find), pas par l'identité du couple. L'étude v2 est relue de la même façon (3 comparaisons = **2 couples optiques**).
+2. **Références indépendantes** (`annotation/`, [protocole 1.1.0](../cases/benguerir-surface-study/protocol_v1.1.0.json)) :
+   - *Univers* : blocs de 60 m (3 × 3 cellules) entièrement dans le périmètre ou dans la moitié « évaluation » du témoin **érodée d'une cellule de la calibration**, observés aux deux dates radar, clairs aux deux
+     dates optiques, **homogènes** (tout signalé ou rien de signalé). Les blocs mixtes, partiellement observés ou touchant la calibration sont exclus et comptés (`analyst/eligibility.csv`). Les métriques ne
+     concernent que ces unités homogènes : pas un rappel sur toute la mine.
+   - *Lots* : strict / exploratoire (≤ 3 j / ≤ 8 j) × réserve / développement, évalués séparément ; seul un lot **strict de réserve** peut étayer une validation. « Réserve » n'est pas un jeu de test temporel
+     (toutes les dates ont été examinées dans la v2 et servent de référence à d'autres fenêtres). La quantité annotée est un **changement visible entre les deux dates optiques**, plus long que la fenêtre radar ; le
+     décalage maximal est enregistré par fenêtre.
+   - *Échantillon* : un site (position de bloc) au plus une fois par lot, tirage stratifié par (lot, groupe de dépendance, strate) depuis une graine enregistrée, probabilités d'inclusion enregistrées.
+   - *Paquet en aveugle* : identifiants opaques (hachage à clé), ordre mélangé indépendamment des strates, images datées avec repère neutre sur l'unité, échelle de 100 m et grille de 20 m indiquée, consignes et formulaire ;
+     **aucune strate, fenêtre, orbite ou lot dans les noms ni les contenus** (contrôle bloquant à la génération et test). Le dossier `analyst/` (correspondances, probabilités) est séparé. Le paquet de l'exécution
+     20261116T131850Z laissait deviner la strate dans 188 identifiants sur 188 : il est **impropre** à une revue en aveugle et ses annotations ne doivent pas servir d'aveugles. Rien n'a été envoyé.
+   - *Entrées* : types stricts (`"false"` n'est pas `false`), annotateurs déclarés, dates ISO, doublons et unités inconnues refusés ; les propositions `agent`/`automated` ne comptent jamais comme revue humaine ; seuls
+     les groupes qui portent des unités évaluables comptent pour le seuil de trois. Le logiciel ne peut pas vérifier une déclaration humaine d'indépendance ou d'aveugle.
+   - État actuel : **en attente d'annotations**, aucun lot éligible à la validation.
 
 ## Conclusion par zone
 
@@ -123,11 +128,21 @@ Ne sont pas déduits : minerai, teneur, volume, production, danger de digue, vit
 .\.venv\Scripts\python.exe -m nasa_in_mining study-run --case cases\benguerir-surface-study --no-publish   # exécution isolée
 .\.venv\Scripts\python.exe -m nasa_in_mining study-run --case cases\benguerir-surface-study                # publication après vérification
 .\.venv\Scripts\python.exe scripts\report_surface_tables.py
+.\.venv\Scripts\python.exe scripts\report_optical_needs.py          # besoins en imagerie datée pour un plan d'évaluation admissible
+.\.venv\Scripts\python.exe scripts\compare_surface_runs.py --old <study.json précédent> --new <study.json> --out <dossier>   # diff scientifique
+.\.venv\Scripts\python.exe scripts\build_boundary_review_packet.py  # dossier de revue du périmètre
+cd web; npm run e2e                                                 # parcours navigateur, arrêt borné, contrôle du port 8799 (web/scripts/run_e2e.mjs)
 .\.venv\Scripts\python.exe -m nasa_in_mining serve --port 8010   # puis http://127.0.0.1:8010 (le port 8000 peut être pris)
 ```
 
 Le cas v2 (`cases/benguerir/output`) n'est jamais modifié ; la nouvelle étude écrit dans
 `cases/benguerir-surface-study/runs/<id>/` puis `output/` après vérification (contrat, fichiers, empreintes).
+
+## Protocole : version 1.1.0 et erratum
+
+Le protocole 1.0.0 (`protocol.json`, commit `0b90f3f`, 2026-11-16T11:59:51Z) déclarait un gel à 14:00 UTC, postérieur à la publication ; la date saisie était fausse. **Aucun pré-enregistrement indépendant n'est revendiqué.**
+La version 1.1.0 (`protocol_v1.1.0.json`) a été écrite après la revue et après les résultats de la 1.0.0 : référence mutuellement disjointe, agrégation sur le support natif commun, éligibilité de l'échantillon. L'erratum
+et les empreintes des deux versions y figurent.
 
 ## Ce qui reste hors de portée de ce travail
 
