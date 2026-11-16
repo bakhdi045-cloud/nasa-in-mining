@@ -1,0 +1,4 @@
+﻿npm run contract : exit=0 s=2
+npm run typecheck : exit=0 s=8
+npm test : exit=0 s=10
+npm run build : exit=0 s=8

@@ -16,6 +16,7 @@ L'interface s'ouvre sur cette étude ; la v2 (cohérence) reste accessible en «
 **Revue après réalisation :** [évaluation du 16 novembre](docs/audit/2026-11-16-followup/REVIEW.md) et
 [prochain prompt d'exécution](docs/audit/2026-11-16-followup/PROMPT_AGENT.md). Le calcul a été reproduit ; le paquet
 d'annotation et les critères d'évaluation nécessitent des corrections avant une revue indépendante.
+**Correction des fondations de l'évaluation (même jour, locale, non poussée) :** [rapport de passation](docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md), [checks.json](docs/agent-history/20261116T145009Z-validation-foundations/checks.json), [comparaison avant/après](docs/agent-history/20261116T145009Z-validation-foundations/comparison/COMPARISON.md) : référence temporelle mutuellement disjointe (8 fenêtres sur 13 gardent un signalement), paquet d'annotation réellement aveugle, aucun lot encore apte à étayer une validation.
 Chaque agent doit désormais laisser une [trace de passation](docs/AGENT_HANDOFF.md), conformément à [AGENTS.md](AGENTS.md).
 
 ## Question et observable

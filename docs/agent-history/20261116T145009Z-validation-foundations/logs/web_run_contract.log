@@ -1,0 +1,6 @@
+﻿
+> nasa-in-mining-web@0.2.0 contract
+> node scripts_gen_contract.mjs
+
+written ./src/contract.gen.ts
+written ./src/study.gen.ts
