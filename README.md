@@ -25,8 +25,14 @@ Chaque agent doit désormais laisser une [trace de passation](docs/AGENT_HANDOFF
 **État courant — 18 novembre 2026, mission exécutée (locale, non poussée) :** [rapport de passation](docs/agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md),
 [checks.json](docs/agent-history/20261118T012650Z-independent-reference-readiness/checks.json). Règle majoritaire des unités écrite exactement (protocole 1.2.0),
 paquet d'annotation figé et identifié (`packet_id`, empreintes, réponses liées), [inventaire optique](cases/benguerir-surface-study/optical_inventory/INVENTORY.md)
-(aucun lot strict de réserve constructible avec les archives publiques), dossier de revue du périmètre prêt (non envoyé), lanceur E2E corrigé.
+(aucun lot strict de réserve suffisant constitué à ce jour), dossier de revue du périmètre prêt (non envoyé), lanceur E2E remanié.
 **Aucune annotation, aucune revue humaine, aucune validation** : voir [ce qu'il reste à fournir](docs/HUMAN_INPUTS_NEEDED.md).
+
+**Dernière réception indépendante — 18 novembre 2026 :** [revue et erratum](docs/audit/2026-11-18-readiness/REVIEW.md),
+[contrôles observés](docs/audit/2026-11-18-readiness/checks.json) et [prochain prompt](docs/audit/2026-11-18-readiness/PROMPT_AGENT.md).
+Les 703 sorties et les 104 rasters/couches radar comparés sont conformes ; l'inventaire optique conserve des qualités non évaluées,
+et le lanceur peut attendre indéfiniment si l'arrêt de son enfant échoue. Ces points techniques restent à traiter avant de conclure
+que la suite dépend uniquement de preuves humaines. L'erratum confirme les 28 unités partiellement observées comptées par l'agent.
 
 ## Question et observable
 

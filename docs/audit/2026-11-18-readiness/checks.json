@@ -1,0 +1,91 @@
+{
+  "reviewed_commit": "fde51cd67c16f6f7f4fd04b87125ff9f02fbbe6f",
+  "branch": "feature/independent-reference-readiness",
+  "review_scope": "Local reception, declared-file hashes, packet integrity, unit counts, selected software tests and source review. No study publication or external transmission.",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests *> .cache/readiness-review-python.log",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/python.log",
+      "notes": "130 tests, 215.191 seconds. Existing Python environment."
+    },
+    {
+      "command": "npm.cmd test *> ../.cache/readiness-review-web.log",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/web.log",
+      "notes": "22 Vitest tests. Existing node_modules, no fresh install."
+    },
+    {
+      "command": "npm.cmd run test:launcher *> ../.cache/readiness-review-launcher.log",
+      "cwd": "web",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/launcher-restricted.log",
+      "notes": "Restricted environment: 5/6 tests; the test child survived the failed termination assertion and kept the command open. Manual cleanup after ownership inspection; duration 183.342 s. NOT an autonomous ending."
+    },
+    {
+      "command": "npm.cmd run test:launcher *> ../.cache/readiness-review-launcher-unrestricted.log; exit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/launcher-unrestricted.log",
+      "notes": "Approved execution outside restriction, 6/6, 2.147 s, autonomous return. Does not negate the restricted-environment failure."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/audit/2026-11-18-readiness/verify_review.py *> docs/audit/2026-11-18-readiness/logs/evidence.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/evidence.log",
+      "notes": "286 inputs, 703 outputs, 104 unchanged radar outputs, frozen packet and 84 flagged units checked. No fresh satellite download or full study run. See evidence.json."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/artifact-check.log",
+      "notes": "README diff plus separate local JSON/link verification. Review files are untracked and were checked separately."
+    },
+    {
+      "command": "npm.cmd run e2e",
+      "cwd": "web",
+      "status": "not_run",
+      "exit_code": null,
+      "log": null,
+      "notes": "22 journeys reported in the previous agent handoff, not rerun in this reception. Build, typecheck and clean-clone installation were also not rerun."
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261118T020728Z",
+      "published": true,
+      "code_commit": "8c254d2432359774b87e4aa80390146c4db7af04",
+      "protocol_version": "1.2.0",
+      "protocol_sha256": "e6cd4ff859dc3bd8037dd4e0ce9bfebc022b1d915fc86b78afc155f26358c5ea",
+      "rerun_in_this_review": false,
+      "comparison": "104/104 declared radar layers/rasters identical to saved manifest of 20261116T151130Z. 286 declared inputs and 703 declared outputs verified locally. Config hash retained in evidence.json."
+    },
+    {
+      "id": "20261118T020950Z",
+      "published": false,
+      "rerun_in_this_review": false,
+      "comparison": "Previous agent reports 702/703 identical; report HTML differs by run id. This review does not independently repeat this reproduction."
+    }
+  ],
+  "external_sources_consulted": [
+    "https://github.com/nasa/HLS-Data-Resources/blob/main/r/HLS_Tutorial.Rmd",
+    "https://hls.gsfc.nasa.gov/algorithms/"
+  ],
+  "remaining": [
+    "Optical quality not fully assessed; unknown is not equivalent to rejected.",
+    "L30 mask provenance copied to C2; no direct C2 QA measurement.",
+    "Global wrapper ending still depends on child exit after unsuccessful termination.",
+    "Historical packet/current run separation risk from source inspection, not fully reproduced.",
+    "No annotations, human boundary review, operator confirmation or scientific validation."
+  ]
+}

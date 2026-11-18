@@ -1,0 +1,39 @@
+2026-11-18 - Journal des contrôles principaux de cette réception
+Racine : C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining
+Les lectures de code et la navigation documentaire sont décrites dans REVIEW.md.
+
+[root] git status --short
+Résultat initial : ?? .vscode/ uniquement.
+[root] git rev-parse HEAD
+Résultat : fde51cd67c16f6f7f4fd04b87125ff9f02fbbe6f
+
+[root] .\.venv\Scripts\python.exe -B -m unittest discover -s tests *> .cache/readiness-review-python.log
+Résultat : 130 tests OK, 215.191 s, code 0. Journal copié dans python.log.
+
+[web] npm.cmd test *> ../.cache/readiness-review-web.log
+Résultat : 22 tests OK, code 0. Journal copié dans web.log.
+
+[web, restreint] npm.cmd run test:launcher *> ../.cache/readiness-review-launcher.log
+Résultat : 5/6, assertion d'arrêt échouée, enfant factice survivant ; commande restée ouverte.
+Processus inspectés hors restriction : Node exécutant e2e_guard.test.mjs PID 21340 ; son enfant 38904 exécute node -e "setInterval(() => {}, 1000)". Création liée à l'exécution courante.
+Intervention exécutée hors restriction après inspection :
+$reviewChild = Get-CimInstance Win32_Process -Filter 'ProcessId = 38904'; if ($reviewChild -and $reviewChild.ParentProcessId -eq 21340 -and $reviewChild.CommandLine -match 'setInterval') { taskkill.exe /PID 38904 /T /F }
+Le code de sortie de cette commande de nettoyage n'est pas conservé dans ce journal. La session du test a ensuite terminé avec le code 1 et une durée de 183.342 s. Aucun succès autonome n'est déclaré.
+Journal copié dans launcher-restricted.log.
+
+[web, hors restriction] npm.cmd run test:launcher *> ../.cache/readiness-review-launcher-unrestricted.log; exit $LASTEXITCODE
+Résultat : 6/6, 2.147 s, code 0, sans intervention. Journal copié dans launcher-unrestricted.log.
+
+[root] .\.venv\Scripts\python.exe -B docs/audit/2026-11-18-readiness/verify_review.py *> docs/audit/2026-11-18-readiness/logs/evidence.log; exit $LASTEXITCODE
+Résultat : code 0, empreintes 286/286 entrées et 703/703 sorties, 104/104 radar inchangés, paquet valide, compteurs 84/72/28.
+
+[web tools, lecture publique]
+https://github.com/nasa/HLS-Data-Resources/blob/main/r/HLS_Tutorial.Rmd
+Section Quality Filtering : tableau des bits en texte, consulté.
+https://hls.gsfc.nasa.gov/algorithms/
+Section Cloud Masking and Quality Assessment, consultée.
+
+[root] git diff --check
+Résultat : code 0.
+
+Contrôles NON exécutés dans cette réception : nouveau run scientifique, reproduction complète, npm ci en clone vierge, typecheck, build, Playwright complet, annotation, revue humaine, transmission externe.

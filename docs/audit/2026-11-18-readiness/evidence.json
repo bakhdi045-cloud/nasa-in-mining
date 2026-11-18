@@ -1,0 +1,191 @@
+{
+  "review_utc": "2026-11-18T03:16:27+00:00",
+  "reviewed_commit": "fde51cd67c16f6f7f4fd04b87125ff9f02fbbe6f",
+  "published_run": "20261118T020728Z",
+  "published_code_commit": "8c254d2432359774b87e4aa80390146c4db7af04",
+  "protocol_sha256": "e6cd4ff859dc3bd8037dd4e0ce9bfebc022b1d915fc86b78afc155f26358c5ea",
+  "config_sha256": "24e48ebc62aa5174a81ce97eb1bc68b3e80f96009d516de1760b03aaa88084e9",
+  "inputs": {
+    "count": 286,
+    "mismatches": []
+  },
+  "outputs": {
+    "count": 703,
+    "mismatches": []
+  },
+  "radar_vs_previous": {
+    "previous_run": "20261116T151130Z",
+    "checked": 104,
+    "mismatches": []
+  },
+  "flag_windows": 8,
+  "packet": {
+    "id": "PK-61e8c6ff068319c9",
+    "units": 287,
+    "frozen_errors": [],
+    "flagged_units": 84,
+    "mixed": 72,
+    "partly_observed": 28,
+    "partly_observed_by_lot": {
+      "exploratory_reserve": 14,
+      "strict_development": 14
+    },
+    "raster_count_mismatches": []
+  },
+  "inventory": {
+    "rows_by_source": {
+      "hls-l30-v2.0": {
+        "rows": 30,
+        "quality_status": {
+          "not_assessed": 18,
+          "ok": 12
+        },
+        "unique_products": 26
+      },
+      "hls-s30-v2.0": {
+        "rows": 60,
+        "quality_status": {
+          "not_assessed": 60
+        },
+        "unique_products": 53
+      },
+      "landsat-c2-l2": {
+        "rows": 32,
+        "quality_status": {
+          "not_assessed": 20,
+          "ok": 12
+        },
+        "unique_products": 28
+      },
+      "sentinel-2-l2a": {
+        "rows": 63,
+        "quality_status": {
+          "not_assessed": 32,
+          "ok": 31
+        },
+        "unique_products": 55
+      }
+    },
+    "reported_group_results": {
+      "by_family_nominal_quality": {
+        "sentinel2": {
+          "max_independent_groups": 0,
+          "windows": []
+        },
+        "landsat_unverified_fmask": {
+          "max_independent_groups": 1,
+          "windows": [
+            "GCOV_044A_F018_20260629_20260711_P05023"
+          ]
+        }
+      },
+      "by_family_catalogue_availability_ignoring_quality": {
+        "sentinel2": {
+          "max_independent_groups": 3,
+          "windows": [
+            "GCOV_044A_F018_20260711_20260723_P05023",
+            "GCOV_044A_F018_20260909_20260921_P05023",
+            "GCOV_044A_F018_20261003_20261015_P05023"
+          ]
+        },
+        "landsat": {
+          "max_independent_groups": 3,
+          "windows": [
+            "GCOV_044A_F018_20260629_20260711_P05023",
+            "GCOV_044A_F018_20260909_20260921_P05023",
+            "GCOV_044A_F018_20261003_20261015_P05023"
+          ]
+        }
+      },
+      "strict_reserve_nominal_any_family": {
+        "max_independent_groups": 1,
+        "windows": [
+          "GCOV_044A_F018_20260629_20260711_P05023"
+        ],
+        "example": [
+          [
+            "LANDSAT:2026-06-26T11",
+            "LANDSAT:2026-07-12T11"
+          ]
+        ]
+      },
+      "strict_reserve_catalogue_availability_ignoring_quality": {
+        "max_independent_groups": 4,
+        "windows": [
+          "GCOV_044A_F018_20260629_20260711_P05023",
+          "GCOV_044A_F018_20260711_20260723_P05023",
+          "GCOV_044A_F018_20260909_20260921_P05023",
+          "GCOV_044A_F018_20261003_20261015_P05023"
+        ],
+        "example": [
+          [
+            "LANDSAT:2026-06-26T11",
+            "LANDSAT:2026-07-12T11"
+          ],
+          [
+            "S2:20260709T110619",
+            "S2:20260724T110621"
+          ],
+          [
+            "S2:20260907T110619",
+            "S2:20260922T110751"
+          ],
+          [
+            "S2:20261002T110901",
+            "S2:20261017T111049"
+          ]
+        ]
+      }
+    },
+    "hls_l30_quality": {
+      "HLS.L30.T29SPR.2026177T110304.v2.0": {
+        "status": "ok_unverified_bit_layout",
+        "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+        "resolution_m": 30.0,
+        "clear_study": 1.0,
+        "clear_control": 1.0
+      },
+      "HLS.L30.T29SPR.2026193T110309.v2.0": {
+        "status": "ok_unverified_bit_layout",
+        "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+        "resolution_m": 30.0,
+        "clear_study": 1.0,
+        "clear_control": 0.9426657653782339
+      },
+      "HLS.L30.T29SPR.2026249T110341.v2.0": {
+        "status": "ok_unverified_bit_layout",
+        "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+        "resolution_m": 30.0,
+        "clear_study": 0.786540124721198,
+        "clear_control": 0.6460210164075463
+      },
+      "HLS.L30.T29SPR.2026265T110346.v2.0": {
+        "status": "ok_unverified_bit_layout",
+        "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+        "resolution_m": 30.0,
+        "clear_study": 1.0,
+        "clear_control": 1.0
+      },
+      "HLS.L30.T29SPR.2026273T110345.v2.0": {
+        "status": "ok_unverified_bit_layout",
+        "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+        "resolution_m": 30.0,
+        "clear_study": 1.0,
+        "clear_control": 1.0
+      },
+      "HLS.L30.T29SPR.2026289T110347.v2.0": {
+        "status": "ok_unverified_bit_layout",
+        "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+        "resolution_m": 30.0,
+        "clear_study": 0.9771723792616869,
+        "clear_control": 0.787930928531924
+      }
+    }
+  },
+  "limits": [
+    "Checks hashes of declared files, not completeness or scientific validity.",
+    "No fresh scientific run, annotation, human review or transmission.",
+    "Inventory figures are reproduced from stored tables, not a new satellite download.",
+    "Prior audit script incorrectly used nodata=None instead of semantic category 255."
+  ]
+}
