@@ -113,8 +113,11 @@ refuse tout état revu sans ces champs. Rien n'a été envoyé à OCP ou à l'UM
 ## Inventaire optique des références disponibles (18 novembre 2026)
 
 [Inventaire complet](../cases/benguerir-surface-study/optical_inventory/INVENTORY.md) (indépendant des valeurs radar ; critères du protocole 1.2.0, cadre strict exact de 3,0 jours) : Sentinel-2 L2A (Earth Search), HLS S30/L30 (CMR), Landsat C2 L2 (Earth Search, métadonnées) ; requêtes paginées, réponses brutes conservées avec leur empreinte.
-Résultat : **0 groupe Sentinel-2 admissible** hors développement (nuages ou scène « après » à 3,2 j) ; la famille Landsat/HLS L30 (30 m) donne au plus **1 groupe** (fenêtre 29 juin–11 juillet) avec un Fmask dont la disposition des bits n'a été lue que sur un miroir tiers ; **3 requis**. Le lot strict de réserve n'est pas constructible avec les archives publiques consultées ;
-la variante « unités localement claires » ne change rien (0–19 % des blocs conservés). Détail, accès (Landsat sur AWS à la charge du demandeur : non utilisé) et observations nécessaires dans l'inventaire.
+Résultat après mesure **par produit** (Sentinel-2 SCL, HLS Fmask S30 et L30, Landsat C2 QA_PIXEL ; 84 produits ; recadrages QA et empreintes conservés ; recalcul hors ligne par `scripts/verify_optical_quality.py`) : groupes stricts de réserve **catalogue 4, possibles 2, confirmés 1**, pour 3 requis (famille Landsat 30 m : fenêtre 29 juin–11 juillet confirmée ; fenêtre 3–15 octobre « possible » car le HLS L30 et le QA_PIXEL de la même acquisition du 16 octobre divergent ; famille Sentinel-2 : 0).
+La conclusion est **délimitée** : aucun lot strict à trois groupes n'est constitué et il ne peut pas l'être avec les catalogues, la période et l'emprise examinés, même en tranchant au mieux les désaccords. La variante « unités localement claires » ne change rien. Sources primaires et règles (bits, aérosol, voisinage, 30 m) : protocole [1.3.1](../cases/benguerir-surface-study/protocol_v1.3.1.json) (amendement après revue, pas une préinscription).
+Version précédente (inventaire 1.2.0, qualités HLS S30 non mesurées, diagnostic HLS recopié sur Landsat C2) : conservée dans `docs/agent-history/20261118T034500Z-technical-closure/comparison/inventory_1_2_0/`.
+
+**Évaluation historique.** Des réponses liées à un ancien paquet figé (`packets/<packet_id>/`) sont évaluées avec les unités, l'éligibilité, les tailles de trame et l'identifiant de ce paquet (`scope: historical` dans `references.lots`) ; elles ne fournissent aucune preuve à l'étude courante.
 
 ## Conclusion par zone
 
@@ -148,6 +151,10 @@ cd web; npm run e2e                                                 # parcours n
 
 Le cas v2 (`cases/benguerir/output`) n'est jamais modifié ; la nouvelle étude écrit dans
 `cases/benguerir-surface-study/runs/<id>/` puis `output/` après vérification (contrat, fichiers, empreintes).
+
+## Protocole : versions 1.3.1 et 1.3.0 (optique), 1.2.0 (18 novembre), 1.1.0 et erratum
+
+Les amendements **1.3.0 / 1.3.1** ne portent que sur l'inventaire optique (règles de qualité par produit, statuts, trois bornes, support à 30 m) ; le calcul radar, la règle des unités et le paquet restent sous 1.2.0. L'erratum 1.3.1 documente une erreur de logique de 1.3.0 et la date tapée erronée de ce fichier ; les deux amendements suivent une revue et des résultats : ce ne sont pas des préinscriptions.
 
 ## Protocole : versions 1.2.0 (18 novembre), 1.1.0 et erratum
 

@@ -222,6 +222,9 @@ Décision du coordinateur : conserver la règle appliquée par le code (≥ 5 ce
 ### DEC-35 — Constat d'insuffisance des références optiques
 Aucun lot strict de réserve constructible avec les archives publiques (0 groupe Sentinel-2 ; au plus 1 groupe Landsat/HLS L30 à 30 m, Fmask non vérifié officiellement ; 3 requis). Le seuil de 3,0 jours et le minimum de trois groupes ne sont pas assouplis.
 
+### DEC-35 bis — Correction de portée (18 novembre 2026, mission « technical-closure »)
+La conclusion « aucun lot strict de réserve constructible avec les archives publiques » de DEC-35 était **prématurée** : la qualité de 60 produits HLS S30 n'était pas mesurée et un diagnostic HLS L30 avait été recopié sur des produits Landsat C2. Après mesure par produit, la conclusion exacte est : aucun lot strict de réserve à trois groupes n'est constitué, et il ne peut pas l'être avec **ces catalogues, cette période et cette emprise** (catalogue 4, possibles 2, confirmés 1 ; 3 requis), même en tranchant au mieux les désaccords de masque. DEC-35 reste dans l'historique.
+
 ### DEC-36 — Lanceur E2E : états inconnus distingués, propriété prouvée par PID
 Port : sonde TCP (occupé / libre / inconnu) ; processus « à nous » seulement via les fichiers PID écrits par le serveur lui-même ; commandes bornées et vérifiées ; échec de terminaison = échec ; codes de sortie distincts.
 
@@ -231,3 +234,13 @@ Port : sonde TCP (occupé / libre / inconnu) ; processus « à nous » seulement
 | 2026-11-16 | DEC-21 à DEC-28 | étude de surface GCOV, contrat 3.0, références indépendantes (protocole), périmètre en attente de revue |
 | 2026-11-16 | DEC-29 à DEC-32 | corrections de fondation de l'évaluation (voir docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md) |
 | 2026-11-18 | DEC-33 à DEC-36 | références indépendantes prêtes pour une collecte sûre (voir docs/agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md) |
+| 2026-11-18 | DEC-35 bis, DEC-37 à DEC-39 | clôture technique : inventaire par produit, séparation des évaluations historiques, lanceur borné (voir docs/agent-history/20261118T034500Z-technical-closure/REPORT.md) |
+
+### DEC-37 — Inventaire optique par produit, statuts et trois bornes (protocole 1.3.0 puis 1.3.1)
+Une qualité mesurée sur un produit n'est jamais copiée sur un autre (HLS L30 ≠ QA_PIXEL Landsat C2 ; HLS S30 ≠ Sentinel-2 L2A) ; statuts : accepté, rejeté (qualité), ne couvre pas la zone, inconnu (non lu, accès refusé, erreur de lecture) ; un refus d'accès n'est pas un rejet de qualité. Sources primaires NASA consultées le 18 novembre 2026 (bits du Fmask). Deux produits d'une même acquisition aux verdicts opposés donnent un **désaccord**, non confirmé. Trois bornes : catalogue ≥ possible ≥ confirmé. L'erratum 1.3.1 corrige une erreur de logique de 1.3.0 (un produit qui ne couvre pas la zone comptait comme désaccord) découverte au premier calcul ; les deux calculs sont conservés. Les protocoles 1.3.x ne sont pas une préinscription.
+
+### DEC-38 — Évaluation historique séparée de l'étude courante
+Des réponses liées à un ancien paquet figé sont évaluées avec les unités, l'éligibilité, les tailles de trame et l'identifiant de **ce** paquet (`scope: historical`, `packet_id` sur chaque lot) ; elles ne produisent jamais de preuve pour l'étude courante, dont les lots restent en attente. Défaut préalable confirmé sur cas synthétique (journal `historical_packet_defect_before_fix.log`).
+
+### DEC-39 — Fin du lanceur indépendante de l'événement de sortie
+L'orchestration revient dans un délai borné (attente de la sortie ou de la limite, arrêt tenté, grâce bornée, vérifications finales bornées) quoi que fasse le processus supervisé ; un arrêt refusé, un survivant ou une vérification qui dépasse sa borne donnent un code non nul (6 ou 8) et un rapport ; la propriété d'un PID est prouvée par un enregistrement écrit pendant cette exécution ; aucun processus étranger n'est jamais arrêté.
