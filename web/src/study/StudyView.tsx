@@ -304,7 +304,8 @@ export function StudyView({ data, run }: { data: SurfaceStudy; run?: string }) {
         <h3>{t("s.ref.title")}</h3>
         <p><span className={`tag tag--${data.references.status}`}>{t(`s.ref.${data.references.status}`)}</span></p>
         <dl className="facts">
-          <dt>{t("s.ref.unit")}</dt><dd>{t("s.ref.unit_text", { k: 3, m: 60 })}</dd>
+          <dt>{t("s.ref.unit")}</dt><dd>{t("s.ref.unit_text", { k: 3, m: 60 })}<br /><span className="small muted">{t("s.ref.unit_rule")}</span></dd>
+          <dt>{t("s.ref.packet_id")}</dt><dd><code>{data.references.packet_id ?? "—"}</code> <span className="small muted">sha256 {(data.references.packet_manifest_sha256 ?? "").slice(0, 16)}…</span></dd>
           <dt>{t("s.ref.sampled")}</dt><dd>{Object.entries(data.references.n_units_sampled).map(([k, v]) => `${t(`s.ref.stratum.${k}`)} : ${v}`).join(" · ") || "—"}</dd>
           <dt>{t("s.ref.annotated")}</dt><dd>{data.references.n_annotated}</dd>
           <dt>{t("s.ref.missing")}</dt><dd>{data.references.missing.map((k) => t(`missing.${k.split(" (")[0]}`)).join(" ; ") || "—"}</dd>
@@ -313,13 +314,14 @@ export function StudyView({ data, run }: { data: SurfaceStudy; run?: string }) {
           <table>
             <caption className="sr-only">{t("s.ref.lots")}</caption>
             <thead><tr><th scope="col">{t("s.ref.lot")}</th><th scope="col">{t("s.ref.can_validate")}</th><th scope="col">{t("s.cmp.windows")}</th><th scope="col">{t("s.ref.groups")}</th><th scope="col">{t("s.ref.sites")}</th>
-              <th scope="col">{t("s.ref.sampled")}</th><th scope="col">{t("s.ref.offset")}</th><th scope="col">{t("s.ref.lot_status")}</th><th scope="col">{t("s.ref.missing")}</th></tr></thead>
+              <th scope="col">{t("s.ref.sampled")}</th><th scope="col">{t("s.ref.composition")}</th><th scope="col">{t("s.ref.offset")}</th><th scope="col">{t("s.ref.lot_status")}</th><th scope="col">{t("s.ref.missing")}</th></tr></thead>
             <tbody>
               {(data.references.lots ?? []).map((l) => (
                 <tr key={l.lot_id}>
                   <th scope="row">{t(`s.lot.${l.mode}`)} · {t(`s.lot.${l.role}`)}</th>
                   <td>{l.can_support_validation ? t("s.yes") : t("s.no")}</td><td>{l.n_windows}</td><td>{l.n_groups}</td><td>{l.n_sites}</td>
                   <td>{Object.entries(l.n_units_sampled).filter(([, v]) => v > 0).map(([k, v]) => `${t(`s.ref.stratum.${k}`)} ${v}`).join(" · ") || "—"}</td>
+                  <td>{l.composition?.flagged_units_mixed ?? 0} / {l.composition?.flagged_units_partly_observed ?? 0} {t("s.ref.of")} {l.composition?.flagged_units_sampled ?? 0}</td>
                   <td>{l.optical_offset_days.max == null ? "—" : `${f.num(l.optical_offset_days.max, 1)} d`}</td>
                   <td>{t(`s.ref.${l.status}`)}</td><td className="small">{l.missing.map((k) => t(`missing.${k.split(" (")[0]}`)).join(" ; ") || "—"}</td>
                 </tr>

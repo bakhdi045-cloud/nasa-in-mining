@@ -67,6 +67,7 @@ def _parser() -> argparse.ArgumentParser:
     srv.add_argument("--web", type=Path, default=Path("web") / "dist")
     srv.add_argument("--host", default="127.0.0.1")
     srv.add_argument("--port", type=int, default=8000)
+    srv.add_argument("--pid-file", type=Path, help="write {pid, port, started_utc} here at startup (lets a test runner prove which server it started)")
     return p
 
 
@@ -140,6 +141,11 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "serve":
             import uvicorn
             from .api import create_app
+            if args.pid_file:
+                from datetime import datetime, timezone
+                args.pid_file.parent.mkdir(parents=True, exist_ok=True)
+                args.pid_file.write_text(json.dumps({"pid": os.getpid(), "port": args.port, "host": args.host,
+                                                     "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}), encoding="utf-8")
             uvicorn.run(create_app(args.cases, args.web), host=args.host, port=args.port)
             return 0
         else:

@@ -1,0 +1,53 @@
+{
+ "role_reviewer_receives": [
+  {
+   "path": "boundary_segments_to_check.geojson",
+   "sha256": "afcf018c8969d08e36a18e7827db0f13f0f77db01a779c8fca2a67fe927d922f"
+  },
+  {
+   "path": "classes_to_survey.json",
+   "sha256": "c13f0c45045ceba4af6cd4fd3d16a3b5ead7bfaefbbdd46a4bd238c58fb9ccb8"
+  },
+  {
+   "path": "decision_grid.md",
+   "sha256": "0ce82a80dd32e23f05c3a9bc8d47e1d3af3711510ffa038da36ba821b9ff13b0"
+  },
+  {
+   "path": "imagery/S2A_29SPR_20261024_1_L2A_outline.png",
+   "sha256": "83859264effdb219c1db85bab7fd73c4f0992d21f908f4b515931bcb60cd255c"
+  },
+  {
+   "path": "imagery/S2C_29SPR_20261012_0_L2A_outline.png",
+   "sha256": "f6d5807c131ceb793ffd95513fca546ccfdf60150236fc338b8e51bc0c856d0f"
+  },
+  {
+   "path": "imagery/S2C_29SPR_20261101_0_L2A_outline.png",
+   "sha256": "30ba4fc4b5103e2a2890dd624593e985d7426fe2c5e6134037b9276ba2758466"
+  },
+  {
+   "path": "imagery_sources.json",
+   "sha256": "8110fff61824618040612effad0ffddb8855e1b5619300d1c0198c6f99b42435"
+  },
+  {
+   "path": "osm_industrial_parcels_outside_outline_2020.geojson",
+   "sha256": "d7ef0897105ed270b5d88cbb264f3fd41a6c48560a3f6f5f9b36da53da6a0685"
+  },
+  {
+   "path": "review_form.json",
+   "sha256": "b351fd577a1088ed2706044b373ef624348e01425c4b60c1bef013f0abdaa158"
+  },
+  {
+   "path": "working_outline.geojson",
+   "sha256": "e54eb660809d152ded31203ddd2ea5a7f45886db4d2d7fe17037f93dad1f06f5"
+  }
+ ],
+ "role_analyst_only_never_sent": [
+  "../../../../docs/audit/* (reviews)",
+  "cases/benguerir-surface-study/output/study.json",
+  "any radar layer, flag, zone Z1/N* or result",
+  "REQUESTS_TO_OPERATOR.md (draft for the project owner, not for the reviewer)"
+ ],
+ "blindness": "the reviewer package contains no radar result, no flagged zone and no study conclusion; the automatic contrast hint uses optical brightness only",
+ "state_after_review": "remote_sensing_reviewed only with a real reviewer, date, imagery source and evidence; operator_confirmed only with a real written confirmation",
+ "sent_to_anybody": false
+}

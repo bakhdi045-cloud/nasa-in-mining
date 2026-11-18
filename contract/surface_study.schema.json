@@ -2320,6 +2320,13 @@
      "title": "Optical Offset Days",
      "type": "object"
     },
+    "composition": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "Composition",
+     "type": "object"
+    },
     "status": {
      "enum": [
       "awaiting_annotations",
@@ -2487,6 +2494,74 @@
      ],
      "default": null,
      "title": "Previous Packet Status"
+    },
+    "unit_rule_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unit Rule Id"
+    },
+    "unit_rule": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unit Rule"
+    },
+    "packet_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Packet Id"
+    },
+    "packet_manifest_sha256": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Packet Manifest Sha256"
+    },
+    "answers_packet_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Answers Packet Id"
+    },
+    "previous_packets": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Previous Packets",
+     "type": "array"
     }
    },
    "required": [

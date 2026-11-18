@@ -238,6 +238,14 @@ export type Lots = ReferenceLot[];
 export type EligibilityFile = string | null;
 export type AnnotatorPackage = string | null;
 export type PreviousPacketStatus = string | null;
+export type UnitRuleId = string | null;
+export type UnitRule = string | null;
+export type PacketId = string | null;
+export type PacketManifestSha256 = string | null;
+export type AnswersPacketId = string | null;
+export type PreviousPackets = {
+  [k: string]: unknown;
+}[];
 export type Id4 = string;
 export type Kind2 = "optical_imagery" | "map" | "land_cover" | "documentation";
 export type Name1 = string;
@@ -763,6 +771,12 @@ export interface ReferenceState {
   eligibility_file?: EligibilityFile;
   annotator_package?: AnnotatorPackage;
   previous_packet_status?: PreviousPacketStatus;
+  unit_rule_id?: UnitRuleId;
+  unit_rule?: UnitRule;
+  packet_id?: PacketId;
+  packet_manifest_sha256?: PacketManifestSha256;
+  answers_packet_id?: AnswersPacketId;
+  previous_packets?: PreviousPackets;
 }
 export interface NUnitsSampled {
   [k: string]: number;
@@ -785,6 +799,7 @@ export interface ReferenceLot {
   n_units_sampled: NUnitsSampled1;
   frame_sizes: FrameSizes;
   optical_offset_days: OpticalOffsetDays;
+  composition?: Composition;
   status: Status8;
   n_annotated: NAnnotated1;
   evaluation: Evaluation2;
@@ -798,6 +813,9 @@ export interface FrameSizes {
 }
 export interface OpticalOffsetDays {
   [k: string]: number | null;
+}
+export interface Composition {
+  [k: string]: number;
 }
 /**
  * This interface was referenced by `SurfaceStudy`'s JSON-Schema

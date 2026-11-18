@@ -43,6 +43,8 @@ LIMITS_FR = {
     "limit.reserve_not_holdout": "Le lot « réserve » n'est pas un jeu de test temporel : toutes les dates ont été examinées dans l'étude v2 et servent de référence à d'autres fenêtres ; seul un lot strict de réserve avec au moins trois groupes indépendants et un relecteur indépendant en aveugle pourrait étayer une validation.",
     "limit.packet_superseded": "Le paquet d'annotation de l'exécution 20261116T131850Z révélait la strate dans les identifiants : il est impropre à une revue en aveugle ; les annotations faites dessus ne doivent pas être utilisées comme aveugles.",
     "limit.protocol_amended": "Le protocole 1.1.0 a été amendé après la revue et après les résultats de la version 1.0.0 : ce n'est pas un pré-enregistrement. La date de gel de 14:00 UTC saisie dans la version 1.0.0 était erronée (erratum dans le protocole).",
+    "limit.unit_majority_rule": "Les unités d'annotation (blocs de 60 m) suivent la règle majoritaire : « signalée » = au moins 5 cellules valides sur 9, dont au moins la moitié des cellules valides signalées ; « non signalée » = 9 cellules valides sans signalement. Une unité signalée peut donc être mixte et partiellement observée ; les métriques ne portent que sur cet univers de blocs, pas sur toute la mine.",
+    "limit.reference_inventory": "Inventaire optique (catalogues du 18 novembre 2026) : aucun lot strict de réserve constructible ; 0 groupe Sentinel-2 et au plus 1 groupe Landsat/HLS L30 (30 m, disposition des bits du Fmask non vérifiée officiellement) pour 3 requis.",
     "limit.not_ore_or_hazard": "Ni minerai, ni teneur, ni volume, ni production, ni danger de digue, ni vitesse annuelle, ni déplacement vertical ne sont déduits de ces résultats.",
 }
 STATE_FR = {"historical_map": "carte historique", "draft_interpretation": "interprétation provisoire",
@@ -133,16 +135,18 @@ def write(folder: Path, s: SurfaceStudy) -> str:
     r = s.references
     LOT_FR = {"strict": "stricte (≤ 3 j)", "exploratory": "exploratoire (≤ 8 j)", "reserve": "réserve", "development": "développement"}
     ST_FR = {"awaiting_annotations": "en attente d'annotations", "annotated_insufficient": "annotations insuffisantes", "evaluated": "évaluée", "invalid_input": "entrée invalide"}
-    h.append(f"<p><b>Références indépendantes :</b> état <b>{e(REF_FR[r.status])}</b>. Unités de 3 × 3 cellules d'analyse (60 m), homogènes et éligibles (témoin hors calibration et hors marge de 20 m, "
-             f"observées aux deux dates radar et claires aux deux dates optiques), un site au plus une fois par lot, tirage depuis une graine enregistrée. "
+    h.append(f"<p><b>Références indépendantes :</b> état <b>{e(REF_FR[r.status])}</b>. Unités de 3 × 3 cellules d'analyse (60 m) selon la **règle majoritaire** : signalée = au moins 5 cellules valides sur 9, dont au moins la moitié des valides signalées ; non signalée = 9 valides sans signalement ; "
+             f"une unité signalée peut être mixte et partiellement observée (témoin hors calibration et marge de 20 m ; valide = observée aux deux dates radar et claire aux deux dates optiques) ; un site au plus une fois par lot, tirage depuis une graine enregistrée. "
+             f"Paquet courant : <code>{e(r.packet_id or '')}</code> (manifeste sha256 {e((r.packet_manifest_sha256 or '')[:16])}…), figé et lié aux scènes, dates et images ; les réponses doivent porter son identifiant. "
              f"Annotations comptées : {r.n_annotated}. Sans références suffisantes, aucune précision ni validation n'est annoncée ; les métriques ne concerneraient que ces unités homogènes, pas toute la mine. "
-             f"Le paquet de l'exécution 20261116T131850Z laissait deviner la strate dans chaque identifiant : il est impropre à une revue en aveugle ; le paquet actuel (identifiants opaques) "
-             f"est livré dans <code>annotation/</code> et n'a été transmis à personne.</p>")
-    h.append("<table><tr><th>Lot</th><th>Peut étayer une validation</th><th>Fenêtres</th><th>Groupes de dépendance</th><th>Sites</th><th>Unités tirées</th><th>Décalage optique max.</th><th>État</th><th>Manque</th></tr>")
+             f"Le paquet de l'exécution 20261116T131850Z laissait deviner la strate dans chaque identifiant (impropre) et celui de 20261116T151130Z n'était lié ni aux scènes ni aux dates ni aux images (remplacé) ; "
+             f"aucun n'a été remis et aucun n'a de réponse. Le paquet actuel est dans <code>annotation/</code> et n'a été transmis à personne.</p>")
+    h.append("<table><tr><th>Lot</th><th>Peut étayer une validation</th><th>Fenêtres</th><th>Groupes de dépendance</th><th>Sites</th><th>Unités tirées</th><th>Unités signalées mixtes / partiellement observées</th><th>Décalage optique max.</th><th>État</th><th>Manque</th></tr>")
     for lot in r.lots:
         off = lot.optical_offset_days.get("max")
         h.append(f"<tr><td>{e(LOT_FR[lot.mode])} · {e(LOT_FR[lot.role])}</td><td>{'oui' if lot.can_support_validation else 'non'}</td><td>{lot.n_windows}</td><td>{lot.n_groups}</td><td>{lot.n_sites}</td>"
-                 f"<td>{', '.join(f'{STRATA_FR[k]} {v}' for k, v in lot.n_units_sampled.items() if v) or 'aucune'}</td><td>{'—' if off is None else f'{off:.1f} j'}</td>"
+                 f"<td>{', '.join(f'{STRATA_FR[k]} {v}' for k, v in lot.n_units_sampled.items() if v) or 'aucune'}</td>"
+                 f"<td>{lot.composition.get('flagged_units_mixed', 0)} / {lot.composition.get('flagged_units_partly_observed', 0)} sur {lot.composition.get('flagged_units_sampled', 0)}</td><td>{'—' if off is None else f'{off:.1f} j'}</td>"
                  f"<td>{e(ST_FR[lot.status])}</td><td>{e('; '.join(MISSING_FR.get(k, k) for k in lot.missing)) or '—'}</td></tr>")
     h.append("</table><p class='mut'>« Réserve » n'est pas un jeu de test temporel : toutes les dates ont été examinées dans l'étude v2 et servent de référence à d'autres fenêtres. "
              "Les lots strict/exploratoire et réserve/développement ne sont jamais mélangés dans une métrique.</p>")

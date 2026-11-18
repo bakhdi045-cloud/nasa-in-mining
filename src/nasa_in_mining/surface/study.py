@@ -663,7 +663,7 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
               "limit.perimeter_historical", "limit.no_independent_reference", "limit.optical_dependency", "limit.not_attribution",
               "limit.development_windows", "limit.interval_conditional", "limit.p05036_separate", "limit.instrument_gap",
               "limit.no_data_is_not_no_change", "limit.not_ore_or_hazard", "limit.retrospective_reference", "limit.reserve_not_holdout",
-              "limit.packet_superseded", "limit.protocol_amended"]
+              "limit.packet_superseded", "limit.protocol_amended", "limit.unit_majority_rule", "limit.reference_inventory"]
     processing = Processing(status="complete", rule="complete when GCOV crops are verified and at least one window is computed; "
                             "the independent reference and the boundary review are reported separately as pending", steps=steps,
                             blockers=[] if any(w.status == "computed" for w in windows) else ["blocker.no_window_computed"])

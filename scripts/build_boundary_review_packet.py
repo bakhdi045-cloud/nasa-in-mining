@@ -159,8 +159,34 @@ def main() -> None:
         f"- `working_outline.geojson` : contour de travail = carte OSM 2020 inchangée ; `imagery/` : {len(images)} scènes Sentinel-2 datées (les plus récentes claires) avec le contour tracé ; `imagery_sources.json` : sources, droits, limites de résolution.\n"
         "- `boundary_segments_to_check.geojson` : segments de ~1 km classés selon le contraste de luminosité de part et d'autre du bord (indice automatique des secteurs où le contour pourrait ne pas suivre une limite visible).\n"
         "- `osm_industrial_parcels_outside_outline_2020.geojson` : parcelles OSM 2020 hors contour, sémantique non confirmée.\n- `classes_to_survey.json`, `decision_grid.md`, `review_form.json`.\n\n"
+        "Fichiers : `REVIEWER_PACKAGE.json` liste exactement ce qu'un relecteur recevrait (aucun résultat radar, aucune zone signalée) ; `REQUESTS_TO_OPERATOR.md` est un brouillon pour le porteur du projet (non envoyé).\n\n"
         "Limites : résolution de 20 m (pas d'imagerie très haute résolution locale), aucun relevé de terrain, aucun avis de l'opérateur. Une imagerie plus fine et datée, et un relecteur indépendant, sont nécessaires pour `remote_sensing_reviewed` ; une confirmation écrite d'OCP/UM6P pour `operator_confirmed`. Rien n'a été envoyé à OCP, à l'UM6P ou à un tiers.\n",
         encoding="utf-8", newline="\n")
+
+    # ---- what to ask the operator (prepared, NOT sent), and the exact package a reviewer would receive
+    (OUT / "REQUESTS_TO_OPERATOR.md").write_text(
+        "# Informations à demander à OCP / UM6P (brouillon — non envoyé)\n\n"
+        "**Ne rien envoyer sans l'instruction explicite du porteur du projet.** Ce brouillon ne contient aucun résultat radar ni aucune zone signalée.\n\n"
+        "1. Le contour **autorisé / d'exploitation actuel** du site de Benguerir (fichier géoréférencé, CRS, date de validité, conditions de diffusion).\n"
+        "2. Les images **datées** disponibles (ortho-photos, drones, imagerie très haute résolution) couvrant le périmètre, avec droits d'usage, à des dates proches des acquisitions NISAR du 17 juin au 15 octobre 2026.\n"
+        "3. Le **calendrier des opérations** (décapage, tirs, chargement, remblai, dépôts, bassins) sur les zones que le porteur du projet jugera pertinentes, aux dates de la période.\n"
+        "4. **Pluie et arrosage / abattage de poussière** aux dates des acquisitions radar (explication alternative d'une variation de rétrodiffusion).\n"
+        "5. La **nature des parcelles industrielles OSM 2020** hors du contour (installations, dépôts, bassins) et la date de leur dernière modification.\n"
+        "6. Un **contact** habilité à confirmer par écrit le contour (nécessaire à l'état `operator_confirmed`).\n\n"
+        "Usage prévu : revue d'imagerie datée et évaluation exploratoire de changements de surface ; aucune qualification de concession, de production, de danger ou de volume.\n",
+        encoding="utf-8", newline="\n")
+    import hashlib
+    files = sorted(f for f in OUT.rglob("*") if f.is_file() and f.name != "REVIEWER_PACKAGE.json")
+    sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()  # noqa: E731
+    reviewer = [f for f in files if f.name in ("working_outline.geojson", "imagery_sources.json", "boundary_segments_to_check.geojson", "classes_to_survey.json", "decision_grid.md",
+                                               "review_form.json", "osm_industrial_parcels_outside_outline_2020.geojson") or f.parent.name == "imagery"]
+    (OUT / "REVIEWER_PACKAGE.json").write_text(json.dumps({
+        "role_reviewer_receives": [{"path": str(f.relative_to(OUT)).replace("\\", "/"), "sha256": sha(f)} for f in reviewer],
+        "role_analyst_only_never_sent": ["../../../../docs/audit/* (reviews)", "cases/benguerir-surface-study/output/study.json", "any radar layer, flag, zone Z1/N* or result",
+                                         "REQUESTS_TO_OPERATOR.md (draft for the project owner, not for the reviewer)"],
+        "blindness": "the reviewer package contains no radar result, no flagged zone and no study conclusion; the automatic contrast hint uses optical brightness only",
+        "state_after_review": "remote_sensing_reviewed only with a real reviewer, date, imagery source and evidence; operator_confirmed only with a real written confirmation",
+        "sent_to_anybody": False}, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps({"scenes": [s["item"] for s in scenes], "segments": len(rows), "low_contrast_hints": len(low)}))
 
 

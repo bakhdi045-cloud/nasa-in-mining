@@ -1,77 +1,78 @@
-// Runs the Playwright journeys against the real local API and guarantees a bounded, verifiable ending.
+// Runs the Playwright journeys against the real local API and guarantees a bounded, verifiable ending (see e2e_guard.mjs).
 //
-// Why: on Windows the virtualenv python is a trampoline; the review of 2026-11-16 saw all assertions pass and the run then hang
-// with a server still listening. This wrapper
-//   1. refuses to start if the test port is already in use (it never touches a foreign process);
-//   2. runs `playwright test` with a hard timeout, in its own process tree;
-//   3. after the end (normal, failed or timed out) looks for listeners on the test port whose command line is OUR server
-//      (nasa_in_mining ... serve ... --port <port>) and removes only those trees, recording that it had to;
-//   4. exits 0 only if Playwright itself exited 0 on its own AND nothing was left to clean AND the port is free.
-//      Exit 3 = tests passed but the ending was not autonomous (a server had to be cleaned); 4 = timeout; 5 = port not freed.
-import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+// Exit codes: 0 passed and ended by itself with the port free; N>0 Playwright's own code when tests failed;
+// 2 port already occupied (not touched); 3 passed but an owned server had to be stopped; 4 timeout; 5 port still occupied by a
+// listener that is not proven to be ours (left alone); 6 an owned process could not be terminated; 7 passed but the port state
+// could not be established.
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { EXIT, isAlive, listenerPids, probePort, terminateOwned, verdict } from "./e2e_guard.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = resolve(here, "..");
+const results = resolve(web, "test-results");
 const PORT = 8799;
 const TIMEOUT_MS = Number(process.env.E2E_TIMEOUT_MS ?? 15 * 60 * 1000);
-const win = process.platform === "win32";
+const SERVER_FILE = resolve(results, "e2e-server.json");      // written by the server itself (nasa_in_mining serve --pid-file)
+const LAUNCHER_FILE = resolve(results, "e2e-launcher.json");  // written by e2e/serve.mjs: its own pid and its child's pid
 
-function listeners() {
-  // [{pid, cmd}] of processes listening on PORT, with their command line
-  if (win) {
-    const ps = `Get-NetTCPConnection -LocalPort ${PORT} -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $p = Get-CimInstance Win32_Process -Filter "ProcessId=$($_.OwningProcess)"; "$($_.OwningProcess)|$($p.CommandLine)" }`;
-    const r = spawnSync("powershell.exe", ["-NoProfile", "-Command", ps], { encoding: "utf-8" });
-    return (r.stdout || "").split(/\r?\n/).filter(Boolean).map((l) => ({ pid: Number(l.split("|")[0]), cmd: l.slice(l.indexOf("|") + 1) }));
-  }
-  const r = spawnSync("sh", ["-c", `lsof -t -iTCP:${PORT} -sTCP:LISTEN 2>/dev/null | xargs -r -I{} sh -c 'echo "{}|$(ps -o args= -p {})"'`], { encoding: "utf-8" });
-  return (r.stdout || "").split("\n").filter(Boolean).map((l) => ({ pid: Number(l.split("|")[0]), cmd: l.slice(l.indexOf("|") + 1) }));
+mkdirSync(results, { recursive: true });
+const readJson = (f) => { try { return JSON.parse(readFileSync(f, "utf-8")); } catch { return null; } };
+const log = { started_utc: new Date().toISOString(), port: PORT, timeout_ms: TIMEOUT_MS };
+
+const before = await probePort(PORT);
+log.port_before = before;
+if (before === "occupied") {
+  const who = listenerPids(PORT);
+  console.error(`run_e2e: port ${PORT} is already occupied (listener pids: ${who.pids.join(", ") || "unidentified; inspection " + who.state}); not touching it.`);
+  writeFileSync(resolve(results, "e2e-teardown.json"), JSON.stringify({ ...log, status: "foreign_port", exit_code: EXIT.FOREIGN_PORT }, null, 1));
+  process.exit(EXIT.FOREIGN_PORT);
 }
-
-function killTree(pid) {
-  if (win) spawnSync("taskkill", ["/pid", String(pid), "/T", "/F"], { stdio: "ignore" });
-  else spawnSync("kill", ["-TERM", String(pid)], { stdio: "ignore" });
-}
-
-const ours = (cmd) => /nasa_in_mining/.test(cmd) && /serve/.test(cmd) && new RegExp(`--port\\s+${PORT}`).test(cmd);
-
-const before = listeners();
-if (before.length) {
-  console.error(`run_e2e: port ${PORT} is already in use by ${before.map((l) => `${l.pid} (${l.cmd.slice(0, 80)})`).join(", ")}; not touching it.`);
-  process.exit(2);
-}
+if (before === "unknown") console.error(`run_e2e: the state of port ${PORT} could not be established before the run (probe inconclusive); continuing, the ending will not be certified clean unless it is verified.`);
+for (const f of [SERVER_FILE, LAUNCHER_FILE]) rmSync(f, { force: true });
 
 const require = createRequire(import.meta.url);
 const cli = require.resolve("@playwright/test/cli");
-const started = Date.now();
-const child = spawn(process.execPath, [cli, "test", ...process.argv.slice(2)], { cwd: web, stdio: "inherit", env: process.env });
+const t0 = Date.now();
+const child = spawn(process.execPath, [cli, "test", ...process.argv.slice(2)], { cwd: web, stdio: "inherit", env: { ...process.env, E2E_SERVER_FILE: SERVER_FILE, E2E_LAUNCHER_FILE: LAUNCHER_FILE } });
 let timedOut = false;
-const timer = setTimeout(() => { timedOut = true; killTree(child.pid); }, TIMEOUT_MS);
-
-child.on("exit", (code, signal) => {
-  clearTimeout(timer);
-  const seconds = Math.round((Date.now() - started) / 1000);
-  const left = listeners();
-  const cleaned = [];
-  for (const l of left) {
-    if (ours(l.cmd)) { killTree(l.pid); cleaned.push(l.pid); }
+let terminationFailed = false;
+const killOwned = () => {
+  const out = [];
+  for (const pid of [readJson(SERVER_FILE)?.pid, readJson(LAUNCHER_FILE)?.child_pid, readJson(LAUNCHER_FILE)?.launcher_pid].filter(Boolean)) {
+    const r = terminateOwned(pid);
+    out.push({ pid, ...r });
+    if (!r.ok) terminationFailed = true;
   }
-  // give the OS a moment, then verify
-  const deadline = Date.now() + 10000;
-  let still = listeners();
-  while (still.length && Date.now() < deadline) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); still = listeners(); }
-  const result = {
-    playwright_exit_code: code, signal, timed_out: timedOut, duration_s: seconds, residual_servers_cleaned: cleaned,
-    residual_listeners_after: still.map((l) => ({ pid: l.pid })), autonomous_exit: !timedOut && code !== null && cleaned.length === 0 && still.length === 0,
-  };
-  mkdirSync(resolve(web, "test-results"), { recursive: true });
-  writeFileSync(resolve(web, "test-results", "e2e-teardown.json"), JSON.stringify(result, null, 1), { flag: "w" });
-  console.log("run_e2e:", JSON.stringify(result));
-  if (timedOut) process.exit(4);
-  if (still.length) process.exit(5);
-  if (code !== 0) process.exit(code ?? 1);
-  process.exit(cleaned.length ? 3 : 0);
+  return out;
+};
+const timer = setTimeout(() => {
+  timedOut = true;
+  const r = terminateOwned(child.pid);                  // the Playwright process we spawned
+  if (!r.ok) terminationFailed = true;
+  log.timeout_termination = r;
+}, TIMEOUT_MS);
+
+child.on("exit", async (code, signal) => {
+  clearTimeout(timer);
+  const cleaned = [];
+  const server = readJson(SERVER_FILE);
+  const launcher = readJson(LAUNCHER_FILE);
+  const owned = [server?.pid, launcher?.child_pid, launcher?.launcher_pid].filter(Boolean);
+  const aliveAtEnd = owned.filter((p) => isAlive(p));
+  if (aliveAtEnd.length) cleaned.push(...killOwned());
+  // wait briefly for the port to be released, then probe again (no privilege needed)
+  let after = await probePort(PORT);
+  for (let i = 0; i < 8 && after === "occupied"; i++) { await new Promise((r) => setTimeout(r, 500)); after = await probePort(PORT); }
+  const who = after === "occupied" ? listenerPids(PORT) : { state: "n/a", pids: [] };
+  const v = verdict({ playwrightExit: code, timedOut, terminationFailed, portAfter: after, ownedServerAliveAtEnd: false, cleaned });
+  const result = { ...log, ended_utc: new Date().toISOString(), duration_s: Math.round((Date.now() - t0) / 1000), playwright_exit_code: code, signal, timed_out: timedOut,
+                   owned_pids: owned, owned_alive_when_playwright_ended: aliveAtEnd, owned_cleanup: cleaned, port_after: after,
+                   listener_pids_after: who.pids, listener_inspection: who.state, ...v, exit_code: v.exitCode };
+  writeFileSync(resolve(results, "e2e-teardown.json"), JSON.stringify(result, null, 1));
+  console.log("run_e2e:", JSON.stringify({ status: v.status, autonomous: v.autonomous, exit_code: v.exitCode, duration_s: result.duration_s, port_after: after, notes: v.notes }));
+  process.exit(v.exitCode);
 });
