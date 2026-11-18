@@ -1,0 +1,234 @@
+{
+  "protocol_id": "benguerir-surface-study-protocol",
+  "version": "1.2.0",
+  "frozen_utc": "2026-11-18T01:31:05Z",
+  "status": "amended_before_annotation_not_a_preregistration",
+  "history_note": "Version 1.2.0 clarifies the unit definition and the delivery identity BEFORE any annotation exists (none exists). It is NOT a pre-registration: it follows two reviews and the results of 1.0.0 and 1.1.0.",
+  "site": {
+    "id": "benguerir",
+    "scope": "OCP Benguerir phosphate mine only; Guemassa is excluded"
+  },
+  "periods": {
+    "main": {
+      "start": "2026-06-17",
+      "end": "2026-10-15",
+      "batch": "P05023, provisional collection NISAR_L2_GCOV_PROVISIONAL_V1"
+    },
+    "extension": {
+      "start": "2026-10-25",
+      "end": "2026-11-06",
+      "batch": "P05036, collection NISAR_L2_GCOV_V1; separate analysis, never pooled with the main period"
+    }
+  },
+  "homogeneous_batch": "same collection, CRID, track, frame, orbit direction, polarisation and span; ascending and descending are never differenced with each other",
+  "observable": {
+    "primary": {
+      "id": "delta_gamma0_hh_db",
+      "channel": "HH",
+      "formula": "10 * log10(gamma0_after / gamma0_before)",
+      "quantity": "gamma-0 linear power (terrain-normalised backscatter), NISAR L2 GCOV frequency A",
+      "native_spacing_m": 10,
+      "analysis_spacing_m": 20,
+      "aggregation": "native 10 m samples are averaged in linear power over the SAME samples valid on both dates (common native support), then converted to dB; a 20 m cell needs >= 75 % of its native samples valid on both dates; zone aggregates are also in linear power",
+      "why_primary": "HH is well above the noise-equivalent backscatter over the whole scene; HV median power is within about 3 dB of it in the inspected granule"
+    },
+    "secondary": [
+      {
+        "id": "delta_gamma0_hv_db",
+        "channel": "HV",
+        "role": "reported with its own quality layer; cells within the noise margin are excluded and counted, not interpreted as no change"
+      }
+    ],
+    "auxiliary": {
+      "id": "low_coherence_gunw",
+      "role": "context only: persistent low coherence relative to a control (v2 observable); never renamed surface change"
+    },
+    "effective_resolution": "the 10 m grid is not the effective resolution: numberOfLooks and the adaptive multilooking of the product apply; the empirical spread in the control is the working precision"
+  },
+  "quality": {
+    "reasons": [
+      "outside_acquisition",
+      "not_fully_focused",
+      "instrument_anomaly",
+      "invalid_value",
+      "near_noise_floor",
+      "insufficient_subpixel_coverage",
+      "date_not_available"
+    ],
+    "min_valid_subpixel_fraction": 0.75,
+    "noise_margin_linear": 2.0,
+    "noise_margin_note": "cell power below 2 x noise-equivalent backscatter (3 dB) is excluded; the product states that noise correction is not applied",
+    "water_and_built_land_cover": "context only; never used as an automatic rejection",
+    "unknown_property": "a quality property the product does not state stays unknown; no shadow or layover mask is invented",
+    "common_support_rule": "v1.0.0 averaged each date over its own valid samples (3 of 4 sufficient) which could compare different ground supports; v1.1.0 imposes the intersection of the valid native samples before the 0.75 coverage test, for HH and HV"
+  },
+  "coverage": {
+    "min_observed_fraction_study": 0.5,
+    "min_observed_fraction_control": 0.5,
+    "min_control_cells": 500
+  },
+  "baseline": {
+    "min_disjoint_pairs": 3,
+    "min_pairs_per_cell": 3,
+    "method": "mutually_disjoint",
+    "rule": "the temporal reference of a pair is the per-cell median change of homogeneous pairs of the same span that share no acquisition with the target AND none with each other; the set is chosen deterministically from identifiers and dates only (largest set of pairwise acquisition-disjoint pairs, ties to the closest in time, then lexicographic), never from values; fewer than 3 gives insufficient_baseline and the descriptive delta is kept",
+    "named_comparisons": {
+      "v1_shared_among_references": "v1.0.0 rule: disjoint from the target only (reference pairs may share acquisitions with each other)",
+      "past_only_mutually_disjoint": "same rule restricted to pairs that ended before the target started (what a prospective analysis could have used)"
+    },
+    "limits": [
+      "not sharing an acquisition does not make references statistically independent: seasonal and regional conditions are common to neighbouring dates",
+      "the primary reference uses dates after the target: the analysis is retrospective, not validated monitoring",
+      "the minimum of 3 is not lowered to keep results"
+    ],
+    "spans_days_kept_separate": [
+      12,
+      24
+    ]
+  },
+  "flagging": {
+    "rule": "cell flagged when |residual - control centre| > k * robust sigma of the calibration control residuals",
+    "k_sigma": 3.0,
+    "two_sided": true,
+    "directions_reported_separately": true,
+    "control": "ring 1-4 km outside the perimeter, built-up and industrial exclusions removed (as v2); calibration / evaluation halves are alternating 1 km blocks",
+    "calibration_block_m": 1000,
+    "bootstrap_block_m": 1000,
+    "bootstrap_block_sizes_m": [
+      500,
+      1000,
+      2000
+    ],
+    "bootstrap_replicates": 2000,
+    "level": 0.95,
+    "interval_scope": "conditional on this protocol: not on the choice of control, geometry, threshold or interpretation"
+  },
+  "optical_comparison": {
+    "sensor": "Sentinel-2 L2A tile 29SPR (ESA / Copernicus)",
+    "strict_gap_days": 3,
+    "dependency_rule": "comparisons sharing the same two optical scenes are one temporal support; counts are reported per distinct optical pair",
+    "min_distinct_optical_pairs_for_association_level": 3,
+    "windows_already_examined_in_v2": [
+      "2026-06-17/2026-06-29",
+      "2026-08-16/2026-08-28"
+    ]
+  },
+  "references": {
+    "purpose": "evaluate detection of visible surface change at the working resolution, not the cross-sensor agreement",
+    "unit": "20 m analysis cell blocks (60 m x 60 m = 3 x 3 cells) so that the unit exceeds the effective resolution of both sensors",
+    "classes": [
+      "change_visible",
+      "no_change_visible",
+      "indeterminate"
+    ],
+    "strata": [
+      "flagged_study",
+      "unflagged_study",
+      "flagged_control",
+      "unflagged_control",
+      "not_observable"
+    ],
+    "min_units_per_class": 30,
+    "min_independent_groups": 3,
+    "annotators_blind_to_radar": true,
+    "sampling_probabilities_recorded": true,
+    "reserved_for_evaluation": "units are drawn once, from a seed recorded in the sampling file, before any annotation; Z1 and the most spectacular zones are not privileged",
+    "automated_or_agent_proposals": "labelled as such; never counted as independent human review",
+    "no_target_accuracy": "no accuracy target is chosen after seeing results; a confidence interval level is not an accuracy",
+    "eligibility": {
+      "universe": "60 m blocks (3 x 3 analysis cells) wholly in the study perimeter or wholly in the held-out control evaluation part eroded by 1 cell (20 m) from the calibration part; radar status by the MAJORITY rule below, on the cells that are valid (observed on both radar dates and clear on both optical dates)",
+      "reference_margin_cells": 1,
+      "lots": "strict / exploratory (optical gap <= 3 d / <= 8 d) x reserve / development, evaluated separately; only strict + reserve can support a validation",
+      "development": "windows 2026-06-17/29 and 2026-08-16/28 and any window whose optical pair shares a scene with them; 'reserve' is not a temporal holdout: every date was examined in the v2 study and serves as reference for other windows",
+      "dependence_groups": "windows whose optical pairs share a scene (union-find); a block position appears at most once per lot",
+      "quantity": "visible surface change between the two optical dates; the optical interval is longer than the radar window and its offsets are recorded",
+      "metrics_scope": "blocks selected by the majority rule only; no recall over the whole mine; indeterminate and unanswered units reported with bounds; composition (mixed / partly observed flagged units) reported per lot",
+      "input_validation": "strict types (JSON booleans), declared annotators, ISO dates, no duplicates; the software cannot verify a human declaration of independence or blindness",
+      "unit_rule": {
+        "id": "majority_5of9_v1",
+        "flagged": "at least 5 of the 9 cells valid, at least 1 valid cell flagged and flagged cells >= half of the valid cells",
+        "unflagged": "all 9 cells valid and none flagged",
+        "not_observable": "fewer than 3 of the 9 cells valid",
+        "excluded": "every other block (a minority of flagged cells, an unflagged block partly observed, 3-4 valid cells with a flagged majority) is excluded and counted",
+        "consequences": [
+          "a flagged unit may be MIXED (contain unflagged cells) and PARTLY OBSERVED (5 to 8 valid cells)",
+          "both are recorded per unit (n_valid, n_flagged, fractions, reason) on the analyst side and summarised per lot; the annotator is never told",
+          "metrics describe this universe of blocks, not the whole mine and not fully flagged areas"
+        ]
+      }
+    },
+    "packet_identity": {
+      "packet_id": "PK- + 16 hex of SHA-256 over the canonical JSON of {public content (units, geometries, optical scenes and UTC dates, image SHA-256, protocol version and hash), analyst commitment (SHA-256 of the analyst manifest core)}",
+      "unit_id": "U + first hex digits of the SHA-256 of the canonical unit identity (protocol, rule, internal id, window, stratum, valid/flagged counts, geometry, optical scenes/dates, image hashes)",
+      "unit_fingerprint": "first 12 hex of the SHA-256 of the unit's public manifest entry",
+      "answers": "must carry packet_id and unit_fingerprint per row and packet_id + packet_manifest_sha256 in the metadata; verified against the manifest of the packet they name (frozen under cases/<case>/packets/<packet_id>/ when published)",
+      "reconstruction": "identical inputs give the same packet; any change of scene, date, image, geometry, assignment or protocol changes packet_id, unit ids and fingerprints; delivered packets are never rewritten and their answers never reassigned",
+      "opacity": "ids are opaque to someone without the analyst table but derivable from it, or from the code and the data: not a secret",
+      "blind_packet": "no stratum/window/orbit/lot/rule in names or contents of the annotator files; analyst table separate; the packets of runs 20261116T131850Z (stratum leaked) and 20261116T151130Z (not bound to scenes/dates/images) are unfit/superseded, delivered to nobody, with no answers"
+    },
+    "annotation_collection": {
+      "annotators": "one independent annotator per evaluation; a second independent annotation is evaluated separately and their agreement reported; nothing is merged automatically",
+      "non_response": "a sampled unit without an answer is non-response: it is not dropped silently, its share is reported per stratum, and the metric bounds count unanswered and indeterminate units as best and worst case",
+      "disagreement": "between annotators: reported as an agreement rate; no combined label is invented",
+      "scope": "a dated-imagery reference of visible change between two optical dates; not a confirmation of the mining cause nor of an administrative boundary"
+    }
+  },
+  "claims_not_made": [
+    "ore, grade, production or volume",
+    "dam or slope hazard",
+    "annual velocity or vertical displacement",
+    "excavation demonstrated by radar variation alone",
+    "mining boundary or concession (the perimeter is a historical map)"
+  ],
+  "sources": {
+    "gcov": "https://nisar-docs.asf.alaska.edu/gcov/",
+    "release_notes": "https://hyp3-docs.asf.alaska.edu/nisar-docs/release-notes/",
+    "known_issues": "https://hyp3-docs.asf.alaska.edu/nisar-docs/nisar-known-issues/"
+  },
+  "supersedes": {
+    "version": "1.1.0",
+    "file": "cases/benguerir-surface-study/protocol_v1.1.0.json",
+    "sha256": "4c2369d839f5e5fc3d605fed76109c54526624375249042199595c9de796ffba",
+    "git_commit": "b6f2fad",
+    "published_run_using_it": "20261116T151130Z",
+    "earlier": {
+      "version": "1.0.0",
+      "file": "cases/benguerir-surface-study/protocol.json",
+      "sha256": "fb78392cd275ce7170af698f9968c80b3543b0de6f55844f1419d5ecd6f92396",
+      "git_commit": "0b90f3f49b5fdaf429a6d8a538507113f594a514",
+      "git_commit_utc": "2026-11-16T11:59:51Z",
+      "published_run_using_it": "20261116T131850Z"
+    }
+  },
+  "erratum_1_0_0": {
+    "declared_freeze_utc": "2026-11-16T14:00:00Z",
+    "problem": "The date typed in protocol.json (14:00 UTC) is later than the creation of the published output (13:20:21 UTC): the declared date is wrong, not evidence of the order of work.",
+    "git_evidence": "The file already exists in commit 0b90f3f (2026-11-16T11:59:51Z), before the study pipeline commit 88d469d and before any published result. A Git commit time is local metadata that its author can set: it shows when this text was recorded, not that no analysis had been done earlier on the same machine.",
+    "claim": "No independent pre-registration is claimed. Version 1.0.0 was a protocol written and committed by the analysing agent before the first GCOV change map was computed; the amendment below was written after an independent review and after seeing the published results of 1.0.0.",
+    "amended_utc": "2026-11-16T14:54:53Z"
+  },
+  "erratum_1_1_0": {
+    "problem": "Protocol 1.1.0, the code comments, the contract text and the reports described the reference units as 'homogeneous' and 'entirely observed'. The code (references.frame) had always applied a majority rule. In the published packet 72 of the 84 flagged units were mixed (5 to 8 flagged cells of 9); all were fully observed there, but partly observed flagged units were possible.",
+    "decision": "Keep the majority rule as the nominal unit definition (decision of the project coordinator, 2026-11-18) and write it exactly. No radar map, flag or threshold changes. A variant on fully flagged or fully observed blocks would be a distinct analysis and does not replace the nominal plan.",
+    "amended_utc": "2026-11-18T01:31:05Z",
+    "annotations_existing_at_amendment": 0
+  },
+  "optical_inventory": {
+    "purpose": "find real observations that could support a STRICT RESERVE lot; independent of radar values (uses radar acquisition times and quality only)",
+    "strict_bracket": "exact datetimes: before scene <= start time of the earlier radar acquisition and no more than 3.0 days before it; after scene >= start time of the later radar acquisition and no more than 3.0 days after it; 3.2 days is not 3 days; no rounding",
+    "nominal_scene_usability": {
+      "min_clear_study": 0.9,
+      "min_clear_control": 0.8,
+      "min_joint_fraction": 0.8,
+      "mask": "scene classification (Sentinel-2 SCL 4,5,6 clear) recomputed on the study and control regions, not the tile cloud percentage"
+    },
+    "variant_local_clear_units": {
+      "status": "defined before any selection by result; never replaces the nominal analysis; cannot by itself support a validation claim",
+      "rule": "a scene pair is usable for the units whose 21 x 21 cell context window is at least 95 % clear (classes 4,5,6) on both dates; radar flags are not used",
+      "report": "change of universe: number and share of study and control blocks kept"
+    },
+    "independence": "a group is a set of windows linked by shared physical acquisitions; HLS S30 derived from a Sentinel-2 scene, Landsat/HLS L30 from the same Landsat scene, and several distributors of one acquisition are ONE acquisition; the minimum of 3 independent groups is not lowered",
+    "resolution": "enlarging a 20 m image adds no detail; a 30 m product (Landsat, HLS) requires a justified unit size and comparison with the radar before use",
+    "access": "no purchase, no paid account; tokens never printed"
+  }
+}
