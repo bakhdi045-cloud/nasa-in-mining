@@ -1,0 +1,47 @@
+{
+  "reviewed_commit": "e4a05bec41edb3cf52d225abbbe8acd940e16478",
+  "start_sha": "e4a05bec41edb3cf52d225abbbe8acd940e16478",
+  "branch": "feature/independent-reference-readiness",
+  "calculation_code_commit": "8c254d2432359774b87e4aa80390146c4db7af04",
+  "commits": ["4c28a80", "cda6189", "55afab4", "ba8de37", "5cc2d21", "8c254d2", "9e7ff34"],
+  "delivery": "local only: no push, no pull request, no message to anybody; the commit containing this file follows the listed SHAs",
+  "uncommitted_foreign_files": [".vscode/ (untracked, not created or touched by this mission)"],
+  "human_evidence": {
+    "annotations_received": 0,
+    "independent_review": false,
+    "boundary_state": "historical_map",
+    "operator_confirmation": false,
+    "scientific_validation": false
+  },
+  "checks": [
+    {"command": ".\\.venv\\Scripts\\python.exe -B -W ignore -m unittest discover -s tests", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/python_tests.log", "notes": "130 tests, 3m50 (synthetic tests: majority rule at 4/9, 5/9, 9/9; packet identity; answers refused when date, scene or image changes; frozen packet; typed metadata; no annotations)"},
+    {"command": "same command in a fresh clone of 9e7ff347d3071733e841aad46de644c5687f63f6 (PYTHONPATH=src, shared venv)", "cwd": "%TEMP%/nim_clean_clone_20261118", "status": "passed", "exit_code": 0, "log": "logs/clean_clone_check.log", "notes": "130 tests OK in 217 s; no NASA_SAR, .env or .venv in the clone"},
+    {"command": "python -I clean_clone_check.py (verify_run + verify_packet in the clone)", "cwd": "clone", "status": "passed", "exit_code": 0, "log": "logs/clean_clone_check.log", "notes": "run 20261118T020728Z, 703 outputs, 0 problems; frozen packet PK-61e8c6ff068319c9, 287 units, 0 problems; published copy identical to the frozen manifest"},
+    {"command": "npm run contract", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/web_run_contract.log", "notes": "generated types identical to the committed files"},
+    {"command": "npm run typecheck", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/web_run_typecheck.log", "notes": ""},
+    {"command": "npm test", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/web_test.log", "notes": "22 Vitest tests on the third attempt; two earlier failures (vitest collected the node:test launcher file; changed assertion text) fixed and recorded in logs/web_exit_codes.log; run under PowerShell"},
+    {"command": "npm run build", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/web_run_build.log", "notes": ""},
+    {"command": "npm run test:launcher", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/web_run_test_launcher.log", "notes": "6 branch tests: foreign port, inspection denied, termination failing, process not ending, verdicts"},
+    {"command": "npm run e2e", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/e2e_run1.log", "notes": "22/22, autonomous exit in 85 s, port free afterwards (logs/e2e_exit.log, logs/e2e_teardown_run1.json); not exercised on a real hang in a restricted environment"},
+    {"command": "node scripts/measure_kpi.mjs", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/kpi_measure.log", "notes": "1.4 s idle, 2.1-3.1 s with cores saturated; the 5 s failure of 18 November was not reproduced, cause undetermined"},
+    {"command": "python scripts/inventory_optical_references.py (8 runs, with bounded retries)", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/optical_inventory_run8.log", "notes": "runs 1-7 kept as optical_inventory_run*.log (CMR timeout, wrong cross-family pairs, Landsat s3 href: fixed); strict reserve lot not constructible"},
+    {"command": "python -m nasa_in_mining study-run --no-publish / study-run (publish) / --no-publish (reproduction)", "cwd": ".", "status": "passed_after_fix", "exit_code": 0, "log": "logs/study_run_publish_retry.log", "notes": "first publication failed with PermissionError WinError 5 (logs/study_run_publish.log); fixed with a bounded retry and restoration, republished"},
+    {"command": "python scripts/compare_surface_runs.py", "cwd": ".", "status": "passed", "exit_code": 0, "log": "comparison/COMPARISON.md", "notes": "8 -> 8 windows with a reference; radar outputs identical (104/104 rasters and layers)"}
+  ],
+  "runs": [
+    {"id": "20261116T151130Z", "published": true, "code_commit": "previous mission", "comparison": "baseline kept as baseline/study_20261116T151130Z.json"},
+    {"id": "20261118T020024Z", "published": false, "code_commit": "5cc2d21", "comparison": "recalculation; invariants checked, folder not kept"},
+    {"id": "20261118T020728Z", "published": true, "code_commit": "8c254d2432359774b87e4aa80390146c4db7af04", "comparison": "windows with reference 8 -> 8; ratios identical; 287 units; lots 155/132/0; outputs 701 -> 703", "packet_id": "PK-61e8c6ff068319c9"},
+    {"id": "20261118T020950Z", "published": false, "code_commit": "8c254d2432359774b87e4aa80390146c4db7af04", "comparison": "reproduction: 702/703 outputs identical (HTML report carries the run id); same packet_id"}
+  ],
+  "remaining_limits": [
+    "no annotation, no independent human review, no operator confirmation: no validation",
+    "strict reserve lot not constructible from public archives (S2 0 groups; Landsat/HLS L30 at most 1 group at 30 m; 3 required)",
+    "HLS Fmask bit layout read from a third-party mirror; PDF reader install denied by the environment and not worked around",
+    "Landsat C2 L2 on AWS (requester pays) not used",
+    "partly observed units include optical masks; fully homogeneous variant not done",
+    "unit ids are derivable from the analyst table: not a secret",
+    "launcher not exercised on a real hang; KPI 5 s failure cause undetermined",
+    "clean clone: shared venv, npm ci / Vitest / Playwright not rerun in the clone"
+  ]
+}

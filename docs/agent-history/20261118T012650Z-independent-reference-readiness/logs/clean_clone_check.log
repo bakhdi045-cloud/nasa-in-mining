@@ -1,0 +1,26 @@
+﻿HEAD under test: 9e7ff347d3071733e841aad46de644c5687f63f6
+clone exit: 0 ; HEAD in clone: 9e7ff347d3071733e841aad46de644c5687f63f6
+NASA_SAR present: False ; .env present: False ; .venv present: False
+run 20261118T020728Z code_commit 8c254d2432359774b87e4aa80390146c4db7af04 outputs 703 problems 0
+frozen packet PK-61e8c6ff068319c9 units 287 verify problems 0
+published copy same packet_id: True | identical manifest: True
+layers: 48 exports: 77 windows: 18
+check exit: 0
+python.exe : C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\.venv\Scripts\python.exe: No module named pytest
+At C:\Users\Elite\AppData\Local\Temp\claude\6067f39704285852\f519c787-66c4-43d1-abc9-ffdb666f4697\scratchpad\clean_clon
+e2.ps1:14 char:1
++ & $py -m pytest -q -p no:cacheprovider tests 2>&1 | Select-Object -La ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Elite\...le named pytest:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+pytest exit: 1
+
+--- unittest in the clone (python -B -W ignore -m unittest discover -s tests; pytest is not installed in the shared venv)
+.........................................................................
+----------------------------------------------------------------------
+Ran 130 tests in 217.346s
+
+OK
+
+unittest exit: 0 ; duration 220 s
