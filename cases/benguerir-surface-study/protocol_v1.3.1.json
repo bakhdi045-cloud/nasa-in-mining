@@ -1,0 +1,146 @@
+{
+  "protocol_id": "benguerir-surface-study-protocol-optical-amendment",
+  "version": "1.3.1",
+  "frozen_utc": "2026-11-18T03:38:00Z",
+  "status": "amendment_written_after_review_and_after_seeing_inventory_results_not_a_preregistration",
+  "extends": {
+    "version": "1.2.0",
+    "file": "cases/benguerir-surface-study/protocol_v1.2.0.json",
+    "sha256": "e6cd4ff859dc3bd8037dd4e0ce9bfebc022b1d915fc86b78afc155f26358c5ea"
+  },
+  "history_note": "Version 1.3.0 amends ONLY the optical inventory (section optical_inventory of 1.2.0). It was written after the independent review of 2026-11-18 (readiness) and after the results of the inventory run under 1.2.0 were known (1.2.0 left HLS S30 and Landsat C2 qualities unmeasured and copied a HLS L30 diagnostic onto Landsat C2 products). It is NOT a pre-registration and makes no claim of independence from those results. The published study run 20261118T020728Z, its radar maps, unit rule, packet PK-61e8c6ff068319c9 and thresholds stay under protocol 1.2.0 and are not recomputed.",
+  "applies_to": [
+    "optical_inventory"
+  ],
+  "unchanged": [
+    "strict bracket of 3.0 days on exact UTC datetimes",
+    "nominal scene usability: clear fraction >= 0.90 on the study region and >= 0.80 on the control region",
+    "minimum of 3 independent groups, 30 determined units per class",
+    "development acquisitions excluded from the strict reserve lot",
+    "one sensor family per before/after pair",
+    "no purchase, no paid or new account, secrets never printed"
+  ],
+  "sources_consulted": [
+    {
+      "id": "hls_tutorial",
+      "url": "https://github.com/nasa/HLS-Data-Resources/blob/main/r/HLS_Tutorial.Rmd",
+      "raw": "https://raw.githubusercontent.com/nasa/HLS-Data-Resources/main/r/HLS_Tutorial.Rmd",
+      "section": "4b. Quality Filtering",
+      "consulted_utc": "2026-11-18",
+      "version_info": "file footer 'Date last modified: 09-17-2024'; no commit identifier visible in the fetched text; product HLS v2.0",
+      "used_for": "Fmask bit meanings: bits 7-6 aerosol level (00 clear, 01 low, 10 medium, 11 high), bit 5 water, bit 4 snow/ice, bit 3 cloud shadow, bit 2 cloud/shadow adjacent, bit 1 cloud, bit 0 reserved; the tutorial's own example masks bits 1-5 and ignores the aerosol levels"
+    },
+    {
+      "id": "hls_algorithms",
+      "url": "https://hls.gsfc.nasa.gov/algorithms/",
+      "consulted_utc": "2026-11-18",
+      "version_info": "page footer 'Last Updated: April 10, 2026'; describes HLS v2.0",
+      "used_for": "Fmask v4.7; cloud and cloud-shadow output dilated by 150 m and labelled adjacent; aerosol optical thickness level in bits 6-7 and 'use of pixels with high aerosol optical thickness is not recommended'; 30 m grid on the Sentinel-2 MGRS tiling; categorical QA resampled with the inner 2 x 2 pixels of the cubic kernel; Sentinel-2 cloud mask labels derived at 20 m and aerosol at 10 m then resampled to 30 m. The page has no explicit statement comparing HLS quality with the quality of the source Sentinel-2 or Landsat product"
+    },
+    {
+      "id": "landsat_c2_qa_pixel",
+      "used_for": "Landsat Collection 2 Level-2 QA_PIXEL bit meanings are read from the STAC raster/classification metadata of the item itself when it is read (recorded in the inventory); bit 0 fill, 1 dilated cloud, 2 cirrus, 3 cloud, 4 cloud shadow, 5 snow, 7 water as published by USGS; the metadata actually returned is stored with the result",
+      "consulted_utc": "at read time"
+    }
+  ],
+  "optical_inventory": {
+    "product_provenance": "every catalogue product keeps its own provenance and status; a HLS L30 quality supports the HLS L30 product only; it is not a measurement of the Landsat C2 QA_PIXEL of the same acquisition, and a HLS S30 or Sentinel-2 L2A quality is not copied across distributors",
+    "independence": "physical acquisitions: Sentinel-2 L2A and HLS S30 of one datatake are ONE acquisition; Landsat C2 L2 and HLS L30 of one overpass (same date and hour) are ONE acquisition; independence is counted on acquisitions",
+    "quality_policies": {
+      "hls_fmask_v1": {
+        "applies_to": [
+          "hls-s30-v2.0",
+          "hls-l30-v2.0"
+        ],
+        "band": "Fmask (uint8)",
+        "fill": "value 255: not clear, and counted as missing coverage",
+        "excluded": {
+          "cloud": "bit 1",
+          "cloud_shadow_adjacent": "bit 2 (150 m dilation of cloud and shadow: neighbourhood is excluded)",
+          "cloud_shadow": "bit 3",
+          "snow_ice": "bit 4",
+          "aerosol_high": "bits 7-6 == 11 (documented as not recommended)"
+        },
+        "not_excluded": {
+          "water": "bit 5: water is a legitimate land cover at a mine (basins); Sentinel-2 SCL class 6 (water) is also counted clear",
+          "aerosol_low_medium": "bits 7-6 in {00, 01, 10}",
+          "bit_0": "reserved"
+        },
+        "difference_from_1_2_0_diagnostic": "the previous diagnostic excluded bits 1-3 only; this policy adds snow/ice and high aerosol. Snow is not expected at Benguerir in the period and is recorded rather than assumed"
+      },
+      "landsat_qa_pixel_v1": {
+        "applies_to": [
+          "landsat-c2-l2"
+        ],
+        "band": "QA_PIXEL (uint16)",
+        "fill": "bit 0 set: not clear, counted as missing coverage",
+        "excluded": "bit 1 dilated cloud, bit 2 cirrus, bit 3 cloud, bit 4 cloud shadow, bit 5 snow",
+        "not_excluded": "bit 7 water; confidence bits are not used (the flags themselves are)"
+      },
+      "sentinel2_scl_v1": {
+        "applies_to": [
+          "sentinel-2-l2a"
+        ],
+        "band": "SCL",
+        "clear": "classes 4, 5, 6",
+        "fill": "class 0 (no data) is not clear and counts as missing coverage",
+        "unchanged_from": "1.2.0"
+      }
+    },
+    "recorded_per_product": "the QA window cropped on the union of the study and control regions (georeferenced GeoTIFF, deflate), its SHA-256, CRS, affine transform, shape, read window, dtype, UTC acquisition instant, policy id, per-region fractions (clear, fill, valid); fractions are recomputed offline from the stored crops by scripts/verify_optical_quality.py",
+    "status_model": {
+      "product": {
+        "accepted": "QA read; clear >= 0.90 on study and >= 0.80 on control and coverage (non-fill) >= 0.99 on both regions",
+        "rejected_quality": "QA read; clear fraction below a nominal threshold with coverage complete",
+        "rejected_coverage": "QA read, or footprint known; the product does not cover the study or control region (non-fill fraction < 0.99)",
+        "unknown_not_read": "no QA measurement exists (not attempted, or product outside the measured set)",
+        "unknown_access_refused": "an access was attempted and refused (authorisation, requester-pays storage): this is NOT a quality rejection",
+        "unknown_read_error": "an access error other than a refusal (timeout, corrupt response): recorded with the exception type"
+      },
+      "acquisition": {
+        "considered_products": "products not rejected_coverage",
+        "rejected": "no product covers the regions, or every considered product is rejected_quality, and none is unknown",
+        "accepted_confirmed": "at least one considered product accepted and none considered product rejected_quality (unknown siblings do not cancel a measured acceptance)",
+        "conflict": "one considered product accepted and another considered product rejected_quality: not counted as confirmed, counted as possible",
+        "unknown": "no considered product accepted, at least one unknown (a rejection by one product while another product of the acquisition is unknown does not prove the acquisition unusable)"
+      },
+      "pair": "before and after acquisitions of one sensor family, distinct, none an acquisition of a development window, both inside the strict bracket of the window; the joint clear fraction >= 0.8 required by 1.2.0 is implied on the study region by two scenes each >= 0.90 (Frechet lower bound 0.80) and is not separately constrained on the control region, which carries the nominal 0.80 of each scene"
+    },
+    "bounds": {
+      "catalogue_availability": "maximum number of independent groups using every pair that exists in the catalogues in the strict bracket, whatever the quality (never a count of usable groups)",
+      "possible_with_unknowns": "maximum number of independent groups using the pairs whose two acquisitions are not rejected (accepted, conflict or unknown)",
+      "confirmed": "maximum number of independent groups using only pairs whose two acquisitions are accepted_confirmed",
+      "independence_rule": "groups use pairwise disjoint sets of physical acquisitions; a group is one window; the three bounds are non-increasing: catalogue >= possible >= confirmed",
+      "scope": "the catalogues queried (Earth Search Sentinel-2 L2A and Landsat C2 L2, CMR HLSS30 and HLSL30), the period recorded in inventory.json (exact start and end of the examined radar windows, each widened by 8 days), restricted to windows with a sufficient temporal reference and the bounding box of the study and control regions; no conclusion beyond them"
+    },
+    "resolution_30m": {
+      "rule": "a 30 m product (HLS L30, HLS S30, Landsat C2) can support a lot only if the lot is labelled with its resolution; the radar analysis cell stays 20 m and the annotation unit 60 m (a 2 x 2 block of 30 m pixels). Interpolating a 30 m image to 20 m creates no detail",
+      "justification": "the reference question is visible surface change at the working resolution, which is deliberately above the effective radar resolution: a 60 m unit contains four independent optical pixels at 30 m, enough for a human to tell stripping, tipping or earthworks from vegetation or shadow but not enough for small features; chips must show the pixels unresampled (nearest neighbour) with the 30 m grid indicated",
+      "limit": "the use of 30 m chips for 60 m units is a separate decision of the project owner (recorded in HUMAN_INPUTS_NEEDED.md); this inventory only counts availability and quality"
+    },
+    "if_three_groups_become_confirmed": "a new lot and a frozen packet are prepared under a new packet_id, with no invented annotation; the published run is kept; an amendment of the packet content rules is written before building it",
+    "claims_not_made": [
+      "catalogue availability is not usability",
+      "a measured quality is not a validation",
+      "a conclusion of insufficiency applies to the catalogues, period and extent examined"
+    ],
+    "diagnostic_bits": "for HLS Fmask and Landsat QA_PIXEL the fraction of each region flagged by each excluded bit is recorded with the product, so that a rejection or a disagreement between two products of one acquisition has a verifiable cause",
+    "access_routes": {
+      "landsat_c2_qa_pixel": "Planetary Computer STAC and an anonymous SAS token (free, no account, no purchase); the Earth Search href is an s3:// requester-pays URI and is not used; the token is kept in memory only",
+      "hls_fmask": "LP DAAC with the Earthdata token already configured, never printed",
+      "retry": "HTTP 429 and server errors are retried with a bounded back-off; an error that persists is recorded as unknown_read_error (not as quality)"
+    }
+  },
+  "supersedes": {
+    "version": "1.3.0",
+    "file": "cases/benguerir-surface-study/protocol_v1.3.0.json",
+    "sha256": "006f6adf40ed99b4146e4c6fabcae187d991c5c10f3d0c96669126dad27230b3",
+    "git_commit": "be7b2d2"
+  },
+  "erratum_1_3_0": {
+    "problem": "Run 1 under 1.3.0 (docs/agent-history/20261118T034500Z-technical-closure/logs/optical_inventory_run1.log) counted a product that does not cover the study and control regions (another MGRS tile with 33 % coverage, another WRS row with 0 %) as a quality conflict with the covering product of the same acquisition. That is a logic error: a product that does not cover the regions says nothing about the quality of the acquisition over them.",
+    "correction": "products with status rejected_coverage are not applicable to the acquisition and are ignored when aggregating its status; an acquisition none of whose products covers the regions is rejected (coverage). A rejection by quality still conflicts with an acceptance by another covering product of the same acquisition.",
+    "direction_and_honesty": "the correction can only turn conflicts caused by non-covering products into acceptances, so it can raise the confirmed bound; it was written after seeing run 1, which is why run 1 is kept in the logs and both results are compared. No threshold changes.",
+    "declared_date": "protocol_v1.3.0.json declares frozen_utc 2026-11-18T03:50:00Z, which is LATER than the real time of its commit (see git log of commit be7b2d2): the typed date is wrong, the Git commit time is the only record of the order of work (and is local metadata)."
+  }
+}
