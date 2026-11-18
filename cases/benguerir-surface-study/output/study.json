@@ -1,7 +1,7 @@
 {
  "schema_version": "3.1",
  "study_id": "benguerir-surface-study-2026",
- "run_id": "20261118T020728Z",
+ "run_id": "20261118T035545Z",
  "data_nature": "real",
  "presentation_level_key": "presentation.exploratory_surface",
  "site": {
@@ -23701,7 +23701,9 @@
     "evaluation": null,
     "missing": [
      "annotations_filled_by_an_independent_person"
-    ]
+    ],
+    "scope": "current",
+    "packet_id": "PK-61e8c6ff068319c9"
    },
    {
     "lot_id": "strict_development",
@@ -23739,7 +23741,9 @@
     "evaluation": null,
     "missing": [
      "annotations_filled_by_an_independent_person"
-    ]
+    ],
+    "scope": "current",
+    "packet_id": "PK-61e8c6ff068319c9"
    },
    {
     "lot_id": "strict_reserve",
@@ -23773,7 +23777,9 @@
     "missing": [
      "no strict optical pair outside the development windows and their shared scenes",
      "independent_groups>=3 (frame holds 0)"
-    ]
+    ],
+    "scope": "current",
+    "packet_id": "PK-61e8c6ff068319c9"
    }
   ],
   "eligibility_file": "annotation/analyst/eligibility.csv",
@@ -28605,7 +28611,7 @@
    "format": "html",
    "path": "report/report.html",
    "description_key": "export.report_html",
-   "sha256": "b7aaeea51e4a34fb57c6439c0214ec195f6a782d213eece75e3dd28420c10349"
+   "sha256": "f5e285e296d04c2036ab2f6fe2d55fde83d554c161ccae487dddc352394baa49"
   }
  ],
  "limits": [
@@ -28694,9 +28700,9 @@
   "blockers": []
  },
  "manifest": {
-  "run_id": "20261118T020728Z",
-  "created_utc": "2026-11-18T02:09:37+00:00",
-  "code_commit": "8c254d2432359774b87e4aa80390146c4db7af04",
+  "run_id": "20261118T035545Z",
+  "created_utc": "2026-11-18T03:57:54+00:00",
+  "code_commit": "4052c5abf51402aec2a6b1198eb169e2ece681c9",
   "code_dirty": false,
   "python": "3.12.10",
   "packages": {
@@ -34638,7 +34644,7 @@
    },
    {
     "path": "report/report.html",
-    "sha256": "b7aaeea51e4a34fb57c6439c0214ec195f6a782d213eece75e3dd28420c10349",
+    "sha256": "f5e285e296d04c2036ab2f6fe2d55fde83d554c161ccae487dddc352394baa49",
     "role": "output",
     "declared_sha256": null
    },
@@ -34649,7 +34655,7 @@
     "declared_sha256": null
    }
   ],
-  "duration_s": 129.2
+  "duration_s": 129.4
  },
  "v2_context": {
   "case_id": "benguerir-2026-low-coherence",

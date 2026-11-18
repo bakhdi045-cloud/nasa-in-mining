@@ -1,0 +1,9 @@
+published run 20261118T035545Z code 4052c5abf51402aec2a6b1198eb169e2ece681c9 dirty False outputs 703
+verify_run problems: []
+reproduction 20261118T035801Z: 702/703 outputs identical; differing: ['report/report.html']
+radar rasters/layers vs 20261118T020728Z: 108/108 identical; differing: []
+all outputs vs previous: identical 702 changed 1 removed 0 added 0
+changed files: ['report/report.html']
+windows payload identical: True | conclusions identical: True | evidence: True
+reference status: awaiting_annotations | packet: PK-61e8c6ff068319c9 (previous PK-61e8c6ff068319c9 )
+lots: [('exploratory_reserve', 'current', 'PK-61e8c6ff068319c9'), ('strict_development', 'current', 'PK-61e8c6ff068319c9'), ('strict_reserve', 'current', 'PK-61e8c6ff068319c9')]
