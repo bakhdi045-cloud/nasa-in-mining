@@ -140,3 +140,21 @@ class Bounds(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublishedTextsMatchTheInventory(unittest.TestCase):
+    """The limit published with the study quotes the inventory's bounds: a typed number cannot drift from inventory.json."""
+
+    def test_limit_text_quotes_the_recorded_bounds(self):
+        import json
+        import re
+        from pathlib import Path
+        from nasa_in_mining.surface import report
+        root = Path(__file__).resolve().parents[1]
+        inv = json.loads((root / "cases" / "benguerir-surface-study" / "optical_inventory" / "inventory.json").read_text(encoding="utf-8"))
+        b = {k: v["max_independent_groups"] for k, v in inv["result"]["bounds"].items()}
+        fr = report.LIMITS_FR["limit.reference_inventory"]
+        self.assertIn(f"au catalogue {b['catalogue_availability']}, possibles {b['possible_with_unknowns']}, confirmés {b['confirmed']}", fr)
+        dic = (root / "web" / "src" / "study" / "studyDict.ts").read_text(encoding="utf-8")
+        en = next(l for l in dic.splitlines() if '"limit.reference_inventory": "Optical inventory' in l)
+        self.assertIn(f"catalogue {b['catalogue_availability']}, possible {b['possible_with_unknowns']}, confirmed {b['confirmed']}", en)

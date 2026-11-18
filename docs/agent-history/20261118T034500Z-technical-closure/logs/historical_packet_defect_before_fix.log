@@ -1,0 +1,20 @@
+answers bound to packet PK-4b4bfe3b72b1df5c | current packet PK-f7cf760b46034dd4
+lot strict_development
+   n_windows            historical-own=1                                                             new-run-report=0                                                             DIFFERENT
+   n_groups             historical-own=1                                                             new-run-report=0                                                             DIFFERENT
+   n_sites              historical-own=80                                                            new-run-report=80                                                            SAME
+   frame_sizes          historical-own={'flagged_study': 0, 'unflagged_study': 1009, 'flagged_contr  new-run-report={'flagged_study': 0, 'unflagged_study': 0, 'flagged_control'  DIFFERENT
+   optical_offset_days  historical-own={'max': 1.2}                                                  new-run-report={'max': None}                                                 DIFFERENT
+   composition          historical-own={'flagged_units_sampled': 0, 'flagged_units_mixed': 0, 'flag  new-run-report={'flagged_units_sampled': 0, 'flagged_units_mixed': 0, 'flag  SAME
+   n_annotated          historical-own=80                                                            new-run-report=80                                                            SAME
+   status               historical-own=annotated_insufficient                                        new-run-report=annotated_insufficient                                        SAME
+lot strict_reserve
+   n_windows            historical-own=2                                                             new-run-report=3                                                             DIFFERENT
+   n_groups             historical-own=2                                                             new-run-report=3                                                             DIFFERENT
+   n_sites              historical-own=114                                                           new-run-report=114                                                           SAME
+   frame_sizes          historical-own={'flagged_study': 34, 'unflagged_study': 989, 'flagged_contr  new-run-report={'flagged_study': 22, 'unflagged_study': 1002, 'flagged_cont  DIFFERENT
+   optical_offset_days  historical-own={'max': 1.2}                                                  new-run-report={'max': 1.2}                                                  SAME
+   composition          historical-own={'flagged_units_sampled': 34, 'flagged_units_mixed': 0, 'fla  new-run-report={'flagged_units_sampled': 34, 'flagged_units_mixed': 0, 'fla  SAME
+   n_annotated          historical-own=114                                                           new-run-report=114                                                           SAME
+   status               historical-own=annotated_insufficient                                        new-run-report=annotated_insufficient                                        SAME
+new run reference status: annotated_insufficient | n_annotated: 194 | evidence.references: 0

@@ -1,0 +1,28 @@
+﻿
+> nasa-in-mining-web@0.2.0 test:launcher
+> node --test scripts/e2e_guard.test.mjs
+
+âœ” a foreign listener is seen as occupied, a closed port as free, an inconclusive probe as unknown (86.406ms)
+âœ” a denied, silent or timed-out inspection is UNKNOWN, never free (1.9641ms)
+âœ” a termination that fails is reported as a failure, never assumed (0.5786ms)
+âœ” a real process that does not end by itself is terminated and the termination is verified (1737.0962ms)
+âœ” orchestration: a normal run that ends by itself is autonomous (2.7666ms)
+âœ” orchestration: failed tests keep Playwright's code (0.5502ms)
+âœ” orchestration: a persistent supervised process whose termination is REFUSED still ends the runner, with code 6, the survivor and the port state (2336.5567ms)
+âœ” orchestration: a timeout whose termination works is a timeout (4), verified (2022.0287ms)
+âœ” orchestration: an owned server left alive after passing tests is stopped and not called autonomous; a refused stop is code 6 (3502.3402ms)
+âœ” orchestration: a record older than this run, or without a start time, is never terminated (1763.027ms)
+âœ” orchestration: final checks that never finish are cut at their bound (code 8), the runner does not hang (314.073ms)
+âœ” the real runner process, with a persistent child and refused terminations, ends by itself with code 6 and a report (1140.3802ms)
+âœ” verdict never reports success when the ending cannot be established (0.5272ms)
+âœ” the runner refuses to start on a foreign server and leaves it alone (147.6468ms)
+â„¹ tests 14
+â„¹ suites 0
+â„¹ pass 14
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 13163.7919
+
+exit=0 seconds=14

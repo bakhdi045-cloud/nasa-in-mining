@@ -199,6 +199,10 @@ class ReferenceLot(Strict):
     n_annotated: int
     evaluation: dict[str, Any] | None
     missing: list[str]
+    # A lot of the CURRENT frame ("current") or the description of an evaluation of an OLDER frozen packet ("historical"): the latter is
+    # described by that packet's own units, eligibility, frame sizes and identity, and never promotes the current study.
+    scope: Literal["current", "historical"] = "current"
+    packet_id: str | None = None
 
 
 class ReferenceState(Strict):

@@ -121,7 +121,7 @@ export const studyFr: Dict = {
   "s.flags.method": (p) => `Référence principale : ${s(p, "n")} couples sans acquisition commune avec la fenêtre ni entre eux, choisis par une règle déterministe sans lire les valeurs ; analyse rétrospective (dates postérieures incluses).`,
   "s.alt.v1_shared_among_references": "Comparaison — méthode précédente (v1.0.0 : sans acquisition commune avec la cible seulement)", "s.alt.past_only_mutually_disjoint": "Comparaison — références antérieures seulement",
   "s.ref.lots": "Lots d'évaluation", "s.ref.lot": "Lot", "s.ref.can_validate": "Peut étayer une validation", "s.ref.groups": "Groupes de dépendance", "s.ref.sites": "Sites", "s.ref.offset": "Décalage optique max.", "s.ref.lot_status": "État",
-  "s.lot.strict": "stricte (≤ 3 j)", "s.lot.exploratory": "exploratoire (≤ 8 j)", "s.lot.reserve": "réserve", "s.lot.development": "développement", "s.yes": "oui", "s.no": "non",
+  "s.lot.historical": "évaluation historique, paquet (n'étaye pas l'étude courante)", "s.lot.strict": "stricte (≤ 3 j)", "s.lot.exploratory": "exploratoire (≤ 8 j)", "s.lot.reserve": "réserve", "s.lot.development": "développement", "s.yes": "oui", "s.no": "non",
   "s.ref.invalid_input": "entrée invalide",
   "s.ref.previous_packet": "Le paquet de l'exécution 20261116T131850Z laissait deviner la strate (impropre) et celui de 20261116T151130Z n'était lié ni aux scènes, ni aux dates, ni aux images (remplacé) ; aucun n'a été remis ni annoté. Le paquet actuel, figé, n'a été transmis à personne.",
   "s.ref.reserve_note": "« Réserve » n'est pas un jeu de test temporel : toutes les dates ont été examinées dans l'étude v2 et servent de référence à d'autres fenêtres. Les lots ne sont jamais mélangés dans une métrique, et une métrique ne concerne que les unités homogènes éligibles, pas toute la mine.",
@@ -137,7 +137,7 @@ export const studyFr: Dict = {
   "s.ref.packet_id": "Paquet courant", "s.ref.composition": "Signalées mixtes / partiellement observées", "s.ref.of": "sur",
   "export.reference_manifest": "Manifeste du paquet annotateur (identité, scènes, dates, images)", "export.reference_analyst_manifest": "Manifeste analyste (affectation, effectifs de cellules, règle)",
   "limit.unit_majority_rule": "Les unités d'annotation suivent la règle majoritaire (au moins 5 cellules valides sur 9 dont la moitié signalées ; non signalée = 9 valides sans signalement) : une unité signalée peut être mixte et partiellement observée ; les métriques ne portent que sur cet univers de blocs.",
-  "limit.reference_inventory": "Inventaire optique du 18 novembre 2026 : aucun lot strict de réserve constructible (0 groupe Sentinel-2, au plus 1 groupe Landsat/HLS L30 à 30 m, bits du Fmask non vérifiés officiellement) pour 3 requis.",
+  "limit.reference_inventory": "Inventaire optique (catalogues interrogés le 18 novembre 2026, protocole 1.3.1, qualité mesurée par produit : Sentinel-2 SCL, HLS Fmask, Landsat QA_PIXEL) : groupes stricts de réserve au catalogue 4, possibles 2, confirmés 1, pour 3 requis. Aucun lot strict à trois groupes n'est constitué, et il ne peut pas l'être avec ces catalogues, cette période et cette emprise, même si tous les désaccords de masque entre produits d'une même acquisition étaient tranchés au mieux ; rien n'est dit des autres archives.",
   "export.report_html": "Rapport imprimable (HTML)", "s.status.loading": "Chargement de l'étude de surface…",
 };
 
@@ -250,7 +250,7 @@ export const studyEn: Dict = {
   "s.flags.method": (p) => `Primary reference: ${s(p, "n")} pairs sharing no acquisition with the window nor with each other, chosen by a deterministic rule that never reads the values; retrospective analysis (later dates included).`,
   "s.alt.v1_shared_among_references": "Comparison — previous method (v1.0.0: no shared acquisition with the target only)", "s.alt.past_only_mutually_disjoint": "Comparison — earlier references only",
   "s.ref.lots": "Evaluation lots", "s.ref.lot": "Lot", "s.ref.can_validate": "Can support a validation", "s.ref.groups": "Dependence groups", "s.ref.sites": "Sites", "s.ref.offset": "Max optical offset", "s.ref.lot_status": "Status",
-  "s.lot.strict": "strict (≤ 3 d)", "s.lot.exploratory": "exploratory (≤ 8 d)", "s.lot.reserve": "reserve", "s.lot.development": "development", "s.yes": "yes", "s.no": "no",
+  "s.lot.historical": "historical evaluation, packet (does not support the current study)", "s.lot.strict": "strict (≤ 3 d)", "s.lot.exploratory": "exploratory (≤ 8 d)", "s.lot.reserve": "reserve", "s.lot.development": "development", "s.yes": "yes", "s.no": "no",
   "s.ref.invalid_input": "invalid input",
   "s.ref.previous_packet": "The packet of run 20261116T131850Z let the stratum be guessed (unfit) and that of 20261116T151130Z was bound to no scene, date or image (superseded); neither was delivered or annotated. The current, frozen packet has been sent to nobody.",
   "s.ref.reserve_note": "“Reserve” is not a temporal test set: every date was examined in the v2 study and serves as reference for other windows. Lots are never mixed in a metric, and a metric concerns only the homogeneous eligible units, not the whole mine.",
@@ -266,7 +266,7 @@ export const studyEn: Dict = {
   "s.ref.packet_id": "Current packet", "s.ref.composition": "Flagged units mixed / partly observed", "s.ref.of": "of",
   "export.reference_manifest": "Annotator packet manifest (identity, scenes, dates, images)", "export.reference_analyst_manifest": "Analyst manifest (assignment, cell counts, rule)",
   "limit.unit_majority_rule": "Annotation units follow the majority rule (at least 5 of 9 cells valid with half flagged; unflagged = 9 valid, none flagged): a flagged unit may be mixed and partly observed; metrics concern this universe of blocks only.",
-  "limit.reference_inventory": "Optical inventory of 18 November 2026: no strict reserve lot can be built (0 Sentinel-2 group, at most 1 Landsat/HLS L30 group at 30 m, Fmask bits not officially verified) against 3 required.",
+  "limit.reference_inventory": "Optical inventory (catalogues queried on 18 November 2026, protocol 1.3.1, quality measured per product: Sentinel-2 SCL, HLS Fmask, Landsat QA_PIXEL): strict reserve groups: catalogue 4, possible 2, confirmed 1, against 3 required. No strict lot with three groups exists, and none can be built from these catalogues, this period and this extent, even if every mask disagreement between products of one acquisition were settled most favourably; nothing is said of other archives.",
   "export.report_html": "Printable report (HTML)", "s.status.loading": "Loading the surface study…",
 };
 
@@ -379,7 +379,7 @@ export const studyAr: Dict = {
   "s.flags.method": (p) => `المرجع الرئيسي: ${s(p, "n")} أزواج دون اكتساب مشترك مع النافذة ولا فيما بينها، تُختار بقاعدة حتمية لا تقرأ القيم؛ تحليل رجعي (يشمل تواريخ لاحقة).`,
   "s.alt.v1_shared_among_references": "مقارنة — الطريقة السابقة (v1.0.0: دون اكتساب مشترك مع الهدف فقط)", "s.alt.past_only_mutually_disjoint": "مقارنة — مراجع سابقة فقط",
   "s.ref.lots": "حزم التقييم", "s.ref.lot": "الحزمة", "s.ref.can_validate": "يمكن أن تدعم مصادقة", "s.ref.groups": "مجموعات الاعتماد", "s.ref.sites": "المواقع", "s.ref.offset": "أقصى إزاحة بصرية", "s.ref.lot_status": "الحالة",
-  "s.lot.strict": "صارمة (≤ 3 أيام)", "s.lot.exploratory": "استكشافية (≤ 8 أيام)", "s.lot.reserve": "احتياط", "s.lot.development": "تطوير", "s.yes": "نعم", "s.no": "لا",
+  "s.lot.historical": "تقييم تاريخي، الحزمة (لا يدعم الدراسة الحالية)", "s.lot.strict": "صارمة (≤ 3 أيام)", "s.lot.exploratory": "استكشافية (≤ 8 أيام)", "s.lot.reserve": "احتياط", "s.lot.development": "تطوير", "s.yes": "نعم", "s.no": "لا",
   "s.ref.invalid_input": "مدخلات غير صالحة",
   "s.ref.previous_packet": "كانت حزمة الوسم للتشغيل 20261116T131850Z تسمح بتخمين الطبقة من كل معرّف: غير صالحة لمراجعة عمياء. الحزمة الحالية (معرّفات معتمة، ومجلد منفصل للمحلّل) لم تُرسل إلى أحد.",
   "s.ref.reserve_note": "«الاحتياط» ليس مجموعة اختبار زمنية: فُحصت كل التواريخ في دراسة v2 وهي مرجع لنوافذ أخرى. لا تُخلط الحزم في أي مقياس، ولا يخص المقياس إلا الوحدات المتجانسة المؤهلة لا المنجم كله.",
@@ -395,6 +395,6 @@ export const studyAr: Dict = {
   "s.ref.packet_id": "الحزمة الحالية", "s.ref.composition": "المعلَّمة المختلطة / جزئية الرصد", "s.ref.of": "من",
   "export.reference_manifest": "بيان حزمة الواسم (الهوية، المشاهد، التواريخ، الصور)", "export.reference_analyst_manifest": "بيان المحلّل (التوزيع، أعداد الخلايا، القاعدة)",
   "limit.unit_majority_rule": "تتبع وحدات الوسم قاعدة الأغلبية (5 خلايا صالحة من 9 على الأقل ونصفها معلَّم؛ غير معلَّمة = 9 صالحة دون تعليم): قد تكون الوحدة المعلَّمة مختلطة وجزئية الرصد؛ ولا تخص المقاييس إلا هذا الكون من الكتل.",
-  "limit.reference_inventory": "جرد 18 نوفمبر 2026: لا يمكن بناء حزمة احتياط صارمة (0 مجموعة Sentinel-2 وبحد أقصى مجموعة Landsat/HLS L30 واحدة بدقة 30 م، وبتات Fmask غير موثَّقة رسميًا) مقابل 3 مطلوبة.",
+  "limit.reference_inventory": "جرد بصري (الفهارس المستعلَم عنها في 18 نوفمبر 2026، البروتوكول 1.3.1، الجودة مقيسة لكل منتج: Sentinel-2 SCL وHLS Fmask وLandsat QA_PIXEL): مجموعات الاحتياط الصارمة: 4 في الفهرس و2 ممكنة و1 مؤكدة من أصل 3 مطلوبة. لا توجد حزمة صارمة بثلاث مجموعات ولا يمكن بناؤها من هذه الفهارس وهذه الفترة وهذه المساحة، حتى لو حُسمت كل خلافات الأقنعة لصالح الاستخدام؛ ولا يُقال شيء عن أرشيفات أخرى.",
   "export.report_html": "التقرير القابل للطباعة (HTML)", "s.status.loading": "جارٍ تحميل دراسة السطح…",
 };

@@ -317,8 +317,8 @@ export function StudyView({ data, run }: { data: SurfaceStudy; run?: string }) {
               <th scope="col">{t("s.ref.sampled")}</th><th scope="col">{t("s.ref.composition")}</th><th scope="col">{t("s.ref.offset")}</th><th scope="col">{t("s.ref.lot_status")}</th><th scope="col">{t("s.ref.missing")}</th></tr></thead>
             <tbody>
               {(data.references.lots ?? []).map((l) => (
-                <tr key={l.lot_id}>
-                  <th scope="row">{t(`s.lot.${l.mode}`)} · {t(`s.lot.${l.role}`)}</th>
+                <tr key={`${l.lot_id}:${l.scope ?? "current"}:${l.packet_id ?? ""}`}>
+                  <th scope="row">{t(`s.lot.${l.mode}`)} · {t(`s.lot.${l.role}`)}{l.scope === "historical" ? <><br /><span className="small muted">{t("s.lot.historical")} {l.packet_id}</span></> : null}</th>
                   <td>{l.can_support_validation ? t("s.yes") : t("s.no")}</td><td>{l.n_windows}</td><td>{l.n_groups}</td><td>{l.n_sites}</td>
                   <td>{Object.entries(l.n_units_sampled).filter(([, v]) => v > 0).map(([k, v]) => `${t(`s.ref.stratum.${k}`)} ${v}`).join(" · ") || "—"}</td>
                   <td>{l.composition?.flagged_units_mixed ?? 0} / {l.composition?.flagged_units_partly_observed ?? 0} {t("s.ref.of")} {l.composition?.flagged_units_sampled ?? 0}</td>

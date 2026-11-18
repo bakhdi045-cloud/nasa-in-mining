@@ -2359,6 +2359,27 @@
      },
      "title": "Missing",
      "type": "array"
+    },
+    "scope": {
+     "default": "current",
+     "enum": [
+      "current",
+      "historical"
+     ],
+     "title": "Scope",
+     "type": "string"
+    },
+    "packet_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Packet Id"
     }
    },
    "required": [

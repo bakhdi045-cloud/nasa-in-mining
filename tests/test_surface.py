@@ -664,9 +664,10 @@ class SurfacePipeline(unittest.TestCase):
         return [{"packet_id": man["packet_id"], "unit_id": u["unit_id"], "unit_fingerprint": u["fingerprint"], "label": label, "source": "human", "annotator": "t",
                  "blind_to_radar": "true", "annotated_utc": "2026-11-17", **over} for u in man["units"]]
 
-    def _run_with_annotations(self, meta, rows, run_id, data=None, packets=None):
+    def _run_with_annotations(self, meta, rows, run_id, data=None, packets=None, development=None):
         tmp = Path(tempfile.mkdtemp(prefix="surface_ann_"))
-        case = sf.write_case(tmp / "cases" / "syn", [sf.BATCH_ASC, sf.BATCH_DESC], development_windows=[["ascending", sf.DATES_8[8], sf.DATES_8[9]]])
+        dev = [["ascending", sf.DATES_8[8], sf.DATES_8[9]]] if development is None else development
+        case = sf.write_case(tmp / "cases" / "syn", [sf.BATCH_ASC, sf.BATCH_DESC], development_windows=dev)
         ann = case / "annotations"
         ann.mkdir()
         (ann / "annotation_meta.json").write_text(json.dumps(meta), encoding="utf-8")
@@ -765,6 +766,43 @@ class SurfacePipeline(unittest.TestCase):
                 z.writestr(n, b)
         alt = self._run_with_annotations(self._good_meta(man), self._rows(man), "A7", data=tmp / "data", packets=broken)
         self.assertTrue(any("missing or altered" in m for m in alt.references.missing))
+
+    def test_a_historical_packet_keeps_its_own_units_eligibility_and_identity_and_does_not_promote_the_current_study(self):
+        """A frozen OLD packet with answers bound to it, and a NEW run whose eligibility differs (other development window):
+        the historical evaluation is described by the historical packet alone; the current study is not promoted by it."""
+        man = self._manifest()
+        frozen = Path(tempfile.mkdtemp(prefix="surface_hist_")) / "packets"
+        d = frozen / man["packet_id"]
+        d.mkdir(parents=True)
+        shutil.copy(self.folder / "annotation" / "annotator" / "PACKET_MANIFEST.json", d / "PACKET_MANIFEST.json")
+        shutil.copy(self.folder / "annotation" / "analyst" / "ANALYST_MANIFEST.json", d / "ANALYST_MANIFEST.json")
+        shutil.copy(self.folder / "annotation" / "annotator_package.zip", d / "annotator_package.zip")
+        # the same answers evaluated in the run that produced the packet (reference description of the historical evaluation)
+        own = self._run_with_annotations(self._good_meta(man), self._rows(man), "H1")
+        # a NEW run: another development window changes roles, lots, groups and eligibility, hence the packet identity
+        new = self._run_with_annotations(self._good_meta(man), self._rows(man), "H2", packets=frozen, development=[["ascending", sf.DATES_8[2], sf.DATES_8[3]]])
+        self.assertNotEqual(new.references.packet_id, man["packet_id"])
+        self.assertEqual(new.references.answers_packet_id, man["packet_id"])
+        hist = {l.lot_id: l for l in new.references.lots if getattr(l, "scope", "current") == "historical"}
+        cur = {l.lot_id: l for l in new.references.lots if getattr(l, "scope", "current") == "current"}
+        ref_lots = {l.lot_id: l for l in own.references.lots}
+        fields = ("n_windows", "n_groups", "n_sites", "n_units_sampled", "frame_sizes", "optical_offset_days", "composition", "n_annotated", "status", "mode", "role")
+        keys = {k for k, l in ref_lots.items() if l.n_annotated}
+        self.assertTrue(keys, "the fixture must annotate at least one lot")
+        for k in keys:
+            self.assertIn(k, hist)
+            for f in fields:
+                self.assertEqual(getattr(hist[k], f), getattr(ref_lots[k], f), f"historical lot {k}: {f} must be that of the historical packet, not of the new run")
+            self.assertEqual(hist[k].packet_id, man["packet_id"])
+            self.assertFalse(hist[k].can_support_validation)                      # an old packet never supports the current study
+        # the current study is described by its own frame and is NOT promoted
+        self.assertTrue(cur)
+        self.assertTrue(all(l.n_annotated == 0 and l.status == "awaiting_annotations" and l.packet_id == new.references.packet_id for l in cur.values()))
+        self.assertEqual(new.references.status, "awaiting_annotations")
+        self.assertEqual(new.references.n_annotated, 0)
+        self.assertEqual(new.evidence.references, [])
+        self.assertTrue(all(not l.can_support_validation or l.status != "evaluated" for l in cur.values()))
+        self.assertTrue(all(x for l in hist.values() for x in l.missing if l.status == "evaluated"))
 
     def test_manifest_sha_and_packet_id_in_metadata_are_checked(self):
         man = self._manifest()

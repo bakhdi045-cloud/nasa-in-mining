@@ -234,13 +234,15 @@ export type Evaluation2 = {
   [k: string]: unknown;
 } | null;
 export type Missing1 = string[];
+export type Scope = "current" | "historical";
+export type PacketId = string | null;
 export type Lots = ReferenceLot[];
 export type EligibilityFile = string | null;
 export type AnnotatorPackage = string | null;
 export type PreviousPacketStatus = string | null;
 export type UnitRuleId = string | null;
 export type UnitRule = string | null;
-export type PacketId = string | null;
+export type PacketId1 = string | null;
 export type PacketManifestSha256 = string | null;
 export type AnswersPacketId = string | null;
 export type PreviousPackets = {
@@ -773,7 +775,7 @@ export interface ReferenceState {
   previous_packet_status?: PreviousPacketStatus;
   unit_rule_id?: UnitRuleId;
   unit_rule?: UnitRule;
-  packet_id?: PacketId;
+  packet_id?: PacketId1;
   packet_manifest_sha256?: PacketManifestSha256;
   answers_packet_id?: AnswersPacketId;
   previous_packets?: PreviousPackets;
@@ -804,6 +806,8 @@ export interface ReferenceLot {
   n_annotated: NAnnotated1;
   evaluation: Evaluation2;
   missing: Missing1;
+  scope?: Scope;
+  packet_id?: PacketId;
 }
 export interface NUnitsSampled1 {
   [k: string]: number;

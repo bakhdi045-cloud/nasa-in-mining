@@ -360,7 +360,7 @@ def build(case_dir: Path, cfg: dict, W: dict, opt_extra: dict, opt_comps: dict, 
     # ---- answers: resolved against the packet they name (frozen or current), never against another one
     ann_in = case_dir / cfg["annotation_dir"]
     annotations, errors, meta, answers_pid = [], [], None, None
-    eval_units, eval_manifest_sha = analyst_units, manifest_sha
+    hist = None                                                      # evaluation context of an OLDER frozen packet named by the answers
     if (ann_in / "annotations.csv").exists() or (ann_in / "annotation_meta.json").exists():
         if not ((ann_in / "annotations.csv").exists() and (ann_in / "annotation_meta.json").exists()):
             errors.append("annotations.csv and annotation_meta.json must both be provided")
@@ -397,63 +397,82 @@ def build(case_dir: Path, cfg: dict, W: dict, opt_extra: dict, opt_comps: dict, 
                         rows = [r for r in rows if (r.get("label") or "").strip()]
                         annotations, perr = refs.parse_annotations(rows, fp, pid_meta, meta.get("annotators") if isinstance(meta.get("annotators"), list) else None)
                         errors += perr
-                        eval_units, eval_manifest_sha = ana["core"]["units"], man_sha
+                if man is not None and pid_meta != packet_id:
+                    core = ana["core"]
+                    hist = {"scope": "historical", "packet_id": pid_meta, "units": core["units"], "elig": core.get("eligibility", []), "cells": core.get("cells", []),
+                            "seed": core.get("seed", cfg["sampling_seed"]), "evidence_path": f"packets/{pid_meta}/annotator_package.zip"}
             else:
                 errors.append("meta.packet_id missing")
-    lots, effective, any_eval, total_ann = [], [], False, 0
-    lot_ids = sorted({u["lot"] for u in eval_units} | {r["lot"] for r in elig_rows if r.get("lot")})
-    for lot_id in lot_ids:
-        lu = [u for u in eval_units if u["lot"] == lot_id]
-        lrows = [r for r in elig_rows if r.get("lot") == lot_id]
-        mode, role = lot_id.split("_")
-        ids = {u["public_id"] for u in lu}
-        la = [a for a in annotations if a["unit_id"] in ids]
-        total_ann += len(la)
-        can = mode == "strict" and role == "reserve"
-        by_s = {s: sum(1 for u in lu if u["stratum"] == s) for s in refs.STRATA}
-        fsz = {s: sum(c["frame_size"] for c in cells if c["lot"] == lot_id and c["stratum"] == s) for s in refs.STRATA}
-        fl = [u for u in lu if u["stratum"].startswith("flagged")]
-        comp = {"flagged_units_sampled": len(fl), "flagged_units_mixed": sum(1 for u in fl if u["mixed"]),
-                "flagged_units_partly_observed": sum(1 for u in fl if u["partly_observed"]),
-                "flagged_units_fully_flagged_and_fully_observed": sum(1 for u in fl if not u["mixed"] and not u["partly_observed"])}
-        ev, missing, status = None, [], "awaiting_annotations"
-        if errors:
-            status, missing = "invalid_input", errors[:8]
-        elif la and meta is not None:
-            ev = refs.evaluate(lu, la, seed=cfg["sampling_seed"])
-            missing = ev.get("missing", [])
-            status = "evaluated" if ev["status"] == "evaluated" else "annotated_insufficient"
-            if status == "evaluated" and can:
-                ref = refs.to_reference_evidence(ev, meta, lu, "visible_surface_change_at_flagged_cells", "annotation/annotator/units.geojson")
-                if ref is not None and ref.effective():
-                    effective.append(ref)
-                    any_eval = True
-                else:
-                    status, missing = "annotated_insufficient", (ref.missing() if ref else ["reference"])
-            elif status == "evaluated":
-                missing = ["lot cannot support a validation (" + ("development role" if role == "development" else "exploratory optical mode") + ")"]
-        else:
-            if not lu:
-                missing = ["no eligible unit in this lot"]
-            if can and len({u["group"] for u in lu}) < refs.MIN_REFERENCE_GROUPS:
-                missing = missing + [f"independent_groups>={refs.MIN_REFERENCE_GROUPS} (frame holds {len({u['group'] for u in lu})})"]
-            missing = missing or ["annotations_filled_by_an_independent_person"]
-        lots.append(ReferenceLot(
-            lot_id=lot_id, mode=mode, role=role, can_support_validation=can, n_windows=len({r["window_id"] for r in lrows}),
-            n_groups=len({r["group"] for r in lrows}), n_sites=len({(u["block_row"], u["block_col"]) for u in lu}), n_units_sampled=by_s,
-            frame_sizes=fsz, optical_offset_days={"max": max((r["optical_offset_days"] for r in lrows), default=None)}, composition=comp, status=status,
-            n_annotated=len(la), evaluation=None if ev is None else {kk: vv for kk, vv in ev.items() if kk in
-                                                                    ("status", "metrics", "intervals", "n_groups", "ignored", "indeterminate_rate", "scope", "composition",
-                                                                     "n_flagged_determinate", "n_unflagged_determinate", "n_indeterminate", "n_annotated_counted")},
-            missing=missing))
-    if not any(l.can_support_validation for l in lots):
+    def make_lots(ctx: dict, answers: list) -> tuple[list, list, bool, int]:
+        """Lots of ONE packet, described only by that packet's own units, eligibility, frame sizes and identity. A historical
+        context evaluates its own answers but never yields evidence for the current study."""
+        out, eff, ok, total = [], [], False, 0
+        current = ctx["scope"] == "current"
+        units, elig, frame_cells = ctx["units"], ctx["elig"], ctx["cells"]
+        for lot_id in sorted({u["lot"] for u in units} | {r["lot"] for r in elig if r.get("lot")}):
+            lu = [u for u in units if u["lot"] == lot_id]
+            lrows = [r for r in elig if r.get("lot") == lot_id]
+            mode, role = lot_id.split("_")
+            ids = {u["public_id"] for u in lu}
+            la = [a_ for a_ in answers if a_["unit_id"] in ids]
+            total += len(la)
+            can = mode == "strict" and role == "reserve" and current
+            by_s = {s_: sum(1 for u in lu if u["stratum"] == s_) for s_ in refs.STRATA}
+            fsz = {s_: sum(c_["frame_size"] for c_ in frame_cells if c_["lot"] == lot_id and c_["stratum"] == s_) for s_ in refs.STRATA}
+            fl = [u for u in lu if u["stratum"].startswith("flagged")]
+            comp = {"flagged_units_sampled": len(fl), "flagged_units_mixed": sum(1 for u in fl if u["mixed"]),
+                    "flagged_units_partly_observed": sum(1 for u in fl if u["partly_observed"]),
+                    "flagged_units_fully_flagged_and_fully_observed": sum(1 for u in fl if not u["mixed"] and not u["partly_observed"])}
+            ev, missing, status = None, [], "awaiting_annotations"
+            if errors:
+                status, missing = "invalid_input", errors[:8]
+            elif la and meta is not None:
+                ev = refs.evaluate(lu, la, seed=ctx["seed"])
+                missing = ev.get("missing", [])
+                status = "evaluated" if ev["status"] == "evaluated" else "annotated_insufficient"
+                if status == "evaluated" and not current:
+                    missing = [f"historical evaluation of packet {ctx['packet_id']}: it describes that packet only and does not support the current study"]
+                elif status == "evaluated" and can:
+                    ref = refs.to_reference_evidence(ev, meta, lu, "visible_surface_change_at_flagged_cells", ctx["evidence_path"])
+                    if ref is not None and ref.effective():
+                        eff.append(ref)
+                        ok = True
+                    else:
+                        status, missing = "annotated_insufficient", (ref.missing() if ref else ["reference"])
+                elif status == "evaluated":
+                    missing = ["lot cannot support a validation (" + ("development role" if role == "development" else "exploratory optical mode") + ")"]
+            else:
+                if not lu:
+                    missing = ["no eligible unit in this lot"]
+                if can and len({u["group"] for u in lu}) < refs.MIN_REFERENCE_GROUPS:
+                    missing = missing + [f"independent_groups>={refs.MIN_REFERENCE_GROUPS} (frame holds {len({u['group'] for u in lu})})"]
+                missing = missing or ["annotations_filled_by_an_independent_person"]
+            out.append(ReferenceLot(
+                lot_id=lot_id, mode=mode, role=role, can_support_validation=can, n_windows=len({r["window_id"] for r in lrows}),
+                n_groups=len({r["group"] for r in lrows}), n_sites=len({(u["block_row"], u["block_col"]) for u in lu}), n_units_sampled=by_s,
+                frame_sizes=fsz, optical_offset_days={"max": max((r["optical_offset_days"] for r in lrows), default=None)}, composition=comp, status=status,
+                n_annotated=len(la), evaluation=None if ev is None else {kk: vv for kk, vv in ev.items() if kk in
+                                                                        ("status", "metrics", "intervals", "n_groups", "ignored", "indeterminate_rate", "scope", "composition",
+                                                                         "n_flagged_determinate", "n_unflagged_determinate", "n_indeterminate", "n_annotated_counted")},
+                missing=missing, scope=ctx["scope"], packet_id=ctx["packet_id"]))
+        return out, eff, ok, total
+
+    current_ctx = {"scope": "current", "packet_id": packet_id, "units": analyst_units, "elig": elig_rows, "cells": cells, "seed": cfg["sampling_seed"],
+                   "evidence_path": "annotation/annotator/units.geojson"}
+    lots, effective, any_eval, total_ann = make_lots(current_ctx, annotations if answers_pid in (None, packet_id) else [])
+    if hist is not None:
+        lots_hist, _, _, _ = make_lots(hist, annotations)           # described by the historical packet; its evidence is dropped on purpose
+        lots = lots + lots_hist
+    cur_lots = [l for l in lots if l.scope == "current"]
+    if not any(l.can_support_validation for l in cur_lots):
         lots.append(ReferenceLot(lot_id="strict_reserve", mode="strict", role="reserve", can_support_validation=True, n_windows=0, n_groups=0,
                                  n_sites=0, n_units_sampled={s: 0 for s in refs.STRATA}, frame_sizes={s: 0 for s in refs.STRATA},
-                                 optical_offset_days={"max": None}, status="awaiting_annotations", n_annotated=0, evaluation=None,
+                                 optical_offset_days={"max": None}, status="awaiting_annotations", n_annotated=0, evaluation=None, packet_id=packet_id,
                                  missing=["no strict optical pair outside the development windows and their shared scenes",
                                           f"independent_groups>={refs.MIN_REFERENCE_GROUPS} (frame holds 0)"]))
+        cur_lots = [l for l in lots if l.scope == "current"]
     overall = "evaluated" if any_eval else ("annotated_insufficient" if (total_ann or errors) else "awaiting_annotations")
-    val_lot = next(l for l in lots if l.can_support_validation)
+    val_lot = next(l for l in cur_lots if l.can_support_validation)
     previous = [dict(p_) for p_ in cfg.get("previous_packets", [])]
     for p_ in previous:
         p_.setdefault("replaced_by", packet_id)
@@ -467,7 +486,7 @@ def build(case_dir: Path, cfg: dict, W: dict, opt_extra: dict, opt_comps: dict, 
         status=overall,
         unit_definition=f"{k} x {k} analysis cells ({k * abs(tr.a):g} m), majority rule {refs.UNIT_RULE_ID}, eligible; seeded draw per (lot, dependence group, stratum)",
         sampling_file="annotation/analyst/sampling_frame.json", annotation_template="annotation/annotator/annotation_form.csv",
-        n_units_sampled={s: sum(l.n_units_sampled.get(s, 0) for l in lots) for s in refs.STRATA}, n_annotated=total_ann,
+        n_units_sampled={s: sum(l.n_units_sampled.get(s, 0) for l in cur_lots) for s in refs.STRATA}, n_annotated=total_ann,
         n_indeterminate=0, evaluation=None, missing=(errors[:8] if errors else val_lot.missing if overall != "evaluated" else []), lots=lots,
         eligibility_file="annotation/analyst/eligibility.csv", annotator_package="annotation/annotator_package.zip",
         previous_packet_status="runs 20261116T131850Z (stratum readable in every identifier) and 20261116T151130Z (identifiers not bound to scenes, dates or images): never delivered, no answer, not to be used",
