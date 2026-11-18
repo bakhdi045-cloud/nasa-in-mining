@@ -1,0 +1,32 @@
+﻿HEAD under test: 8652134a90f305cef80c96c7b25b794aaea75071
+clone exit: 0 ; HEAD in clone: 8652134a90f305cef80c96c7b25b794aaea75071
+NASA_SAR present: False ; .env present: False ; .earthdata_token present: False ; .venv present: False ; data present: False
+qa chips in the clone: 84
+--- run manifest and frozen packet (clone)
+run 20261118T035545Z code_commit 4052c5abf51402aec2a6b1198eb169e2ece681c9 outputs 703 problems 0
+frozen packet PK-61e8c6ff068319c9 units 287 verify problems 0
+published copy same packet_id: True | identical manifest: True
+layers: 48 exports: 77 windows: 18
+check exit: 0
+--- offline optical verification (clone, no network, no token)
+crops checked: 84; products: 84; pairs: 9; bounds recomputed: catalogue_availability=4, possible_with_unknowns=2, confirmed=1
+OK
+verify_optical_quality exit: 0
+--- python tests (clone, shared venv)
+unittest exit: 0 ; seconds 244
+----------------------------------------------------------------------
+Ran 148 tests in 241.602s
+
+OK
+
+--- launcher tests in the clone (node built-ins only, no npm install needed)
+node --test exit: 1
+
+
+
+--- launcher tests in the clone (node built-ins only; the first attempt in this log failed because of a typo in the check script's path, not in the tests; rerun below)
+node --test scripts/e2e_guard.test.mjs (cwd: clone/web): exit=0
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+

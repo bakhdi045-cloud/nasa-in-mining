@@ -1,0 +1,29 @@
+# Journal des commandes (UTC, 18 novembre 2026) — racine du dépôt sauf mention ; heures d'après les horodatages des journaux et des commits
+03:2xZ  git status / lecture de AGENTS.md, README, docs/audit/2026-11-18-readiness/{PROMPT_AGENT,REVIEW}.md, evidence.json, checks.json
+03:28Z  git add README.md docs/audit/2026-11-18-readiness && git commit        -> 8821cbf (fichiers d'équipe de la revue, non modifiés) ; git checkout -b feature/technical-closure
+03:30Z  lecture des sources primaires HLS (agent web-fetch : tutoriel NASA « Quality Filtering » ; page « algorithms ») ; sonde anonyme Planetary Computer (HTTP 200)
+03:31Z  git commit protocol_v1.3.0.json                                       -> be7b2d2 (avant tout nouveau calcul d'inventaire)
+03:33Z  python -W ignore -m unittest tests.test_optical_quality               -> 14 tests OK (module de qualité)
+03:34Z  python scripts/inventory_optical_references.py                        -> run 1 (protocole 1.3.0), exit 0, 3 min 58 s ; logs/optical_inventory_run1.log
+03:38Z  git commit protocol_v1.3.1.json + sorties du run 1                    -> 731d6ac (erratum : un produit qui ne couvre pas la zone n'est pas un désaccord)
+03:39Z  python scripts/inventory_optical_references.py                        -> run 2 (1.3.1), exit 0 ; logs/optical_inventory_run2.log
+03:40Z  python scripts/inventory_optical_references.py                        -> run 3 (+ sensibilité sans la règle de famille), exit 0 ; logs/optical_inventory_run3.log
+03:40Z  python scripts/verify_optical_quality.py                              -> OK (84 recadrages, 9 paires, bornes 4/2/1 recalculées)
+03:41Z  python scripts/report_optical_inventory.py ; git commit               -> 3b21899
+03:44Z  npm run test:launcher (web, PowerShell, borné 240 s)                  -> exit 0, 14 s, 14/14 ; logs/web_run_test_launcher.log (une première exécution a échoué sur une assertion à tort : survivant vivant après la sortie du lanceur, Windows tue les enfants à la sortie ; assertion retirée)
+03:46Z  npm run e2e (web, PowerShell, borné 420 s)                            -> exit 0, 76 s, 22/22, fin autonome ; logs/e2e_run1.log, e2e_teardown_run1.json
+03:47Z  python demo_defect.py (cas synthétique, code AVANT correction)         -> défaut confirmé ; logs/historical_packet_defect_before_fix.log
+03:49Z  python -m nasa_in_mining contract-schema --kind study ; npm run contract   -> types régénérés
+03:51Z  git commit                                                            -> 54f3c7a (lanceur, évaluation historique, texte de limite)
+03:51Z  python -B -W ignore -m unittest discover -s tests                     -> exit 0, 148 tests, 245 s ; logs/python_tests.log
+03:51Z  npm run contract | typecheck | test | build (web)                     -> exit 0 ×4 ; Vitest 22/22 ; logs/web_exit_codes.log
+03:55Z  git commit                                                            -> 4052c5a (docs, comparaison d'inventaires, instantané de l'ancien run)
+03:55Z  python -m nasa_in_mining study-run --case cases/benguerir-surface-study            -> exit 0, 2 min 14 s ; run 20261118T035545Z PUBLIÉ ; logs/study_run_publish.log
+03:58Z  python -m nasa_in_mining study-run --case cases/benguerir-surface-study --no-publish -> exit 0 ; run 20261118T035801Z (reproduction) ; logs/study_run_repro.log
+04:00Z  python cmp_runs.py 20261118T035801Z                                   -> manifeste 703/703 vérifié ; reproduction 702/703 ; radar 108/108 identiques ; logs/run_comparison_check.log
+04:00Z  git commit                                                            -> 8652134 (sortie publiée)
+04:00Z  npm run test | typecheck | build (après publication)                  -> exit 0 ×3 ; 22/22 ; logs/web_exit_codes_after_publish.log
+04:02Z  npm run e2e (après publication)                                       -> exit 0, 87 s, 22/22, fin autonome ; logs/e2e_run2_after_publish.log
+04:03Z  clone vierge de 8652134 (git clone --no-hardlinks, sans NASA_SAR/.env/.venv/data) : clean_clone_check.py, verify_optical_quality.py, unittest, node --test  -> tout exit 0 (148 tests ; 14 tests du lanceur) ; logs/clean_clone_check.log
+04:0xZ  rédaction de REPORT.md, checks.json, COMPARISON.md ; mise à jour README, HUMAN_INPUTS_NEEDED.md, DECISIONS.md, docs/SURFACE_STUDY.md, docs/NEXT_STEPS.md, docs/SOFTWARE_VALIDATION.md
+# Interventions : aucune intervention manuelle pour terminer un processus ; une commande a échoué à tort (assertion de test, ci-dessus) et une première publication de l'inventaire a été refaite (erratum 1.3.1). Aucun accès refusé par un service ; une limitation de débit HTTP 429 (Planetary Computer) a produit une erreur de lecture pour un produit Landsat au run 1, reprise avec attente bornée (statut « inconnu (erreur de lecture) », jamais « rejeté ») ; aucun secret affiché.

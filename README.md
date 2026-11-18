@@ -22,17 +22,14 @@ Chaque agent doit désormais laisser une [trace de passation](docs/AGENT_HANDOFF
 **Réception du 18 novembre 2026 :** [revue vérifiée](docs/audit/2026-11-18/REVIEW.md) et
 [mission](docs/audit/2026-11-18/PROMPT_AGENT.md) (état avant correction).
 
-**État courant — 18 novembre 2026, mission exécutée (locale, non poussée) :** [rapport de passation](docs/agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md),
-[checks.json](docs/agent-history/20261118T012650Z-independent-reference-readiness/checks.json). Règle majoritaire des unités écrite exactement (protocole 1.2.0),
-paquet d'annotation figé et identifié (`packet_id`, empreintes, réponses liées), [inventaire optique](cases/benguerir-surface-study/optical_inventory/INVENTORY.md)
-(aucun lot strict de réserve suffisant constitué à ce jour), dossier de revue du périmètre prêt (non envoyé), lanceur E2E remanié.
-**Aucune annotation, aucune revue humaine, aucune validation** : voir [ce qu'il reste à fournir](docs/HUMAN_INPUTS_NEEDED.md).
+**État courant — 18 novembre 2026, clôture technique exécutée (locale, non poussée, branche `feature/technical-closure`) :** [rapport de passation](docs/agent-history/20261118T034500Z-technical-closure/REPORT.md),
+[checks.json](docs/agent-history/20261118T034500Z-technical-closure/checks.json), [comparaison](docs/agent-history/20261118T034500Z-technical-closure/COMPARISON.md), [commandes](docs/agent-history/20261118T034500Z-technical-closure/commands.log).
+Run publié `20261118T035545Z` (radar, fenêtres et paquet `PK-61e8c6ff068319c9` inchangés). **Inventaire optique par produit** ([INVENTORY.md](cases/benguerir-surface-study/optical_inventory/INVENTORY.md), protocole 1.3.1) : groupes stricts de réserve catalogue 4, possibles 2, confirmés 1 pour 3 requis ;
+aucun lot strict à trois groupes n'est constitué et il ne peut pas l'être avec ces catalogues, cette période et cette emprise (rien n'est dit au-delà). **Lanceur E2E** à fin bornée même si l'arrêt est refusé ; **évaluation d'un paquet historique** séparée de l'étude courante.
+**Aucune annotation, aucune revue humaine, aucune validation** : [travail technique achevé, accès manquants et actes humains](docs/HUMAN_INPUTS_NEEDED.md). Missions précédentes : [références indépendantes](docs/agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md).
 
-**Dernière réception indépendante — 18 novembre 2026 :** [revue et erratum](docs/audit/2026-11-18-readiness/REVIEW.md),
-[contrôles observés](docs/audit/2026-11-18-readiness/checks.json) et [prochain prompt](docs/audit/2026-11-18-readiness/PROMPT_AGENT.md).
-Les 703 sorties et les 104 rasters/couches radar comparés sont conformes ; l'inventaire optique conserve des qualités non évaluées,
-et le lanceur peut attendre indéfiniment si l'arrêt de son enfant échoue. Ces points techniques restent à traiter avant de conclure
-que la suite dépend uniquement de preuves humaines. L'erratum confirme les 28 unités partiellement observées comptées par l'agent.
+**Revue reçue — 18 novembre 2026 (état avant cette clôture) :** [revue et erratum](docs/audit/2026-11-18-readiness/REVIEW.md), [contrôles observés](docs/audit/2026-11-18-readiness/checks.json) et [prompt exécuté](docs/audit/2026-11-18-readiness/PROMPT_AGENT.md).
+Ses constats sur l'inventaire (qualités non évaluées, désaccords masqués) et sur le lanceur (attente indéfinie si l'arrêt échoue) sont traités ; son erratum (28 unités partiellement observées) est confirmé.
 
 ## Question et observable
 

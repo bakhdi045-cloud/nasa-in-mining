@@ -1,3 +1,18 @@
+# Validation logicielle — clôture technique (18 novembre 2026)
+
+Trace : [REPORT.md](agent-history/20261118T034500Z-technical-closure/REPORT.md) et `checks.json`. **Aucune évaluation scientifique indépendante n'a été faite.**
+
+| Contrôle | Résultat |
+|---|---|
+| Python | 148 tests réussis (130 + qualité optique, statuts, bornes, recadrages, texte publié + séparation d'une évaluation historique), aussi en clone vierge |
+| Vitest, typage, contrat, build | 22 tests ; types identiques au schéma (champs `scope` et `packet_id` des lots) ; construction réussie, avant et après publication |
+| Tests du lanceur (`npm run test:launcher`) | 14 réussis, déterministes et bornés (≈ 14 s) : orchestration avec enfant persistant et arrêt refusé, enregistrement périmé jamais arrêté, vérifications qui dépassent leur borne, processus réel du lanceur ; aucun processus résiduel |
+| Playwright (22 parcours) | réussis deux fois, `npm run e2e` sort seul (code 0, 76 s puis 87 s), port libre |
+| Vérification hors ligne de l'inventaire optique | `scripts/verify_optical_quality.py` : 84 recadrages, bornes 4 / 2 / 1 recalculées, aussi en clone vierge |
+| Reproductibilité | `20261118T035545Z` (publiée) et `20261118T035801Z` : 702/703 sorties identiques (le rapport HTML porte l'identifiant) ; radar 108/108 identique au run précédent |
+
+---
+
 # Validation logicielle — mission « références indépendantes » (18 novembre 2026)
 
 Trace complète : [REPORT.md](agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md) et `checks.json`. Tests logiciels, reproductibilité et évaluation scientifique restent distincts ; **aucune évaluation indépendante n'a été faite**.

@@ -1,0 +1,14 @@
+﻿
+> nasa-in-mining-web@0.2.0 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/Elite/Desktop/EMINES/nasa/codetw2/nasa-in-mining/web
+
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  04:00:34
+   Duration  6.54s (tests 39%, environment 30%, import 19%, setup 9%, transform 2%)
+
+

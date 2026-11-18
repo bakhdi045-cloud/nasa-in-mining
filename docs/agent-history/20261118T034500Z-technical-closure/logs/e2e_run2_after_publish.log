@@ -1,0 +1,42 @@
+﻿
+> nasa-in-mining-web@0.2.0 e2e
+> node scripts/run_e2e.mjs
+
+
+Running 22 tests using 4 workers
+
+  ok  3 [mobile] â€º e2e\study.spec.ts:22:3 â€º surface study: five steps, accessibility, no overflow in fr (9.1s)
+  ok  4 [desktop] â€º e2e\study.spec.ts:22:3 â€º surface study: five steps, accessibility, no overflow in fr (9.6s)
+  ok  2 [desktop] â€º e2e\journey.spec.ts:22:3 â€º accessibility and keyboard in fr (10.8s)
+  ok  1 [mobile] â€º e2e\journey.spec.ts:22:3 â€º accessibility and keyboard in fr (11.5s)
+  ok  6 [desktop] â€º e2e\study.spec.ts:22:3 â€º surface study: five steps, accessibility, no overflow in en (8.1s)
+  ok  5 [mobile] â€º e2e\study.spec.ts:22:3 â€º surface study: five steps, accessibility, no overflow in en (8.7s)
+  ok  7 [desktop] â€º e2e\journey.spec.ts:22:3 â€º accessibility and keyboard in en (9.7s)
+  ok  8 [mobile] â€º e2e\journey.spec.ts:22:3 â€º accessibility and keyboard in en (9.4s)
+  ok 10 [mobile] â€º e2e\study.spec.ts:22:3 â€º surface study: five steps, accessibility, no overflow in ar (9.6s)
+  ok  9 [desktop] â€º e2e\study.spec.ts:22:3 â€º surface study: five steps, accessibility, no overflow in ar (10.0s)
+  ok 11 [desktop] â€º e2e\journey.spec.ts:22:3 â€º accessibility and keyboard in ar (10.7s)
+  ok 12 [mobile] â€º e2e\journey.spec.ts:22:3 â€º accessibility and keyboard in ar (10.6s)
+  ok 16 [mobile] â€º e2e\journey.spec.ts:54:1 â€º values, dates and shareable state match the recorded run, offline (25.4s)
+  ok 15 [desktop] â€º e2e\journey.spec.ts:54:1 â€º values, dates and shareable state match the recorded run, offline (25.7s)
+  ok 18 [desktop] â€º e2e\journey.spec.ts:84:1 â€º print view keeps a static map with legend, dates and sources (5.5s)
+  ok 17 [mobile] â€º e2e\journey.spec.ts:84:1 â€º print view keeps a static map with legend, dates and sources (5.9s)
+  ok 13 [mobile] â€º e2e\study.spec.ts:40:1 â€º surface study: numbers, dependencies and pending states match the recorded run; files are served (45.5s)
+  ok 14 [desktop] â€º e2e\study.spec.ts:40:1 â€º surface study: numbers, dependencies and pending states match the recorded run; files are served (45.6s)
+  ok 19 [mobile] â€º e2e\study.spec.ts:65:1 â€º surface study: the v2 case stays readable and its optical dependency is stated (2.3s)
+  ok 20 [desktop] â€º e2e\study.spec.ts:65:1 â€º surface study: the v2 case stays readable and its optical dependency is stated (2.1s)
+  ok 21 [mobile] â€º e2e\study.spec.ts:75:1 â€º surface study: print keeps the map snapshot, limits and sources (3.7s)
+  ok 22 [desktop] â€º e2e\study.spec.ts:75:1 â€º surface study: print keeps the map snapshot, limits and sources (4.2s)
+
+  22 passed (1.4m)
+run_e2e: {"status":"passed","autonomous":true,"exit_code":0,"duration_s":86,"port_after":"free","owned_survivors":[],"notes":[]}
+(node:48084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+npm run e2e (after publication): ended_by_itself=True exit=0 seconds=87
