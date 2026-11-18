@@ -1,0 +1,610 @@
+{
+ "generated_utc": "2026-11-18T01:56:05+00:00",
+ "protocol": "protocol_v1.2.0.json (optical_inventory)",
+ "study_run": "20261116T151130Z",
+ "bbox_wgs84": [
+  -7.913499502600662,
+  32.164121536460875,
+  -7.741689447311278,
+  32.34798962039192
+ ],
+ "period": [
+  "2026-06-09T05:46:43Z",
+  "2026-10-23T05:46:40Z"
+ ],
+ "strict_days": 3.0,
+ "exploratory_days": 8.0,
+ "queries": {
+  "s2_l2a_earthsearch": {
+   "request": {
+    "collections": [
+     "sentinel-2-l2a"
+    ],
+    "bbox": [
+     -7.913499502600662,
+     32.164121536460875,
+     -7.741689447311278,
+     32.34798962039192
+    ],
+    "datetime": "2026-06-09T05:46:43Z/2026-10-23T05:46:40Z",
+    "limit": 100
+   },
+   "endpoint": "https://earth-search.aws.element84.com/v1/search",
+   "requested_utc": "2026-11-18T01:54:18+00:00",
+   "pages": 2,
+   "number_matched": 67,
+   "n_unique": 67,
+   "complete": true,
+   "http": [
+    {
+     "url": "https://earth-search.aws.element84.com/v1/search",
+     "method": "POST",
+     "status": 200
+    },
+    {
+     "url": "https://earth-search.aws.element84.com/v1/search",
+     "method": "POST",
+     "status": 200
+    }
+   ],
+   "response": {
+    "file": "catalogue_responses/s2_l2a_earthsearch.json.gz",
+    "sha256_uncompressed": "bf8da307f6966feca255968d16140fcf450fb7bad1539eb209e6d24285efe5c6",
+    "bytes": 1505652
+   }
+  },
+  "hls_s30_cmr": {
+   "request": {
+    "short_name": "HLSS30",
+    "bounding_box": "-7.913499502600662,32.164121536460875,-7.741689447311278,32.34798962039192",
+    "temporal": "2026-06-09T05:46:43Z,2026-10-23T05:46:40Z",
+    "page_size": 200,
+    "sort_key": "start_date"
+   },
+   "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+   "requested_utc": "2026-11-18T01:54:29+00:00",
+   "pages": 1,
+   "number_matched": 65,
+   "n_unique": 65,
+   "complete": true,
+   "http": [
+    {
+     "status": 200
+    }
+   ],
+   "response": {
+    "file": "catalogue_responses/hls_s30_cmr.json.gz",
+    "sha256_uncompressed": "99e31bf9198345365287f5300321b6830c65eff1e0629668eaf84232a689b337",
+    "bytes": 971161
+   }
+  },
+  "hls_l30_cmr": {
+   "request": {
+    "short_name": "HLSL30",
+    "bounding_box": "-7.913499502600662,32.164121536460875,-7.741689447311278,32.34798962039192",
+    "temporal": "2026-06-09T05:46:43Z,2026-10-23T05:46:40Z",
+    "page_size": 200,
+    "sort_key": "start_date"
+   },
+   "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+   "requested_utc": "2026-11-18T01:54:40+00:00",
+   "pages": 1,
+   "number_matched": 32,
+   "n_unique": 32,
+   "complete": true,
+   "http": [
+    {
+     "status": 200
+    }
+   ],
+   "response": {
+    "file": "catalogue_responses/hls_l30_cmr.json.gz",
+    "sha256_uncompressed": "408ead08fbee1da4c5837dc5a8534aec8f0bdc2d9c8481981d5eb2ca2d84282a",
+    "bytes": 447003
+   }
+  },
+  "landsat_c2_l2_earthsearch": {
+   "request": {
+    "collections": [
+     "landsat-c2-l2"
+    ],
+    "bbox": [
+     -7.913499502600662,
+     32.164121536460875,
+     -7.741689447311278,
+     32.34798962039192
+    ],
+    "datetime": "2026-06-09T05:46:43Z/2026-10-23T05:46:40Z",
+    "limit": 100
+   },
+   "endpoint": "https://earth-search.aws.element84.com/v1/search",
+   "requested_utc": "2026-11-18T01:54:42+00:00",
+   "pages": 2,
+   "number_matched": 34,
+   "n_unique": 34,
+   "complete": true,
+   "http": [
+    {
+     "url": "https://earth-search.aws.element84.com/v1/search",
+     "method": "POST",
+     "status": 200
+    },
+    {
+     "url": "https://earth-search.aws.element84.com/v1/search",
+     "method": "POST",
+     "status": 200
+    }
+   ],
+   "response": {
+    "file": "catalogue_responses/landsat_c2_l2_earthsearch.json.gz",
+    "sha256_uncompressed": "d022c08d4c31ef4a9c411e8181e111da2512652d4e764f57c6ee886323ab72c7",
+    "bytes": 900537
+   }
+  }
+ },
+ "local_reads": [],
+ "windows": [
+  {
+   "window_id": "GCOV_044A_F018_20260617_20260629_P05023",
+   "direction": "ascending",
+   "development": true,
+   "t0": "2026-06-17T05:46:43+00:00",
+   "t1": "2026-06-29T05:46:42+00:00",
+   "before_acq": "044A_F018_20260617",
+   "after_acq": "044A_F018_20260629",
+   "baseline_pairs": 4
+  },
+  {
+   "window_id": "GCOV_044A_F018_20260629_20260711_P05023",
+   "direction": "ascending",
+   "development": false,
+   "t0": "2026-06-29T05:46:42+00:00",
+   "t1": "2026-07-11T05:46:42+00:00",
+   "before_acq": "044A_F018_20260629",
+   "after_acq": "044A_F018_20260711",
+   "baseline_pairs": 3
+  },
+  {
+   "window_id": "GCOV_044A_F018_20260711_20260723_P05023",
+   "direction": "ascending",
+   "development": false,
+   "t0": "2026-07-11T05:46:42+00:00",
+   "t1": "2026-07-23T05:46:41+00:00",
+   "before_acq": "044A_F018_20260711",
+   "after_acq": "044A_F018_20260723",
+   "baseline_pairs": 4
+  },
+  {
+   "window_id": "GCOV_044A_F018_20260816_20260828_P05023",
+   "direction": "ascending",
+   "development": true,
+   "t0": "2026-08-16T05:46:40+00:00",
+   "t1": "2026-08-28T05:46:40+00:00",
+   "before_acq": "044A_F018_20260816",
+   "after_acq": "044A_F018_20260828",
+   "baseline_pairs": 4
+  },
+  {
+   "window_id": "GCOV_044A_F018_20260828_20260909_P05023",
+   "direction": "ascending",
+   "development": false,
+   "t0": "2026-08-28T05:46:40+00:00",
+   "t1": "2026-09-09T05:46:40+00:00",
+   "before_acq": "044A_F018_20260828",
+   "after_acq": "044A_F018_20260909",
+   "baseline_pairs": 3
+  },
+  {
+   "window_id": "GCOV_044A_F018_20260909_20260921_P05023",
+   "direction": "ascending",
+   "development": false,
+   "t0": "2026-09-09T05:46:40+00:00",
+   "t1": "2026-09-21T05:46:40+00:00",
+   "before_acq": "044A_F018_20260909",
+   "after_acq": "044A_F018_20260921",
+   "baseline_pairs": 4
+  },
+  {
+   "window_id": "GCOV_044A_F018_20260921_20261003_P05023",
+   "direction": "ascending",
+   "development": false,
+   "t0": "2026-09-21T05:46:40+00:00",
+   "t1": "2026-10-03T05:46:40+00:00",
+   "before_acq": "044A_F018_20260921",
+   "after_acq": "044A_F018_20261003",
+   "baseline_pairs": 3
+  },
+  {
+   "window_id": "GCOV_044A_F018_20261003_20261015_P05023",
+   "direction": "ascending",
+   "development": false,
+   "t0": "2026-10-03T05:46:40+00:00",
+   "t1": "2026-10-15T05:46:40+00:00",
+   "before_acq": "044A_F018_20261003",
+   "after_acq": "044A_F018_20261015",
+   "baseline_pairs": 4
+  }
+ ],
+ "per_window": {
+  "GCOV_044A_F018_20260617_20260629_P05023": {
+   "strict_before": 4,
+   "strict_after": 4,
+   "n_pairs": 16,
+   "n_pairs_usable_nominal": 1
+  },
+  "GCOV_044A_F018_20260629_20260711_P05023": {
+   "strict_before": 8,
+   "strict_after": 4,
+   "n_pairs": 16,
+   "n_pairs_usable_nominal": 16
+  },
+  "GCOV_044A_F018_20260711_20260723_P05023": {
+   "strict_before": 4,
+   "strict_after": 4,
+   "n_pairs": 16,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20260816_20260828_P05023": {
+   "strict_before": 8,
+   "strict_after": 8,
+   "n_pairs": 32,
+   "n_pairs_usable_nominal": 1
+  },
+  "GCOV_044A_F018_20260828_20260909_P05023": {
+   "strict_before": 4,
+   "strict_after": 0,
+   "n_pairs": 0,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20260909_20260921_P05023": {
+   "strict_before": 8,
+   "strict_after": 8,
+   "n_pairs": 32,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20260921_20261003_P05023": {
+   "strict_before": 0,
+   "strict_after": 4,
+   "n_pairs": 0,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20261003_20261015_P05023": {
+   "strict_before": 8,
+   "strict_after": 8,
+   "n_pairs": 32,
+   "n_pairs_usable_nominal": 0
+  }
+ },
+ "development_acquisitions": [
+  "LANDSAT:2026-08-13T11",
+  "LANDSAT:2026-08-29T11",
+  "S2:20260614T110621",
+  "S2:20260629T110619",
+  "S2:20260813T110621",
+  "S2:20260828T110619"
+ ],
+ "result": {
+  "by_family_nominal_quality": {
+   "sentinel2": {
+    "max_independent_groups": 0,
+    "windows": []
+   },
+   "landsat_unverified_fmask": {
+    "max_independent_groups": 1,
+    "windows": [
+     "GCOV_044A_F018_20260629_20260711_P05023"
+    ]
+   }
+  },
+  "by_family_catalogue_availability_ignoring_quality": {
+   "sentinel2": {
+    "max_independent_groups": 3,
+    "windows": [
+     "GCOV_044A_F018_20260711_20260723_P05023",
+     "GCOV_044A_F018_20260909_20260921_P05023",
+     "GCOV_044A_F018_20261003_20261015_P05023"
+    ]
+   },
+   "landsat": {
+    "max_independent_groups": 3,
+    "windows": [
+     "GCOV_044A_F018_20260629_20260711_P05023",
+     "GCOV_044A_F018_20260909_20260921_P05023",
+     "GCOV_044A_F018_20261003_20261015_P05023"
+    ]
+   }
+  },
+  "strict_reserve_nominal_any_family": {
+   "max_independent_groups": 1,
+   "windows": [
+    "GCOV_044A_F018_20260629_20260711_P05023"
+   ],
+   "example": [
+    [
+     "LANDSAT:2026-06-26T11",
+     "LANDSAT:2026-07-12T11"
+    ]
+   ]
+  },
+  "strict_reserve_catalogue_availability_ignoring_quality": {
+   "max_independent_groups": 4,
+   "windows": [
+    "GCOV_044A_F018_20260629_20260711_P05023",
+    "GCOV_044A_F018_20260711_20260723_P05023",
+    "GCOV_044A_F018_20260909_20260921_P05023",
+    "GCOV_044A_F018_20261003_20261015_P05023"
+   ],
+   "example": [
+    [
+     "LANDSAT:2026-06-26T11",
+     "LANDSAT:2026-07-12T11"
+    ],
+    [
+     "S2:20260709T110619",
+     "S2:20260724T110621"
+    ],
+    [
+     "S2:20260907T110619",
+     "S2:20260922T110751"
+    ],
+    [
+     "S2:20261002T110901",
+     "S2:20261017T111049"
+    ]
+   ]
+  }
+ },
+ "access_probes_landsat_family": {
+  "HLS.L30.T29SNR.2026177T110304.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1112579,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SNR.2026193T110309.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1985293,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SPR.2026177T110304.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 875642,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SPR.2026193T110309.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1444839,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "LC08_L2SP_202037_20260626_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC08_L2SP_202037_20260712_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC08_L2SP_202038_20260626_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC08_L2SP_202038_20260712_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "HLS.L30.T29SNR.2026249T110341.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1014088,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SNR.2026265T110346.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1036297,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SPR.2026249T110341.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1456641,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SPR.2026265T110346.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 873304,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "LC09_L2SP_202037_20260906_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC09_L2SP_202037_20260922_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC09_L2SP_202038_20260906_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC09_L2SP_202038_20260922_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "HLS.L30.T29SNR.2026273T110345.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 901938,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SNR.2026289T110347.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1493183,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SPR.2026273T110345.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 599270,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "HLS.L30.T29SPR.2026289T110347.v2.0": {
+   "asset": "Fmask",
+   "href_host": "https://data.lpdaac.earthdatacloud.nasa.gov",
+   "result": "accessible_with_earthdata_credential",
+   "size_bytes": 1853833,
+   "note": "access verified; bits NOT interpreted: the official Fmask bit table (HLS User Guide v2, Table 4) is an image that could not be read as text in this session"
+  },
+  "LC08_L2SP_202037_20260930_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC08_L2SP_202037_20261016_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC08_L2SP_202038_20260930_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  },
+  "LC08_L2SP_202038_20261016_02_T1": {
+   "asset": "qa_pixel",
+   "href_scheme": "s3",
+   "result": "not_attempted_s3_requester_pays",
+   "note": "the asset is an s3:// URI of the usgs-landsat bucket (requester pays): reading it needs an AWS account that pays; none is configured and none is added"
+  }
+ },
+ "hls_l30_fmask_quality": {
+  "HLS.L30.T29SPR.2026177T110304.v2.0": {
+   "status": "ok_unverified_bit_layout",
+   "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+   "resolution_m": 30.0,
+   "clear_study": 1.0,
+   "clear_control": 1.0
+  },
+  "HLS.L30.T29SPR.2026193T110309.v2.0": {
+   "status": "ok_unverified_bit_layout",
+   "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+   "resolution_m": 30.0,
+   "clear_study": 1.0,
+   "clear_control": 0.9426657653782339
+  },
+  "HLS.L30.T29SPR.2026249T110341.v2.0": {
+   "status": "ok_unverified_bit_layout",
+   "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+   "resolution_m": 30.0,
+   "clear_study": 0.786540124721198,
+   "clear_control": 0.6460210164075463
+  },
+  "HLS.L30.T29SPR.2026265T110346.v2.0": {
+   "status": "ok_unverified_bit_layout",
+   "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+   "resolution_m": 30.0,
+   "clear_study": 1.0,
+   "clear_control": 1.0
+  },
+  "HLS.L30.T29SPR.2026273T110345.v2.0": {
+   "status": "ok_unverified_bit_layout",
+   "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+   "resolution_m": 30.0,
+   "clear_study": 1.0,
+   "clear_control": 1.0
+  },
+  "HLS.L30.T29SPR.2026289T110347.v2.0": {
+   "status": "ok_unverified_bit_layout",
+   "bits_used": "bit1 cloud, bit2 adjacent cloud/shadow, bit3 cloud shadow (GEE mirror); fill 255",
+   "resolution_m": 30.0,
+   "clear_study": 0.9771723792616869,
+   "clear_control": 0.787930928531924
+  }
+ },
+ "sentinel2_native_visible_resolution": {
+  "product_id": "S2C_29SPR_20260614_0_L2A",
+  "resolution_m": {
+   "blue": 10.0,
+   "green": 10.0,
+   "red": 10.0
+  }
+ },
+ "variant_locally_clear_units": [
+  {
+   "window_id": "GCOV_044A_F018_20260711_20260723_P05023",
+   "before": "S2B_29SPR_20260709_0_L2A",
+   "after": "S2C_29SPR_20260724_0_L2A",
+   "nominal_usable": false,
+   "study_blocks": 10648,
+   "study_blocks_locally_clear": 239,
+   "study_share_kept": 0.0224,
+   "control_blocks": 39822,
+   "control_blocks_locally_clear": 13025,
+   "control_share_kept": 0.3271
+  },
+  {
+   "window_id": "GCOV_044A_F018_20260909_20260921_P05023",
+   "before": "S2B_29SPR_20260907_0_L2A",
+   "after": "S2C_29SPR_20260922_0_L2A",
+   "nominal_usable": false,
+   "study_blocks": 10648,
+   "study_blocks_locally_clear": 0,
+   "study_share_kept": 0.0,
+   "control_blocks": 39822,
+   "control_blocks_locally_clear": 0,
+   "control_share_kept": 0.0
+  },
+  {
+   "window_id": "GCOV_044A_F018_20261003_20261015_P05023",
+   "before": "S2C_29SPR_20261002_0_L2A",
+   "after": "S2B_29SPR_20261017_0_L2A",
+   "nominal_usable": false,
+   "study_blocks": 10648,
+   "study_blocks_locally_clear": 2046,
+   "study_share_kept": 0.1921,
+   "control_blocks": 39822,
+   "control_blocks_locally_clear": 19620,
+   "control_share_kept": 0.4927
+  }
+ ],
+ "notes": [
+  "Sentinel-2 L2A scenes of other tiles are listed, not read.",
+  "HLS and Landsat 30 m products are inventoried for availability; their local quality, masks and radiometric factors were not assessed here (see INVENTORY.md).",
+  "An HLS S30 granule derived from a Sentinel-2 scene is the same physical acquisition as that scene."
+ ]
+}
