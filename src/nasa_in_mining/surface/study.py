@@ -605,7 +605,8 @@ def run(case_dir: Path, data_dir: Path, repo_root: Path | None = None, publish: 
             gunw_context=gctx, development_window=(x.direction, x.date, y.date) in dev))
     optical_ev = [ev.group_comparisons(mode, [(w.window_id, c) for w in windows for c in w.optical if c.mode == mode])
                   for mode in ("strict", "exploratory")]
-    ref_state, sampling_exports = packet.build(case_dir, cfg, W, opt_extra, opt_comps, Z, calib, grid, epsg, out_dir, log, dev_wids)
+    ref_state, sampling_exports = packet.build(case_dir, cfg, W, opt_extra, opt_comps, Z, calib, grid, epsg, out_dir, log, dev_wids,
+                                                  {"version": proto["version"], "sha256": export.sha256(proto_path)})
     exports += sampling_exports
     acq_models = [_acq_model(a, cfg) for a in sorted(acqs.values(), key=lambda a: (a.geometry_id, a.time))]
     findings = _findings(windows, optical_ev, acq_models, ref_state)
@@ -931,4 +932,5 @@ def _finish(study_kw, staging, case_dir, cfg_path, log, t_start, run_id, repo_ro
             os.replace(target, old)
         os.replace(tmp, target)
         shutil.rmtree(old, ignore_errors=True)
+        packet.freeze(case_dir, staging, {"packet_id": study.references.packet_id}, run_id)   # the delivered packet becomes immutable
     return study

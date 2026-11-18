@@ -15,7 +15,7 @@
   },
   "epsg": 32629,
   "zones_file": "zones.geojson",
-  "protocol_file": "protocol_v1.1.0.json",
+  "protocol_file": "protocol_v1.2.0.json",
   "boundary_dir": "boundary",
   "gcov_dir": "GCOV",
   "batches": [
@@ -159,5 +159,23 @@
       "url": "https://www.spaceappschallenge.org/2026/challenges/dancing-with-the-sars/?tab=resources"
     }
   ],
-  "reference_margin_cells": 1
+  "reference_margin_cells": 1,
+  "previous_packets": [
+    {
+      "run": "20261116T131850Z",
+      "status": "unfit_for_blind_review",
+      "reason": "the stratum is readable in all 188 identifiers",
+      "annotations": 0,
+      "delivered": false,
+      "migration": "none possible: unsafe for a blind review; no answer exists; not to be reused"
+    },
+    {
+      "run": "20261116T151130Z",
+      "status": "superseded",
+      "reason": "opaque identifiers derived from lot/group/stratum/position only: not bound to scenes, dates or images; no packet identity checked at import; unit rule described as homogeneous while the code applied the majority rule",
+      "annotations": 0,
+      "delivered": false,
+      "migration": "no answer exists, so nothing is mapped: the new packet has new unit ids, fingerprints and packet_id; any form built on 20261116T151130Z is refused (unknown packet)"
+    }
+  ]
 }

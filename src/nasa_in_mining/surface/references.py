@@ -4,20 +4,32 @@ Purpose: evaluate whether flagged backscatter changes correspond to a *visible* 
 (or site observations), at a unit larger than the effective resolution, with the reviewer blind to radar.
 
 What is evaluated (and what is not)
-- Universe: 60 m x 60 m blocks (3 x 3 analysis cells) lying wholly in the study perimeter or wholly in the held-out
-  evaluation part of the control, observed on both radar dates and clear on both optical dates, and homogeneous
-  (all valid cells flagged / none flagged). Blocks that mix flagged and unflagged cells, touch the calibration part of
-  the control (or its 20 m margin), or are only partly observed are excluded and counted. Metrics are therefore about
-  these homogeneous eligible units: they are not a recall over the whole mine.
-- Lots: strict (optical dates within 3 days of the radar acquisitions) and exploratory (within 8 days) lots, and
-  reserve / development roles, are kept apart down to the metrics. The quantity annotated is "visible change between the
-  two optical dates"; the radar window is shorter than the optical interval, so a visible change is not proof that it
-  happened inside the radar window. Offsets are recorded per window.
+- Unit: a 60 m x 60 m block (3 x 3 analysis cells) lying wholly in the study perimeter or wholly in the held-out evaluation
+  part of the control (eroded by one cell from the calibration part).
+- Nominal radar status of a block (the MAJORITY rule, `UNIT_RULE_ID`), computed on its *valid* cells, i.e. cells observed on
+  both radar dates and clear on both optical dates:
+    flagged          at least 5 of the 9 cells are valid, at least one valid cell is flagged and the flagged cells are at
+                     least half of the valid cells;
+    unflagged        all 9 cells are valid and none is flagged;
+    not_observable   fewer than 3 of the 9 cells are valid;
+    otherwise        excluded and counted (a minority of flagged cells, or an unflagged block that is partly observed).
+  A `flagged` unit is therefore NOT necessarily fully flagged (it may contain unflagged cells: "mixed") and NOT
+  necessarily fully observed (5 to 8 valid cells: "partly observed"). Both facts are recorded per unit on the analyst
+  side and summarised per lot; the annotator is never told the status. A variant restricted to fully flagged or fully
+  observed blocks would be a distinct analysis and does not replace this one.
+- Metrics concern this universe of blocks, not the whole mine, and no radar map was modified to define it.
+- Lots: strict (optical dates within 3 days of the radar acquisitions, exact timedeltas, no rounding) and exploratory
+  (within 8 days) lots, and reserve / development roles, are kept apart down to the metrics. The quantity annotated is
+  "visible change between the two optical dates"; the radar window is shorter than the optical interval, so a visible
+  change is not proof that it happened inside the radar window. Offsets are recorded per window.
 - Dependence: windows whose optical pairs share a scene form one group (union-find over scenes). A site (a block
   position) appears at most once per lot; its occurrence is chosen by a seeded hash. Groups are the resampling unit of
   the intervals.
 - Sampling: drawn once from a recorded seed before any annotation, stratified by (lot, group, stratum), with the
   inclusion probability recorded.
+- Packet identity: every delivery has an immutable manifest and a `packet_id` derived from its whole content (units,
+  geometries, optical scenes and dates, image hashes, analyst assignment commitment, protocol). Answers must carry the
+  packet id and the unit fingerprint; anything else is refused. See `packet.py`.
 
 Nothing here simulates a review: annotations come from a file filled by a person (`source: human`) who declares being
 blind to radar. The software cannot verify those declarations; it checks their form and consistency.
@@ -36,8 +48,12 @@ STRATA = ("flagged_study", "unflagged_study", "flagged_control", "unflagged_cont
 LABELS = ("change_visible", "no_change_visible", "indeterminate")
 SOURCES = ("human", "agent", "automated")
 UNIT_CELLS = 3          # 3 x 3 analysis cells = 60 m
-ANNOTATION_COLUMNS = ("unit_id", "label", "source", "annotator", "blind_to_radar", "annotated_utc", "notes")
-META_REQUIRED = ("reference_id", "reviewer", "reviewer_independent", "annotators", "blind_attestation", "method", "rights", "source",
+UNIT_RULE_ID = "majority_5of9_v1"
+UNIT_RULE_TEXT = ("flagged: >= 5 of the 9 cells valid, >= 1 valid cell flagged and flagged cells >= half of the valid cells; "
+                  "unflagged: all 9 cells valid and none flagged; not_observable: < 3 valid cells; otherwise excluded and counted. "
+                  "A flagged unit may be mixed (contain unflagged cells) and partly observed (5 to 8 valid cells).")
+ANNOTATION_COLUMNS = ("packet_id", "unit_id", "unit_fingerprint", "label", "source", "annotator", "blind_to_radar", "annotated_utc", "notes")
+META_REQUIRED = ("packet_id", "packet_manifest_sha256", "reference_id", "reviewer", "reviewer_independent", "annotators", "blind_attestation", "method", "rights", "source",
                  "date_start", "date_end")
 
 
@@ -47,29 +63,35 @@ def _block_sum(a: np.ndarray, k: int) -> np.ndarray:
     return a[:h, :w].reshape(h // k, k, w // k, k).sum(axis=(1, 3))
 
 
-def frame(flagged: np.ndarray, valid: np.ndarray, study: np.ndarray, control_eval: np.ndarray, k: int = UNIT_CELLS) -> tuple[dict, dict]:
-    """Classify every k x k block lying wholly in `study` or wholly in `control_eval` into a stratum.
+def frame(flagged: np.ndarray, valid: np.ndarray, study: np.ndarray, control_eval: np.ndarray, k: int = UNIT_CELLS):
+    """Classify every k x k block lying wholly in `study` or wholly in `control_eval` by the majority rule (`UNIT_RULE_TEXT`).
 
-    `control_eval` must already exclude the calibration half of the control and a margin around it: a control unit that
-    touches calibration cells is not eligible. flagged / valid: bool maps already restricted to the cells clear on both
-    optical dates. Returns ({stratum: array of (row, col) block indices}, counters of what was excluded and why).
+    `control_eval` must already exclude the calibration half of the control and a margin around it. `flagged` / `valid`
+    are bool maps already restricted to the cells clear on both optical dates. Returns
+    (strata, counters, n_valid, n_flagged): the (row, col) block indices per stratum, the counts of what was excluded and
+    why, and the per-block number of valid and of flagged-and-valid cells (arrays over the block grid).
     """
     n = k * k
     v = _block_sum(valid.astype("int32"), k)
     f = _block_sum((flagged & valid).astype("int32"), k)
     ins = _block_sum(study.astype("int32"), k) == n
     inc = _block_sum(control_eval.astype("int32"), k) == n
+    need = n // 2 + 1                                   # 5 of 9
     out, counters = {}, {}
     for region, inside in (("study", ins), ("control", inc)):
-        fl = inside & (v >= n // 2 + 1) & (f * 2 >= v) & (f > 0)
+        fl = inside & (v >= need) & (f > 0) & (f * 2 >= v)
         un = inside & (v == n) & (f == 0)
         out[f"flagged_{region}"] = np.argwhere(fl)
         out[f"unflagged_{region}"] = np.argwhere(un)
         counters[f"{region}_blocks_inside"] = int(inside.sum())
-        counters[f"{region}_blocks_mixed_or_partly_observed"] = int((inside & ~fl & ~un & (v * 3 >= n)).sum())
+        counters[f"{region}_excluded_minority_flagged"] = int((inside & (f > 0) & (f * 2 < v) & (v * 3 >= n)).sum())
+        counters[f"{region}_excluded_partly_observed_unflagged"] = int((inside & (f == 0) & (v < n) & (v * 3 >= n)).sum())
+        counters[f"{region}_excluded_flagged_with_too_few_valid_cells"] = int((inside & (f > 0) & (f * 2 >= v) & (v < need) & (v * 3 >= n)).sum())
+        counters[f"{region}_flagged_mixed"] = int((fl & (f < v)).sum())
+        counters[f"{region}_flagged_partly_observed"] = int((fl & (v < n)).sum())
     out["not_observable"] = np.argwhere((ins | inc) & (v * 3 < n))
     counters["blocks_not_observable"] = int(len(out["not_observable"]))
-    return out, counters
+    return out, counters, v, f
 
 
 def dependence_groups(window_scenes: dict[str, tuple[str, str]]) -> dict[str, str]:
@@ -128,18 +150,33 @@ def draw(candidates: list[dict], per_stratum: int, seed: int) -> tuple[list[dict
     return units, cells
 
 
-def opaque_ids(units: list[dict], seed: int) -> list[dict]:
-    """Opaque stable public ids and an order independent of the strata. The id is a keyed hash of the internal id:
-    it carries no stratum, window, lot or score and cannot be decoded without the analyst table (which holds the key)."""
-    key = f"opaque-{seed}".encode()
+def canonical(obj) -> str:
+    """Canonical JSON (sorted keys, no spaces, UTF-8 safe) used for every hash of a packet."""
+    import json
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def public_ids(units: list[dict], identity_of, seed: int) -> list[dict]:
+    """Public unit ids derived from the unit's whole identity, and an order independent of the strata.
+
+    `identity_of(unit)` returns the canonical identity (geometry, optical scenes and dates, image hashes, window, lot,
+    group, stratum, position, protocol...). The id is the first hex digits of its SHA-256: it changes whenever any of that
+    changes, so an answer cannot silently attach to different images or dates. It is OPAQUE (it does not reveal the
+    stratum, window or lot to someone without the analyst table) but it is NOT A SECRET: anyone who has the analyst table
+    or the code and the data can recompute it. The shuffle order uses the public seed for the same reason.
+    """
     used, out = set(), []
     for u in units:
-        digest = hmac.new(key, u["internal_id"].encode(), hashlib.sha256).hexdigest()
+        digest = sha256_text(identity_of(u))
         n = 10
         while digest[:n] in used:
             n += 2
         used.add(digest[:n])
-        out.append({**u, "public_id": "U" + digest[:n]})
+        out.append({**u, "public_id": "U" + digest[:n], "identity_sha256": digest})
     return sorted(out, key=lambda u: _h(seed, "order", u["public_id"]))
 
 
@@ -177,13 +214,24 @@ def validate_meta(meta: dict) -> list[str]:
     return err
 
 
-def parse_annotations(rows: list[dict], unit_ids: set[str], annotators: list[str] | None = None) -> tuple[list[dict], list[str]]:
-    """Strictly typed annotations and the list of errors (an error makes the whole file unusable for evaluation)."""
+def parse_annotations(rows: list[dict], fingerprints: dict[str, str], packet_id: str, annotators: list[str] | None = None) -> tuple[list[dict], list[str]]:
+    """Strictly typed annotations and the list of errors (an error makes the whole file unusable for evaluation).
+
+    `fingerprints` maps each unit id of THE PACKET the answers refer to onto its fingerprint. Every row must carry that
+    packet id and that unit fingerprint: answers given on another packet, or on a unit whose scenes, dates or images were
+    replaced, are refused.
+    """
     err, clean, seen = [], [], set()
     for i, r in enumerate(rows, 2):
+        if (r.get("packet_id") or "").strip() != packet_id:
+            err.append(f"line {i}: packet_id {(r.get('packet_id') or '').strip()!r} is not the packet {packet_id!r}")
+            continue
         uid = (r.get("unit_id") or "").strip()
-        if uid not in unit_ids:
-            err.append(f"line {i}: unknown unit_id {uid!r}")
+        if uid not in fingerprints:
+            err.append(f"line {i}: unknown unit_id {uid!r} in packet {packet_id}")
+            continue
+        if (r.get("unit_fingerprint") or "").strip() != fingerprints[uid]:
+            err.append(f"line {i}: unit_fingerprint of {uid} does not match the packet manifest (scene, date or image changed)")
             continue
         if uid in seen:
             err.append(f"line {i}: duplicate annotation of {uid}")
@@ -255,8 +303,8 @@ def evaluate(units: list[dict], annotations: list[dict], min_per_class: int = MI
     if missing:
         return {**res, "status": "insufficient_reference", "missing": missing, "metrics": None}
 
-    f_all = {i for i in evaluable if cls(i) == "flagged"}
-    u_all = {i for i in evaluable if cls(i) == "unflagged"}
+    f_all = {u["public_id"] for u in units if cls(u["public_id"]) == "flagged"}      # every SAMPLED unit of the class, answered or not
+    u_all = {u["public_id"] for u in units if cls(u["public_id"]) == "unflagged"}
 
     def est(ids_):
         w = np.array([1.0 / by_id[i]["inclusion_probability"] for i in ids_])
@@ -266,8 +314,8 @@ def evaluate(units: list[dict], annotations: list[dict], min_per_class: int = MI
     def bounds(ids_all):
         pool = sorted(ids_all)
         w = np.array([1.0 / by_id[i]["inclusion_probability"] for i in pool])
-        y = np.array([1.0 if evaluable[i]["label"] == "change_visible" else 0.0 for i in pool])
-        ind = np.array([1.0 if evaluable[i]["label"] == "indeterminate" else 0.0 for i in pool])
+        y = np.array([1.0 if (i in evaluable and evaluable[i]["label"] == "change_visible") else 0.0 for i in pool])
+        ind = np.array([1.0 if (i not in evaluable or evaluable[i]["label"] == "indeterminate") else 0.0 for i in pool])   # indeterminate OR unanswered
         return [float((w * y).sum() / w.sum()), float((w * (y + ind)).sum() / w.sum())]
     p_f, p_u = est(f_ids), est(u_ids)
     cells = lambda ids_: {(by_id[i]["group"], by_id[i]["stratum"]): by_id[i]["stratum_frame_size"] for i in ids_}   # noqa: E731
@@ -275,8 +323,10 @@ def evaluate(units: list[dict], annotations: list[dict], min_per_class: int = MI
     tp, fn = nf * p_f, nu * p_u
     metrics = {"precision_of_flagged_units": p_f, "visible_change_rate_in_unflagged_units": p_u,
                "visible_change_share_in_flagged_among_eligible_units": tp / (tp + fn) if (tp + fn) else None,
-               "bounds_if_indeterminate_counted": {"precision_of_flagged_units": bounds(f_all), "visible_change_rate_in_unflagged_units": bounds(u_all)},
-               "eligible_units_flagged": int(nf), "eligible_units_unflagged": int(nu)}
+               "bounds_if_indeterminate_or_unanswered_counted": {"precision_of_flagged_units": bounds(f_all), "visible_change_rate_in_unflagged_units": bounds(u_all)},
+               "eligible_units_flagged": int(nf), "eligible_units_unflagged": int(nu),
+               "sampled_units_flagged": len(f_all), "sampled_units_unflagged": len(u_all),
+               "non_response": {"flagged": len(f_all) - sum(1 for i in f_all if i in evaluable), "unflagged": len(u_all) - sum(1 for i in u_all if i in evaluable)}}
     rng = np.random.default_rng(seed)
     gl = sorted(groups)
     by_group = {g: [i for i in det if by_id[i]["group"] == g] for g in gl}
@@ -295,10 +345,13 @@ def evaluate(units: list[dict], annotations: list[dict], min_per_class: int = MI
               "resampled_unit": "dependence group (windows sharing optical scenes)", "n_groups": len(gl),
               "note": "few groups: the interval is wide and fragile; it covers sampling only, not annotation error"}
     indet = res["n_indeterminate"]
-    return {**res, "status": "evaluated", "missing": [], "metrics": metrics, "intervals": ci,
+    comp = {"flagged_units_mixed": sum(1 for i in f_ids if by_id[i].get("n_flagged", 0) < by_id[i].get("n_valid", 0)),
+            "flagged_units_partly_observed": sum(1 for i in f_ids if by_id[i].get("n_valid", 9) < 9)}
+    return {**res, "status": "evaluated", "missing": [], "metrics": metrics, "intervals": ci, "composition": comp,
             "indeterminate_rate": indet / len(ann) if ann else None,
-            "scope": f"visible surface change between the two optical dates, on {len(det)} determinate homogeneous 60 m units "
-                     f"({len(f_ids)} flagged, {len(u_ids)} unflagged, {indet} indeterminate) from {len(groups)} dependence groups; "
+            "scope": f"visible surface change between the two optical dates, on {len(det)} determinate 60 m blocks "
+                     f"({len(f_ids)} flagged by the majority rule, of which {comp['flagged_units_mixed']} mixed and {comp['flagged_units_partly_observed']} partly observed; "
+                     f"{len(u_ids)} unflagged; {indet} indeterminate) from {len(groups)} dependence groups; unit rule {UNIT_RULE_ID}; "
                      f"weights = 1 / inclusion probability; not a recall over the whole mine, not an operational attribution, "
                      f"not a validation of the perimeter"}
 

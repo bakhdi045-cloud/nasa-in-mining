@@ -194,6 +194,7 @@ class ReferenceLot(Strict):
     n_units_sampled: dict[str, int]
     frame_sizes: dict[str, int]
     optical_offset_days: dict[str, float | None]  # largest gap between the optical dates and the radar window
+    composition: dict[str, int] = Field(default_factory=dict)   # flagged units that are mixed / partly observed (majority rule)
     status: Literal["awaiting_annotations", "annotated_insufficient", "evaluated", "invalid_input"]
     n_annotated: int
     evaluation: dict[str, Any] | None
@@ -214,6 +215,12 @@ class ReferenceState(Strict):
     eligibility_file: str | None = None
     annotator_package: str | None = None
     previous_packet_status: str | None = None
+    unit_rule_id: str | None = None
+    unit_rule: str | None = None                  # the exact majority rule of the units, as written in the protocol
+    packet_id: str | None = None                  # identity of THIS delivery (derived from its whole content)
+    packet_manifest_sha256: str | None = None
+    answers_packet_id: str | None = None          # packet the supplied answers refer to (None without answers)
+    previous_packets: list[dict[str, Any]] = Field(default_factory=list)   # delivered or superseded packets and their status
 
 
 class ZoneConclusion(Strict):

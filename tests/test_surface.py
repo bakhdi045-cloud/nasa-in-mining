@@ -23,6 +23,11 @@ from nasa_in_mining.surface.contract import SurfaceStudy
 from nasa_in_mining.surface.packet import leak_report as packet_leaks
 from tests import surface_fixtures as sf
 
+
+def hashlib_sha(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
 fx300 = 300      # side of the synthetic analysis grid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,7 +235,7 @@ class ReferenceProtocol(unittest.TestCase):
             out.append({"unit_id": u["public_id"], "label": lab, "source": source, "blind_to_radar": blind})
         return out
 
-    def test_frame_excludes_calibration_touching_and_mixed_blocks(self):
+    def test_frame_excludes_calibration_touching_and_minority_flagged_blocks(self):
         shape = (30, 30)
         flagged = np.zeros(shape, bool)
         flagged[0:6, 0:6] = True
@@ -242,9 +247,9 @@ class ReferenceProtocol(unittest.TestCase):
         control = ~study_m
         calib = stats.checkerboard(shape, 6)
         ctrl_eval = control & ~calib
-        fr, counters = refs.frame(flagged, valid, study_m, ctrl_eval)
+        fr, counters, vmap, fmap = refs.frame(flagged, valid, study_m, ctrl_eval)
         self.assertEqual(len(fr["flagged_study"]), 4)                    # 6 x 6 cells = 2 x 2 blocks of 3 x 3
-        self.assertGreater(counters["study_blocks_mixed_or_partly_observed"], 0)   # the mixed block is excluded and counted
+        self.assertGreater(counters["study_excluded_minority_flagged"], 0)       # the 4-of-9 block is excluded and counted
         self.assertGreater(len(fr["not_observable"]), 0)
         for s_ in ("flagged_control", "unflagged_control", "not_observable"):
             for r, c in fr[s_]:
@@ -279,18 +284,22 @@ class ReferenceProtocol(unittest.TestCase):
             n_g = sum(1 for v in units if v["group"] == u["group"])
             self.assertAlmostEqual(u["inclusion_probability"], n_g / u["stratum_frame_size"], places=9)
 
-    def test_opaque_ids_do_not_carry_or_sort_by_stratum(self):
-        units = [{"internal_id": f"strict_reserve:G1:{st}:{i}_0", "stratum": st, "lot": "strict_reserve"}
+    def test_public_ids_depend_on_the_whole_identity_and_do_not_carry_or_sort_by_stratum(self):
+        units = [{"internal_id": f"strict_reserve:G1:{st}:{i}_0", "stratum": st, "lot": "strict_reserve", "date": "2026-08-13"}
                  for st in ("flagged_study", "unflagged_study", "flagged_control") for i in range(30)]
-        pub = refs.opaque_ids(units, seed=9)
+        ident = lambda u: refs.canonical({"i": u["internal_id"], "date": u["date"], "scene": "S2C_A"})   # noqa: E731
+        pub = refs.public_ids(units, ident, seed=9)
         ids = [u["public_id"] for u in pub]
         self.assertEqual(len(set(ids)), len(ids))
         self.assertTrue(all(re.fullmatch(r"U[0-9a-f]{10,}", i) for i in ids))
         for tok in ("flag", "study", "control", "strict"):
             self.assertFalse(any(tok in i for i in ids))
         order = [u["stratum"] for u in pub]
-        runs = 1 + sum(1 for a_, b_ in zip(order, order[1:]) if a_ != b_)
-        self.assertGreater(runs, 20)                                     # shuffled: strata are interleaved, not grouped
+        self.assertGreater(1 + sum(1 for a_, b_ in zip(order, order[1:]) if a_ != b_), 20)   # shuffled: strata interleaved
+        again = refs.public_ids(units, ident, seed=9)
+        self.assertEqual(ids, [u["public_id"] for u in again])                               # same identity, same ids
+        moved = refs.public_ids([{**u, "date": "2026-08-14"} for u in units], ident, seed=9)  # only a date changes ...
+        self.assertTrue(set(ids).isdisjoint(u["public_id"] for u in moved))                  # ... every id changes
 
     def test_without_annotations_nothing_is_evaluated(self):
         r = refs.evaluate(self._units(), [])
@@ -328,7 +337,7 @@ class ReferenceProtocol(unittest.TestCase):
         self.assertNotIn("recall", m)                                    # no recall over the whole mine is claimed
         self.assertIn("not a recall over the whole mine", r["scope"])
         self.assertIn("dependence group", r["intervals"]["resampled_unit"])
-        lo, hi = m["bounds_if_indeterminate_counted"]["precision_of_flagged_units"]
+        lo, hi = m["bounds_if_indeterminate_or_unanswered_counted"]["precision_of_flagged_units"]
         self.assertLessEqual(lo, m["precision_of_flagged_units"] + 1e-9)
         self.assertGreaterEqual(hi, m["precision_of_flagged_units"] - 1e-9)
 
@@ -338,12 +347,12 @@ class ReferenceProtocol(unittest.TestCase):
         for a_ in ann[::5]:
             a_["label"] = "indeterminate"
         r = refs.evaluate(units, ann, reps=100)
-        lo, hi = r["metrics"]["bounds_if_indeterminate_counted"]["precision_of_flagged_units"]
+        lo, hi = r["metrics"]["bounds_if_indeterminate_or_unanswered_counted"]["precision_of_flagged_units"]
         self.assertGreater(hi - lo, 0.05)
         self.assertGreater(r["indeterminate_rate"], 0.15)
 
     def test_metadata_types_are_strict(self):
-        good = {"reference_id": "R", "reviewer": "x", "reviewer_independent": True, "annotators": ["x"], "blind_attestation": True, "method": "m",
+        good = {"packet_id": "PK-1", "packet_manifest_sha256": "0" * 64, "reference_id": "R", "reviewer": "x", "reviewer_independent": True, "annotators": ["x"], "blind_attestation": True, "method": "m",
                 "rights": "r", "source": "s", "date_start": "2026-01-01", "date_end": "2026-01-02"}
         self.assertEqual(refs.validate_meta(good), [])
         for bad in ({"reviewer_independent": "false"}, {"reviewer_independent": "true"}, {"reviewer_independent": 1}, {"blind_attestation": "yes"},
@@ -356,17 +365,76 @@ class ReferenceProtocol(unittest.TestCase):
         self.assertTrue(refs.to_reference_evidence(res, good, units, "x", "g.geojson").effective())      # fixture only
 
     def test_annotation_file_errors_make_the_file_unusable(self):
-        ids = {"U1", "U2"}
-        rows = [{"unit_id": "U1", "label": "change_visible", "source": "human", "annotator": "a", "blind_to_radar": "true", "annotated_utc": "2026-01-01"},
-                {"unit_id": "U1", "label": "no_change_visible", "source": "human", "annotator": "a", "blind_to_radar": "true", "annotated_utc": "2026-01-01"},
-                {"unit_id": "U9", "label": "change_visible", "source": "human", "annotator": "a", "blind_to_radar": "true", "annotated_utc": "2026-01-01"},
-                {"unit_id": "U2", "label": "maybe", "source": "robot", "annotator": "", "blind_to_radar": "perhaps", "annotated_utc": "soon"}]
-        _, err = refs.parse_annotations(rows, ids, ["a"])
+        fp = {"U1": "aaaaaaaaaaaa", "U2": "bbbbbbbbbbbb"}
+        base = {"packet_id": "PK-1", "unit_fingerprint": "aaaaaaaaaaaa", "source": "human", "annotator": "a", "blind_to_radar": "true", "annotated_utc": "2026-01-01"}
+        rows = [{**base, "unit_id": "U1", "label": "change_visible"},
+                {**base, "unit_id": "U1", "label": "no_change_visible"},
+                {**base, "unit_id": "U9", "label": "change_visible"},
+                {**base, "unit_id": "U2", "unit_fingerprint": "bbbbbbbbbbbb", "label": "maybe", "source": "robot", "annotator": "", "blind_to_radar": "perhaps", "annotated_utc": "soon"}]
+        _, err = refs.parse_annotations(rows, fp, "PK-1", ["a"])
         text = " | ".join(err)
         for needle in ("duplicate", "unknown unit_id", "label", "source", "blind_to_radar", "annotator missing", "ISO"):
             self.assertIn(needle, text)
-        _, err2 = refs.parse_annotations([{**rows[0], "annotator": "stranger"}], ids, ["a"])
+        _, err2 = refs.parse_annotations([{**rows[0], "annotator": "stranger"}], fp, "PK-1", ["a"])
         self.assertTrue(any("not declared" in e for e in err2))
+
+    def test_answers_of_another_packet_or_with_a_changed_unit_fingerprint_are_refused(self):
+        fp = {"U1": "aaaaaaaaaaaa"}
+        row = {"packet_id": "PK-1", "unit_id": "U1", "unit_fingerprint": "aaaaaaaaaaaa", "label": "change_visible", "source": "human", "annotator": "a",
+               "blind_to_radar": "true", "annotated_utc": "2026-01-01"}
+        ok, err = refs.parse_annotations([row], fp, "PK-1", ["a"])
+        self.assertEqual((len(ok), err), (1, []))
+        _, e1 = refs.parse_annotations([{**row, "packet_id": "PK-OLD"}], fp, "PK-1", ["a"])
+        self.assertTrue(any("is not the packet" in e for e in e1))
+        _, e2 = refs.parse_annotations([{**row, "unit_fingerprint": "cccccccccccc"}], fp, "PK-1", ["a"])
+        self.assertTrue(any("scene, date or image changed" in e for e in e2))
+        _, e3 = refs.parse_annotations([{**row, "packet_id": ""}], fp, "PK-1", ["a"])
+        self.assertTrue(e3)
+
+
+class UnitRule(unittest.TestCase):
+    """The nominal majority rule at its limits (SYNTHETIC 3 x 3 blocks)."""
+
+    def _classify(self, n_valid, n_flagged):
+        valid = np.zeros((3, 3), bool)
+        flagged = np.zeros((3, 3), bool)
+        valid.flat[:n_valid] = True
+        flagged.flat[:n_flagged] = True                                  # flagged cells are the first valid cells
+        full = np.ones((3, 3), bool)
+        fr, counters, v, f = refs.frame(flagged & valid, valid, full, np.zeros((3, 3), bool))
+        names = [s_ for s_ in ("flagged_study", "unflagged_study", "not_observable") if len(fr[s_])]   # "flagged", "unflagged", "not"
+        return (names[0].split("_")[0] if names else "excluded"), counters, int(v[0, 0]), int(f[0, 0])
+
+    def test_validity_thresholds_4_5_and_9_of_9(self):
+        self.assertEqual(self._classify(4, 4)[0], "excluded")            # 4/9 valid: too few valid cells to be flagged
+        self.assertEqual(self._classify(5, 5)[0], "flagged")             # 5/9 valid, all flagged
+        self.assertEqual(self._classify(9, 9)[0], "flagged")
+        self.assertEqual(self._classify(9, 0)[0], "unflagged")           # fully observed, nothing flagged
+        self.assertEqual(self._classify(8, 0)[0], "excluded")            # unflagged but partly observed
+        self.assertEqual(self._classify(2, 0)[0], "not")      # fewer than 3 valid cells
+        self.assertEqual(self._classify(3, 0)[0], "excluded")
+
+    def test_majority_reached_or_not_and_mixed_blocks(self):
+        self.assertEqual(self._classify(9, 5)[0], "flagged")             # 5 of 9: majority reached (mixed)
+        self.assertEqual(self._classify(9, 4)[0], "excluded")            # 4 of 9: majority not reached
+        self.assertEqual(self._classify(6, 3)[0], "flagged")             # exactly half of the valid cells counts
+        self.assertEqual(self._classify(7, 3)[0], "excluded")            # 3 of 7 is below half
+        cls, counters, nv, nf = self._classify(9, 5)
+        self.assertEqual((nv, nf), (9, 5))
+        self.assertEqual(counters["study_flagged_mixed"], 1)             # recorded as mixed, not as fully flagged
+        cls, counters, nv, nf = self._classify(9, 9)
+        self.assertEqual(counters["study_flagged_mixed"], 0)             # the fully flagged block is not mixed
+        cls, counters, nv, nf = self._classify(5, 3)
+        self.assertEqual((cls, counters["study_flagged_partly_observed"]), ("flagged", 1))   # partly observed flagged unit is identified
+
+    def test_rule_text_does_not_claim_homogeneity(self):
+        text = refs.UNIT_RULE_TEXT.lower()
+        self.assertIn("mixed", text)
+        self.assertNotIn("homogeneous", text)
+        for path in ("references.py", "packet.py", "report.py"):
+            src = (ROOT / "src" / "nasa_in_mining" / "surface" / path).read_text(encoding="utf-8").lower()
+            self.assertNotIn("homogeneous 60 m", src)
+            self.assertNotIn("homogeneous eligible", src)
 
 
 class BoundaryDossier(unittest.TestCase):
@@ -527,7 +595,7 @@ class SurfacePipeline(unittest.TestCase):
         self.assertFalse(lots["strict_development"].can_support_validation)
         self.assertEqual(lots["strict_reserve"].n_groups, 2)
         self.assertTrue(any("independent_groups" in m for m in lots["strict_reserve"].missing))   # 2 groups: below the minimum of 3
-        self.assertIn("unfit for a blind review", ref.previous_packet_status)
+        self.assertIn("never delivered", ref.previous_packet_status)
 
     def test_annotator_package_is_non_empty_opaque_and_leak_free(self):
         ann = self.folder / "annotation" / "annotator"
@@ -542,7 +610,7 @@ class SurfacePipeline(unittest.TestCase):
         for f in (ann / "chips").iterdir():
             self.assertRegex(f.name, r"^U[0-9a-f]{10,}_[12]\.png$")             # chip names carry nothing but the opaque id
         form = (ann / "annotation_form.csv").read_text(encoding="utf-8")
-        self.assertEqual([r.split(",")[0] for r in form.strip().splitlines()[1:]], ids)    # same shuffled order everywhere
+        self.assertEqual([r.split(",")[1] for r in form.strip().splitlines()[1:]], ids)    # same shuffled order everywhere
         order = [next(u["stratum"] for u in frame["units"] if u["public_id"] == i) for i in ids]
         self.assertGreater(1 + sum(1 for a_, b_ in zip(order, order[1:]) if a_ != b_), 5)   # not grouped by stratum
         with zipfile.ZipFile(self.folder / "annotation" / "annotator_package.zip") as z:
@@ -580,41 +648,165 @@ class SurfacePipeline(unittest.TestCase):
                 by_group.setdefault(r["group"], set()).add(r["optical_before"] + r["optical_after"])
         self.assertTrue(all(len(v) == 1 for v in by_group.values()))             # one optical pair per group here: no merged groups
 
-    def _run_with_annotations(self, meta, rows, run_id):
+    def _manifest(self, folder=None):
+        return json.loads(((folder or self.folder) / "annotation" / "annotator" / "PACKET_MANIFEST.json").read_text(encoding="utf-8"))
+
+    def _good_meta(self, man=None, folder=None):
+        man = man or self._manifest(folder)
+        f = (folder or self.folder) / "annotation" / "annotator" / "PACKET_MANIFEST.json"
+        import hashlib
+        return {"packet_id": man["packet_id"], "packet_manifest_sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "reference_id": "RT", "reviewer": "t",
+                "reviewer_independent": True, "annotators": ["t"], "blind_attestation": True, "method": "m", "rights": "r", "source": "s",
+                "date_start": "2026-01-01", "date_end": "2026-01-02"}
+
+    def _rows(self, man=None, label="change_visible", **over):
+        man = man or self._manifest()
+        return [{"packet_id": man["packet_id"], "unit_id": u["unit_id"], "unit_fingerprint": u["fingerprint"], "label": label, "source": "human", "annotator": "t",
+                 "blind_to_radar": "true", "annotated_utc": "2026-11-17", **over} for u in man["units"]]
+
+    def _run_with_annotations(self, meta, rows, run_id, data=None, packets=None):
         tmp = Path(tempfile.mkdtemp(prefix="surface_ann_"))
         case = sf.write_case(tmp / "cases" / "syn", [sf.BATCH_ASC, sf.BATCH_DESC], development_windows=[["ascending", sf.DATES_8[8], sf.DATES_8[9]]])
         ann = case / "annotations"
         ann.mkdir()
         (ann / "annotation_meta.json").write_text(json.dumps(meta), encoding="utf-8")
-        cols = ["unit_id", "label", "source", "annotator", "blind_to_radar", "annotated_utc", "notes"]
+        cols = ["packet_id", "unit_id", "unit_fingerprint", "label", "source", "annotator", "blind_to_radar", "annotated_utc", "notes"]
         (ann / "annotations.csv").write_text(",".join(cols) + "\n" + "\n".join(",".join(str(r.get(c, "")) for c in cols) for r in rows) + "\n", encoding="utf-8")
-        return study.run(case, self.data, repo_root=tmp, run_id=run_id, publish=False)
+        if packets:
+            shutil.copytree(packets, case / "packets")
+        return study.run(case, data or self.data, repo_root=tmp, run_id=run_id, publish=False)
 
-    GOOD_META = {"reference_id": "RT", "reviewer": "t", "reviewer_independent": True, "annotators": ["t"], "blind_attestation": True, "method": "m",
-                 "rights": "r", "source": "s", "date_start": "2026-01-01", "date_end": "2026-01-02"}
-
-    def test_annotations_are_counted_per_lot_and_cannot_validate_with_too_few_groups(self):
-        ids = [f["id"] for f in json.loads((self.folder / "annotation" / "annotator" / "units.geojson").read_text(encoding="utf-8"))["features"]]
-        rows = [{"unit_id": i, "label": "change_visible", "source": "human", "annotator": "t", "blind_to_radar": "true", "annotated_utc": "2026-11-17"} for i in ids]
-        rows += [{**rows[0], "unit_id": ids[1], "source": "agent"}]
-        rows.pop(1)
-        st = self._run_with_annotations(self.GOOD_META, rows, "A1")
-        self.assertEqual(st.references.status, "annotated_insufficient")         # annotations present, validation still refused
+    def test_a_non_empty_packet_imports_its_own_fixture_answers(self):
+        """SYNTHETIC answers built from the packet itself: the import path accepts them (and still refuses to validate)."""
+        man = self._manifest()
+        rows = self._rows(man)
+        rows += [{**rows[0], "source": "agent"}][:0]
+        st = self._run_with_annotations(self._good_meta(man), rows, "A1")
+        self.assertEqual(st.references.packet_id, man["packet_id"])               # rebuilt from the same inputs: same identity
+        self.assertEqual(st.references.answers_packet_id, man["packet_id"])
+        self.assertEqual(st.references.status, "annotated_insufficient")          # answers present, validation still refused (2 groups)
         self.assertEqual(st.evidence.references, [])
+        self.assertTrue(all(l.status != "invalid_input" for l in st.references.lots))
+        self.assertEqual(sum(l.n_annotated for l in st.references.lots), len(man["units"]))
         lot = next(l for l in st.references.lots if l.lot_id == "strict_reserve")
-        self.assertIn(lot.status, ("annotated_insufficient", "awaiting_annotations"))
         self.assertNotEqual(lot.status, "evaluated")
 
+    def test_packet_identity_is_reproducible_and_changes_with_scientific_content(self):
+        man = self._manifest()
+        again = study.run(sf.write_case(Path(tempfile.mkdtemp(prefix="surface_pid_")) / "cases" / "syn", [sf.BATCH_ASC, sf.BATCH_DESC],
+                                        development_windows=[["ascending", sf.DATES_8[8], sf.DATES_8[9]]]),
+                          self.data, repo_root=self.tmp, run_id="PID2", publish=False)
+        self.assertEqual(again.references.packet_id, man["packet_id"])            # identical inputs: identical packet
+        self.assertEqual(again.references.packet_manifest_sha256, self.study.references.packet_manifest_sha256)
+        # only the optical images change (one scene brightened elsewhere): same lots/groups/strata/positions, new identity
+        tmp = Path(tempfile.mkdtemp(prefix="surface_img_"))
+        shutil.copytree(self.data, tmp / "data")
+        scene = sorted((tmp / "data" / "S2").iterdir())[0]
+        import rasterio
+        with rasterio.open(scene / "stack.tif", "r+") as dst:
+            arr = dst.read()
+            arr[:, 100:200, 100:200] += 0.01                                      # the whole study square: every study chip changes
+            dst.write(arr)
+        prov = json.loads((scene / "provenance.json").read_text(encoding="utf-8"))
+        prov["files"]["stack.tif"] = hashlib_sha(scene / "stack.tif")
+        (scene / "provenance.json").write_text(json.dumps(prov), encoding="utf-8")
+        case = sf.write_case(tmp / "cases" / "syn", [sf.BATCH_ASC, sf.BATCH_DESC], development_windows=[["ascending", sf.DATES_8[8], sf.DATES_8[9]]])
+        changed = study.run(case, tmp / "data", repo_root=tmp, run_id="PID3", publish=False)
+        # the radar assignment is untouched: strata, groups, lots are the same
+        a = json.loads((self.folder / "annotation" / "analyst" / "sampling_frame.json").read_text(encoding="utf-8"))
+        b = json.loads((case / "runs" / "PID3" / "annotation" / "analyst" / "sampling_frame.json").read_text(encoding="utf-8"))
+        key = lambda u: (u["internal_id"], u["stratum"], u["group"], u["lot"])   # noqa: E731
+        self.assertEqual(sorted(map(key, a["units"])), sorted(map(key, b["units"])))
+        if changed.references.packet_id == man["packet_id"]:
+            self.fail("an image changed but the packet identity did not")
+        self.assertTrue({u["unit_id"] for u in man["units"]} != {u["unit_id"] for u in self._manifest(case / "runs" / "PID3")["units"]})
+
+    def test_old_answers_fail_when_only_a_date_scene_or_image_changes(self):
+        man = self._manifest()
+        # (a) a changed OPTICAL DATE: same lot/group/stratum/position, scenes re-dated by one day (still bracketing the radar windows)
+        tmp = Path(tempfile.mkdtemp(prefix="surface_date_"))
+        shutil.copytree(self.data, tmp / "data")
+        for scene in (tmp / "data" / "S2").iterdir():
+            prov = json.loads((scene / "provenance.json").read_text(encoding="utf-8"))
+            prov["datetime"] = prov["datetime"].replace("T10:30:00Z", "T10:31:00Z")        # one minute: the exact UTC time is part of the identity
+            (scene / "provenance.json").write_text(json.dumps(prov), encoding="utf-8")
+        st = self._run_with_annotations(self._good_meta(man), self._rows(man), "A4", data=tmp / "data")
+        self.assertNotEqual(st.references.packet_id, man["packet_id"])
+        self.assertTrue(all(l.status == "invalid_input" for l in st.references.lots))       # old answers: packet unknown / not frozen
+        self.assertTrue(any("neither the packet of this run" in m for m in st.references.missing))
+        self.assertEqual(st.evidence.references, [])
+        # (b) frozen old packet + a forged row keeping the old unit id but the NEW fingerprint (or the old one on a changed image)
+        frozen = Path(tempfile.mkdtemp(prefix="surface_frozen_")) / "packets"
+        d = frozen / man["packet_id"]
+        d.mkdir(parents=True)
+        for n in ("PACKET_MANIFEST.json",):
+            shutil.copy(self.folder / "annotation" / "annotator" / n, d / n)
+        shutil.copy(self.folder / "annotation" / "analyst" / "ANALYST_MANIFEST.json", d / "ANALYST_MANIFEST.json")
+        shutil.copy(self.folder / "annotation" / "annotator_package.zip", d / "annotator_package.zip")
+        ok = self._run_with_annotations(self._good_meta(man), self._rows(man), "A5", data=tmp / "data", packets=frozen)
+        self.assertEqual(ok.references.answers_packet_id, man["packet_id"])
+        self.assertNotEqual(ok.references.packet_id, man["packet_id"])                     # evaluated against ITS frozen packet, not the new one
+        self.assertTrue(all(l.status != "invalid_input" for l in ok.references.lots))
+        forged = self._rows(man)
+        forged[0]["unit_fingerprint"] = "0" * 12
+        bad = self._run_with_annotations(self._good_meta(man), forged, "A6", data=tmp / "data", packets=frozen)
+        self.assertTrue(all(l.status == "invalid_input" for l in bad.references.lots))
+        self.assertTrue(any("scene, date or image changed" in m for m in bad.references.missing))
+        # (c) an altered archive image breaks the frozen packet
+        broken = Path(tempfile.mkdtemp(prefix="surface_broken_")) / "packets"
+        shutil.copytree(frozen, broken)
+        zp = broken / man["packet_id"] / "annotator_package.zip"
+        with zipfile.ZipFile(zp) as z:
+            members = {n: z.read(n) for n in z.namelist()}
+        name = next(n for n in members if n.endswith("_1.png"))
+        members[name] = members[name] + b"x"
+        with zipfile.ZipFile(zp, "w") as z:
+            for n, b in members.items():
+                z.writestr(n, b)
+        alt = self._run_with_annotations(self._good_meta(man), self._rows(man), "A7", data=tmp / "data", packets=broken)
+        self.assertTrue(any("missing or altered" in m for m in alt.references.missing))
+
+    def test_manifest_sha_and_packet_id_in_metadata_are_checked(self):
+        man = self._manifest()
+        st = self._run_with_annotations({**self._good_meta(man), "packet_manifest_sha256": "0" * 64}, self._rows(man), "A8")
+        self.assertTrue(any("packet_manifest_sha256" in m for m in st.references.missing))
+        st = self._run_with_annotations({**self._good_meta(man), "packet_id": "PK-0000000000000000"}, self._rows(man), "A9")
+        self.assertTrue(any("neither the packet of this run" in m for m in st.references.missing))
+
     def test_string_booleans_and_unknown_units_make_the_annotation_input_invalid(self):
-        ids = [f["id"] for f in json.loads((self.folder / "annotation" / "annotator" / "units.geojson").read_text(encoding="utf-8"))["features"]]
-        row = {"unit_id": ids[0], "label": "change_visible", "source": "human", "annotator": "t", "blind_to_radar": "true", "annotated_utc": "2026-11-17"}
-        st = self._run_with_annotations({**self.GOOD_META, "reviewer_independent": "false"}, [row], "A2")
+        man = self._manifest()
+        row = self._rows(man)[0]
+        st = self._run_with_annotations({**self._good_meta(man), "reviewer_independent": "false"}, [row], "A2")
         self.assertEqual(st.references.status, "annotated_insufficient")
         self.assertTrue(all(l.status == "invalid_input" for l in st.references.lots))
         self.assertTrue(any("reviewer_independent" in m for m in st.references.missing))
-        st = self._run_with_annotations(self.GOOD_META, [{**row, "unit_id": "U0000000000"}], "A3")
+        st = self._run_with_annotations(self._good_meta(man), [{**row, "unit_id": "U0000000000"}], "A3")
         self.assertTrue(all(l.status == "invalid_input" for l in st.references.lots))
         self.assertEqual(st.evidence.references, [])
+
+    def test_analyst_units_record_cells_rule_and_partly_observed_status_without_leaking_to_the_annotator(self):
+        frame = json.loads((self.folder / "annotation" / "analyst" / "sampling_frame.json").read_text(encoding="utf-8"))
+        self.assertEqual(frame["unit_rule_id"], "majority_5of9_v1")
+        for u in frame["units"]:
+            self.assertEqual(u["n_cells"], 9)
+            self.assertLessEqual(u["n_flagged"], u["n_valid"])
+            self.assertEqual(u["partly_observed"], u["n_valid"] < 9)
+            self.assertEqual(u["mixed"], 0 < u["n_flagged"] < u["n_valid"])
+            self.assertTrue(u["eligibility_reason"])
+            if u["stratum"].startswith("flagged"):
+                self.assertGreaterEqual(u["n_valid"], 5)
+                self.assertGreaterEqual(2 * u["n_flagged"], u["n_valid"])        # the majority rule, exactly
+            elif u["stratum"].startswith("unflagged"):
+                self.assertEqual((u["n_valid"], u["n_flagged"]), (9, 0))
+            else:
+                self.assertLess(u["n_valid"], 3)
+        lots = {l.lot_id: l for l in self.study.references.lots}
+        for l in lots.values():
+            if l.n_units_sampled["flagged_study"] or l.n_units_sampled["flagged_control"]:
+                self.assertIn("flagged_units_mixed", l.composition)
+        self.assertEqual(self.study.references.unit_rule_id, "majority_5of9_v1")
+        self.assertNotIn("homogeneous", (self.study.references.unit_definition + self.study.references.unit_rule).lower())
+        self.assertEqual(packet_leaks(self.folder / "annotation" / "annotator"), [])
 
     def test_evaluated_state_or_reviewed_boundary_cannot_be_declared_by_label(self):
         data = json.loads((self.folder / "study.json").read_text(encoding="utf-8"))

@@ -27,3 +27,4 @@ web/playwright-report/
 cases/*/runs/
 cases/*/output.*/
 !cases/*/output/annotation/annotator_package.zip
+!cases/*/packets/**/*.zip
