@@ -1,0 +1,153 @@
+{
+  "review_utc": "2026-11-18T01:12:17+00:00",
+  "reviewed_commit": "e4a05bec41edb3cf52d225abbbe8acd940e16478",
+  "published_run": "20261116T151130Z",
+  "published_code": "3f83a4ae2643a6b9f26c5718cfe29af2fc9127a1",
+  "inputs": {
+    "count": 286,
+    "bad": []
+  },
+  "outputs": {
+    "count": 701,
+    "bad": []
+  },
+  "reproduction": {
+    "run": "20261118T010429Z",
+    "published": false,
+    "identical_outputs": 700,
+    "different_outputs": [
+      "report/report.html"
+    ],
+    "study_different_fields_except_manifest": [
+      "/exports/74/sha256",
+      "/run_id"
+    ],
+    "report_equal_except_run_id": true
+  },
+  "baseline": {
+    "bad_acquisition_overlaps": [],
+    "flag_windows": 8,
+    "ratio_min": 1.286471544037477,
+    "ratio_median": 1.581320049205304,
+    "ratio_max": 2.027614799558952,
+    "ci_low_above_one": 3
+  },
+  "rasters_vs_v1": {
+    "rasters/delta_db_": {
+      "count": 16,
+      "equal_to_old": 16
+    },
+    "rasters/quality_": {
+      "count": 36,
+      "equal_to_old": 36
+    }
+  },
+  "annotation": {
+    "units": 287,
+    "by_lot": {
+      "exploratory_reserve": 155,
+      "strict_development": 132
+    },
+    "leaks": [],
+    "archive_members": 578,
+    "archive_mismatch": [],
+    "archive_non_annotator_paths": [],
+    "duplicate_sites_per_lot": [],
+    "control_touching_calibration_including_margin": [],
+    "flagged_units": 84,
+    "flagged_cell_counts": {
+      "5": 22,
+      "7": 18,
+      "6": 22,
+      "8": 10,
+      "9": 12
+    },
+    "mixed_flagged_unflagged_units": [
+      "U3869944211",
+      "Ufad3f54875",
+      "Ua58ba29cba",
+      "Ua58aaaed84",
+      "U467523cc08",
+      "Uc3ef0161cb",
+      "U1f3ad2c775",
+      "U3b7d8982de",
+      "Ube113700ac",
+      "U8105f676f2",
+      "U51d5728eb7",
+      "Ubb0bf463a4",
+      "U3e9e1512f2",
+      "U570a6ea759",
+      "U323ed2852c",
+      "U13957ddbad",
+      "U153715e47d",
+      "Uccc8884fa8",
+      "Ua907f35bbc",
+      "Ua42820b56a",
+      "U8e3d8cd94e",
+      "U51c5b0d44f",
+      "Ud9f476399c",
+      "Ua9089c1d9b",
+      "Uae7ecf5b61",
+      "U4e85c6040b",
+      "U1a8ee49578",
+      "U2b80e14655",
+      "U1d25e47a44",
+      "U680069665c",
+      "U2b3cb666a6",
+      "U64ebbe03d7",
+      "U5ebf7f6fe7",
+      "U53d9549d30",
+      "Ufde24d2832",
+      "U340c739109",
+      "U7cd9d6859b",
+      "U672de26210",
+      "U9be0634865",
+      "Ue44fb9f32b",
+      "U89fa313d56",
+      "U8882d25999",
+      "Ube64190b85",
+      "Ub694cc5533",
+      "U3413ce6a13",
+      "Uf0ce1c2c65",
+      "Ubeabd76b3d",
+      "U9e55c62287",
+      "Uf7ae56aa9a",
+      "U62b9731e40",
+      "U98dfbd319c",
+      "U602944172b",
+      "U4cb7960807",
+      "U5602f767c6",
+      "Uc1395d248f",
+      "U1c74764223",
+      "U97ba5b8fad",
+      "Udc803d7473",
+      "U13e660e89c",
+      "U8adefe4ba7",
+      "Ud34d260880",
+      "U5b02618121",
+      "U1b9f32fdbb",
+      "U6ea90a6ea2",
+      "U5bed73fed0",
+      "U7d1f3dd6b0",
+      "U4daf70d2a6",
+      "Ub04c23b9fa",
+      "Uaf713e803b",
+      "U39a849d779",
+      "U000cf9c3ba",
+      "Uea1972fe8e"
+    ],
+    "partly_observed_flagged_units": []
+  },
+  "synthetic_probes": {
+    "five_valid_three_flagged_accepted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "same_public_id_after_changing_window_and_dates": true,
+    "native_common_samples": 2,
+    "native_common_quality_nonzero": true
+  },
+  "interpretation": "Hash/reproduction checks concern local declared data, not independent field validation. No annotations exist. Definition and packet-binding probes expose remaining issues before collection."
+}

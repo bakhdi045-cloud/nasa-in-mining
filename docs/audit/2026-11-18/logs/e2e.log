@@ -1,0 +1,76 @@
+
+> nasa-in-mining-web@0.2.0 e2e
+> node scripts/run_e2e.mjs
+
+
+Running 22 tests using 4 workers
+
+npm.cmd : (node:24788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+Au caractère Ligne:2 : 33
++ ... = '180000'; npm.cmd run e2e *> ../.cache/review-20261118-e2e.log; $re ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:24788) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:54152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:53588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in fr (16.8s)
+  ok  3 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in fr (16.8s)
+  ok  4 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr (18.3s)
+  ok  6 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in en (11.7s)
+  ok  5 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in en (11.7s)
+  x   2 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr (8.7s)
+(node:29208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in en (15.2s)
+  ok  8 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in ar (11.4s)
+  ok  9 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in ar (11.8s)
+  ok 11 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in ar (12.9s)
+  ok 10 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in en (12.9s)
+  ok 15 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in ar (10.3s)
+  ok 14 [mobile] › e2e\journey.spec.ts:54:1 › values, dates and shareable state match the recorded run, offline (23.9s)
+  ok 17 [mobile] › e2e\journey.spec.ts:84:1 › print view keeps a static map with legend, dates and sources (5.2s)
+  ok 16 [desktop] › e2e\journey.spec.ts:54:1 › values, dates and shareable state match the recorded run, offline (19.1s)
+  ok 18 [desktop] › e2e\journey.spec.ts:84:1 › print view keeps a static map with legend, dates and sources (4.4s)
+  ok 13 [desktop] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (45.7s)
+  ok 12 [mobile] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (46.2s)
+  ok 19 [desktop] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (2.9s)
+  ok 20 [mobile] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (3.0s)
+  ok 21 [desktop] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (4.5s)
+  ok 22 [mobile] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (4.7s)
+
+
+  1) [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr ───────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.kpi--lead .value__num')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.kpi--lead .value__num') with timeout 5000ms
+      - waiting for locator('.kpi--lead .value__num')
+
+
+      26 |     await page.goto(`/?lang=${lang}&view=case`);
+      27 |     await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    > 28 |     await expect(page.locator(".kpi--lead .value__num")).toBeVisible();
+         |                                                          ^
+      29 |     const axe = await new AxeBuilder({ page }).exclude(".maplibregl-canvas").analyze();
+      30 |     const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      31 |     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`)).toEqual([]);
+        at C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\web\e2e\journey.spec.ts:28:58
+
+    Error Context: test-results\journey-accessibility-and-keyboard-in-fr-desktop\error-context.md
+
+  1 failed
+    [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr ────────────────────────
+  21 passed (4.1m)
+run_e2e: {"playwright_exit_code":1,"signal":null,"timed_out":true,"duration_s":250,"residual_servers_cleaned":[],"residual_listeners_after":[],"autonomous_exit":false}

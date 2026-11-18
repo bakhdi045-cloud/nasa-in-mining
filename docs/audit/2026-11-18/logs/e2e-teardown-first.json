@@ -1,0 +1,9 @@
+{
+ "playwright_exit_code": 1,
+ "signal": null,
+ "timed_out": true,
+ "duration_s": 250,
+ "residual_servers_cleaned": [],
+ "residual_listeners_after": [],
+ "autonomous_exit": false
+}

@@ -1,0 +1,21 @@
+{
+  "branch": [
+    "fix/benguerir-validation-foundations"
+  ],
+  "head": [
+    "e4a05bec41edb3cf52d225abbbe8acd940e16478"
+  ],
+  "commits": [
+    "e4a05bec41edb3cf52d225abbbe8acd940e16478 2026-11-16T15:25:20Z Handoff report, checks.json, README link for the validation-foundations mission",
+    "0bd19ab0c6cef15451d34e4a99afb1e682d8a8f4 2026-11-16T15:23:06Z Docs for contract 3.1: surface study, next steps, decisions, software validation; optical needs table; logs",
+    "75b28b05f15ef52eb1599939616164a7911c6d5a 2026-11-16T15:18:14Z Version the blind annotator package archive (ignored by the global *.zip rule)",
+    "294f2e354f8947aa745dba1ac476acf621d31a8a 2026-11-16T15:15:57Z Publish the recomputed surface study (run 20261116T151130Z, protocol 1.1.0, contract 3.1) and its comparison with run 20261116T131850Z",
+    "3f83a4ae2643a6b9f26c5718cfe29af2fc9127a1 2026-11-16T15:11:28Z Scientific run comparison script and logs",
+    "4c8819188e74c13825d5bbb018f722585dd51a8a 2026-11-16T15:07:04Z Report, interface and API for contract 3.1 (lots, named baseline comparisons, packet notice); boundary review packet; bounded Playwright runner that never touches foreign processes",
+    "a9cd5ac51dc529261737ee04245eb0fc154f23fc 2026-11-16T15:04:01Z Fix validation foundations: mutually disjoint temporal reference (named comparisons kept), common native support aggregation, eligible reference lots, opaque blind packet, strict annotation input, group counting; tests with synthetic optical scenes",
+    "b6f2fad8088a90cf085bbcd07f2eeeb98ea1f992 2026-11-16T14:55:06Z Protocol 1.1.0 amendment (written after the review, not a pre-registration) with erratum for the 1.0.0 freeze date; baseline snapshot of run 20261116T131850Z",
+    "e2de34da867408a8b80cf55818da9d32cd0f0798 2026-11-16T14:50:09Z Team files: follow-up review, AGENTS.md and handoff rule (added by the project team before this mission)"
+  ],
+  "source_changes_after_run": [],
+  "v2_changes": []
+}

@@ -1,0 +1,116 @@
+{
+  "reviewed_commit": "e4a05bec41edb3cf52d225abbbe8acd940e16478",
+  "created_utc": "2026-11-18T01:16:36+00:00",
+  "checks": [
+    {
+      "name": "python",
+      "command": ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/python.log",
+      "notes": "122 tests, 107.226 s."
+    },
+    {
+      "name": "vitest",
+      "command": "npm.cmd test",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/web.log",
+      "notes": "22 tests."
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/build.log",
+      "notes": "TypeScript and Vite."
+    },
+    {
+      "name": "e2e_restricted",
+      "command": "$env:E2E_TIMEOUT_MS = '180000'; npm.cmd run e2e",
+      "cwd": "web",
+      "status": "failed",
+      "exit_code": 4,
+      "log": "logs/e2e.log",
+      "notes": "21 passed, FR desktop historical KPI absent at 5 s deadline. Server stayed alive beyond 180 s; manual taskkill at 250 s of this review server tree PID 15748 (verified command/ancestry/creation) required. Process inspection returned Access denied under default sandbox. Initial assertions ran concurrently with scientific recomputation; latency cause not established."
+    },
+    {
+      "name": "windows_permission_probe",
+      "command": "Get-NetTCPConnection -LocalPort 8799 -State Listen -ErrorAction Continue",
+      "cwd": ".",
+      "status": "inspection_denied",
+      "exit_code": null,
+      "log": null,
+      "notes": "Observed in tool output: Access denied, HRESULT 0x80041003. This was an environment restriction, not an automatic approval rejection. Wrapper currently ignores command error/exit state."
+    },
+    {
+      "name": "e2e_unrestricted",
+      "command": "$env:E2E_TIMEOUT_MS = '180000'; npm.cmd run e2e",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/e2e-unrestricted.log",
+      "notes": "Run with approved sandbox escalation for Windows process inspection/cleanup, no concurrent scientific run. 22 passed, 84 s, autonomous_exit true; no residual servers/listeners reported. Does not erase first failure."
+    },
+    {
+      "name": "science_recalculation",
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore::DeprecationWarning -W ignore::PendingDeprecationWarning -m nasa_in_mining study-run --case cases/benguerir-surface-study --data data --no-publish",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/rerun.log",
+      "notes": "Real existing local data; no new raw download or publication."
+    },
+    {
+      "name": "review_reproducer",
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/audit/2026-11-18/reproduce_review.py --run 20261118T010429Z --out docs/audit/2026-11-18/evidence.json",
+      "cwd": ".",
+      "status": "completed_findings",
+      "exit_code": 0,
+      "log": "evidence.json",
+      "notes": "286 inputs and 701 outputs verified; 700 identical rerun outputs; 72 mixed flagged units; no calibration overlap; in-memory identity/eligibility probes. No annotations written."
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261118T010429Z",
+      "published": false,
+      "code_commit": "e4a05bec41edb3cf52d225abbbe8acd940e16478",
+      "code_dirty": false,
+      "comparison_base": "20261116T151130Z",
+      "comparison": "700/701 identical outputs; HTML differs only by run ID; study.json outside manifest differs by run_id and report hash."
+    }
+  ],
+  "external_sources": [
+    {
+      "url": "https://hls.gsfc.nasa.gov/",
+      "consulted_date": "2026-11-18",
+      "scope": "product description, not actual Benguerir scene availability"
+    },
+    {
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance",
+      "consulted_date": "2026-11-18",
+      "scope": "product description, not actual Benguerir scene availability"
+    }
+  ],
+  "limitations": [
+    "No independent human annotation or boundary review",
+    "No clean-environment reinstall during this review",
+    "No live remote Git head audit",
+    "No catalogue feasibility search or new raw download yet",
+    "Manifest hashes verify declared files only"
+  ],
+  "delivery": {
+    "pipeline_changed": false,
+    "published_outputs_changed": false,
+    "commit_created": false,
+    "pushed": false,
+    "initial_untracked_preserved": [
+      ".vscode/"
+    ]
+  }
+}

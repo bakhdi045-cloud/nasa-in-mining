@@ -19,6 +19,11 @@ d'annotation et les critères d'évaluation nécessitent des corrections avant u
 **Correction des fondations de l'évaluation (même jour, locale, non poussée) :** [rapport de passation](docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md), [checks.json](docs/agent-history/20261116T145009Z-validation-foundations/checks.json), [comparaison avant/après](docs/agent-history/20261116T145009Z-validation-foundations/comparison/COMPARISON.md) : référence temporelle mutuellement disjointe (8 fenêtres sur 13 gardent un signalement), paquet d'annotation réellement aveugle, aucun lot encore apte à étayer une validation.
 Chaque agent doit désormais laisser une [trace de passation](docs/AGENT_HANDOFF.md), conformément à [AGENTS.md](AGENTS.md).
 
+**Dernière réception — 18 novembre 2026 :** [revue vérifiée](docs/audit/2026-11-18/REVIEW.md) et
+[mission suivante](docs/audit/2026-11-18/PROMPT_AGENT.md). Le recalcul confirme les corrections principales et les huit
+fenêtres signalables. Deux points du paquet restent à régler avant collecte : définition exacte des blocs et liaison
+des réponses à une livraison immuable. Le lot strict de réserve et la revue humaine du périmètre restent en attente.
+
 ## Question et observable
 
 Pour chaque paire d'acquisitions NISAR, quelles parties du périmètre cartographié de la mine présentent une cohérence
