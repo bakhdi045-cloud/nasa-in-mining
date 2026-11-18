@@ -93,19 +93,28 @@ refuse tout état revu sans ces champs. Rien n'a été envoyé à OCP ou à l'UM
 1. **Recoupement Sentinel-2** : comparé par fenêtre, **compté par couple optique distinct** (`evidence.optical`). Les comparaisons qui partagent les deux mêmes scènes forment un seul appui temporel ;
    les groupes de dépendance de l'évaluation sont définis par les **scènes partagées** (union-find), pas par l'identité du couple. L'étude v2 est relue de la même façon (3 comparaisons = **2 couples optiques**).
 2. **Références indépendantes** (`annotation/`, [protocole 1.1.0](../cases/benguerir-surface-study/protocol_v1.1.0.json)) :
-   - *Univers* : blocs de 60 m (3 × 3 cellules) entièrement dans le périmètre ou dans la moitié « évaluation » du témoin **érodée d'une cellule de la calibration**, observés aux deux dates radar, clairs aux deux
-     dates optiques, **homogènes** (tout signalé ou rien de signalé). Les blocs mixtes, partiellement observés ou touchant la calibration sont exclus et comptés (`analyst/eligibility.csv`). Les métriques ne
-     concernent que ces unités homogènes : pas un rappel sur toute la mine.
+   - *Unité et règle majoritaire* (protocole 1.2.0, nominale) : bloc de 60 m (3 × 3 cellules) entièrement dans le périmètre ou dans la moitié « évaluation » du témoin **érodée d'une cellule** de la calibration. Cellule **valide** = observée aux deux dates radar et claire aux deux dates optiques. Statut radar :
+     **signalée** = au moins 5 cellules valides sur 9, au moins une signalée et signalées ≥ la moitié des valides ; **non signalée** = 9 cellules valides sans signalement ; **non observable** = moins de 3 valides ; tout autre bloc est exclu et compté. Une unité signalée peut donc être **mixte** et **partiellement observée**
+     (le paquet courant : 72 des 84 signalées mixtes, 28 partiellement observées — la clarté optique y est comptée). L'ancien texte « homogène / entièrement observé » était inexact (erratum). Les cartes radar n'ont pas changé. Pour chaque unité l'analyste dispose du nombre de cellules valides et signalées, des fractions, de la règle et du motif ;
+     l'annotateur ne reçoit aucune catégorie. Les métriques portent sur cet univers de blocs, pas sur toute la mine ni sur des zones entièrement signalées ; une variante entièrement homogène serait une analyse distincte.
    - *Lots* : strict / exploratoire (≤ 3 j / ≤ 8 j) × réserve / développement, évalués séparément ; seul un lot **strict de réserve** peut étayer une validation. « Réserve » n'est pas un jeu de test temporel
      (toutes les dates ont été examinées dans la v2 et servent de référence à d'autres fenêtres). La quantité annotée est un **changement visible entre les deux dates optiques**, plus long que la fenêtre radar ; le
      décalage maximal est enregistré par fenêtre.
    - *Échantillon* : un site (position de bloc) au plus une fois par lot, tirage stratifié par (lot, groupe de dépendance, strate) depuis une graine enregistrée, probabilités d'inclusion enregistrées.
-   - *Paquet en aveugle* : identifiants opaques (hachage à clé), ordre mélangé indépendamment des strates, images datées avec repère neutre sur l'unité, échelle de 100 m et grille de 20 m indiquée, consignes et formulaire ;
+   - *Paquet figé et identifié* : `packet_id` (PK-…) dérivé de tout le contenu (unités, géométries, scènes et dates UTC, empreintes des images, engagement de l'affectation analyste, protocole) ; identifiants d'unités dérivés de l'identité complète de chaque unité ; empreinte (`unit_fingerprint`) par unité ;
+     manifeste public `PACKET_MANIFEST.json`, manifeste analyste séparé. Les réponses doivent porter `packet_id`, l'empreinte de l'unité, et les métadonnées l'empreinte du manifeste : tout changement de scène, de date, d'image ou d'unité change l'identité et fait refuser les anciennes réponses. Le paquet publié est **figé** sous
+     `cases/benguerir-surface-study/packets/<packet_id>/` (jamais réécrit, ses réponses jamais réaffectées). Les identifiants sont opaques mais **dérivables** de la table analyste (ou du code et des données) : ce n'est pas un secret. Ordre mélangé indépendamment des strates, images datées avec repère neutre sur l'unité, échelle de 100 m et grille de 20 m indiquée, consignes et formulaire ;
      **aucune strate, fenêtre, orbite ou lot dans les noms ni les contenus** (contrôle bloquant à la génération et test). Le dossier `analyst/` (correspondances, probabilités) est séparé. Le paquet de l'exécution
      20261116T131850Z laissait deviner la strate dans 188 identifiants sur 188 : il est **impropre** à une revue en aveugle et ses annotations ne doivent pas servir d'aveugles. Rien n'a été envoyé.
    - *Entrées* : types stricts (`"false"` n'est pas `false`), annotateurs déclarés, dates ISO, doublons et unités inconnues refusés ; les propositions `agent`/`automated` ne comptent jamais comme revue humaine ; seuls
      les groupes qui portent des unités évaluables comptent pour le seuil de trois. Le logiciel ne peut pas vérifier une déclaration humaine d'indépendance ou d'aveugle.
    - État actuel : **en attente d'annotations**, aucun lot éligible à la validation.
+
+## Inventaire optique des références disponibles (18 novembre 2026)
+
+[Inventaire complet](../cases/benguerir-surface-study/optical_inventory/INVENTORY.md) (indépendant des valeurs radar ; critères du protocole 1.2.0, cadre strict exact de 3,0 jours) : Sentinel-2 L2A (Earth Search), HLS S30/L30 (CMR), Landsat C2 L2 (Earth Search, métadonnées) ; requêtes paginées, réponses brutes conservées avec leur empreinte.
+Résultat : **0 groupe Sentinel-2 admissible** hors développement (nuages ou scène « après » à 3,2 j) ; la famille Landsat/HLS L30 (30 m) donne au plus **1 groupe** (fenêtre 29 juin–11 juillet) avec un Fmask dont la disposition des bits n'a été lue que sur un miroir tiers ; **3 requis**. Le lot strict de réserve n'est pas constructible avec les archives publiques consultées ;
+la variante « unités localement claires » ne change rien (0–19 % des blocs conservés). Détail, accès (Landsat sur AWS à la charge du demandeur : non utilisé) et observations nécessaires dans l'inventaire.
 
 ## Conclusion par zone
 
@@ -128,6 +137,8 @@ Ne sont pas déduits : minerai, teneur, volume, production, danger de digue, vit
 .\.venv\Scripts\python.exe -m nasa_in_mining study-run --case cases\benguerir-surface-study --no-publish   # exécution isolée
 .\.venv\Scripts\python.exe -m nasa_in_mining study-run --case cases\benguerir-surface-study                # publication après vérification
 .\.venv\Scripts\python.exe scripts\report_surface_tables.py
+.\.venv\Scripts\python.exe scripts\inventory_optical_references.py     # catalogues S2/HLS/Landsat, cadre strict exact
+.\.venv\Scripts\python.exe scripts\report_optical_inventory.py
 .\.venv\Scripts\python.exe scripts\report_optical_needs.py          # besoins en imagerie datée pour un plan d'évaluation admissible
 .\.venv\Scripts\python.exe scripts\compare_surface_runs.py --old <study.json précédent> --new <study.json> --out <dossier>   # diff scientifique
 .\.venv\Scripts\python.exe scripts\build_boundary_review_packet.py  # dossier de revue du périmètre
@@ -137,6 +148,11 @@ cd web; npm run e2e                                                 # parcours n
 
 Le cas v2 (`cases/benguerir/output`) n'est jamais modifié ; la nouvelle étude écrit dans
 `cases/benguerir-surface-study/runs/<id>/` puis `output/` après vérification (contrat, fichiers, empreintes).
+
+## Protocole : versions 1.2.0 (18 novembre), 1.1.0 et erratum
+
+Le protocole **1.2.0** ([protocol_v1.2.0.json](../cases/benguerir-surface-study/protocol_v1.2.0.json)) écrit la règle majoritaire exacte (erratum sur « homogène »), l'identité des paquets, les règles de collecte (un annotateur par évaluation, non-réponse et indéterminés bornés, accord rapporté) et les critères de l'inventaire optique ; il précède tout recalcul de cette mission et toute annotation (aucune n'existe). Il **n'est pas** un pré-enregistrement.
+Les versions 1.0.0 et 1.1.0 restent des fichiers distincts avec leurs empreintes.
 
 ## Protocole : version 1.1.0 et erratum
 

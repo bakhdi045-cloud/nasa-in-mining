@@ -1,0 +1,17 @@
+category: same / changed / removed / added
+  annotation [0, 10, 574, 576]
+  boundary [2, 0, 0, 0]
+  exports [5, 0, 0, 0]
+  layers/delta [16, 0, 0, 0]
+  layers/flags [8, 0, 0, 0]
+  layers/opt [2, 0, 0, 0]
+  layers/quality [18, 0, 0, 0]
+  layers/s2rgb [4, 0, 0, 0]
+  rasters/delta [16, 0, 0, 0]
+  rasters/flags [8, 0, 0, 0]
+  rasters/quality [36, 0, 0, 0]
+  report [0, 1, 0, 0]
+  zones.geojson [1, 0, 0, 0]
+radar rasters+layers (excluding optical layers): 104 identical of 104 ; differing: []
+study.json radar/windows/conclusions payload identical (excluding references, exports, protocol, limits, findings, manifest): True
+packet PK-61e8c6ff068319c9 f48bb9c13d7840bc units 287 [('exploratory_reserve', {'flagged_units_sampled': 44, 'flagged_units_mixed': 42, 'flagged_units_partly_observed': 14, 'flagged_units_fully_flagged_and_fully_observed': 0}), ('strict_development', {'flagged_units_sampled': 40, 'flagged_units_mixed': 30, 'flagged_units_partly_observed': 14, 'flagged_units_fully_flagged_and_fully_observed': 4}), ('strict_reserve', {})]

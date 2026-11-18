@@ -1,0 +1,8 @@
+﻿npm run contract : exit=0 s=2
+npm run typecheck : exit=0 s=7
+npm test : exit=1 s=13
+npm run build : exit=0 s=8
+npm run test:launcher : exit=0 s=3
+npm test : exit=1 (rerun after fixing the vitest scope and a text assertion)
+npm test : exit=0 (rerun after fixing the vitest scope and a text assertion)
+build exit=0

@@ -1,0 +1,14 @@
+# Journal des commandes (UTC) — racine du dépôt sauf mention
+01:26Z git checkout -b feature/independent-reference-readiness   (départ e4a05bec41edb3cf52d225abbbe8acd940e16478)
+01:26Z git commit  fichiers d'équipe : audit 2026-11-18 + lien README (non modifiés)
+01:31Z git commit protocole 1.2.0 avant recalcul
+01:37Z git commit  règle majoritaire + paquet figé (code, tests)
+01:38Z python scripts/inventory_optical_references.py  (catalogues S2/HLS/Landsat, exact bracket)
+01:56Z inventaire optique : scripts/inventory_optical_references.py (runs 1-8, journaux optical_inventory_run*.log), report_optical_inventory.py ; refus d'installation d'un lecteur PDF par l'environnement (non contourné)
+02:00Z study-run --no-publish (recalcul, code 5cc2d21)
+02:02Z study-run (publication locale) code 5cc2d21
+02:04Z study-run --no-publish (reproduction)
+02:07Z ÉCHEC publication 1 : PermissionError WinError 5 sur output.publishing -> output ; état restauré à la main (output.previous -> output) ; correctif : retry borné + restauration (commit suivant)
+02:07Z study-run (publication, reprise) code 8c254d2
+02:09Z study-run --no-publish (reproduction du run publié)
+02:12Z python -B -W ignore -m unittest discover -s tests

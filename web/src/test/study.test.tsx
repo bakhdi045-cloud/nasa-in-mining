@@ -89,7 +89,7 @@ describe("surface study view", () => {
     const s = realStudy();
     const { container } = renderStudy("fr");
     const cmp = container.querySelector("#step-comparison") as HTMLElement;
-    expect(within(cmp).getByText(/impropre à une revue en aveugle/)).toBeInTheDocument();
+    expect(within(cmp).getByText(/laissait deviner la strate/)).toBeInTheDocument();
     expect(cmp.textContent).toContain("réserve");
     expect(cmp.querySelectorAll("table tbody tr").length).toBeGreaterThanOrEqual(s.references.lots!.length);
     expect(container.textContent).not.toMatch(/validée? par|validé indépendamment/i);

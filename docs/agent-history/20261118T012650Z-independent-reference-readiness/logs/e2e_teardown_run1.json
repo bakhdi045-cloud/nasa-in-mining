@@ -1,0 +1,26 @@
+{
+ "started_utc": "2026-11-18T02:17:45.280Z",
+ "port": 8799,
+ "timeout_ms": 900000,
+ "port_before": "free",
+ "ended_utc": "2026-11-18T02:19:09.787Z",
+ "duration_s": 84,
+ "playwright_exit_code": 0,
+ "signal": null,
+ "timed_out": false,
+ "owned_pids": [
+  23604,
+  7708,
+  36180
+ ],
+ "owned_alive_when_playwright_ended": [],
+ "owned_cleanup": [],
+ "port_after": "free",
+ "listener_pids_after": [],
+ "listener_inspection": "n/a",
+ "exitCode": 0,
+ "status": "passed",
+ "autonomous": true,
+ "notes": [],
+ "exit_code": 0
+}

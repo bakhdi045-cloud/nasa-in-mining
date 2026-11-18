@@ -1,4 +1,6 @@
 {
+ "packet_id": "PK-61e8c6ff068319c9",
+ "packet_manifest_sha256": "f48bb9c13d7840bc7844448b2dc3be35f95133c20365b4413cd23c27597b9571",
  "reference_id": null,
  "reviewer": null,
  "reviewer_independent": null,
@@ -9,5 +11,5 @@
  "source": null,
  "date_start": null,
  "date_end": null,
- "note": "booleans must be JSON true/false (not strings); the reviewer must be independent of the project team"
+ "note": "keep packet_id and packet_manifest_sha256 as given; booleans must be JSON true/false (not strings); the reviewer must be independent of the project team"
 }

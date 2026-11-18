@@ -3,15 +3,12 @@
 État : l'étude de surface (contrat 3.1, protocole 1.1.0) est calculée sur les données accessibles ; la **validation** reste en attente de
 preuves externes qu'aucun calcul ne remplace. Ordre :
 
-1. **Ne pas envoyer l'ancien paquet.** Le paquet de l'exécution 20261116T131850Z (identifiants contenant la strate) est impropre à une revue en aveugle. Le paquet actuel est dans
-   `cases/benguerir-surface-study/output/annotation/annotator/` (archive `annotator_package.zip`) ; le dossier `analyst/` ne doit pas être transmis.
-2. **Rendre l'évaluation possible avant de chercher des annotateurs.** Aucun lot ne peut aujourd'hui étayer une validation : il n'existe aucun couple Sentinel-2 strict hors fenêtres de développement
-   (strict·réserve = 0 groupe sur 3 requis). Il faut soit des **images optiques datées supplémentaires** (Landsat 8/9 ou autres, vérifiées avant usage) couvrant au moins trois fenêtres radar non utilisées au
-   développement avec des dates à ≤ 3 jours, soit des **observations de site** datées. Chaque besoin est listé fenêtre par fenêtre dans `annotation/analyst/eligibility.csv`.
-3. **Annotation indépendante en aveugle (sur instruction du porteur du projet).** Une personne indépendante remplit `annotation_form.csv` et `annotation_meta.json` (booléens JSON, annotateurs déclarés), puis
-   `cases/benguerir-surface-study/annotations/` et `study-run`. Toute annotation faite sur l'ancien paquet est exclue. Le lot exploratoire·réserve peut être annoté pour l'exploration ; il ne peut pas être converti en validation.
-4. **Périmètre récent.** Dossier prêt : `cases/benguerir-surface-study/boundary/review_packet/`. Remplir `boundary/boundary_review_input.json` (relecteur, dates, imagerie, preuves) pour `remote_sensing_reviewed`, ou la
-   confirmation écrite réelle d'un contact OCP/UM6P pour `operator_confirmed` ; le code refuse ces états sans ces champs. Les imageries disponibles ici ont 20 m de résolution : une imagerie plus fine et datée aide la revue.
+1. **Ne jamais utiliser les anciens paquets.** `20261116T131850Z` (strate lisible dans les identifiants) et `20261116T151130Z` (identifiants non liés aux scènes, dates, images) n'ont jamais été remis et n'ont aucune réponse : tout formulaire construit dessus est refusé. Le paquet courant, figé, est
+   `cases/benguerir-surface-study/packets/<packet_id>/` (copie dans `output/annotation/annotator/` et `annotator_package.zip`) ; le dossier `analyst/` ne se transmet jamais.
+2. **Constat d'insuffisance étayé** ([inventaire optique](../cases/benguerir-surface-study/optical_inventory/INVENTORY.md)) : aucun lot strict de réserve n'est constructible avec les archives publiques (0 groupe Sentinel-2 ; au plus 1 groupe Landsat/HLS L30 à 30 m, bits du Fmask non vérifiés officiellement ; 3 requis). Il faut des images ou observations **datées à ≤ 3,0 jours de deux acquisitions radar** pour au moins
+   trois fenêtres hors développement, sans acquisition partagée ; les scènes « après » physiquement absentes ne se rattrapent pas. Un plan exploratoire séparé (lot exploratoire de réserve : 155 unités, 3 groupes) peut tester le dispositif ; il n'est pas une réserve stricte et ne peut pas valider.
+3. **Annotation indépendante en aveugle (sur instruction du porteur du projet).** Voir [HUMAN_INPUTS_NEEDED.md](HUMAN_INPUTS_NEEDED.md) : une personne indépendante remplit `annotation_form.csv` et `annotation_meta.json` (booléens JSON, annotateurs déclarés, `packet_id` et empreinte du manifeste conservés).
+4. **Périmètre récent.** Dossier de revue prêt : `cases/benguerir-surface-study/boundary/review_packet/` (`REVIEWER_PACKAGE.json` liste ce qu'un relecteur reçoit ; `REQUESTS_TO_OPERATOR.md` est un brouillon non envoyé). `remote_sensing_reviewed` exige une vraie revue, `operator_confirmed` une vraie confirmation écrite ; le code refuse ces états sans leurs champs.
 5. **Demande d'observations au site (préparée, non envoyée).** Contour autorisé ; images datées ; calendrier des
    opérations sur Z1 et les zones retenues ; pluie et arrosage aux dates radar (17 juin → 15 octobre 2026). Ne contacter
    OCP ou l'UM6P qu'avec l'accord de la personne qui porte le projet.

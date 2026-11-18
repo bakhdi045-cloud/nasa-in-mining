@@ -213,8 +213,21 @@ Le paquet précédent est déclaré impropre. Aucun lot ne peut étayer une vali
 ### DEC-32 — Erratum de chronologie
 Le gel déclaré à 14:00 UTC (protocole 1.0.0) était faux ; pas de pré-enregistrement revendiqué ; la version 1.1.0 est un amendement postérieur à la revue.
 
+### DEC-33 — Règle majoritaire conservée comme définition nominale des unités (protocole 1.2.0)
+Décision du coordinateur : conserver la règle appliquée par le code (≥ 5 cellules valides sur 9, dont la moitié signalée) et supprimer toute affirmation d'homogénéité totale. Aucune carte ni aucun seuil radar modifié. Comptes de cellules valides/signalées enregistrés par unité (côté analyste) ; unités partiellement observées identifiées.
+
+### DEC-34 — Paquets d'annotation figés, identifiés et liés à leurs images
+`packet_id` dérivé de tout le contenu, empreinte par unité, manifestes public et analyste, paquet gelé sous `packets/<id>/` à la publication ; réponses refusées si paquet, scène, date, image ou unité diffèrent. L'opacité des identifiants n'est pas un secret.
+
+### DEC-35 — Constat d'insuffisance des références optiques
+Aucun lot strict de réserve constructible avec les archives publiques (0 groupe Sentinel-2 ; au plus 1 groupe Landsat/HLS L30 à 30 m, Fmask non vérifié officiellement ; 3 requis). Le seuil de 3,0 jours et le minimum de trois groupes ne sont pas assouplis.
+
+### DEC-36 — Lanceur E2E : états inconnus distingués, propriété prouvée par PID
+Port : sonde TCP (occupé / libre / inconnu) ; processus « à nous » seulement via les fichiers PID écrits par le serveur lui-même ; commandes bornées et vérifiées ; échec de terminaison = échec ; codes de sortie distincts.
+
 | Date | Décisions | Changement |
 |---|---|---|
 | 2026-11-15 | DEC-12 à DEC-20 | itération de robustesse ; conclusions v1 corrigées (voir docs/COMPARISON_V1_V2.md) |
 | 2026-11-16 | DEC-21 à DEC-28 | étude de surface GCOV, contrat 3.0, références indépendantes (protocole), périmètre en attente de revue |
 | 2026-11-16 | DEC-29 à DEC-32 | corrections de fondation de l'évaluation (voir docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md) |
+| 2026-11-18 | DEC-33 à DEC-36 | références indépendantes prêtes pour une collecte sûre (voir docs/agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md) |

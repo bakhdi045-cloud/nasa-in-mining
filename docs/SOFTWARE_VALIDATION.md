@@ -1,3 +1,19 @@
+# Validation logicielle — mission « références indépendantes » (18 novembre 2026)
+
+Trace complète : [REPORT.md](agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md) et `checks.json`. Tests logiciels, reproductibilité et évaluation scientifique restent distincts ; **aucune évaluation indépendante n'a été faite**.
+
+| Contrôle | Résultat |
+|---|---|
+| Python | 130 tests réussis (règle majoritaire aux limites 4/9, 5/9, 9/9 ; paquet non vide, identité reproductible ; réponses refusées si date, scène ou image change ; archive altérée ; métadonnées typées) |
+| Vitest, typage, contrat, build | 22 tests ; types identiques aux schémas ; construction réussie |
+| Tests du lanceur E2E (`npm run test:launcher`) | 6 réussis : port étranger, inspection refusée, arrêt qui échoue, processus qui ne termine pas, verdicts |
+| Playwright (22 parcours, FR/EN/AR, bureau et 390 px) | réussis, `npm run e2e` sort seul (code 0, 85 s), port libre vérifié |
+| Mesure du KPI historique | 1,4 s au repos, 2,1–3,1 s cœurs saturés ; l'échec à 5 s du 18 novembre n'est pas reproduit, sa cause reste indéterminée |
+| Reproductibilité | `20261118T020728Z` (publiée) et `20261118T020950Z` : 702/703 sorties identiques (le rapport HTML porte l'identifiant) ; paquet identique (`packet_id` et manifeste) |
+| Invariants radar | 104/104 rasters et couches radar identiques à `20261116T151130Z` ; payload des fenêtres et conclusions identique |
+
+---
+
 # Validation logicielle après correction des fondations — 16 novembre 2026 (soir)
 
 Trace complète, commandes, journaux et identifiants : [docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md](agent-history/20261116T145009Z-validation-foundations/REPORT.md)

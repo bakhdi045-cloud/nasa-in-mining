@@ -1,0 +1,108 @@
+{
+ "queries": {
+  "s2_l2a_earthsearch": [
+   67,
+   67,
+   true
+  ],
+  "hls_s30_cmr": [
+   65,
+   65,
+   true
+  ],
+  "hls_l30_cmr": [
+   32,
+   32,
+   true
+  ],
+  "landsat_c2_l2_earthsearch": [
+   34,
+   34,
+   true
+  ]
+ },
+ "result": {
+  "strict_reserve_nominal_sentinel2_only": {
+   "max_independent_groups": 0,
+   "windows": [],
+   "example": []
+  },
+  "strict_reserve_catalogue_availability_ignoring_quality": {
+   "max_independent_groups": 4,
+   "windows": [
+    "GCOV_044A_F018_20260629_20260711_P05023",
+    "GCOV_044A_F018_20260711_20260723_P05023",
+    "GCOV_044A_F018_20260909_20260921_P05023",
+    "GCOV_044A_F018_20261003_20261015_P05023"
+   ],
+   "example": [
+    [
+     "LANDSAT:2026-07-12T11",
+     "S2:20260626T110651"
+    ],
+    [
+     "S2:20260709T110619",
+     "S2:20260724T110621"
+    ],
+    [
+     "S2:20260907T110619",
+     "S2:20260922T110751"
+    ],
+    [
+     "S2:20261002T110901",
+     "S2:20261017T111049"
+    ]
+   ]
+  }
+ },
+ "per_window": {
+  "GCOV_044A_F018_20260617_20260629_P05023": {
+   "strict_before": 4,
+   "strict_after": 4,
+   "n_pairs": 16,
+   "n_pairs_usable_nominal": 1
+  },
+  "GCOV_044A_F018_20260629_20260711_P05023": {
+   "strict_before": 8,
+   "strict_after": 4,
+   "n_pairs": 32,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20260711_20260723_P05023": {
+   "strict_before": 4,
+   "strict_after": 4,
+   "n_pairs": 16,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20260816_20260828_P05023": {
+   "strict_before": 8,
+   "strict_after": 8,
+   "n_pairs": 64,
+   "n_pairs_usable_nominal": 1
+  },
+  "GCOV_044A_F018_20260828_20260909_P05023": {
+   "strict_before": 4,
+   "strict_after": 0,
+   "n_pairs": 0,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20260909_20260921_P05023": {
+   "strict_before": 8,
+   "strict_after": 8,
+   "n_pairs": 64,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20260921_20261003_P05023": {
+   "strict_before": 0,
+   "strict_after": 4,
+   "n_pairs": 0,
+   "n_pairs_usable_nominal": 0
+  },
+  "GCOV_044A_F018_20261003_20261015_P05023": {
+   "strict_before": 8,
+   "strict_after": 8,
+   "n_pairs": 64,
+   "n_pairs_usable_nominal": 0
+  }
+ }
+}

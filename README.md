@@ -19,10 +19,14 @@ d'annotation et les critères d'évaluation nécessitent des corrections avant u
 **Correction des fondations de l'évaluation (même jour, locale, non poussée) :** [rapport de passation](docs/agent-history/20261116T145009Z-validation-foundations/REPORT.md), [checks.json](docs/agent-history/20261116T145009Z-validation-foundations/checks.json), [comparaison avant/après](docs/agent-history/20261116T145009Z-validation-foundations/comparison/COMPARISON.md) : référence temporelle mutuellement disjointe (8 fenêtres sur 13 gardent un signalement), paquet d'annotation réellement aveugle, aucun lot encore apte à étayer une validation.
 Chaque agent doit désormais laisser une [trace de passation](docs/AGENT_HANDOFF.md), conformément à [AGENTS.md](AGENTS.md).
 
-**Dernière réception — 18 novembre 2026 :** [revue vérifiée](docs/audit/2026-11-18/REVIEW.md) et
-[mission suivante](docs/audit/2026-11-18/PROMPT_AGENT.md). Le recalcul confirme les corrections principales et les huit
-fenêtres signalables. Deux points du paquet restent à régler avant collecte : définition exacte des blocs et liaison
-des réponses à une livraison immuable. Le lot strict de réserve et la revue humaine du périmètre restent en attente.
+**Réception du 18 novembre 2026 :** [revue vérifiée](docs/audit/2026-11-18/REVIEW.md) et
+[mission](docs/audit/2026-11-18/PROMPT_AGENT.md) (état avant correction).
+
+**État courant — 18 novembre 2026, mission exécutée (locale, non poussée) :** [rapport de passation](docs/agent-history/20261118T012650Z-independent-reference-readiness/REPORT.md),
+[checks.json](docs/agent-history/20261118T012650Z-independent-reference-readiness/checks.json). Règle majoritaire des unités écrite exactement (protocole 1.2.0),
+paquet d'annotation figé et identifié (`packet_id`, empreintes, réponses liées), [inventaire optique](cases/benguerir-surface-study/optical_inventory/INVENTORY.md)
+(aucun lot strict de réserve constructible avec les archives publiques), dossier de revue du périmètre prêt (non envoyé), lanceur E2E corrigé.
+**Aucune annotation, aucune revue humaine, aucune validation** : voir [ce qu'il reste à fournir](docs/HUMAN_INPUTS_NEEDED.md).
 
 ## Question et observable
 

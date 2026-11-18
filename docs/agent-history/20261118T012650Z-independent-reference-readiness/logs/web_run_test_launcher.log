@@ -1,0 +1,18 @@
+﻿
+> nasa-in-mining-web@0.2.0 test:launcher
+> node --test scripts/e2e_guard.test.mjs
+
+✔ a foreign listener is seen as occupied, a closed port as free, an inconclusive probe as unknown (94.9576ms)
+✔ a denied, silent or timed-out inspection is UNKNOWN, never free (1.9094ms)
+✔ a termination that fails is reported as a failure, never assumed (0.5313ms)
+✔ a real process that does not end by itself is terminated and the termination is verified (1819.1182ms)
+✔ verdict never reports success when the ending cannot be established (0.4763ms)
+✔ the runner refuses to start on a foreign server and leaves it alone (154.6907ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2190.4396

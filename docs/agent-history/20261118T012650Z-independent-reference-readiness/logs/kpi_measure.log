@@ -1,0 +1,36 @@
+{
+ "cores": 8,
+ "runs": 6,
+ "idle_desktop": {
+  "n": 6,
+  "min": 1364,
+  "median": 1418,
+  "max": 1531,
+  "all": [
+   1531,
+   1418,
+   1377,
+   1364,
+   1432,
+   1371
+  ]
+ },
+ "loaded_desktop": {
+  "n": 6,
+  "min": 2079,
+  "median": 2285,
+  "max": 3126,
+  "all": [
+   3126,
+   2274,
+   2218,
+   2285,
+   2079,
+   2410
+  ]
+ },
+ "server_termination": {
+  "ok": true,
+  "detail": "terminated and verified"
+ }
+}

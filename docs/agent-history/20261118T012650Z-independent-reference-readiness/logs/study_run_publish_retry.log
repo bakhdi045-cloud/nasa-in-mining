@@ -1,0 +1,15 @@
+{
+  "study_id": "benguerir-surface-study-2026",
+  "processing_status": "complete",
+  "windows": 18,
+  "windows_computed": 16,
+  "boundary_state": "historical_map",
+  "reference_status": "awaiting_annotations",
+  "run_id": "20261118T020728Z",
+  "run_folder": "cases\\benguerir-surface-study\\runs\\20261118T020728Z",
+  "published": true
+}
+
+real	2m14.411s
+user	0m0.000s
+sys	0m0.015s

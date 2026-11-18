@@ -1,4 +1,4 @@
-# Besoins en imagerie optique datée — exécution 20261116T151130Z
+# Besoins en imagerie optique datée — exécution 20261118T020728Z
 
 Fenêtres de 12 jours ayant une référence temporelle suffisante (HH). Un lot **strict de réserve** exige ≥ 3 fenêtres hors développement, sans scène partagée entre elles ni avec le développement, avec des scènes à ≤ 3 jours des deux acquisitions radar. Générée par `scripts/report_optical_needs.py`.
 
