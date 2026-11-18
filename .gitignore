@@ -24,6 +24,7 @@ web/test-results/
 web/playwright-report/
 .playwright-mcp/
 !cases/*/output/rasters/*.tif
+!cases/*/optical_inventory/qa_chips/*.tif
 cases/*/runs/
 cases/*/output.*/
 !cases/*/output/annotation/annotator_package.zip

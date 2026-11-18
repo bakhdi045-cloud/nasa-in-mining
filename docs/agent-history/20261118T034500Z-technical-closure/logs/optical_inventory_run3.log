@@ -1,0 +1,115 @@
+HLS.L30.T29SNR.2026177T110304.v2.0           rejected_coverage        0.331 0.434
+HLS.L30.T29SNR.2026193T110309.v2.0           rejected_coverage        0.328 0.37
+HLS.L30.T29SNR.2026249T110341.v2.0           rejected_coverage        0.331 0.349
+HLS.L30.T29SNR.2026265T110346.v2.0           rejected_coverage        0.331 0.434
+HLS.L30.T29SNR.2026273T110345.v2.0           rejected_coverage        0.331 0.435
+HLS.L30.T29SNR.2026289T110347.v2.0           rejected_coverage        0.33 0.391
+HLS.L30.T29SPR.2026177T110304.v2.0           accepted                 0.996 0.994
+HLS.L30.T29SPR.2026193T110309.v2.0           accepted                 0.992 0.926
+HLS.L30.T29SPR.2026249T110341.v2.0           rejected_quality         0.691 0.505
+HLS.L30.T29SPR.2026265T110346.v2.0           accepted                 0.997 0.993
+HLS.L30.T29SPR.2026273T110345.v2.0           accepted                 0.998 0.996
+HLS.L30.T29SPR.2026289T110347.v2.0           rejected_quality         0.941 0.713
+HLS.S30.T29SNR.2026177T110651.v2.0           rejected_coverage        0.331 0.434
+HLS.S30.T29SNR.2026190T110619.v2.0           rejected_coverage        0.331 0.434
+HLS.S30.T29SNR.2026205T110621.v2.0           rejected_coverage        0.081 0.311
+HLS.S30.T29SNR.2026237T110651.v2.0           rejected_coverage        0.331 0.435
+HLS.S30.T29SNR.2026250T110619.v2.0           rejected_coverage        0.0 0.0
+HLS.S30.T29SNR.2026265T110751.v2.0           rejected_coverage        0.331 0.434
+HLS.S30.T29SNR.2026275T110901.v2.0           rejected_coverage        0.035 0.164
+HLS.S30.T29SNR.2026277T110831.v2.0           rejected_coverage        0.0 0.046
+HLS.S30.T29SNR.2026290T111049.v2.0           rejected_coverage        0.331 0.348
+HLS.S30.T29SPR.2026177T110651.v2.0           rejected_quality         0.664 0.985
+HLS.S30.T29SPR.2026190T110619.v2.0           rejected_quality         0.544 0.96
+HLS.S30.T29SPR.2026205T110621.v2.0           rejected_quality         0.039 0.386
+HLS.S30.T29SPR.2026237T110651.v2.0           accepted                 0.991 0.985
+HLS.S30.T29SPR.2026250T110619.v2.0           rejected_quality         0.0 0.0
+HLS.S30.T29SPR.2026265T110751.v2.0           accepted                 0.993 0.975
+HLS.S30.T29SPR.2026275T110901.v2.0           rejected_quality         0.002 0.378
+HLS.S30.T29SPR.2026277T110831.v2.0           rejected_quality         0.007 0.228
+HLS.S30.T29SPR.2026290T111049.v2.0           accepted                 0.993 0.834
+LC08_L2SP_202037_20260626_02_T1              rejected_coverage        0.0 0.02
+LC08_L2SP_202037_20260712_02_T1              rejected_coverage        0.0 0.006
+LC08_L2SP_202037_20260930_02_T1              rejected_coverage        0.0 0.014
+LC08_L2SP_202037_20261016_02_T1              rejected_coverage        0.0 0.009
+LC08_L2SP_202038_20260626_02_T1              accepted                 1.0 1.0
+LC08_L2SP_202038_20260712_02_T1              accepted                 1.0 0.986
+LC08_L2SP_202038_20260930_02_T1              accepted                 1.0 1.0
+LC08_L2SP_202038_20261016_02_T1              accepted                 1.0 0.966
+LC09_L2SP_202037_20260906_02_T1              rejected_coverage        0.0 0.02
+LC09_L2SP_202037_20260922_02_T1              rejected_coverage        0.0 0.02
+LC09_L2SP_202038_20260906_02_T1              rejected_quality         0.693 0.66
+LC09_L2SP_202038_20260922_02_T1              accepted                 1.0 1.0
+S2A_29SNR_20260626_0_L2A                     rejected_coverage        0.331 0.435
+S2A_29SNR_20260825_0_L2A                     rejected_coverage        0.331 0.435
+S2A_29SNR_20261004_0_L2A                     rejected_coverage        0.0 0.0
+S2A_29SPR_20260626_1_L2A                     accepted                 1.0 1.0
+S2A_29SPR_20260716_1_L2A                     accepted                 1.0 1.0
+S2A_29SPR_20260805_1_L2A                     accepted                 1.0 1.0
+S2A_29SPR_20260825_1_L2A                     accepted                 1.0 1.0
+S2A_29SPR_20260914_1_L2A                     accepted                 1.0 1.0
+S2A_29SPR_20261004_1_L2A                     rejected_quality         0.01 0.042
+S2B_29SNR_20260709_0_L2A                     rejected_coverage        0.251 0.401
+S2B_29SNR_20260907_0_L2A                     rejected_coverage        0.0 0.0
+S2B_29SNR_20261017_0_L2A                     rejected_coverage        0.248 0.422
+S2B_29SPR_20260619_0_L2A                     accepted                 1.0 1.0
+S2B_29SPR_20260629_0_L2A                     accepted                 1.0 1.0
+S2B_29SPR_20260709_0_L2A                     rejected_quality         0.291 0.713
+S2B_29SPR_20260719_0_L2A                     rejected_quality         0.257 0.387
+S2B_29SPR_20260729_0_L2A                     accepted                 1.0 1.0
+S2B_29SPR_20260808_0_L2A                     rejected_quality         0.108 0.171
+S2B_29SPR_20260818_0_L2A                     accepted                 1.0 1.0
+S2B_29SPR_20260828_0_L2A                     accepted                 1.0 1.0
+S2B_29SPR_20260907_0_L2A                     rejected_quality         0.0 0.001
+S2B_29SPR_20260917_0_L2A                     accepted                 1.0 1.0
+S2B_29SPR_20260927_0_L2A                     rejected_quality         0.0 0.021
+S2B_29SPR_20261007_0_L2A                     rejected_quality         0.829 0.776
+S2B_29SPR_20261017_0_L2A                     rejected_quality         0.856 0.943
+S2C_29SNR_20260724_0_L2A                     rejected_coverage        0.144 0.361
+S2C_29SNR_20260922_0_L2A                     rejected_coverage        0.331 0.435
+S2C_29SNR_20261002_0_L2A                     rejected_coverage        0.249 0.274
+S2C_29SPR_20260614_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20260624_0_L2A                     accepted                 0.983 0.932
+S2C_29SPR_20260704_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20260714_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20260724_0_L2A                     rejected_quality         0.505 0.646
+S2C_29SPR_20260803_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20260813_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20260823_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20260902_0_L2A                     rejected_quality         0.106 0.018
+S2C_29SPR_20260912_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20260922_0_L2A                     accepted                 1.0 1.0
+S2C_29SPR_20261002_0_L2A                     rejected_quality         0.704 0.785
+S2C_29SPR_20261012_0_L2A                     accepted                 0.999 1.0
+S2C_29SPR_20261022_0_L2A                     accepted                 0.999 0.909
+{
+ "bounds": {
+  "catalogue_availability": 4,
+  "possible_with_unknowns": 2,
+  "confirmed": 1
+ },
+ "by_family": {
+  "sentinel2": {
+   "catalogue_availability": 3,
+   "possible_with_unknowns": 0,
+   "confirmed": 0
+  },
+  "landsat": {
+   "catalogue_availability": 3,
+   "possible_with_unknowns": 2,
+   "confirmed": 1
+  }
+ },
+ "status_counts": {
+  "accepted": 34,
+  "rejected_quality": 20,
+  "rejected_coverage": 30,
+  "unknown_not_read": 0,
+  "unknown_access_refused": 0,
+  "unknown_read_error": 0
+ }
+}
+
+real	0m10.622s
+user	0m0.015s
+sys	0m0.015s
