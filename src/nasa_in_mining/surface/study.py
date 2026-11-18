@@ -885,6 +885,26 @@ def _findings(windows, optical_ev, acqs, ref_state) -> list[Finding]:
     return f
 
 
+def _replace_retry(target: Path, old: Path, tmp: Path, tries: int = 6) -> None:
+    """Swap tmp into target keeping `old`; Windows can hold a transient lock (indexer, antivirus) on a just-copied folder:
+    retry a bounded number of times, and put the previous publication back if the swap cannot be completed."""
+    import time
+    for i in range(tries):
+        try:
+            if target.exists():
+                os.replace(target, old)
+            os.replace(tmp, target)
+            return
+        except PermissionError:
+            if i == tries - 1:
+                if old.exists() and not target.exists():
+                    os.replace(old, target)                      # never leave the case without its published output
+                raise
+            time.sleep(2 * (i + 1))
+            if old.exists() and not target.exists():
+                os.replace(old, target)
+
+
 def verify_run(folder: Path, study: SurfaceStudy) -> list[str]:
     problems = []
     refs_ = {l.url for l in study.layers} | {e.path for e in study.exports} | {study.zones_url}
@@ -928,9 +948,7 @@ def _finish(study_kw, staging, case_dir, cfg_path, log, t_start, run_id, repo_ro
         shutil.rmtree(tmp, ignore_errors=True)
         shutil.rmtree(old, ignore_errors=True)
         shutil.copytree(staging, tmp)
-        if target.exists():
-            os.replace(target, old)
-        os.replace(tmp, target)
+        _replace_retry(target, old, tmp)
         shutil.rmtree(old, ignore_errors=True)
         packet.freeze(case_dir, staging, {"packet_id": study.references.packet_id}, run_id)   # the delivered packet becomes immutable
     return study
