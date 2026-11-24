@@ -1,0 +1,70 @@
+{
+  "protocol_id": "benguerir-opera-robustness",
+  "version": "1.0.0",
+  "frozen_utc": "written before any new calculation; the Git commit time of this file is the record of the order of work",
+  "status": "retrospective complement, not a preregistration: the 2024 excess (VV +0.50 pp, VH +1.14 pp at 2 dB against the screened control) and the other five summers are already known",
+  "complements": {"protocol": "cases/benguerir-opera-history/protocol.json", "version": "1.0.0", "sha256": "c1903f1cb9ed9594007add2f7284584673e789ebde69eb1ed7fdb972cb95f5e4", "reference_run": "20261119T022113123928Z"},
+  "site": "Benguerir, research footprint mapped in OSM (way 638354631, landuse=quarry): a research footprint, not an official boundary. No OCP data, no field validation.",
+  "radar": {
+    "series": "the same 46 Sentinel-1A T154 OPERA RTC-S1 v1.0 summer acquisitions (2020-2025) and the same 276 verified source files (.cache/opera-history-t154, download manifest of 20261119T011856Z)",
+    "method": "unchanged from protocol 1.0.0: validity mask code 0, finite positive VV and VH, common support = valid on all 46 dates in one burst (first listed burst where both qualify), per summer the first three and last three acquisitions, persistence = all three terminal acquisitions >= +t dB or all <= -t dB relative to the median early linear power",
+    "extended_grid": "the native 30 m UTM 29N grid of the reference run, extended to the bounding box of the study footprint widened by 10 km; inside the reference domain the recomputed persistence states must equal the published GeoTIFFs cell for cell (reproduction check), otherwise the run stops",
+    "thresholds_db": {"main": 2.0, "sensitivity": [1.5, 2.5]}
+  },
+  "priority_1_matched_controls": {
+    "public_mining_footprints": ["OSM way 638354631 (study footprint)", "OSM industrial parcels outside the footprint (zones of the public pilot)", "Maus et al. (2022) global mining polygons v2, DOI 10.1594/PANGAEA.942325, all polygons intersecting the extended box", "OSM landuse=quarry and man_made=mineshaft/landuse=industrial polygons in the extended box, Overpass API (if the service answers; otherwise recorded as missing)"],
+    "exclusion_margin_m": 500,
+    "other_exclusions": ["ESA WorldCover 2020 built-up (class 50) and permanent water (80), buffered by 90 m", "the OSM exclusion layer of the public pilot (built-up, industrial, military...) where it exists"],
+    "candidate_ring_m": [1000, 10000],
+    "candidate_ring_note": "distance to the study footprint polygon; cells must also lie in the common radar support",
+    "sectors": "8 angular sectors of 45 degrees around the centroid of the study footprint (N, NE, E, SE, S, SW, W, NW, the first centred on north); each sector is one control sector",
+    "covariates": {
+      "slope": "Copernicus DEM GLO-30 (public COG, AWS open data), elevation resampled bilinearly to the 30 m radar grid, slope in degrees from central differences; the DEM is a 2011-2015 TanDEM-X surface (earlier than the period: the relief inside active pits may have changed since)",
+      "land_cover": "ESA WorldCover 2020 v100 (10 m, the beginning of the period), majority of the 10 m pixels whose centres fall in each 30 m cell; ties broken by the smaller class code"
+    },
+    "strata": {"slope_bins_deg": [0, 2, 5, 10, 90], "land_cover": "WorldCover class codes"},
+    "matching": "coarsened exact matching on (land cover, slope bin). A study stratum is matched if the candidate controls hold >= 300 cells of it, spread over >= 3 sectors with >= 30 cells each. Unmatched study cells are removed from the comparison surface and their area is reported. The selection uses only geometry, relief, land cover and radar VALIDITY (support), never radar variations.",
+    "estimands": {
+      "study": "persistent fraction over the matched study cells",
+      "matched_control": "sum over matched strata of w_s * persistent fraction of the candidate control cells of stratum s, w_s = share of stratum s among the matched study cells",
+      "primary_metric": "difference study - matched control in percentage points, per summer, separately for VV and VH, at 2 dB",
+      "also_reported": "the historical control and screened control recomputed on the same cube (must equal statistics.csv of the reference run), each control sector unweighted and reweighted, sensitivity thresholds 1.5 and 2.5 dB"
+    },
+    "balance": "slope mean and land-cover distribution of the study (matched part), the raw candidate ring and the reweighted controls; standardized mean difference of slope and total-variation distance of land cover",
+    "uncertainty": {
+      "method": "spatial block bootstrap, percentile 95 % interval, 2000 replicates, seed 20261124",
+      "blocks": "square blocks aligned on the grid origin; study blocks resampled with replacement among study blocks; control blocks resampled with replacement within each sector (the sector composition is kept); stratum weights recomputed from each replicate's study cells; a stratum absent from a replicate's controls is dropped and the weights renormalised (count reported)",
+      "block_size_m": {"main": 1000, "sensitivity": 2000},
+      "block_size_justification": "1 km is the block used by the earlier NISAR protocol and exceeds the size of single benches, stockpiles or tracks (tens to a few hundred metres) while leaving tens of blocks in a 39.5 km2 footprint; the empirical correlogram of the persistence indicator is reported as a retrospective diagnostic only",
+      "few_blocks_rule": "if the study holds fewer than 20 blocks at a block size, the interval is flagged as resting on few independent blocks",
+      "joint_resampling": "the same block draws are used for every summer, polarisation and threshold"
+    },
+    "reading_rule": "per summer and polarisation at 2 dB: 'excess' if the 95 % interval of the difference lies above 0, 'deficit' if below 0, 'not distinguishable from 0' otherwise; the question for 2024 is answered with this rule; a disappearance or reversal is a result to publish"
+  },
+  "priority_2_sentinel2": {
+    "source": "Sentinel-2 L2A, Earth Search STAC (collection sentinel-2-l2a), MGRS tile 29SPR, public COG; reflectance offsets of processing baseline >= 04.00 removed",
+    "windows": "early: from 10 days before the first early T154 acquisition to the third early acquisition; late: from the first late acquisition to 10 days after the third late acquisition; inside a window the scene with the highest clear fraction over the sampled units is used (SCL only, before any index is computed)",
+    "quality": "SCL 4, 5, 6 clear; a unit is observable if >= 80 % of its 10 m pixels are clear on both scenes",
+    "units": "90 m squares (3 x 3 radar cells) wholly in one region; flagged = >= 7 of 9 cells persistent in the same direction at 2 dB in VV; unflagged = 9 of 9 cells valid and not persistent; regions: study (matched part) and matched control cells inside tile 29SPR",
+    "sampling": "per summer and per stratum (flagged study, unflagged study, flagged control, unflagged control) 15 units drawn without replacement, seed 20261124 + year; strata with fewer units are taken whole",
+    "automatic_comparison": "per unit, median NDVI and median B11 (SWIR 1.6 um) reflectance on clear pixels of both scenes; 'visible change (automatic)' if |delta NDVI| or |delta B11| exceeds the 95th percentile of the same quantity among the observable unflagged control units of the same summer; otherwise 'no discernible change (automatic)'; 'insufficient observation' if not observable",
+    "visual_reading": "plates before/after with opaque unit labels (radar status hidden, key in a separate analyst file); if no reader intervenes nobody is named and only automatic comparisons are counted",
+    "report": "counts of agreement / disagreement between radar status and automatic optical class, and of unobservable units, per summer and region"
+  },
+  "priority_3_rain": {
+    "source": "NASA GPM IMERG Final Run half-hourly v07 (GPM_3IMERGHH), GES DISC OPeNDAP, variable precipitation (mm/hr)",
+    "point": "the 0.1 degree cell containing the centroid of the study footprint (main) and the mean of the 3 x 3 neighbouring cells (sensitivity)",
+    "accumulations": "sum of half-hour rate x 0.5 h over the 72 h and the 7 days preceding the UTC start of the acquisition (first burst sensing time); a half hour is counted only if its interval ends at or before the acquisition time; missing values counted and reported, never set to 0",
+    "radar_series": "per acquisition the median of the dB difference to the early-summer median, in the study (matched part) and in each control sector",
+    "co_variation_rule": "between consecutive acquisitions: 'together' if the study and >= 6 of 8 sectors change in the same direction by >= 0.5 dB; 'localised' if the study changes by >= 0.5 dB while the median absolute change of the sectors is < 0.25 dB; otherwise 'mixed'",
+    "scale": "the rain cell (about 10 x 11 km) is regional; it does not locate moisture at 30 m and does not see watering"
+  },
+  "priority_4_second_geometry": {
+    "orbit": "T045 ascending, Sentinel-1A only (Sentinel-1B and Sentinel-1C excluded; the 2025 Sentinel-1C pilot stays a separate case)",
+    "admissibility": "OPERA RTC-S1 v1.0, SAS 1.0.2, bursts T045-094696-IW2 and T045-094697-IW2 both listed with 100 % catalogue coverage of the three zones; months June, July and August present; consecutive acquisitions exactly 12 days apart (the rule of protocol 1.0.0); the early and late three-date medians within 12 days of the T154 ones of the same summer",
+    "download": "only the first three and last three acquisitions of admissible summers (VV, VH, mask), with size and hash recorded",
+    "support": "cells valid on the six dates of the summer in one burst for T045 AND in the T154 common support; the matched comparison of priority 1 is repeated on this shared support for both orbits",
+    "comparison": "sign of the study - matched control difference for each orbit; per cell agreement of persistent states (both same sign, T154 only, T045 only, opposite signs, neither) on the shared support; Jaccard index of persistent cells"
+  },
+  "claims_not_made": ["mining activity, operation dates, volumes, production or hazard", "official boundary or OCP confirmation", "statistical significance beyond the stated intervals", "independence of OPERA products from the same acquisitions"]
+}
