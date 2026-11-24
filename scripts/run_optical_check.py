@@ -66,6 +66,13 @@ def read_unit_windows(href: str, units: list[dict], res: float, pad_px: int, tra
     return out
 
 
+def stretch(pair):
+    """Display only: one linear stretch per unit, 2nd-98th percentiles of both dates together (the same for before and after)."""
+    v = np.concatenate([a[a > 0] for a in pair]) if any((a > 0).any() for a in pair) else np.array([0.0, 1.0])
+    lo, hi = np.percentile(v, [2, 98])
+    return lo, max(hi, lo + 1e-3)
+
+
 def run(out: Path, run_id: str) -> dict:
     proto = json.loads((CASE / "protocol.json").read_text(encoding="utf-8"))
     hist = json.loads((R.HIST / "protocol.json").read_text(encoding="utf-8"))
@@ -175,19 +182,21 @@ def run(out: Path, run_id: str) -> dict:
                 ax.axis("off")
             for n, k in enumerate(ids):
                 u = chosen[k]
+                pair = [np.dstack([bands[w][c][k] for c in ("B04", "B03", "B02")]).astype("float64") / 10000.0 for w in ("debut", "fin")]
+                lo, hi = stretch(pair)
                 for side, wname in enumerate(("debut", "fin")):
-                    b = bands[wname]
-                    rgb = np.dstack([b[c][k] for c in ("B04", "B03", "B02")]).astype("float64") / 10000.0
-                    rgb = np.clip(rgb / 0.35, 0, 1) ** 0.8
+                    rgb = np.clip((pair[side] - lo) / (hi - lo), 0, 1)
                     ax = axes.flat[n * 2 + side]
                     ax.imshow(rgb, interpolation="nearest")
                     ax.add_patch(plt.Rectangle((11.5, 11.5), 9, 9, fill=False, ec="#ffd400", lw=1.2))
                     ax.set_title(f"{u['unit_label']} · {'avant' if side == 0 else 'après'}", fontsize=7)
-            fig.suptitle(f"Été {year} · Sentinel‑2 L2A, couleurs naturelles, 10 m · avant {picked['debut']['properties']['datetime'][:10]}, après {picked['fin']['properties']['datetime'][:10]}"
+            fig.suptitle(f"Été {year} · Sentinel‑2 L2A, couleurs naturelles étirées par unité (même étirement avant/après), 10 m · avant {picked['debut']['properties']['datetime'][:10]}, après {picked['fin']['properties']['datetime'][:10]}"
                          " · carré jaune = unité de 90 m · statut radar masqué", fontsize=10)
             fig.tight_layout(rect=(0, 0, 1, 0.96))
             fig.savefig(plates_dir / f"planche_{year}_{p0 // 30 + 1}.png", dpi=110, metadata={"Software": "matplotlib"})
             plt.close(fig)
+        np.savez_compressed(plates_dir / f"vignettes_{year}.npz", labels=np.array([u["unit_label"] for u in chosen]),
+                            **{f"{w}_{b}": np.stack(bands[w][b]) for w in ("debut", "fin") for b in ("B02", "B03", "B04", "B08", "B11", "SCL20")})
         units_all += chosen
     # tables
     opt = out / "analyste"
