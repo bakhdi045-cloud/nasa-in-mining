@@ -2,13 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fileUrl, listStudies, loadCase, loadStudy, LoadError, type CaseListItem, type StudyListItem } from "./api";
 import type { SurfaceStudy } from "./studyContract";
 import { STUDY_STEPS, StudyView } from "./study/StudyView";
-import { PublicPilot, pilotLabel } from "./study/PublicPilot";
+import { PublicPilot } from "./study/PublicPilot";
 import type { MiningCase } from "./contract";
 import { I18nContext, makeI18n, useI18n } from "./i18nContext";
 import { CaseContext, readUrl, RESULT_KINDS, writeUrl, type ResultKind, type TraceTarget } from "./state";
 import { MapView } from "./components/MapView";
 import { NextSection, ObservationsSection, QualitySection, QuestionSection, SiteSection, SourcesSection, STEPS } from "./components/Sections";
 import { TraceDrawer } from "./components/TraceDrawer";
+import { SiteNav } from "./components/SiteNav";
+import { ResultsHub } from "./resultats/ResultsHub";
 
 const i18n = makeI18n("fr");
 
@@ -21,7 +23,7 @@ function Header({ data, list, inert }: { data: MiningCase | null; list: CaseList
     <header className="masthead" inert={inert || undefined}>
       <a className="skip" href="#main">{t("app.skip")}</a>
       <div className="masthead__top">
-        <p className="masthead__brand">NASA in Mining</p>
+        <SiteNav current="etude" />
         <div className="masthead__tools">
           {runs.length > 1 ? (
             <label className="select-label">
@@ -73,10 +75,9 @@ function StudyHeader({ data, mode, setMode, both }: { data: SurfaceStudy | null;
     <header className="masthead">
       <a className="skip" href="#main">{t("app.skip")}</a>
       <div className="masthead__top">
-        <p className="masthead__brand">NASA in Mining</p>
+        <SiteNav current="etude" />
         <div className="masthead__tools">
           {both ? <ModeSwitch mode={mode} setMode={setMode} /> : null}
-          <a className="btn btn--quiet" href="/pilot">{pilotLabel("pilot.link")}</a>
           <button type="button" className="btn btn--quiet" onClick={() => window.print()}>{t("app.print")}</button>
         </div>
       </div>
@@ -223,5 +224,8 @@ function RecordedCases() {
 }
 
 export default function App() {
-  return window.location.pathname === "/pilot" ? <PublicPilot /> : <RecordedCases />;
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (path === "/pilot") return <PublicPilot />;
+  if (path === "/resultats") return <ResultsHub />;
+  return <RecordedCases />;
 }

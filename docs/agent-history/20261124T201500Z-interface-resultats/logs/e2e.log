@@ -1,0 +1,24 @@
+
+> nasa-in-mining-web@0.2.0 e2e
+> node scripts/run_e2e.mjs
+
+
+Running 14 tests using 4 workers
+
+  ok  3 [desktop] › e2e\portfolio.spec.ts:3:1 › ouvrir le résultat du printemps depuis l’atlas (1.6s)
+  ok  2 [desktop] › e2e\opera-history.spec.ts:3:1 › the 2020–2025 atlas serves computed maps and GeoTIFFs (3.1s)
+  ok  5 [desktop] › e2e\portfolio.spec.ts:14:1 › le rapport relie les résultats aux cartes de la bonne année (1.9s)
+  ok  1 [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (4.6s)
+  ok  6 [desktop] › e2e\opera-history.spec.ts:23:1 › the atlas zooms, pans and retains the view across layers (1.5s)
+  ok  8 [desktop] › e2e\robustesse.spec.ts:4:1 › the six-summer graph comes first and the results are reachable with the keyboard (1.2s)
+  ok  4 [desktop] › e2e\journey.spec.ts:21:1 › cas historique : accessibilité et clavier sur ordinateur (9.5s)
+  ok  7 [desktop] › e2e\resultats.spec.ts:4:1 › vue d’ensemble : tous les résultats publiés, au clavier sur ordinateur (7.8s)
+  ok  9 [desktop] › e2e\study.spec.ts:21:1 › étude de surface : cinq étapes et accessibilité sur ordinateur (7.6s)
+  ok 10 [desktop] › e2e\journey.spec.ts:55:1 › values, dates and shareable state match the recorded run, offline (12.9s)
+  ok 12 [desktop] › e2e\journey.spec.ts:85:1 › print view keeps a static map with legend, dates and sources (3.9s)
+  ok 11 [desktop] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (22.7s)
+  ok 13 [desktop] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (1.8s)
+  ok 14 [desktop] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (3.2s)
+
+  14 passed (44.8s)
+run_e2e: {"status":"passed","autonomous":true,"exit_code":0,"duration_s":46,"port_after":"free","owned_survivors":[],"notes":[]}

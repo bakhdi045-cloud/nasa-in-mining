@@ -4,12 +4,11 @@ import { API, LoadError } from "../api";
 import { I18nContext, makeI18n, useI18n } from "../i18nContext";
 import { ZONE_STYLE } from "../components/zoneStyle";
 import { StudyMap } from "./StudyMap";
+import { SiteNav } from "../components/SiteNav";
 
 const labels: Record<string, string> = {
   "pilot.title": "Benguerir · Pilote radar 2025",
   "pilot.link": "Pilote public 2025",
-  "pilot.history": "Cartes 2020–2025",
-  "pilot.back": "Étude NISAR",
   "pilot.scope": "Étude exploratoire sur archives publiques, sans validation terrain.",
   "pilot.source": "Sentinel-1C (ESA/Copernicus), traité par NASA/JPL OPERA.",
   "pilot.reference": "Dates de référence",
@@ -206,10 +205,7 @@ export function PublicPilot() {
     <I18nContext.Provider value={i18n}>
       <header className="masthead">
         <a className="skip" href="#main">{i18n.t("app.skip")}</a>
-        <div className="masthead__top">
-          <a className="masthead__brand" href="/">{i18n.t("pilot.back")}</a>
-          <a className="btn btn--quiet" href="/historique/" hrefLang="fr">{i18n.t("pilot.history")}</a>
-        </div>
+        <div className="masthead__top"><SiteNav current="pilote" /></div>
         <h1 className="masthead__title">{i18n.t("pilot.title")}</h1>
         <p className="masthead__tagline">{i18n.t("pilot.scope")}</p>
       </header>

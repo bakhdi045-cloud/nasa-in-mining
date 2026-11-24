@@ -1,0 +1,15 @@
+# Journal des commandes (UTC, 24 novembre 2026), racine du dépôt sauf mention
+20:15Z  git status / git log / git diff : autre agent actif (printemps 2023 non commité : render_opera_viewer.py, atlas-interactif.html, portfolio.spec.ts, output/printemps/) ; ses fichiers ne sont pas modifiés par cette mission
+20:16Z  WebSearch (skills front-end) ; API GitHub : téléchargement de anthropics/skills/webapp-testing et vercel-labs/agent-skills/web-design-guidelines dans le dossier temporaire ; lecture intégrale des SKILL.md, scripts et règles
+20:17Z  sha256sum references/command.md -> d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234 (valeur épinglée par l’auteur) ; copie dans .claude/skills/
+20:18Z  python -m nasa_in_mining serve --port 8811 ; parcours Playwright de /, /historique/, /pilot (constat : pas d’entrée commune)
+20:20Z  écriture de src/nasa_in_mining/resultats.py, route /api/resultats ; essai de l’inventaire sur cases/ (7 entrées)
+20:22Z  web : SiteNav, ResultsHub, App.tsx, PublicPilot.tsx, styles.css ; npm run typecheck -> exit 0 ; npm run build -> exit 0
+20:23Z  captures de /resultats : années de la frise décalées d’une colonne -> placement explicite ; 37 fichiers de preuve en HEAD -> 200
+20:24Z  python scripts/render_robustness_page.py ; python scripts/render_opera_viewer.py -> exit 0 ; diff atlas-interactif.html : une ligne ajoutée (lien vers /resultats)
+20:25Z  python -m unittest tests.test_resultats -> 6 tests OK ; npx vitest run -> 23/23
+20:26Z  npm run e2e -> 11 passés, 3 échecs (contraste 4,2:1 de --ink-3 sur .sitenav__brand span et .result__kind) ; correctif --ink-2
+20:27Z  npm run e2e -> 14/14, exit 0, 44 s, fin autonome, port libre
+20:27Z  python docs/agent-history/20261124T181412Z-robustesse-benguerir/verify_robustness.py -> OK (81/81, 43/43)
+20:27Z  python -m unittest discover -s tests (arrière-plan) -> voir logs/python_tests.log
+20:28Z  libellés de la frise sur deux lignes au lieu d’être tronqués ; npm run build ; captures finales

@@ -1,0 +1,22 @@
+{
+  "start_sha": "45d83473b5ec07cd9d09a0d68329f53737333d6c",
+  "branch": "feature/robustesse-benguerir",
+  "delivery": "local only: no push, no pull request",
+  "skills_installed": [
+    {"name": "webapp-testing", "source": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing", "path": ".claude/skills/webapp-testing", "reviewed": "SKILL.md, scripts/with_server.py, examples read in full"},
+    {"name": "web-design-guidelines", "source": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines", "path": ".claude/skills/web-design-guidelines", "reviewed": "SKILL.md and references/command.md read in full; rules bundled, no network fetch", "command_md_sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"}
+  ],
+  "uncommitted_foreign_files": [".vscode/", "printemps work of the parallel agent: cases/benguerir-opera-history/output/printemps/, its lines in scripts/render_opera_viewer.py and web/e2e/portfolio.spec.ts", "cases/benguerir-opera-history/output/atlas-interactif.html (generated; carries the parallel agent's printemps link and this mission's line)"],
+  "checks": [
+    {"command": ".venv/Scripts/python.exe -B -W ignore -m unittest tests.test_resultats -v", "status": "passed", "exit_code": 0, "notes": "6 new tests"},
+    {"command": ".venv/Scripts/python.exe -B -W ignore -m unittest discover -s tests", "status": "passed", "exit_code": 0, "log": "logs/python_tests.log", "notes": "154 tests, 238 s"},
+    {"command": "npm run typecheck ; npx vitest run ; npm run build", "cwd": "web", "status": "passed", "exit_code": 0, "notes": "Vitest 23/23 (3 new)"},
+    {"command": "npm run e2e (first run)", "cwd": "web", "status": "failed", "exit_code": 1, "notes": "11 passed, 3 failed on axe color-contrast 4.2:1 (--ink-3 text); fixed with --ink-2"},
+    {"command": "npm run e2e (final build)", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/e2e.log", "notes": "14/14 including e2e/resultats.spec.ts (keyboard journey, axe, 37 evidence files HEAD 200, round trip to /historique/#robustesse); autonomous end, port free"},
+    {"command": ".venv/Scripts/python.exe docs/agent-history/20261124T181412Z-robustesse-benguerir/verify_robustness.py", "status": "passed", "exit_code": 0, "notes": "4 manifests OK, historical 81/81 and 43/43"},
+    {"command": "python scripts/render_robustness_page.py ; python scripts/render_opera_viewer.py", "status": "passed", "exit_code": 0, "notes": "atlas-interactif.html differs from before by one added line only"},
+    {"command": "clean clone", "status": "not_run", "exit_code": null}
+  ],
+  "runs": "no scientific computation run; findings are re-read from published runs 20261124T183314892396Z, 20261119T022113123928Z, PORT-a85ff36990739702, MAM23-aa70f1f5db03034e, 20261118T214803755657Z, 20261118T035545Z, 20261115T150945Z",
+  "remaining_limits": ["portfolio and printemps static pages (parallel agent) have no link back to /resultats", "home page remains the NISAR study; making /resultats the home is a team decision", "skills load in the next Claude Code session"]
+}

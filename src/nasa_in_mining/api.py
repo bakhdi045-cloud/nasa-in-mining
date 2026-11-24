@@ -5,6 +5,7 @@ GET /api/cases                                    -> cases with their published 
 GET /api/cases/{case_id}[?run=<run_id>]           -> the validated MiningCase JSON (published run by default)
 GET|HEAD /api/cases/{case_id}/files/{path}[?run=] -> a layer, export or zones file of that run (path confined)
 GET /api/studies, /api/studies/{study_id}[?run=], /api/studies/{study_id}/files/{path} -> the surface-change study (contract 3.0)
+GET /api/resultats                                -> every published Benguerir result with its finding, status and evidence
 A run is listed only if its folder holds a VERIFIED marker written by the pipeline after verification. The web
 interface is served from MINING_WEB_DIST when it exists. No computation is triggered and no external resource is
 needed: the API works offline on recorded results. Errors are JSON: {"error": <code>, "message": <text>}.
@@ -24,6 +25,7 @@ from pydantic import ValidationError
 
 from .mining.contract import SCHEMA_VERSION, MiningCase
 from .mining.evidence import with_evidence
+from .resultats import inventory
 from .surface.contract import STUDY_SCHEMA_VERSION, SurfaceStudy
 
 mimetypes.add_type("text/javascript", ".mjs")   # module workers need a JavaScript MIME type
@@ -119,6 +121,10 @@ def create_app(cases_root: str | Path | None = None, web_dist: str | Path | None
     def health():
         return {"status": "ok", "schema_version": SCHEMA_VERSION, "study_schema_version": STUDY_SCHEMA_VERSION,
                 "cases": sorted(index(root)), "studies": sorted(index(root, "study.json", "study_id")), "web": dist.exists()}
+
+    @app.get("/api/resultats")
+    def resultats():
+        return inventory(root)
 
     @app.get("/api/studies")
     def studies():
