@@ -155,6 +155,17 @@ def create_app(cases_root: str | Path | None = None, web_dist: str | Path | None
             raise ApiError(404, "file_not_found", "No published pilot file at this path")
         return FileResponse(target)
 
+    @app.api_route("/historique/robustesse/{path:path}", methods=["GET", "HEAD"])
+    def robustness_file(path: str):
+        base = (root / "benguerir-opera-robustness").resolve()
+        target = (base / path).resolve()
+        allowed = {"output", "pluie", "optique", "t045", "site"}
+        parts = target.relative_to(base).parts if base in target.parents else ()
+        # the analyst key (radar status of the blind Sentinel-2 plates) is never served next to the plates
+        if not parts or not target.is_file() or parts[0] not in allowed or parts[:2] == ("optique", "analyste"):
+            raise ApiError(404, "file_not_found", "No published robustness file at this path")
+        return FileResponse(target)
+
     @app.api_route("/historique/", methods=["GET", "HEAD"])
     @app.api_route("/historique/{path:path}", methods=["GET", "HEAD"])
     def opera_history_file(path: str = "index.html"):

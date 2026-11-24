@@ -18,6 +18,12 @@ def render():
     html = source.decode("utf-8")
     if html.count("</body>") != 1 or "</script" in script.lower():
         raise ValueError("Unexpected HTML or viewer source")
+    section = CASE.parent / "benguerir-opera-robustness" / "site" / "section.html"
+    if section.is_file():                      # robustness results first, then the unchanged scientific atlas
+        if html.count("<main>") != 1:
+            raise ValueError("Unexpected atlas structure")
+        html = html.replace("<main>", "<main>" + chr(10) + section.read_text(encoding="utf-8")
+                            + chr(10) + '<h2 id="atlas" tabindex="-1">Atlas des cartes 2020–2025</h2>', 1)
     target = output / "atlas-interactif.html"
     temporary = target.with_suffix(".tmp")
     temporary.write_text(html.replace("</body>", f"<script>\n{script}\n</script>\n</body>"),
