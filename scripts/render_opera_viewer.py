@@ -16,6 +16,8 @@ def render():
         raise ValueError("Published scientific atlas differs from its manifest")
     script = (CASE / "atlas_zoom.js").read_text(encoding="utf-8")
     html = source.decode("utf-8")
+    if (output / "portfolio/index.html").is_file():
+        html = html.replace("</header>", '<p><a href="portfolio/index.html">Résultats de l’étude et témoins appariés</a></p>\n</header>', 1)
     if html.count("</body>") != 1 or "</script" in script.lower():
         raise ValueError("Unexpected HTML or viewer source")
     section = CASE.parent / "benguerir-opera-robustness" / "site" / "section.html"

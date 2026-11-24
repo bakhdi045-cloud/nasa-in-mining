@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Benguerir · Résultats de l’étude de surface</title>
+<style>
+  body{margin:2rem auto;max-width:72rem;padding:0 2rem;color:#243331;font:17px/1.55 system-ui,sans-serif}
+  a{color:#17586e} h1,h2{line-height:1.2;color:#183c40} h1{font-size:2.3rem}
+  p{max-width:86ch} figure{margin:1.4rem 0} img{max-width:100%;height:auto}
+  figcaption,small{color:#43595a} table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td,th{padding:.55rem;text-align:left;border-bottom:1px solid #c3d3d0} thead{background:#edf3f2}
+  .maps{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.maps img{width:100%}
+  @media print{body{font-size:10pt} figure,tr{break-inside:avoid}}
+</style>
+<main>
+<nav><a href="../atlas-interactif.html">Retour aux cartes radar</a></nav>
+<h1>Benguerir · Six étés de changements de surface</h1>
+<p>De 2020 à 2025, à quelles périodes la surface de l’emprise minière cartographiée change-t-elle davantage que les terrains environnants comparables ? L’étude porte sur 46 passages Sentinel‑1A, sur une grille de 30 m.</p>
+<h2>En 2024, l’excès est plus robuste en VH</h2>
+<p>Au seuil de 2 dB, la part persistante dépasse celle des témoins appariés de <strong>1,41 point en VH</strong> et de <strong>0,73 point en VV</strong>. En VH, l’intervalle reste au-dessus de zéro aux trois seuils (1,5, 2 et 2,5 dB) et avec des blocs de 1 ou 2 km. En VV, l’intervalle à 2 dB inclut zéro avec des blocs de 2 km. En 2021, 2022 et 2023, la part persistante est inférieure dans l’emprise pour les deux polarisations au seuil principal.</p>
+<figure><img src="six-etes.png" alt="Écarts de persistance des six étés, en VV et VH, avec intervalles par blocs spatiaux. Valeurs dans le tableau."></figure>
+<h2>Résultats par été</h2>
+<p>Cliquer sur une année ouvre sa carte de persistance VV. L’écart radar est exprimé en points de pourcentage avec l’intervalle à 95 % par blocs de 1 km. Les médianes optiques comparent la variation absolue du NDVI des cellules VV persistantes à celle des autres cellules de l’emprise, sur leur partie observable.</p>
+<table><thead><tr><th>Été</th><th>Écart VV [intervalle]</th><th>Écart VH [intervalle]</th><th>|ΔNDVI|<br>persistantes / autres</th><th>Persistantes lisibles<br>sur deux images / total</th><th>Pluie maximale avant passage<br>7 jours (mm)</th></tr></thead>
+<tbody><tr><th><a href="../atlas-interactif.html#ete=2020">2020</a></th><td>−0,15 [−0,59 à 0,28]</td><td>0,03 [−0,43 à 0,49]</td><td>0,013 / 0,012</td><td>755 / 820</td><td>0,36</td></tr>
+<tr><th><a href="../atlas-interactif.html#ete=2021">2021</a></th><td>−2,86 [−3,46 à −2,25]</td><td>−2,07 [−2,75 à −1,40]</td><td>0,009 / 0,009</td><td>480 / 1067</td><td>3,52</td></tr>
+<tr><th><a href="../atlas-interactif.html#ete=2022">2022</a></th><td>−2,17 [−2,65 à −1,58]</td><td>−1,71 [−2,21 à −1,18]</td><td>0,007 / 0,006</td><td>813 / 813</td><td>1,75</td></tr>
+<tr><th><a href="../atlas-interactif.html#ete=2023">2023</a></th><td>−2,00 [−2,47 à −1,53]</td><td>−1,28 [−1,76 à −0,80]</td><td>0,009 / 0,008</td><td>1283 / 1382</td><td>6,68</td></tr>
+<tr><th><a href="../atlas-interactif.html#ete=2024">2024</a></th><td>0,73 [0,01 à 1,42]</td><td>1,41 [0,76 à 2,07]</td><td>0,014 / 0,015</td><td>470 / 1047</td><td>1,16</td></tr>
+<tr><th><a href="../atlas-interactif.html#ete=2025">2025</a></th><td>−2,12 [−2,82 à −1,39]</td><td>−0,32 [−1,12 à 0,50]</td><td>0,011 / 0,010</td><td>1382 / 1383</td><td>4,87</td></tr></tbody></table>
+<h2>Où sont les témoins ?</h2>
+<p>Huit secteurs à 1–10 km du site sont pondérés selon la couverture du sol de 2020 et les classes de pente. Les emprises minières publiques et une marge de 500 m sont exclues des témoins. Sur 39,54 km² de support radar dans l’emprise historique, 39,53 km² sont appariés.</p>
+<div class="maps"><figure><a href="temoins.png"><img src="temoins.png" alt="Emprise comparée et répartition des huit secteurs témoins appariés"></a><figcaption>Terrains retenus après exclusions.</figcaption></figure>
+<figure><a href="../atlas-interactif.html#ete=2024"><img src="../maps/2024_VV_persistence.png" alt="Persistance VV en 2024 dans les zones historiques"></a><figcaption>Persistance VV en 2024. La carte de l’atlas utilise les zones historiques. Les contours appariés figurent à gauche.</figcaption></figure></div>
+<h2>Ce qu’apportent l’optique et la pluie</h2>
+<p>Les images Sentinel‑2 des 14 juin et 13 août 2024 permettent de comparer 470 des 1 047 cellules VV persistantes. Parmi les cellules lisibles, la variation médiane absolue du NDVI atteint 0,014 dans le groupe persistant et 0,015 dans l’autre groupe. Cet indice de végétation distingue peu les deux groupes. La couverture partielle et la sensibilité limitée du NDVI aux sols nus restreignent l’interprétation.</p>
+<p>En 2024, le cumul régional maximal sur les sept journées UTC complètes précédant un passage atteint 1,16 mm, avant celui du 19 juillet. Les trois passages de fin d’été ont chacun un cumul de 0,00 mm. Les mesures IMERG via NASA POWER renseignent la pluie régionale. L’humidité locale, la rugosité et les opérations à l’origine des variations demeurent indéterminées.</p>
+<details><summary>Comparer la pluie et les séries radar sur les six étés</summary>
+<figure><img src="pluie-radar.png" alt="Séries radar de l’emprise et des secteurs témoins et cumuls de pluie régionaux avant les passages"><figcaption>La règle fixée pour les variations simultanées relève un épisode commun en VH, le 11 juillet 2021. Aucune des 40 transitions par polarisation ne satisfait le critère de variation localisée. <a href="covariations.csv">Comparaisons détaillées par passage</a>.</figcaption></figure></details>
+<h2>Réserve d’évaluation</h2>
+<p>Les six étés et le pilote 2025 ont servi au développement. Huit passages T154 du 3 mars au 26 mai 2023 sont réservés pour tester le transfert au printemps. Seul le catalogue a été utilisé pour cette sélection. Le passage NISAR archivé le plus proche se trouve à 290 jours d’une date estivale T154, au-delà du seuil de trois jours.</p>
+<h2>Données et reproduction</h2>
+<p><a href="robustesse.csv">Résultats aux trois seuils</a> · <a href="optique.csv">Comparaison optique et effectifs</a> · <a href="scenes.json">Scènes Sentinel‑2 datées</a> · <a href="pluie.csv">Pluie par passage</a> · <a href="series-radar.csv">Séries radar par secteur</a> · <a href="reserve.json">Catalogue de la réserve</a> · <a href="protocole.json">Protocole complémentaire</a> · <a href="manifest.json">Empreintes et exécutions</a></p>
+<small>Données Copernicus Sentinel modifiées (2020–2025), NASA OPERA et NASA POWER IMERG. Relief Copernicus DEM GLO‑30, ESA WorldCover 2020, emprises Maus et contributeurs OpenStreetMap. Étude étudiante sur archives publiques.</small>
+</main></html>

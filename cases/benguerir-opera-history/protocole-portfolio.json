@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "objet": "Complément descriptif de l'atlas T154, sur la totalité des cellules observables de l'emprise historique. Les six étés et le pilote 2025 sont du développement. Le protocole de robustesse appariée 1.0.0 reste la référence statistique.",
+  "réserve": {
+    "période": ["2023-03-01", "2023-05-31"],
+    "orbite": "Sentinel-1A T154",
+    "dates_catalogue": ["2023-03-03", "2023-03-15", "2023-03-27", "2023-04-08", "2023-04-20", "2023-05-02", "2023-05-14", "2023-05-26"],
+    "usage": "Réserver ces huit acquisitions, d'après les métadonnées uniquement. Ne pas en ouvrir les pixels dans cette livraison. Test ultérieur de transfert au printemps sur le domaine apparié figé, pas une répétition de l'été 2024.",
+    "évaluation": "Même protocole radar et mêmes poids de référence que pour les étés, sur les strates ayant un support valide dans les deux groupes. Rapporter les pertes de surface. Premières et dernières trois dates, seuil principal 2 dB, sensibilités 1,5 et 2,5 dB, intervalles par blocs de 1 et 2 km. Aucun remplacement selon les résultats."
+  },
+  "optique": "Pour chacun des six étés, prendre comme ancres les dates centrales des trois premiers et des trois derniers passages. Pour chaque ancre, scène Sentinel-2 L2A 29SPR dans les cinq jours de part et d'autre, triée par distance calendaire, couverture nuageuse de tuile puis identifiant. Comparer aux centres de cellules radar le NDVI rouge/proche infrarouge uniquement si SCL 4, 5 ou 6 et réflectances valides aux deux dates. Rapporter couverture et médiane de la valeur absolue de la variation de NDVI pour les cellules VV persistantes et les autres cellules de l'emprise. Aucune imputation, aucun choix de scène fondé sur le résultat. Ce descriptif exhaustif est distinct de la comparaison par échantillon de carrés de 90 m du protocole de robustesse.",
+  "pluie": "Point du pilote 32.2583 N, 7.8236 O. Somme de IMERG_PRECTOT quotidien NASA POWER pour les 3 et 7 journées civiles UTC complètes précédant chacun des 46 passages. Un cumul incomplet est manquant. Ce contexte régional est distinct des fenêtres glissantes demi-horaires et ne mesure pas l'humidité des cellules radar.",
+  "nisar": "Autoriser un recoupement descriptif uniquement pour deux dates comparables, séparées chacune de 3 jours au maximum entre capteurs. Conserver les amplitudes dans chaque capteur. Examiner les dates disponibles avant les pixels."
+}

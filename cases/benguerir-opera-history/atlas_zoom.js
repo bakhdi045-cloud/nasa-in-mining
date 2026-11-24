@@ -1,5 +1,17 @@
 (() => {
   "use strict";
+  function ouvrirEteDuRapport() {
+    const annee = new URLSearchParams(location.hash.slice(1)).get("ete");
+    const periode = document.getElementById("period");
+    if (!Array.from(periode.options).some(option => option.value === annee && annee !== "all")) return;
+    periode.value = annee;
+    periode.dispatchEvent(new Event("change"));
+    const carte = document.getElementById("metric");
+    carte.value = "persistence";
+    carte.dispatchEvent(new Event("change"));
+  }
+  ouvrirEteDuRapport();
+  window.addEventListener("hashchange", ouvrirEteDuRapport);
   const map = document.getElementById("map");
   const viewport = document.createElement("div");
   viewport.className = "map-viewport";
