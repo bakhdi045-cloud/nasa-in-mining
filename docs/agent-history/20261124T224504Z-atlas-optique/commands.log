@@ -1,0 +1,28 @@
+[passed, sortie 0] .\.venv\Scripts\python.exe scripts/fetch_optical_atlas.py
+Téléchargement public des 20 scènes recadrées, empreintes enregistrées dans le manifeste.
+
+[passed, sortie 0] .\.venv\Scripts\python.exe -X utf8 scripts/run_optical_atlas.py --output .cache/atlas-optique-final
+31 produits générés sous S2-d826e010f1664ee4. Contrôle des différences avant installation dans le répertoire publié.
+
+[failed, sortie 1] $env:E2E_TIMEOUT_MS='120000'
+npm.cmd --prefix web run e2e -- optique.spec.ts resultats.spec.ts portfolio.spec.ts
+Premier passage. Le sélecteur du test optique a expiré au choix de la vue.
+
+[passed, sortie 0] .\.venv\Scripts\python.exe -X utf8 scripts/fetch_optical_atlas.py --offline
+Validation locale des empreintes des 20 découpes. Journal : docs/agent-history/20261124T224504Z-atlas-optique/logs/sources.log
+
+[passed, sortie 0] .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p test_resultats.py
+6 tests d’intégration des résultats réussis. Journal : docs/agent-history/20261124T224504Z-atlas-optique/logs/unitaires.log
+
+[passed, sortie 0] npm.cmd --prefix web run build
+Compilation TypeScript et production de l’interface. Journal : docs/agent-history/20261124T224504Z-atlas-optique/logs/build.log
+
+[passed, sortie 0] .\.venv\Scripts\python.exe -X utf8 scripts/run_optical_atlas.py
+Reproduction finale contre le répertoire publié. Empreintes de tous les fichiers identiques, manifeste inclus. Journal : docs/agent-history/20261124T224504Z-atlas-optique/logs/reproduction.log
+
+[passed, sortie 0] .\.venv\Scripts\python.exe -X utf8 docs/agent-history/20261124T224504Z-atlas-optique/verify.py
+31 produits, 20 découpes, 30 lignes de surfaces, 2 560 mesures sur 512 cellules. Journal : docs/agent-history/20261124T224504Z-atlas-optique/logs/verification.log
+
+[passed, sortie 0] $env:E2E_TIMEOUT_MS='120000'
+npm.cmd --prefix web run e2e -- optique.spec.ts resultats.spec.ts portfolio.spec.ts
+4 parcours desktop réussis, arrêt autonome, port libre. Journal : docs/agent-history/20261124T224504Z-atlas-optique/logs/parcours.log

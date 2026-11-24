@@ -76,6 +76,10 @@ Détails : [docs/SCIENTIFIC_VALIDATION.md](docs/SCIENTIFIC_VALIDATION.md), compa
 [docs/COMPARISON_V1_V2.md](docs/COMPARISON_V1_V2.md), méthode : [docs/METHOD.md](docs/METHOD.md), feuille de route :
 [ROADMAP_DECISIONS.md](ROADMAP_DECISIONS.md), décisions : [DECISIONS.md](DECISIONS.md).
 
+## Comparer cinq étés en images optiques
+
+Dans **Vue d’ensemble → Comparateur optique de Benguerir**, déplacer le séparateur pour comparer les étés 2021 et 2025, ou choisir deux étés consécutifs. La vue « Changement spectral » affiche les secteurs dont la réflectance a changé et la vue « Surface comparable » indique où la mesure est possible. Au seuil de 0,05, 848,24 ha sur 3 954,44 ha comparables franchissent le seuil dans l’emprise de recherche (21,45 %), contre 4,77 % autour du site. La cause de ces changements reste ouverte. [Comparateur hors ligne](cases/benguerir-opera-history/output/optique/index.html) · [Rapport et vérifications](docs/agent-history/20261124T224504Z-atlas-optique/REPORT.md).
+
 ## Lancer la démonstration (Windows / PowerShell)
 
 Prérequis : Python ≥ 3.10, Node ≥ 22. Aucune donnée scientifique, aucun jeton et aucun accès Internet ne sont

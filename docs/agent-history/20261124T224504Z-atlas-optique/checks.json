@@ -1,0 +1,92 @@
+{
+  "reviewed_commit": "ea911176bef6bdb8af1a027170155aff4301a370",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe scripts/fetch_optical_atlas.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "Téléchargement public des 20 scènes recadrées, empreintes enregistrées dans le manifeste."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/run_optical_atlas.py --output .cache/atlas-optique-final",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "31 produits générés sous S2-d826e010f1664ee4. Contrôle des différences avant installation dans le répertoire publié."
+    },
+    {
+      "command": "$env:E2E_TIMEOUT_MS='120000'\nnpm.cmd --prefix web run e2e -- optique.spec.ts resultats.spec.ts portfolio.spec.ts",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 1,
+      "log": null,
+      "notes": "Premier passage. Le sélecteur du test optique a expiré au choix de la vue."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/fetch_optical_atlas.py --offline",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261124T224504Z-atlas-optique/logs/sources.log",
+      "notes": "Validation locale des empreintes des 20 découpes."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m unittest discover -s tests -p test_resultats.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261124T224504Z-atlas-optique/logs/unitaires.log",
+      "notes": "6 tests d’intégration des résultats réussis."
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261124T224504Z-atlas-optique/logs/build.log",
+      "notes": "Compilation TypeScript et production de l’interface."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/run_optical_atlas.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261124T224504Z-atlas-optique/logs/reproduction.log",
+      "notes": "Reproduction finale contre le répertoire publié. Empreintes de tous les fichiers identiques, manifeste inclus."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 docs/agent-history/20261124T224504Z-atlas-optique/verify.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261124T224504Z-atlas-optique/logs/verification.log",
+      "notes": "31 produits, 20 découpes, 30 lignes de surfaces, 2 560 mesures sur 512 cellules."
+    },
+    {
+      "command": "$env:E2E_TIMEOUT_MS='120000'\nnpm.cmd --prefix web run e2e -- optique.spec.ts resultats.spec.ts portfolio.spec.ts",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261124T224504Z-atlas-optique/logs/parcours.log",
+      "notes": "4 parcours desktop réussis, arrêt autonome, port libre."
+    }
+  ],
+  "runs": [
+    {
+      "id": "S2-0d7943f41386e226",
+      "published": false,
+      "code_commit": "d4d43a93c5cd282ce63ac053f2a4c9650e6d1fed",
+      "comparison": "Première version du comparateur, archivée dans le cache local."
+    },
+    {
+      "id": "S2-d826e010f1664ee4",
+      "published": true,
+      "code_commit": "b24f95b6f923f1074ca7aa78ecb38c06e527d783",
+      "results_commit": "ea911176bef6bdb8af1a027170155aff4301a370",
+      "comparison": "30 produits identiques au premier calcul sur 31. Seul le HTML diffère. La reproduction finale donne les 31 mêmes produits et le même manifeste."
+    }
+  ]
+}
