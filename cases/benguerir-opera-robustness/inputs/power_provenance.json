@@ -1,0 +1,173 @@
+{
+ "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+ "parameter": "IMERG_PRECTOT",
+ "community": "AG",
+ "centroid": [
+  -7.823553099703044,
+  32.25825421328988
+ ],
+ "points": [
+  {
+   "lat": 32.1583,
+   "lon": -7.9236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.1583,
+    "longitude": -7.9236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.1583_-7.9236.json",
+   "sha256": "ce89327231f8dd12dba16dc94ffa2e7bad086b69ff89d1693a49673f4236985d",
+   "read_utc": "2026-11-24T18:29:41+00:00"
+  },
+  {
+   "lat": 32.1583,
+   "lon": -7.8236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.1583,
+    "longitude": -7.8236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.1583_-7.8236.json",
+   "sha256": "8e44290d9748d5a02c06828198b721bb9361d48449069d14096d01f8f91f8b29",
+   "read_utc": "2026-11-24T18:29:42+00:00"
+  },
+  {
+   "lat": 32.1583,
+   "lon": -7.7236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.1583,
+    "longitude": -7.7236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.1583_-7.7236.json",
+   "sha256": "87653f7b6b824eb74b4c41d5bb093f0eef74e36d99256c7f38de3430c2946dd1",
+   "read_utc": "2026-11-24T18:29:44+00:00"
+  },
+  {
+   "lat": 32.2583,
+   "lon": -7.9236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.2583,
+    "longitude": -7.9236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.2583_-7.9236.json",
+   "sha256": "792bf6cc0e6fa10c01daca939c35f0e09c791125420dee7338811bb30e1ff8d9",
+   "read_utc": "2026-11-24T18:29:45+00:00"
+  },
+  {
+   "lat": 32.2583,
+   "lon": -7.8236,
+   "main": true,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.2583,
+    "longitude": -7.8236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.2583_-7.8236.json",
+   "sha256": "0486ecab2a27717c05a7fa5504fea0511114642fd6bfbecd640fe88d0119519e",
+   "read_utc": "2026-11-24T18:29:46+00:00"
+  },
+  {
+   "lat": 32.2583,
+   "lon": -7.7236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.2583,
+    "longitude": -7.7236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.2583_-7.7236.json",
+   "sha256": "cd2dea24bd38544be492ef36fbf147d81c84095baddf6618feef78b53f3a2328",
+   "read_utc": "2026-11-24T18:29:48+00:00"
+  },
+  {
+   "lat": 32.3583,
+   "lon": -7.9236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.3583,
+    "longitude": -7.9236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.3583_-7.9236.json",
+   "sha256": "266a72c8a65732aedfeb1da4cfe1b78a5a6362c4b767fd2778686ea541d3a95a",
+   "read_utc": "2026-11-24T18:29:49+00:00"
+  },
+  {
+   "lat": 32.3583,
+   "lon": -7.8236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.3583,
+    "longitude": -7.8236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.3583_-7.8236.json",
+   "sha256": "27a18108a20d2ef5279b42e159d434b3549ca609d2578d4715d9ae084e9582d8",
+   "read_utc": "2026-11-24T18:29:50+00:00"
+  },
+  {
+   "lat": 32.3583,
+   "lon": -7.7236,
+   "main": false,
+   "request": {
+    "parameters": "IMERG_PRECTOT",
+    "community": "AG",
+    "latitude": 32.3583,
+    "longitude": -7.7236,
+    "start": "20200520",
+    "end": "20250831",
+    "format": "JSON",
+    "time-standard": "UTC"
+   },
+   "file": "cases/benguerir-opera-robustness/inputs/power_imerg/+32.3583_-7.7236.json",
+   "sha256": "e1e075b8fb70f1096dd83082a0ad3407653298fc0a6b374feab039c1728c4973",
+   "read_utc": "2026-11-24T18:29:52+00:00"
+  }
+ ]
+}
