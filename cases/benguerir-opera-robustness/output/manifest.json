@@ -1,0 +1,93 @@
+{
+ "run_id": "20261124T183314892396Z",
+ "code_commit": "c52c21d6919dd406dc172d97ecfa0e956832926b",
+ "code_dirty": false,
+ "code": [
+  {
+   "path": "scripts/run_opera_robustness.py",
+   "sha256": "1440789dc0132b4a2bfb7aa8af66a56fbc81aa074f5eaea743c7d98cc9e54fe1"
+  },
+  {
+   "path": "scripts/run_opera_history.py",
+   "sha256": "d6e041cb602a92cf52a79f6cf03590a4edfa71e4ddedce5061a947e091224fa2"
+  },
+  {
+   "path": "scripts/render_robustness.py",
+   "sha256": "ceb9c49cc93cae8d4d69d2c27b5ad1caaac41c6b5d4eefad730822d81b2fec39"
+  },
+  {
+   "path": "src/nasa_in_mining/mining/export.py",
+   "sha256": "c15cf686ee38f289887fc47fd3cdbb24c73bd031f3c7ced75ac89fcd98d91df8"
+  }
+ ],
+ "protocol_sha256": "107828bd55aa53020d7c24e2ec84ccb04432b235ebfda1a16fd373acdc7faefe",
+ "inputs": [
+  {
+   "path": "docs/agent-history/20261119T011856Z-opera-download/download_manifest.json",
+   "sha256": "c4c874ee9ec49208431cdd335f635d5031ddb48da43458419175027170184b48",
+   "files_verified": 276
+  },
+  {
+   "path": "cases/benguerir-public-pilot/output/zones.geojson",
+   "sha256": "3bfcfc99d78fd598ff9926793884a197fa0528a7cf2e9b737b8312a1d357b0ba"
+  },
+  {
+   "path": "cases/benguerir-opera-robustness/inputs/provenance.json",
+   "sha256": "9f7a928b94c771f1a5190d6659c02ab48bbaa2057c32d5c2e83f6803f06dbe3e"
+  },
+  {
+   "path": "cases/benguerir-opera-history/output/statistics.csv",
+   "sha256": "569980725bd052dc297a08eab302b3dfba37cd2b6c2b03835e14074d23e76db5"
+  },
+  {
+   "path": "cases/benguerir-opera-history/output/manifest.json",
+   "sha256": "28bce09bf134db73cbbae87bacbb83f2be36304fc331009974afe789918cdfee"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "figure_six_etes.png",
+   "sha256": "f9424b441a99945207cfa6b221a6bfd52cdb8ef89acac756290bbb6889270249"
+  },
+  {
+   "path": "figure_six_etes.svg",
+   "sha256": "350c764a0ef6b6c4d10a504f84faad0409361f9283a470baaa2975127cf80ba3"
+  },
+  {
+   "path": "maps/temoins_apparies.png",
+   "sha256": "7c95b08baf34db5985078df64b61d14429130265d2b64bee8c9d62bb5adea146"
+  },
+  {
+   "path": "radar_series.csv",
+   "sha256": "875ad7ed3681d57db311c5b088ca242ba4ad87a7f9dcb9607bee7de474312496"
+  },
+  {
+   "path": "rasters/controls.tif",
+   "sha256": "8665424b9dfe6dcd835d4ec9e4b6882739c0747b2828825aa825e60bdaabd267"
+  },
+  {
+   "path": "rasters/exclusions.tif",
+   "sha256": "eb65972c29c746fa51d5f8530024e6b0511837fab224b430041e57899b6f9441"
+  },
+  {
+   "path": "rasters/landcover2020.tif",
+   "sha256": "0fb01f8d9f2271f9b761d775abaf32db285c4b79169aebc354da346fc2809e3f"
+  },
+  {
+   "path": "rasters/slope_deg.tif",
+   "sha256": "3caa37d0b7f7e59b93f04663e57074cb15819d825dd8426defab7d69f44588b2"
+  },
+  {
+   "path": "robustness.csv",
+   "sha256": "0b032577214faf757c9a6cd09d1a21ff857107cc20adaba1f13f484903b94264"
+  },
+  {
+   "path": "strata.csv",
+   "sha256": "c4133024dc4b87eeb1ded2c75ee294e9bb3fd7c7b08ac87905a43634ce679338"
+  },
+  {
+   "path": "summary.json",
+   "sha256": "57cc22ce194c423a218671b706b1d5bdc4fba57d04e7d0d57083184a0e66b1ce"
+  }
+ ]
+}

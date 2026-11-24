@@ -1,0 +1,19 @@
+stratum,land_cover,land_cover_name,slope_bin,study_cells,control_cells,sectors_with_30_cells,matched,control_N,control_NE,control_E,control_SE,control_S,control_SW,control_W,control_NW
+102,10,arbres,5-10 deg,1,10,0,False,1,0,9,0,0,0,0,0
+201,20,arbustes,2-5 deg,1,117,1,False,2,0,9,26,0,57,5,18
+202,20,arbustes,5-10 deg,2,8,0,False,1,0,7,0,0,0,0,0
+300,30,prairies,0-2 deg,3365,60686,8,True,1480,1376,10753,15214,16401,13086,822,1554
+301,30,prairies,2-5 deg,4468,33562,8,True,5253,3131,15194,2694,77,1874,604,4735
+302,30,prairies,5-10 deg,3349,15719,6,True,5153,2423,3496,2,0,71,57,4517
+303,30,prairies,10-90 deg,1854,11343,4,True,4755,2004,3432,0,0,0,1,1151
+400,40,cultures,0-2 deg,1566,198461,8,True,3873,5699,10315,48610,47491,21349,25828,35296
+401,40,cultures,2-5 deg,604,55809,8,True,6771,3391,6432,1693,115,1975,11320,24112
+402,40,cultures,5-10 deg,170,7847,6,True,1696,482,414,3,0,35,93,5124
+403,40,cultures,10-90 deg,119,791,4,True,185,119,37,0,0,0,1,449
+500,50,bâti,0-2 deg,7,0,0,False,0,0,0,0,0,0,0,0
+501,50,bâti,2-5 deg,2,0,0,False,0,0,0,0,0,0,0,0
+502,50,bâti,5-10 deg,1,0,0,False,0,0,0,0,0,0,0,0
+600,60,sol nu / végétation clairsemée,0-2 deg,8345,101012,8,True,7243,24646,11903,19622,12345,7343,13220,4690
+601,60,sol nu / végétation clairsemée,2-5 deg,9943,67855,8,True,16202,22410,11158,2210,109,1280,7033,7453
+602,60,sol nu / végétation clairsemée,5-10 deg,6866,18372,5,True,7165,7306,737,0,0,50,22,3092
+603,60,sol nu / végétation clairsemée,10-90 deg,3275,5715,4,True,3346,1985,104,0,0,0,0,280
