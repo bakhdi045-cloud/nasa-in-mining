@@ -1,0 +1,13 @@
+{
+  "protocol_id": "benguerir-opera-robustness",
+  "version": "1.0.1",
+  "amends": {"version": "1.0.0", "file": "cases/benguerir-opera-robustness/protocol.json", "sha256": "107828bd55aa53020d7c24e2ec84ccb04432b235ebfda1a16fd373acdc7faefe"},
+  "written": "before any precipitation value was read; after the priority-1 calculation (run 20261124T182515078091Z, not published)",
+  "reason": "access, not results: the GES DISC half-hourly IMERG files (GPM_3IMERGHH v07) answer HTTP 403 'EULA Acceptance Failure' (data.gesdisc) and 401 on OPeNDAP data requests with the Earthdata credential available here; accepting the GES DISC licence is an act of the account holder and was not done. Logs: logs/imerg_access_probe.log",
+  "priority_3_rain_replaced": {
+    "source": "NASA POWER daily API, parameter IMERG_PRECTOT (community AG): daily UTC sum of the half-hourly IMERG precipitation at 0.1 degree, Final Run for dates older than about 3.5 months (all summers 2020-2025 here), Late Run otherwise; version number not stated by POWER",
+    "point": "the centroid of the study footprint (main); the mean of the 3 x 3 POWER points spaced 0.1 degree around it (sensitivity)",
+    "accumulations": "72 h = the three complete UTC days before the acquisition day (D-3 to D-1); 7 days = D-7 to D-1. The window therefore ends at 00:00 UTC of the acquisition day, about 6.5 h before the T154 passage (06:28 UTC): rain between 00:00 UTC and the passage is NOT counted. Missing values (-999) are counted and never set to 0",
+    "unchanged": "radar series, co-variation rule, scale caveats of protocol 1.0.0"
+  }
+}

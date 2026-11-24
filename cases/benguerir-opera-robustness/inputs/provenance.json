@@ -1,0 +1,83 @@
+{
+ "window_wgs84": [
+  -8.000849695724648,
+  32.09067386362238,
+  -7.653589297055301,
+  32.421315415689826
+ ],
+ "window_utm29n": [
+  594280.9392629899,
+  3551273.7900105277,
+  626600.181339758,
+  3587579.235895076
+ ],
+ "widen_m": 12000,
+ "dem": {
+  "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W008_00_DEM/Copernicus_DSM_COG_10_N32_00_W008_00_DEM.tif",
+  "read_utc": "2026-11-24T18:20:27+00:00",
+  "file": "cases/benguerir-opera-robustness/inputs/copernicus_dem_glo30_crop.tif",
+  "sha256": "f4fbc160865b8646b2dacff7f5a3046285a2b008bd18d9a2718d9bf89fcb252c",
+  "shape": [
+   1190,
+   1247
+  ],
+  "crs": "EPSG:4326",
+  "dtype": "float32",
+  "source_tags": {
+   "AREA_OR_POINT": "Point"
+  },
+  "product": "Copernicus DEM GLO-30 (DSM, TanDEM-X 2011-2015)",
+  "license": "Copernicus DEM licence (free use with attribution): (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA"
+ },
+ "worldcover": {
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N30W009_Map.tif",
+  "read_utc": "2026-11-24T18:20:33+00:00",
+  "file": "cases/benguerir-opera-robustness/inputs/worldcover2020_v100_crop.tif",
+  "sha256": "6324f547b3736a610e3ba0fd7664127edf4b92d0ee9027e3a4a27fdd819820b9",
+  "shape": [
+   3968,
+   4167
+  ],
+  "crs": "EPSG:4326",
+  "dtype": "uint8",
+  "source_tags": {
+   "algorithm_version": "V1.0.0",
+   "copyright": "ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+   "creation_time": "2021-10-12 16:51:26.705020",
+   "legend": "10  Tree cover\n    20  Shrubland\n    30  Grassland\n    40  Cropland\n    50  Built-up\n    60  Bare/sparse vegetation\n    70  Snow and ice\n    80  Permanent water bodies\n    90  Herbaceous wetland\n    95  Mangroves\n    100 Moss and lichen\n    ",
+   "license": "CC-BY 4.0 - https://creativecommons.org/licenses/by/4.0/",
+   "OVR_RESAMPLING_ALG": "MODE",
+   "product_crs": "EPSG:4326",
+   "product_grid": "3x3 degree tiling grid",
+   "product_tile": "N30W009",
+   "product_type": "LandCover Map",
+   "product_version": "V1.0.0",
+   "reference": "https://esa-worldcover.org"
+  },
+  "product": "ESA WorldCover 10 m 2020 v100",
+  "license": "CC BY 4.0, (c) ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium"
+ },
+ "osm": {
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:120];\n(way[\"landuse\"~\"quarry|industrial\"](32.09067386362238,-8.000849695724648,32.421315415689826,-7.653589297055301);\n relation[\"landuse\"~\"quarry|industrial\"](32.09067386362238,-8.000849695724648,32.421315415689826,-7.653589297055301);\n way[\"man_made\"=\"mineshaft\"](32.09067386362238,-8.000849695724648,32.421315415689826,-7.653589297055301);\n way[\"industrial\"=\"mine\"](32.09067386362238,-8.000849695724648,32.421315415689826,-7.653589297055301););\nout geom;",
+  "read_utc": "2026-11-24T18:21:08+00:00",
+  "osm_base": "2026-11-24T18:19:13Z",
+  "raw_file": "cases/benguerir-opera-robustness/inputs/osm_overpass_quarry_industrial.json",
+  "raw_sha256": "b9f9862c9260dcae6cab89e4b6d39a3b1d2827d3c1cfc8feda6152aca763fd6d",
+  "polygons_file": "cases/benguerir-opera-robustness/inputs/osm_quarry_industrial.geojson",
+  "polygons_sha256": "91b0801e23f1df4f0b9933406e50f1bf3d8477c59e47fa18993f08e94f1faf8b",
+  "n_polygons": 862,
+  "license": "ODbL-1.0, (c) OpenStreetMap contributors"
+ },
+ "maus": {
+  "source": "Maus et al. (2022), global mining polygons v2, DOI 10.1594/PANGAEA.942325",
+  "license": "CC BY-SA 4.0",
+  "local_file": ".cache/public-research/global_mining_polygons_v2.gpkg",
+  "local_sha256": "6936e2743a21ba952b4de3e4b6f77099a0aa4479f7e2639d9d1b0787876a3ea1",
+  "srs": 4326,
+  "table": "mining_polygons",
+  "n_polygons": 3,
+  "clip_file": "cases/benguerir-opera-robustness/inputs/maus2022_mining_polygons_clip.geojson",
+  "clip_sha256": "a41dc451949784bdc5e9579fc5d85c9a5c087ec2d301bf1d19d77fa49c58ffa2"
+ }
+}
