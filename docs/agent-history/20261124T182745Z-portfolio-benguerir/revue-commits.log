@@ -1,0 +1,13 @@
+Branche feature/robustesse-benguerir, départ de cette revue 3edc5917ad32c4a7256a6477c1c54c4dcea46f76.
+Commit de livraison du portfolio 203b5b490a849346e975f9b8394bbd4a7a7fca6f.
+.\.venv\Scripts\python.exe docs/agent-history/20261124T181412Z-robustesse-benguerir/verify_robustness.py
+Quatre manifestes sans anomalie ; sorties historiques 81/81 et 43/43.
+exit 0
+
+.\.venv\Scripts\python.exe docs/agent-history/20261124T182745Z-portfolio-benguerir/verify.py
+41 entrées, 12 sorties, 81 sorties historiques, 8 dates distinctes de réserve.
+exit 0
+
+.\.venv\Scripts\python.exe -c "import subprocess as s, hashlib as h, json; root='cases/benguerir-opera-history/output/portfolio/'; read=lambda p:s.check_output(['git','cat-file','blob','203b5b4:'+p]); m=json.loads(read(root+'manifest.json')); assert all(h.sha256(read(root+p)).hexdigest()==v for p,v in m['outputs'].items()); print(len(m['outputs']), 'sorties Git identiques au manifeste')"
+12 sorties Git identiques au manifeste.
+exit 0

@@ -1,0 +1,60 @@
+[catalogue-reseau] cwd=.
+.\.venv\Scripts\python.exe -c "import requests; print(requests.get('https://earth-search.aws.element84.com/v1',timeout=10).status_code)"
+WinError 10013 dans l’environnement restreint.
+exit 1
+
+[catalogue-autorise] cwd=.
+.\.venv\Scripts\python.exe -c "import requests; print(requests.get('https://earth-search.aws.element84.com/v1',timeout=10).status_code)"
+200
+exit 0
+
+[optique-reseau] cwd=.
+.\.venv\Scripts\python.exe scripts/portfolio_context.py optique
+optique 12 f023340fec968ce0b61351a0fabeb81df49ea37748cfe307952c7e9eebf27b18
+exit 0
+
+[pluie-reseau] cwd=.
+.\.venv\Scripts\python.exe scripts/portfolio_context.py pluie
+pluie 46 a34400e919a40b4ab67be943fdbda8927163996c741f07218f28c53f0632d123
+exit 0
+
+[rapport-premier] cwd=.
+.\.venv\Scripts\python.exe scripts/render_portfolio.py
+KeyError: 'date_utc' (BOM dans le catalogue CSV). Corrigé par lecture utf-8-sig.
+exit 1
+
+[optique] cwd=.
+.\.venv\Scripts\python.exe scripts/portfolio_context.py optique --offline
+optique 12 f023340fec968ce0b61351a0fabeb81df49ea37748cfe307952c7e9eebf27b18
+exit 0
+
+[pluie] cwd=.
+.\.venv\Scripts\python.exe scripts/portfolio_context.py pluie --offline
+pluie 46 a34400e919a40b4ab67be943fdbda8927163996c741f07218f28c53f0632d123
+exit 0
+
+[rapport] cwd=.
+.\.venv\Scripts\python.exe scripts/render_portfolio.py
+PORT-a85ff36990739702 12 sorties, trois manifestes scientifiques contr�l�s
+exit 0
+
+[atlas] cwd=.
+.\.venv\Scripts\python.exe scripts/render_opera_viewer.py
+{"run_id": "20261119T022113123928Z", "source_sha256": "3cd6076c1c15320c65169e3dbd652ea0ece1d0e35aa01d317fdaa6fc75540a75", "viewer_sha256": "35202be5c10cbb7fd8ceb22791f8bd0c71a9e26e1e797027db9eb4906041777b"}
+exit 0
+
+[integrite] cwd=.
+.\.venv\Scripts\python.exe docs/agent-history/20261124T182745Z-portfolio-benguerir/verify.py
+PORT-a85ff36990739702 41 inputs, 12 outputs, 81 historical outputs, 37 maps, 8 disjoint dates, 12 optical scenes, links OK
+exit 0
+
+[parcours-premier] cwd=.
+npm.cmd --prefix web run e2e -- portfolio.spec.ts opera-history.spec.ts
+3 passed (2.4m), exit 0. Serveur 61948 identifié par le fichier PID, le port, le nom et l’heure de démarrage. Stop-Process -InputObject $testProcess -ErrorAction Stop. Fin après intervention (149 s), port libre.
+exit 0
+
+[parcours-final] cwd=.
+$env:E2E_TIMEOUT_MS='90000'
+npm.cmd --prefix web run e2e -- portfolio.spec.ts opera-history.spec.ts
+3 passed (12.6s). run_e2e: passed / autonomous true / exit_code 0 / duration_s 15 / port_after free / owned_survivors []
+exit 0
