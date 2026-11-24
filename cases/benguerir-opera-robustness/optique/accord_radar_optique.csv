@@ -1,0 +1,15 @@
+year,region,flagged_units,flagged_optical_change,flagged_no_change,flagged_unobservable,unflagged_units,unflagged_optical_change,unflagged_no_change,unflagged_unobservable,agreements,disagreements,unobservable
+2020,emprise,0,0,0,0,15,8,7,0,7,8,0
+2020,témoins appariés,2,2,0,0,15,2,13,0,15,2,0
+2021,emprise,2,1,1,0,15,7,8,0,9,8,0
+2021,témoins appariés,15,15,0,0,15,1,14,0,29,1,0
+2022,emprise,4,1,3,0,15,7,8,0,9,10,0
+2022,témoins appariés,6,6,0,0,15,2,13,0,19,2,0
+2023,emprise,0,0,0,0,15,1,14,0,14,1,0
+2023,témoins appariés,13,12,1,0,15,2,13,0,25,3,0
+2024,emprise,1,1,0,0,15,12,3,0,4,12,0
+2024,témoins appariés,15,10,5,0,15,2,13,0,23,7,0
+2025,emprise,2,2,0,0,15,7,8,0,10,7,0
+2025,témoins appariés,3,3,0,0,15,2,13,0,16,2,0
+toutes,emprise,9,5,4,0,90,42,48,0,53,46,0
+toutes,témoins appariés,54,48,6,0,90,11,79,0,127,17,0
