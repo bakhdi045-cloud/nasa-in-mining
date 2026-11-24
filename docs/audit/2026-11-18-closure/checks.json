@@ -1,0 +1,92 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore -m unittest discover -s tests *> .cache/closure-reception/python.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/python.log",
+      "notes": "148 tests, 306.593 s. Includes historical-packet separation regression. Existing venv. PowerShell formats stderr as NativeCommandError, but the Python process reports OK and exits 0."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B scripts/verify_optical_quality.py *> .cache/closure-reception/optical.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/optical.log",
+      "notes": "84 crops, 9 pairs, bounds 4/2/1; offline recomputation of pixel QA fractions and causes."
+    },
+    {
+      "command": "npm.cmd run test:launcher *> ../.cache/closure-reception/launcher.log; exit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/launcher-restricted.log",
+      "notes": "Restricted environment: 10/14, four assertions expecting successful process termination failed. Autonomous end in 30.799 s; no manual cleanup or interruption. Real runner with simulated refusal returned code 6 and passed its assertions."
+    },
+    {
+      "command": "npm.cmd run test:launcher *> ../.cache/closure-reception/launcher-unrestricted.log; exit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/launcher-unrestricted.log",
+      "notes": "Approved execution outside restriction: 14/14, autonomous end in 13.875 s. This does not erase the restricted-environment failures."
+    },
+    {
+      "command": "npm.cmd test *> ../.cache/closure-reception/web.log; exit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/web.log",
+      "notes": "22 tests, 13.01 s. Existing node_modules; not a clean install."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/audit/2026-11-18-closure/verify_reception.py *> docs/audit/2026-11-18-closure/logs/evidence.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/evidence.log",
+      "notes": "286 declared inputs, 703 outputs, 108 unchanged maps including 104 radar and 4 RGB; packet integrity; catalogues, UTC brackets, product/CSV/pair links and independently enumerated bounds; stored reproduction comparison. See evidence.json."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/artifact-check.log",
+      "notes": "Local JSON and Markdown link checks recorded separately in the same log. No scientific output or packet changed."
+    },
+    {
+      "command": "npm.cmd run e2e",
+      "cwd": "web",
+      "status": "not_run",
+      "exit_code": null,
+      "log": null,
+      "notes": "Two full 22/22 journeys reported by the previous agent, not rerun here. Build, typecheck, clean-clone tests and npm ci were also not repeated in this reception."
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261118T035545Z",
+      "published": true,
+      "code_commit": "4052c5abf51402aec2a6b1198eb169e2ece681c9",
+      "executed_in_this_reception": false,
+      "comparison": "286 inputs and 703 outputs verified. 108/108 map and raster files equal to manifest snapshot of 20261118T020728Z. Top-level windows, evidence and conclusions unchanged; changed keys are exports, manifest, references and run_id."
+    },
+    {
+      "id": "20261118T035801Z",
+      "published": false,
+      "code_commit": "4052c5abf51402aec2a6b1198eb169e2ece681c9",
+      "executed_in_this_reception": false,
+      "comparison": "Stored reproduction compared independently: 702/703 output files identical; HTML identical after replacing the run id."
+    }
+  ],
+  "human_evidence": {
+    "annotations": 0,
+    "boundary_state": "historical_map",
+    "scientific_validation": false
+  },
+  "delivery": "README and docs/audit/2026-11-18-closure only; local, uncommitted; no external transmission or new scientific run."
+}

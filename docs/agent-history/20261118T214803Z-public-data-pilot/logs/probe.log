@@ -1,0 +1,18 @@
+﻿.\.venv\Scripts\python.exe : 
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\fetch_public_pilot.py:50: DeprecationWarning: The 
+'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. 
+See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+At line:3 char:1
++ .\.venv\Scripts\python.exe -B scripts/fetch_public_pilot.py radar --p ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Elite\...r more details.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  projected = {key: transform(project, geom) for key, geom in zones.items()}
+{"title": "OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0", "layer": "VV", "status": "error", "error_type": "RasterioIOError"}
+{"title": "OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0", "layer": "VH", "status": "error", "error_type": "RasterioIOError"}
+{"title": "OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0", "layer": "mask", "status": "error", "error_type": "RasterioIOError"}
+{"title": "OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0", "layer": "VV", "status": "error", "error_type": "RasterioIOError"}
+{"title": "OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0", "layer": "VH", "status": "error", "error_type": "RasterioIOError"}
+{"title": "OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0", "layer": "mask", "status": "error", "error_type": "RasterioIOError"}
+Verified 0/6 crops across 1 dates

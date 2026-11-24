@@ -1,0 +1,19 @@
+{
+  "sha256_confirmed_across_both_passes": 276,
+  "files_per_year": {
+    "2020": 42,
+    "2021": 48,
+    "2022": 42,
+    "2023": 48,
+    "2024": 48,
+    "2025": 48
+  },
+  "files_per_layer": {
+    "VH": 92,
+    "VV": 92,
+    "mask": 92
+  },
+  "matching_cache_paths": true,
+  "temporary_files": 0,
+  "preserved_pilot_outputs_verified": 43
+}

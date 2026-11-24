@@ -4,15 +4,15 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { compile } from "json-schema-to-typescript";
 import App, { CaseView } from "../App";
 import { assertMiningCase, type MiningCase } from "../contract";
-import { DICTS, LANGS, makeFmt, translate } from "../i18n";
+import { DICTS, makeFmt, translate } from "../i18n";
 import { I18nContext, makeI18n } from "../i18nContext";
 
 // vitest runs from web/; the recorded case is the real published pipeline output
 const ROOT = resolve(process.cwd(), "..");
 const realCase = (): MiningCase => JSON.parse(readFileSync(resolve(ROOT, "cases/benguerir/output/case.json"), "utf-8"));
 
-function renderCase(data: MiningCase, lang: "fr" | "en" | "ar" = "fr") {
-  return render(<I18nContext.Provider value={makeI18n(lang)}><CaseView data={data} /></I18nContext.Provider>);
+function renderCase(data: MiningCase) {
+  return render(<I18nContext.Provider value={makeI18n("fr")}><CaseView data={data} /></I18nContext.Provider>);
 }
 
 beforeEach(() => window.history.replaceState(null, "", "/"));
@@ -37,12 +37,7 @@ describe("contract", () => {
 });
 
 describe("i18n", () => {
-  it("has the same keys in French, English and Arabic", () => {
-    const fr = Object.keys(DICTS.fr).sort();
-    for (const l of LANGS) expect(Object.keys(DICTS[l]).sort()).toEqual(fr);
-  });
-
-  it("translates every key the recorded case refers to", () => {
+  it("provides French labels for every key in the recorded case", () => {
     const c = realCase();
     const base = (k: string) => k.split(":")[0];
     const keys = [c.question_key, c.user_key, c.site.description_key, c.presentation_level_key, c.method.observable_key, ...c.limits,
@@ -52,14 +47,14 @@ describe("i18n", () => {
       ...c.findings.map((f) => `finding.${f.kind}`), ...c.next_checks.map((n) => `next.${n.kind}`),
       ...c.dossiers.flatMap((d) => [...d.alternative_keys, ...d.to_collect_keys, `zone.${d.zone}`]),
       ...c.pairs.map((p) => `status.${p.status}`), ...(c.processing.blockers ?? []).map(base)];
-    for (const l of LANGS) for (const k of keys) expect(DICTS[l][k], `${l}:${k}`).toBeDefined();
+    for (const k of keys) expect(DICTS.fr[k], k).toBeDefined();
   });
 
   it("states directions from the data, not from the template", () => {
     const p = { direction: "higher", n_lower: 0, n_pairs: 3, median_inner: 0.02, median_outer: 0.01 };
-    expect(translate("en", "finding.inner_vs_outer_ring", p)).toContain("higher than");
-    expect(translate("en", "finding.inner_vs_outer_ring", { ...p, direction: "mixed" })).toContain("sometimes lower");
-    expect(translate("en", "finding.shared_acquisition", { geometry: "g", jaccard_adjacent: 0.2, jaccard_pairs_two_apart: 0.3, elevated: false })).toContain("as much or less");
+    expect(translate("fr", "finding.inner_vs_outer_ring", p)).toContain("plus élevé que");
+    expect(translate("fr", "finding.inner_vs_outer_ring", { ...p, direction: "mixed" })).toContain("tantôt plus faible");
+    expect(translate("fr", "finding.shared_acquisition", { geometry: "g", jaccard_adjacent: 0.2, jaccard_pairs_two_apart: 0.3, elevated: false })).toContain("autant ou moins");
     expect(translate("fr", "criterion.strict_optical:2/3")).toContain("2 (requis 3)");
   });
 
@@ -73,17 +68,17 @@ describe("i18n", () => {
 describe("recorded Benguerir case", () => {
   it("shows the main-profile values of the selected pair exactly as recorded, with their interval", () => {
     const c = realCase();
-    renderCase(c, "en");
+    renderCase(c);
     const pid = c.dossiers[0]?.evidence[0] ?? c.pairs.find((p) => p.status === "ok")!.pair_id;
     const pair = c.pairs.find((p) => p.pair_id === pid)!;
     const main = pair.profiles.find((p) => p.id === c.method.main_profile)!;
     const kpi = document.querySelector(".kpi--lead") as HTMLElement;
-    expect(within(kpi).getByText(makeFmt("en").km2(main.study_flagged_area_km2.value))).toBeInTheDocument();
-    expect(screen.getAllByText(/95% interval/).length).toBeGreaterThan(0);
+    expect(within(kpi).getByText(makeFmt("fr").km2(main.study_flagged_area_km2.value))).toBeInTheDocument();
+    expect(screen.getAllByText(/Intervalle à 95/).length).toBeGreaterThan(0);
   });
 
   it("traps focus in the provenance panel, makes the page inert, and returns focus to the opener", async () => {
-    renderCase(realCase(), "en");
+    renderCase(realCase());
     const opener = document.querySelector(".kpi--lead .value") as HTMLButtonElement;
     opener.focus();
     fireEvent.click(opener);
@@ -106,30 +101,30 @@ describe("recorded Benguerir case", () => {
     const pid = c.dossiers[0]?.evidence[0] ?? c.pairs.find((p) => p.status === "ok")!.pair_id;
     const main = c.pairs.find((p) => p.pair_id === pid)!.profiles.find((p) => p.id === c.method.main_profile)!;
     main.study_flagged_area_km2 = { value: null, unit: "km2", status: "not_measured", reason: "synthetic reason for the test" };
-    renderCase(c, "en");
+    renderCase(c);
     const kpi = document.querySelector(".kpi--lead") as HTMLElement;
-    expect(within(kpi).getByText("not measured")).toBeInTheDocument();
+    expect(within(kpi).getByText("non mesuré")).toBeInTheDocument();
     expect(within(kpi).getByText("synthetic reason for the test")).toBeInTheDocument();
   });
 
   it("shows the real rejection reasons of the pairs set aside", () => {
-    renderCase(realCase(), "en");
-    expect(screen.getAllByText(/product mask: secondary acquisition/).length).toBeGreaterThan(0);
+    renderCase(realCase());
+    expect(screen.getAllByText(/masque du produit : acquisition secondaire/).length).toBeGreaterThan(0);
   });
 
   it("keeps the selected pair and layer in the URL", () => {
     const c = realCase();
     const ok = c.pairs.filter((p) => p.status === "ok");
     window.history.replaceState(null, "", `/?pair=${ok[1].pair_id}&layer=coh`);
-    renderCase(c, "en");
-    expect((screen.getByRole("combobox", { name: /Pair shown/ }) as HTMLSelectElement).value).toBe(ok[1].pair_id);
-    act(() => { fireEvent.change(screen.getByRole("combobox", { name: /Pair shown/ }), { target: { value: ok[2].pair_id } }); });
+    renderCase(c);
+    expect((screen.getByRole("combobox", { name: /Paire affichée/ }) as HTMLSelectElement).value).toBe(ok[1].pair_id);
+    act(() => { fireEvent.change(screen.getByRole("combobox", { name: /Paire affichée/ }), { target: { value: ok[2].pair_id } }); });
     expect(new URLSearchParams(window.location.search).get("pair")).toBe(ok[2].pair_id);
   });
 
   it("falls back to tables when WebGL is unavailable", () => {
-    renderCase(realCase(), "en");
-    expect(screen.getByText(/needs WebGL/)).toBeInTheDocument();
+    renderCase(realCase());
+    expect(screen.getByText(/nécessite WebGL/)).toBeInTheDocument();
   });
 });
 
@@ -138,7 +133,7 @@ describe("states without data", () => {
     const c = realCase();
     const empty: MiningCase = { ...c, pairs: [], acquisitions: [], layers: [], findings: [], next_checks: [], geometries: [], dossiers: [],
       processing: { status: "unavailable", rule: "no radar product", steps: [], blockers: ["blocker.no_radar_products"] }, limits: ["limit.no_data_is_not_no_change"] };
-    renderCase(empty, "fr");
+    renderCase(empty);
     expect(screen.getByText("Aucune observation radar n'est disponible pour ce site")).toBeInTheDocument();
     expect(screen.getByText(/ni « sans changement »/)).toBeInTheDocument();
   });

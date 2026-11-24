@@ -1,0 +1,61 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "committed": false,
+  "checks": [
+    {
+      "command": "$r='docs/agent-history/20261123T162013Z-atlas-zoom'\nNew-Item -ItemType Directory -Force -Path \"$r/logs\" | Out-Null\n.\\.venv\\Scripts\\python.exe -B scripts/render_opera_viewer.py *> \"$r/logs/render.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/render.log",
+      "notes": "Built the interactive page from the verified scientific HTML."
+    },
+    {
+      "command": "npm.cmd run e2e -- opera-history.spec.ts *> ../docs/agent-history/20261123T162013Z-atlas-zoom/logs/e2e.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/e2e.log",
+      "notes": "4/4 targeted Playwright journeys in Chromium. Buttons, wheel, keyboard, dragging, mobile pinch and layer switching. Autonomous in 9 s, port free, no surviving processes."
+    },
+    {
+      "command": "Inline Node/Playwright opening atlas-interactif.html with a non-ASCII map selector",
+      "cwd": "web",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/offline.log",
+      "notes": "PowerShell stdin mangled the Unicode selector, so locator.evaluate timed out. Retried with the stable ASCII selector."
+    },
+    {
+      "command": "@'\nimport assert from \"node:assert/strict\";\nimport { resolve } from \"node:path\";\nimport { pathToFileURL } from \"node:url\";\nimport { chromium } from \"playwright\";\nconst browser = await chromium.launch();\ntry {\n  const page = await browser.newPage({viewport:{width:390,height:844}});\n  page.setDefaultTimeout(5000);\n  await page.goto(pathToFileURL(resolve(\"../cases/benguerir-opera-history/output/atlas-interactif.html\")).href);\n  assert(await page.locator(\"#map\").evaluate(img => img.naturalWidth > 0));\n  await page.getByRole(\"button\", {name:\"Zoomer\",exact:true}).click();\n  assert.match(await page.getByLabel(\"Niveau de zoom\").textContent(), /150 %/);\n  console.log(\"Offline file: real map loaded, zoom 150 % verified.\");\n} finally {\n  await browser.close();\n}\n'@ | node --input-type=module - *> ../docs/agent-history/20261123T162013Z-atlas-zoom/logs/offline-final.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/offline-final.log",
+      "notes": "Loaded a real map directly via file URL and verified 150% zoom."
+    },
+    {
+      "command": "Inline Python asset and archive SHA-256 check; see commands.log",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/integrity.log",
+      "notes": "Second attempt after using ASCII markers for the piped source. 81/81 scientific output hashes and matching archive manifest and index."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "Final whitespace check."
+    }
+  ],
+  "runs": [],
+  "verified_run": {
+    "id": "20261119T022113123928Z",
+    "outputs": 81
+  },
+  "presentation_sha256": "86afe150683ef4be5d9ab101685940fc6c1444d7e5ae91b14afbc8e22fa279fb"
+}

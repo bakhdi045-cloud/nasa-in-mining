@@ -1,0 +1,2 @@
+{"year": 2021, "status": "ok", "hits": 358, "pages": 1, "snapshot": "catalogue/2021.json.gz", "sha256": "0bb431ae02df6fb61a7064f1ac8280d035390ed5030ebb2de82fc7835d813d95"}
+{"year": 2023, "status": "ok", "hits": 186, "pages": 1, "snapshot": "catalogue/2023.json.gz", "sha256": "0275576ed1911d497aa0dbfc064d2c5dd262b8972ce2727c1d82e2d9de41dc53"}

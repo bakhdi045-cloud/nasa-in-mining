@@ -1,0 +1,534 @@
+{
+  "checked_utc": "2026-11-18T17:03:19+00:00",
+  "bbox_wgs84": [
+    -7.9135,
+    32.1641,
+    -7.7417,
+    32.348
+  ],
+  "purpose": "public-data student feasibility, metadata only, no inference about image quality or mining activity",
+  "queries": [
+    {
+      "name": "opera_2018",
+      "status": "access_failed",
+      "exception": "ReadTimeout"
+    },
+    {
+      "name": "opera_2020",
+      "status": "ok",
+      "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "request": {
+        "short_name": "OPERA_L2_RTC-S1_V1",
+        "bounding_box": "-7.9135,32.1641,-7.7417,32.348",
+        "temporal": "2020-01-01T00:00:00Z,2020-12-31T23:59:59Z",
+        "page_size": 2000,
+        "sort_key": "start_date"
+      },
+      "hits": 367,
+      "unique_granules": 367,
+      "pages": 1,
+      "complete": true,
+      "unique_sensing_dates": 182,
+      "first": "2020-01-04",
+      "last": "2020-12-31",
+      "bursts_granule_counts_not_independent_samples": {
+        "T045-094696-IW2": 61,
+        "T045-094697-IW2": 61,
+        "T052-110427-IW1": 60,
+        "T052-110428-IW1": 60,
+        "T154-329517-IW3": 61,
+        "T154-329518-IW3": 61,
+        "T045-094695-IW2": 2,
+        "T154-329516-IW3": 1
+      },
+      "examples": [
+        "OPERA_L2_RTC-S1_T045-094696-IW2_20200104T183304Z_20250914T123353Z_S1B_30_v1.0",
+        "OPERA_L2_RTC-S1_T045-094697-IW2_20200104T183307Z_20250914T123341Z_S1B_30_v1.0"
+      ],
+      "response": {
+        "path": "catalogue_responses/opera_2020.json.gz",
+        "sha256_uncompressed": "fa171cc339ba8978295a1bfc9cfbbc3e09a0eabbf12949e7ff749186d3823175"
+      }
+    },
+    {
+      "name": "opera_2022",
+      "status": "ok",
+      "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "request": {
+        "short_name": "OPERA_L2_RTC-S1_V1",
+        "bounding_box": "-7.9135,32.1641,-7.7417,32.348",
+        "temporal": "2022-01-01T00:00:00Z,2022-12-31T23:59:59Z",
+        "page_size": 2000,
+        "sort_key": "start_date"
+      },
+      "hits": 170,
+      "unique_granules": 170,
+      "pages": 1,
+      "complete": true,
+      "unique_sensing_dates": 85,
+      "first": "2022-01-07",
+      "last": "2022-12-26",
+      "bursts_granule_counts_not_independent_samples": {
+        "T154-329517-IW3": 29,
+        "T154-329518-IW3": 29,
+        "T045-094696-IW2": 28,
+        "T045-094697-IW2": 28,
+        "T052-110427-IW1": 28,
+        "T052-110428-IW1": 28
+      },
+      "examples": [
+        "OPERA_L2_RTC-S1_T154-329517-IW3_20220107T062859Z_20241217T233708Z_S1A_30_v1.0",
+        "OPERA_L2_RTC-S1_T154-329518-IW3_20220107T062901Z_20241217T233708Z_S1A_30_v1.0"
+      ],
+      "response": {
+        "path": "catalogue_responses/opera_2022.json.gz",
+        "sha256_uncompressed": "f03fe94e0425c73998f3761481d94845da6cf8d463055e76ff12306703783923"
+      }
+    },
+    {
+      "name": "opera_2024",
+      "status": "ok",
+      "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "request": {
+        "short_name": "OPERA_L2_RTC-S1_V1",
+        "bounding_box": "-7.9135,32.1641,-7.7417,32.348",
+        "temporal": "2024-01-01T00:00:00Z,2024-12-31T23:59:59Z",
+        "page_size": 2000,
+        "sort_key": "start_date"
+      },
+      "hits": 225,
+      "unique_granules": 225,
+      "pages": 1,
+      "complete": true,
+      "unique_sensing_dates": 91,
+      "first": "2024-01-01",
+      "last": "2024-12-27",
+      "bursts_granule_counts_not_independent_samples": {
+        "T045-094696-IW2": 43,
+        "T045-094697-IW2": 44,
+        "T052-110427-IW1": 37,
+        "T052-110428-IW1": 37,
+        "T154-329517-IW3": 32,
+        "T154-329518-IW3": 32
+      },
+      "examples": [
+        "OPERA_L2_RTC-S1_T045-094696-IW2_20240101T183408Z_20240101T225501Z_S1A_30_v1.0",
+        "OPERA_L2_RTC-S1_T045-094696-IW2_20240101T183408Z_20240102T020623Z_S1A_30_v1.0"
+      ],
+      "response": {
+        "path": "catalogue_responses/opera_2024.json.gz",
+        "sha256_uncompressed": "90515e23ac29aa283c0013ca47776018c3e63fcd65ef25580d277cc068aea408"
+      }
+    },
+    {
+      "name": "opera_2025",
+      "status": "ok",
+      "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "request": {
+        "short_name": "OPERA_L2_RTC-S1_V1",
+        "bounding_box": "-7.9135,32.1641,-7.7417,32.348",
+        "temporal": "2025-01-01T00:00:00Z,2025-12-31T23:59:59Z",
+        "page_size": 2000,
+        "sort_key": "start_date"
+      },
+      "hits": 306,
+      "unique_granules": 306,
+      "pages": 1,
+      "complete": true,
+      "unique_sensing_dates": 148,
+      "first": "2025-01-03",
+      "last": "2025-12-29",
+      "bursts_granule_counts_not_independent_samples": {
+        "T154-329517-IW3": 53,
+        "T154-329518-IW3": 53,
+        "T045-094696-IW2": 50,
+        "T045-094697-IW2": 50,
+        "T052-110427-IW1": 50,
+        "T052-110428-IW1": 50
+      },
+      "examples": [
+        "OPERA_L2_RTC-S1_T154-329517-IW3_20250103T062904Z_20250103T085725Z_S1A_30_v1.0",
+        "OPERA_L2_RTC-S1_T154-329518-IW3_20250103T062906Z_20250103T085725Z_S1A_30_v1.0"
+      ],
+      "response": {
+        "path": "catalogue_responses/opera_2025.json.gz",
+        "sha256_uncompressed": "03c473c1acb65656a72e536d7674435c331daa5629e789588493a51301ff46af"
+      }
+    },
+    {
+      "name": "opera_2026",
+      "status": "ok",
+      "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "request": {
+        "short_name": "OPERA_L2_RTC-S1_V1",
+        "bounding_box": "-7.9135,32.1641,-7.7417,32.348",
+        "temporal": "2026-01-01T00:00:00Z,2026-11-18T00:00:00Z",
+        "page_size": 2000,
+        "sort_key": "start_date"
+      },
+      "hits": 309,
+      "unique_granules": 309,
+      "pages": 1,
+      "complete": true,
+      "unique_sensing_dates": 144,
+      "first": "2026-01-02",
+      "last": "2026-11-17",
+      "bursts_granule_counts_not_independent_samples": {
+        "T045-094696-IW2": 58,
+        "T045-094697-IW2": 58,
+        "T052-110427-IW1": 55,
+        "T052-110428-IW1": 56,
+        "T154-329517-IW3": 41,
+        "T154-329518-IW3": 41
+      },
+      "examples": [
+        "OPERA_L2_RTC-S1_T045-094696-IW2_20260102T183352Z_20260102T203123Z_S1A_30_v1.0",
+        "OPERA_L2_RTC-S1_T045-094697-IW2_20260102T183355Z_20260102T203123Z_S1A_30_v1.0"
+      ],
+      "response": {
+        "path": "catalogue_responses/opera_2026.json.gz",
+        "sha256_uncompressed": "30932cd54fd879211f738f87dc3009a792395bcd09db7710ed613f053a4b6310"
+      }
+    },
+    {
+      "name": "nisar_validated_2026",
+      "status": "ok",
+      "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "request": {
+        "short_name": "NISAR_L2_GCOV_V1",
+        "bounding_box": "-7.9135,32.1641,-7.7417,32.348",
+        "temporal": "2026-10-21T00:00:00Z,2026-11-18T00:00:00Z",
+        "page_size": 2000,
+        "sort_key": "start_date"
+      },
+      "hits": 4,
+      "unique_granules": 4,
+      "pages": 1,
+      "complete": true,
+      "unique_sensing_dates": 4,
+      "first": "2026-10-25",
+      "last": "2026-11-08",
+      "bursts_granule_counts_not_independent_samples": {},
+      "examples": [
+        "NISAR_L2_PR_GCOV_034_023_D_072_4005_DHDH_A_20261025T191958_20261025T192033_P05036_N_F_J_001",
+        "NISAR_L2_PR_GCOV_034_044_A_018_4005_DHDH_A_20261027T054640_20261027T054715_P05036_N_F_J_001"
+      ],
+      "response": {
+        "path": "catalogue_responses/nisar_validated_2026.json.gz",
+        "sha256_uncompressed": "7ffcf8fead7e010592914b800dbb9f61e57e987b9c773beb3d87a60b050d0f4f"
+      }
+    },
+    {
+      "name": "pc_s1_rtc_2020",
+      "status": "ok",
+      "endpoint": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+      "request": {
+        "collections": "sentinel-1-rtc",
+        "bbox": "-7.9135,32.1641,-7.7417,32.348",
+        "datetime": "2020-01-01T00:00:00Z/2020-12-31T23:59:59Z",
+        "limit": 3
+      },
+      "returned_sample": 3,
+      "complete": false,
+      "examples": [
+        {
+          "id": "S1B_IW_GRDH_1SDV_20201229T183314_20201229T183339_024921_02F728_rtc",
+          "datetime": "2020-12-29T18:33:26.527830Z",
+          "orbit_state": "ascending",
+          "asset_names": [
+            "rendered_preview",
+            "tilejson",
+            "vh",
+            "vv"
+          ]
+        },
+        {
+          "id": "S1B_IW_GRDH_1SDV_20201229T183244_20201229T183314_024921_02F728_rtc",
+          "datetime": "2020-12-29T18:32:59.512903Z",
+          "orbit_state": "ascending",
+          "asset_names": [
+            "rendered_preview",
+            "tilejson",
+            "vh",
+            "vv"
+          ]
+        },
+        {
+          "id": "S1B_IW_GRDH_1SDV_20201225T062808_20201225T062833_024855_02F50A_rtc",
+          "datetime": "2020-12-25T06:28:20.560606Z",
+          "orbit_state": "descending",
+          "asset_names": [
+            "rendered_preview",
+            "tilejson",
+            "vh",
+            "vv"
+          ]
+        }
+      ],
+      "response": {
+        "path": "catalogue_responses/pc_s1_rtc_2020.json.gz",
+        "sha256_uncompressed": "9fc7ff23a689a267db016d1e7bb3a8f1961c5cdfb9f0bf1f24ed4309a6bbb655"
+      }
+    },
+    {
+      "name": "s2_2018",
+      "status": "ok",
+      "endpoint": "https://earth-search.aws.element84.com/v1/search",
+      "request": {
+        "collections": "sentinel-2-l2a",
+        "bbox": "-7.9135,32.1641,-7.7417,32.348",
+        "datetime": "2018-06-01T00:00:00Z/2018-08-31T23:59:59Z",
+        "limit": 3
+      },
+      "returned_sample": 3,
+      "complete": false,
+      "examples": [
+        {
+          "id": "S2B_29SPR_20180830_0_L2A",
+          "datetime": "2018-08-30T11:14:49.980000Z",
+          "orbit_state": null,
+          "asset_names": [
+            "aot",
+            "aot-jp2",
+            "blue",
+            "blue-jp2",
+            "coastal",
+            "coastal-jp2",
+            "granule_metadata",
+            "green",
+            "green-jp2",
+            "nir",
+            "nir-jp2",
+            "nir08",
+            "nir08-jp2",
+            "nir09",
+            "nir09-jp2",
+            "red",
+            "red-jp2",
+            "rededge1",
+            "rededge1-jp2",
+            "rededge2",
+            "rededge2-jp2",
+            "rededge3",
+            "rededge3-jp2",
+            "scl",
+            "scl-jp2",
+            "swir16",
+            "swir16-jp2",
+            "swir22",
+            "swir22-jp2",
+            "thumbnail",
+            "tileinfo_metadata",
+            "visual",
+            "visual-jp2",
+            "wvp",
+            "wvp-jp2"
+          ]
+        },
+        {
+          "id": "S2B_29SNR_20180830_0_L2A",
+          "datetime": "2018-08-30T11:14:49.980000Z",
+          "orbit_state": null,
+          "asset_names": [
+            "aot",
+            "aot-jp2",
+            "blue",
+            "blue-jp2",
+            "coastal",
+            "coastal-jp2",
+            "granule_metadata",
+            "green",
+            "green-jp2",
+            "nir",
+            "nir-jp2",
+            "nir08",
+            "nir08-jp2",
+            "nir09",
+            "nir09-jp2",
+            "red",
+            "red-jp2",
+            "rededge1",
+            "rededge1-jp2",
+            "rededge2",
+            "rededge2-jp2",
+            "rededge3",
+            "rededge3-jp2",
+            "scl",
+            "scl-jp2",
+            "swir16",
+            "swir16-jp2",
+            "swir22",
+            "swir22-jp2",
+            "thumbnail",
+            "tileinfo_metadata",
+            "visual",
+            "visual-jp2",
+            "wvp",
+            "wvp-jp2"
+          ]
+        },
+        {
+          "id": "S2A_29SNR_20180825_1_L2A",
+          "datetime": "2018-08-25T11:22:27.722000Z",
+          "orbit_state": null,
+          "asset_names": [
+            "aot",
+            "aot-jp2",
+            "blue",
+            "blue-jp2",
+            "coastal",
+            "coastal-jp2",
+            "granule_metadata",
+            "green",
+            "green-jp2",
+            "nir",
+            "nir-jp2",
+            "nir08",
+            "nir08-jp2",
+            "nir09",
+            "nir09-jp2",
+            "red",
+            "red-jp2",
+            "rededge1",
+            "rededge1-jp2",
+            "rededge2",
+            "rededge2-jp2",
+            "rededge3",
+            "rededge3-jp2",
+            "scl",
+            "scl-jp2",
+            "swir16",
+            "swir16-jp2",
+            "swir22",
+            "swir22-jp2",
+            "thumbnail",
+            "tileinfo_metadata",
+            "visual",
+            "visual-jp2",
+            "wvp",
+            "wvp-jp2"
+          ]
+        }
+      ],
+      "response": {
+        "path": "catalogue_responses/s2_2018.json.gz",
+        "sha256_uncompressed": "9ef45a0ed5021891cbbcaf3578a86bc6bb218aedc3d10e64eda9b6b596abf3c9"
+      }
+    },
+    {
+      "name": "landsat_2015",
+      "status": "ok",
+      "endpoint": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+      "request": {
+        "collections": "landsat-c2-l2",
+        "bbox": "-7.9135,32.1641,-7.7417,32.348",
+        "datetime": "2015-06-01T00:00:00Z/2015-08-31T23:59:59Z",
+        "limit": 3
+      },
+      "returned_sample": 3,
+      "complete": false,
+      "examples": [
+        {
+          "id": "LC08_L2SP_202038_20150831_02_T1",
+          "datetime": "2015-08-31T11:03:57.404209Z",
+          "orbit_state": null,
+          "asset_names": [
+            "ang",
+            "atran",
+            "blue",
+            "cdist",
+            "coastal",
+            "drad",
+            "emis",
+            "emsd",
+            "green",
+            "lwir11",
+            "mtl.json",
+            "mtl.txt",
+            "mtl.xml",
+            "nir08",
+            "qa",
+            "qa_aerosol",
+            "qa_pixel",
+            "qa_radsat",
+            "red",
+            "rendered_preview",
+            "swir16",
+            "swir22",
+            "tilejson",
+            "trad",
+            "urad"
+          ]
+        },
+        {
+          "id": "LC08_L2SP_202037_20150831_02_T1",
+          "datetime": "2015-08-31T11:03:33.517408Z",
+          "orbit_state": null,
+          "asset_names": [
+            "ang",
+            "atran",
+            "blue",
+            "cdist",
+            "coastal",
+            "drad",
+            "emis",
+            "emsd",
+            "green",
+            "lwir11",
+            "mtl.json",
+            "mtl.txt",
+            "mtl.xml",
+            "nir08",
+            "qa",
+            "qa_aerosol",
+            "qa_pixel",
+            "qa_radsat",
+            "red",
+            "rendered_preview",
+            "swir16",
+            "swir22",
+            "tilejson",
+            "trad",
+            "urad"
+          ]
+        },
+        {
+          "id": "LE07_L2SP_202038_20150823_02_T1",
+          "datetime": "2015-08-23T11:03:59.891033Z",
+          "orbit_state": null,
+          "asset_names": [
+            "ang",
+            "atmos_opacity",
+            "atran",
+            "blue",
+            "cdist",
+            "cloud_qa",
+            "drad",
+            "emis",
+            "emsd",
+            "green",
+            "lwir",
+            "mtl.json",
+            "mtl.txt",
+            "mtl.xml",
+            "nir08",
+            "qa",
+            "qa_pixel",
+            "qa_radsat",
+            "red",
+            "rendered_preview",
+            "swir16",
+            "swir22",
+            "tilejson",
+            "trad",
+            "urad"
+          ]
+        }
+      ],
+      "response": {
+        "path": "catalogue_responses/landsat_2015.json.gz",
+        "sha256_uncompressed": "c88ecd4d9b08891b86a42cde645f5178422918d01840e8ed0530dd703fec7af7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+﻿
+> nasa-in-mining-web@0.2.0 e2e
+> node scripts/run_e2e.mjs public-pilot.spec.ts
+
+
+Running 2 tests using 2 workers
+
+npm.cmd : (node:49504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:1
++ npm.cmd run e2e -- public-pilot.spec.ts *> ../.cache/public-pilot/e2e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:49504) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [mobile] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (16.9s)
+  x  1 [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (17.5s)
+
+
+  1) [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+
+    TimeoutError: page.waitForResponse: Timeout 15000ms exceeded while waiting for event "response"
+
+      17 |   await page.getByRole("combobox", { name: "Couche", exact: true }).selectOption("delta");
+      18 |   await Promise.all([
+    > 19 |     page.waitForResponse(r => r.url().endsWith("/layers/VH_20251016.png") && r.ok(), { timeout: 15_000 }),
+         |          ^
+      20 |     page.getByRole("combobox", { name: "Date UTC", exact: true }).selectOption("2025-10-16"),
+      21 |   ]);
+      22 |   await expect(page.getByRole("heading", { name: "Série temporelle et pluie · VH" })).toBeVisible();
+        at C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\web\e2e\public-pilot.spec.ts:19:10
+
+    Error Context: test-results\public-pilot-the-public-pi-aa926-s-dates-and-optical-context-desktop\error-context.md
+
+  2) [mobile] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+
+    TimeoutError: page.waitForResponse: Timeout 15000ms exceeded while waiting for event "response"
+
+      17 |   await page.getByRole("combobox", { name: "Couche", exact: true }).selectOption("delta");
+      18 |   await Promise.all([
+    > 19 |     page.waitForResponse(r => r.url().endsWith("/layers/VH_20251016.png") && r.ok(), { timeout: 15_000 }),
+         |          ^
+      20 |     page.getByRole("combobox", { name: "Date UTC", exact: true }).selectOption("2025-10-16"),
+      21 |   ]);
+      22 |   await expect(page.getByRole("heading", { name: "Série temporelle et pluie · VH" })).toBeVisible();
+        at C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\web\e2e\public-pilot.spec.ts:19:10
+
+    Error Context: test-results\public-pilot-the-public-pi-aa926-s-dates-and-optical-context-mobile\error-context.md
+
+  2 failed
+    [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+    [mobile] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+run_e2e: {"status":"tests_failed","autonomous":false,"exit_code":1,"duration_s":22,"port_after":"free","owned_survivors":[],"notes":[]}

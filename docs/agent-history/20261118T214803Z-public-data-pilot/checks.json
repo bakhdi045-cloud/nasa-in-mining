@@ -1,0 +1,151 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "committed": false,
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B scripts/fetch_public_pilot.py radar --probe *> .cache/public-pilot/probe.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/probe.log",
+      "notes": "0/6. GDAL Python opener closes the range reader during its file info query."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore scripts/fetch_public_pilot.py radar *> .cache/public-pilot/fetch.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/fetch.log",
+      "notes": "0/84. Separate range streams did not resolve RasterioIOError."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore scripts/fetch_public_pilot.py context *> .cache/public-pilot/context.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/context.log",
+      "notes": "160 daily UTC IMERG values. Two optical scenes pass the SCL screen at final anchors."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore scripts/fetch_public_pilot.py radar *> .cache/public-pilot/fetch-bounded.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed_with_intervention",
+      "exit_code": 0,
+      "log": "logs/fetch-bounded.log",
+      "notes": "After switching the fetch implementation to capped full burst TIFF reads. 84 verified crops, 14 dates, 409621263 source bytes."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore scripts/run_public_pilot.py --publish *> .cache/public-pilot/run-publish.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/run-publish.log",
+      "notes": "First locally published output. Optical and rain calculated."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore scripts/run_public_pilot.py *> .cache/public-pilot/run-repro.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/run-repro.log",
+      "notes": "Second run from cached inputs, offline."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore docs/agent-history/20261118T214803Z-public-data-pilot/verify_public_pilot.py 20261118T214829509699Z *> .cache/public-pilot/verify.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/verify.log",
+      "notes": "95 input hashes. 43/43 output hashes per run, 42/43 files identical. Differences limited to the run ID in summary. Recounted 18 proportions. Historical 703/703 outputs."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore -m unittest tests.test_mining.Api *> .cache/public-pilot/api-tests.log\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/api-tests.log",
+      "notes": "4 existing API regression tests passed."
+    },
+    {
+      "command": "npm.cmd run build *> ../.cache/public-pilot/build.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/build.log",
+      "notes": "Final TypeScript check and Vite build."
+    },
+    {
+      "command": "npm.cmd test *> ../.cache/public-pilot/vitest.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/vitest.log",
+      "notes": "22 existing web tests passed."
+    },
+    {
+      "command": "npm.cmd run e2e *> ../.cache/public-pilot/e2e.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/e2e.log",
+      "notes": "Both new tests timed out waiting for a response matching an incorrect expected raster name."
+    },
+    {
+      "command": "npm.cmd run e2e -- public-pilot.spec.ts *> ../.cache/public-pilot/e2e-pilot.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/e2e-pilot.log",
+      "notes": "2 timeouts with correct selection state. Missing hyphens in the expected raster URL were identified; port released."
+    },
+    {
+      "command": "npm.cmd run e2e *> ../.cache/public-pilot/e2e-final.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/e2e-final.log",
+      "notes": "24/24 journeys, including the new pilot on desktop and mobile against the real local API. Autonomous in 93 s, port free, no surviving owned processes. See logs/e2e-teardown.json."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "No tracked diff whitespace errors."
+    },
+    {
+      "command": null,
+      "cwd": ".",
+      "status": "not_run",
+      "exit_code": null,
+      "log": null,
+      "notes": "Full Python suite and clean clone install not repeated. Offline computation replayed with present caches and dependencies."
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261118T214803755657Z",
+      "published": true,
+      "code_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+      "code_uncommitted": true,
+      "protocol": "1.0.0",
+      "protocol_sha256": "59e67443f2dec9dba145d4d971bb7793227ca3e33a90b8e57732e54b230b67c5",
+      "inputs": 95,
+      "outputs": 43,
+      "comparison": "Initial public-data pilot. Historical NISAR results do not overlap temporally."
+    },
+    {
+      "id": "20261118T214829509699Z",
+      "published": false,
+      "code_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+      "code_uncommitted": true,
+      "protocol": "1.0.0",
+      "protocol_sha256": "59e67443f2dec9dba145d4d971bb7793227ca3e33a90b8e57732e54b230b67c5",
+      "inputs": 95,
+      "outputs": 43,
+      "comparison": "42/43 bitwise identical and summary differs only by run ID."
+    }
+  ]
+}

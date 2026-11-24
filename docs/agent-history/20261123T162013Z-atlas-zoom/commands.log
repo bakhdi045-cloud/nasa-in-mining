@@ -1,0 +1,55 @@
+# PowerShell dans le dépôt, sauf pour les contrôles navigateur dans web/.
+# Génération à partir du HTML scientifique vérifié, sortie 0.
+$r='docs/agent-history/20261123T162013Z-atlas-zoom'
+New-Item -ItemType Directory -Force -Path "$r/logs" | Out-Null
+.\.venv\Scripts\python.exe -B scripts/render_opera_viewer.py *> "$r/logs/render.log"
+exit $LASTEXITCODE
+
+# Dans web/. Essai de l’atlas sur ordinateur et mobile, sortie 0.
+npm.cmd run e2e -- opera-history.spec.ts *> ../docs/agent-history/20261123T162013Z-atlas-zoom/logs/e2e.log
+exit $LASTEXITCODE
+
+# Le premier essai hors ligne échoue sur un nom français modifié lors du passage
+# du JavaScript sur stdin dans PowerShell. Le second lit le même fichier avec #map.
+# Dans web/. Accès au fichier direct et zoom 150 %, sortie 0.
+@'
+import assert from "node:assert/strict";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  page.setDefaultTimeout(5000);
+  await page.goto(pathToFileURL(resolve("../cases/benguerir-opera-history/output/atlas-interactif.html")).href);
+  assert(await page.locator("#map").evaluate(img => img.naturalWidth > 0));
+  await page.getByRole("button", {name:"Zoomer",exact:true}).click();
+  assert.match(await page.getByLabel("Niveau de zoom").textContent(), /150 %/);
+  console.log("Offline file: real map loaded, zoom 150 % verified.");
+} finally {
+  await browser.close();
+}
+'@ | node --input-type=module - *> ../docs/agent-history/20261123T162013Z-atlas-zoom/logs/offline-final.log
+exit $LASTEXITCODE
+
+# Intégrité. Une première assertion de repère HTML échoue à cause du même encodage.
+# Contrôle final avec repères ASCII, sortie 0.
+$r='docs/agent-history/20261123T162013Z-atlas-zoom'
+@'
+import hashlib,json
+from pathlib import Path
+p=Path('cases/benguerir-opera-history')
+out=p/'output'
+m=json.loads((out/'manifest.json').read_text(encoding='utf8'))
+for f in m['outputs']:
+ assert hashlib.sha256((out/f['path']).read_bytes()).hexdigest()==f['sha256'],f['path']
+archive=p/'runs'/m['run_id']
+assert (archive/'manifest.json').read_bytes()==(out/'manifest.json').read_bytes()
+assert (archive/'index.html').read_bytes()==(out/'index.html').read_bytes()
+viewer=(out/'atlas-interactif.html').read_text(encoding='utf8')
+assert 'map-zoom-toolbar' in viewer and 'map-zoom-help' in viewer
+print(json.dumps({'published_run':m['run_id'],'original_outputs_verified':len(m['outputs']),'archive_manifest_and_index_equal':True,'viewer_sha256':hashlib.sha256((out/'atlas-interactif.html').read_bytes()).hexdigest()}))
+'@ | .\.venv\Scripts\python.exe -B - | Tee-Object -FilePath "$r/logs/integrity.log"
+exit $LASTEXITCODE
+
+git diff --check

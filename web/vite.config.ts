@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react";
 // The contract schema lives in ../contract and is bundled for run-time validation.
 export default defineConfig({
   plugins: [react()],
-  server: { proxy: { "/api": "http://127.0.0.1:8000" }, fs: { allow: [".."] } },
+  server: { proxy: { "/api": "http://127.0.0.1:8000", "/historique": "http://127.0.0.1:8000" }, fs: { allow: [".."] } },
   build: { outDir: "dist", sourcemap: false, chunkSizeWarningLimit: 1600 },
   test: {
     environment: "jsdom",

@@ -1,5 +1,6 @@
 import type { Finding, Measurement, OpticalComparison, PairResult } from "../contract";
 import { useI18n } from "../i18nContext";
+import { formatPairReason } from "../i18n";
 import { useCase } from "../state";
 import { SeriesChart } from "./SeriesChart";
 import { formatMeasurement, intervalText, Value } from "./Value";
@@ -93,7 +94,7 @@ export function SiteSection() {
                     <td>{p.status === "ok" ? <button type="button" className="link" onClick={() => setPairId(p.pair_id)} aria-pressed={p.pair_id === pairId}>{when}</button> : when}</td>
                     <td>{t("site.table.days", { d: p.span_days })}</td>
                     <td><span className={`tag tag--${p.status}`}>{t(`status.${p.status}`)}</span></td>
-                    <td className="small">{p.reasons.join("; ")}</td>
+                    <td className="small">{p.reasons.map(formatPairReason).join(" ; ")}</td>
                   </tr>
                 );
               })}
@@ -130,7 +131,7 @@ function Indicators({ p }: { p: PairResult }) {
   const { t, f } = useI18n();
   const { data } = useCase();
   const main = p.profiles.find((x) => x.id === data.method.main_profile);
-  if (p.status !== "ok" || !main || !p.main) return <p className="notice">{t("obs.not_ok", { reason: p.reasons.join("; ") || t(`status.${p.status}`) })}</p>;
+  if (p.status !== "ok" || !main || !p.main) return <p className="notice">{t("obs.not_ok", { reason: p.reasons.map(formatPairReason).join(" ; ") || t(`status.${p.status}`) })}</p>;
   const fl = `flags_${p.pair_id}`, co = `coh_${p.pair_id}`;
   const su = p.statistical.uncertainty;
   const ru = main.ratio_to_evaluation_rate.uncertainty;

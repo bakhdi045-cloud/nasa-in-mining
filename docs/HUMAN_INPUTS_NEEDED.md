@@ -1,4 +1,23 @@
-# Passation : ce qui est fait, ce qui manque réellement, ce que seuls des humains peuvent faire
+# Passation courante : étude étudiante sur données publiques
+
+**Décision du propriétaire du 18 novembre 2026 : aucune donnée interne, autorisation de transmission ou confirmation OCP n'est nécessaire pour poursuivre le nouveau projet.** Le propriétaire est étudiant, sans accès opérateur. Les demandes ci-dessous sont conservées comme archive de la clôture précédente ; elles ne sont plus une liste de prérequis de livraison.
+
+Suivre le [nouveau plan scientifique](research/2026-11-18-public-data/PLAN_ETUDE.md) et le [prompt du pilote](research/2026-11-18-public-data/PROMPT_AGENT.md). Les [sources publiques et leurs preuves d'accès](research/2026-11-18-public-data/SOURCES.md) permettent d'étudier les changements de surface et leur persistance. Aucun seuil du protocole historique n'est modifié ; son lot strict reste insuffisant.
+
+## Ce qui reste à faire dans ce périmètre
+
+- **Travail technique autonome :** exploiter les recadrages OPERA/Sentinel-1 disponibles au catalogue, éprouver les témoins face aux emprises minières publiées, extraire un contexte pluviométrique, puis étendre l'analyse historique si le pilote le permet. Les dates, géométries, versions, licences et masques conditionnent l'utilisation réelle des données.
+- **Choix méthodologiques à documenter par l'agent :** résolution et taille des unités adaptées, masque par produit, critères de persistance, contrôle des dépendances temporelles et spatiales. Ce sont des décisions à justifier dans un nouveau protocole, pas des questions imposant une décision arbitraire du propriétaire ni une relaxation du protocole ancien.
+- **Relecture pédagogique facultative :** un enseignant ou un autre étudiant peut relire les interprétations ou annoter de l'imagerie publique. Si l'auteur réalise l'annotation, déclarer son rôle et les biais possibles. Aucune indépendance ne sera supposée.
+- **Limites à maintenir :** absence de contour officiel et de calendrier d'exploitation, activité précise indéterminée, pas de validation terrain. Les désaccords de masques et RCID inconnus restent des limites des produits concernés ; on peut choisir des séries publiques mieux documentées sans attendre une réponse d'OCP ou d'un support.
+
+L'étude peut livrer reproductibilité, sensibilité et corroboration entre capteurs sans preuves privées. La qualité scientifique de ces résultats doit être évaluée pour ce qu'ils mesurent ; elle n'implique aucune validation par OCP. Aucun contact, message ni nouveau compte n'est autorisé par ce document.
+
+---
+
+# Archive : passation de clôture avant le nouveau cadrage
+
+**Le contenu suivant décrit l'ancien objectif de validation contemporaine. Ses demandes à OCP et à des tiers ne gouvernent plus la nouvelle étude étudiante.** Une copie intégrale de l'état antérieur est aussi conservée dans `research/2026-11-18-public-data/HUMAN_INPUTS_NEEDED_before.md`.
 
 Site : **Benguerir OCP uniquement**. L'étude reste **exploratoire** : aucune annotation, aucune revue humaine, aucune confirmation OCP, aucune validation. Rien de ce qui suit n'a été envoyé, demandé ni simulé (aucun message, achat, compte, push ou PR).
 Dernière mise à jour : 18 novembre 2026, mission « technical-closure » ([rapport](agent-history/20261118T034500Z-technical-closure/REPORT.md)).

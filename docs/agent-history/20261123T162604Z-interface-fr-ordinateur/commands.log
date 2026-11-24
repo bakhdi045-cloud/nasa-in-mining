@@ -1,0 +1,39 @@
+# PowerShell. Racine du dépôt pour le rendu et l'intégrité. web/ pour npm.
+# Rendu, compilation, tests et intégrité terminés avec le code 0.
+$r='docs/agent-history/20261123T162604Z-interface-fr-ordinateur'
+New-Item -ItemType Directory -Force -Path "$r/logs" | Out-Null
+.\.venv\Scripts\python.exe -B scripts/render_opera_viewer.py *> "$r/logs/render.log"
+exit $LASTEXITCODE
+
+npm.cmd run build *> ../docs/agent-history/20261123T162604Z-interface-fr-ordinateur/logs/build.log
+exit $LASTEXITCODE
+
+npm.cmd test *> ../docs/agent-history/20261123T162604Z-interface-fr-ordinateur/logs/vitest.log
+exit $LASTEXITCODE
+
+npm.cmd run e2e *> ../docs/agent-history/20261123T162604Z-interface-fr-ordinateur/logs/e2e.log
+exit $LASTEXITCODE
+
+$r='docs/agent-history/20261123T162604Z-interface-fr-ordinateur'
+@'
+import hashlib,json
+from pathlib import Path
+
+checked={}
+for name in ('benguerir-surface-study','benguerir-public-pilot','benguerir-opera-history'):
+ out=Path('cases')/name/'output'
+ if (out/'manifest.json').is_file():
+  published=json.loads((out/'manifest.json').read_text(encoding='utf8'))
+ else:
+  published=json.loads((out/'study.json').read_text(encoding='utf8'))['manifest']
+ for item in published['outputs']:
+  assert hashlib.sha256((out/item['path']).read_bytes()).hexdigest()==item['sha256'], item['path']
+ checked[name]={'run':published['run_id'],'files':len(published['outputs'])}
+viewer=Path('cases/benguerir-opera-history/output/atlas-interactif.html')
+html=viewer.read_text(encoding='utf8')
+assert 'lang="fr"' in html and 'pincement' not in html
+print(json.dumps({'verified_scientific_outputs':checked,'viewer_sha256':hashlib.sha256(viewer.read_bytes()).hexdigest()}))
+'@ | .\.venv\Scripts\python.exe -B - *> "$r/logs/integrity.log"
+exit $LASTEXITCODE
+
+git diff --check

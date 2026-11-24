@@ -1,0 +1,2389 @@
+{
+ "run_id": "20261119T022113123928Z",
+ "data_nature": "real",
+ "dates": [
+  "2020-06-10",
+  "2020-06-22",
+  "2020-07-04",
+  "2020-07-16",
+  "2020-07-28",
+  "2020-08-09",
+  "2020-08-21",
+  "2021-06-05",
+  "2021-06-17",
+  "2021-06-29",
+  "2021-07-11",
+  "2021-07-23",
+  "2021-08-04",
+  "2021-08-16",
+  "2021-08-28",
+  "2022-06-12",
+  "2022-06-24",
+  "2022-07-06",
+  "2022-07-18",
+  "2022-07-30",
+  "2022-08-11",
+  "2022-08-23",
+  "2023-06-07",
+  "2023-06-19",
+  "2023-07-01",
+  "2023-07-13",
+  "2023-07-25",
+  "2023-08-06",
+  "2023-08-18",
+  "2023-08-30",
+  "2024-06-01",
+  "2024-06-13",
+  "2024-06-25",
+  "2024-07-07",
+  "2024-07-19",
+  "2024-07-31",
+  "2024-08-12",
+  "2024-08-24",
+  "2025-06-08",
+  "2025-06-20",
+  "2025-07-02",
+  "2025-07-14",
+  "2025-07-26",
+  "2025-08-07",
+  "2025-08-19",
+  "2025-08-31"
+ ],
+ "summers": {
+  "2020": {
+   "dates": [
+    "2020-06-10",
+    "2020-06-22",
+    "2020-07-04",
+    "2020-07-16",
+    "2020-07-28",
+    "2020-08-09",
+    "2020-08-21"
+   ],
+   "early": [
+    "2020-06-10",
+    "2020-06-22",
+    "2020-07-04"
+   ],
+   "late": [
+    "2020-07-28",
+    "2020-08-09",
+    "2020-08-21"
+   ],
+   "role": "historical"
+  },
+  "2021": {
+   "dates": [
+    "2021-06-05",
+    "2021-06-17",
+    "2021-06-29",
+    "2021-07-11",
+    "2021-07-23",
+    "2021-08-04",
+    "2021-08-16",
+    "2021-08-28"
+   ],
+   "early": [
+    "2021-06-05",
+    "2021-06-17",
+    "2021-06-29"
+   ],
+   "late": [
+    "2021-08-04",
+    "2021-08-16",
+    "2021-08-28"
+   ],
+   "role": "historical"
+  },
+  "2022": {
+   "dates": [
+    "2022-06-12",
+    "2022-06-24",
+    "2022-07-06",
+    "2022-07-18",
+    "2022-07-30",
+    "2022-08-11",
+    "2022-08-23"
+   ],
+   "early": [
+    "2022-06-12",
+    "2022-06-24",
+    "2022-07-06"
+   ],
+   "late": [
+    "2022-07-30",
+    "2022-08-11",
+    "2022-08-23"
+   ],
+   "role": "historical"
+  },
+  "2023": {
+   "dates": [
+    "2023-06-07",
+    "2023-06-19",
+    "2023-07-01",
+    "2023-07-13",
+    "2023-07-25",
+    "2023-08-06",
+    "2023-08-18",
+    "2023-08-30"
+   ],
+   "early": [
+    "2023-06-07",
+    "2023-06-19",
+    "2023-07-01"
+   ],
+   "late": [
+    "2023-08-06",
+    "2023-08-18",
+    "2023-08-30"
+   ],
+   "role": "historical"
+  },
+  "2024": {
+   "dates": [
+    "2024-06-01",
+    "2024-06-13",
+    "2024-06-25",
+    "2024-07-07",
+    "2024-07-19",
+    "2024-07-31",
+    "2024-08-12",
+    "2024-08-24"
+   ],
+   "early": [
+    "2024-06-01",
+    "2024-06-13",
+    "2024-06-25"
+   ],
+   "late": [
+    "2024-07-31",
+    "2024-08-12",
+    "2024-08-24"
+   ],
+   "role": "reserved_temporal_readout"
+  },
+  "2025": {
+   "dates": [
+    "2025-06-08",
+    "2025-06-20",
+    "2025-07-02",
+    "2025-07-14",
+    "2025-07-26",
+    "2025-08-07",
+    "2025-08-19",
+    "2025-08-31"
+   ],
+   "early": [
+    "2025-06-08",
+    "2025-06-20",
+    "2025-07-02"
+   ],
+   "late": [
+    "2025-08-07",
+    "2025-08-19",
+    "2025-08-31"
+   ],
+   "role": "separate_from_S1C_pilot"
+  }
+ },
+ "common_support_fraction": {
+  "study": 1.0,
+  "control": 1.0,
+  "control_screened": 1.0
+ },
+ "statistics": [
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.00533372163772583,
+   "up_cells": 878,
+   "down_cells": 780,
+   "persistent_fraction": 0.03773499021348264,
+   "persistent_km2": 1.4922
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.09300351142883301,
+   "up_cells": 5400,
+   "down_cells": 3833,
+   "persistent_fraction": 0.05673780656420719,
+   "persistent_km2": 8.3097
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.09420454502105713,
+   "up_cells": 5270,
+   "down_cells": 3739,
+   "persistent_fraction": 0.05862562634216178,
+   "persistent_km2": 8.1081
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.00533372163772583,
+   "up_cells": 397,
+   "down_cells": 423,
+   "persistent_fraction": 0.018662661022349675,
+   "persistent_km2": 0.738
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.09300351142883301,
+   "up_cells": 2196,
+   "down_cells": 1579,
+   "persistent_fraction": 0.023197792676257135,
+   "persistent_km2": 3.3975
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.09420454502105713,
+   "up_cells": 2153,
+   "down_cells": 1554,
+   "persistent_fraction": 0.024123120973514673,
+   "persistent_km2": 3.3363
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.00533372163772583,
+   "up_cells": 192,
+   "down_cells": 249,
+   "persistent_fraction": 0.010036870135190496,
+   "persistent_km2": 0.3969
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.09300351142883301,
+   "up_cells": 856,
+   "down_cells": 634,
+   "persistent_fraction": 0.009156214857648512,
+   "persistent_km2": 1.341
+  },
+  {
+   "year": 2020,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.09420454502105713,
+   "up_cells": 844,
+   "down_cells": 622,
+   "persistent_fraction": 0.00953992321207783,
+   "persistent_km2": 1.3194
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.1245582103729248,
+   "up_cells": 2086,
+   "down_cells": 1323,
+   "persistent_fraction": 0.07758659929901224,
+   "persistent_km2": 3.0681
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.2668154239654541,
+   "up_cells": 10023,
+   "down_cells": 4362,
+   "persistent_fraction": 0.0883974165954858,
+   "persistent_km2": 12.9465
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.26796698570251465,
+   "up_cells": 9648,
+   "down_cells": 4191,
+   "persistent_fraction": 0.09005661482397345,
+   "persistent_km2": 12.4551
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.1245582103729248,
+   "up_cells": 1047,
+   "down_cells": 684,
+   "persistent_fraction": 0.03939642223132596,
+   "persistent_km2": 1.5579
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.2668154239654541,
+   "up_cells": 5032,
+   "down_cells": 1936,
+   "persistent_fraction": 0.042819130958452904,
+   "persistent_km2": 6.2712
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.26796698570251465,
+   "up_cells": 4860,
+   "down_cells": 1878,
+   "persistent_fraction": 0.043847205049782,
+   "persistent_km2": 6.0642
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.1245582103729248,
+   "up_cells": 543,
+   "down_cells": 362,
+   "persistent_fraction": 0.020597205152715188,
+   "persistent_km2": 0.8145
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.2668154239654541,
+   "up_cells": 2431,
+   "down_cells": 850,
+   "persistent_fraction": 0.020162108018754878,
+   "persistent_km2": 2.9529
+  },
+  {
+   "year": 2020,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.26796698570251465,
+   "up_cells": 2364,
+   "down_cells": 827,
+   "persistent_fraction": 0.020765276241296284,
+   "persistent_km2": 2.8719
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.14083623886108398,
+   "up_cells": 826,
+   "down_cells": 1280,
+   "persistent_fraction": 0.04793117574764441,
+   "persistent_km2": 1.8954
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.03463149070739746,
+   "up_cells": 8702,
+   "down_cells": 8195,
+   "persistent_fraction": 0.1038339345299912,
+   "persistent_km2": 15.2073
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.03406047821044922,
+   "up_cells": 8396,
+   "down_cells": 7944,
+   "persistent_fraction": 0.10633174985358235,
+   "persistent_km2": 14.706
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.14083623886108398,
+   "up_cells": 416,
+   "down_cells": 651,
+   "persistent_fraction": 0.024284218671764758,
+   "persistent_km2": 0.9603
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.03463149070739746,
+   "up_cells": 4346,
+   "down_cells": 4116,
+   "persistent_fraction": 0.05199992625867229,
+   "persistent_km2": 7.6158
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.03406047821044922,
+   "up_cells": 4235,
+   "down_cells": 4011,
+   "persistent_fraction": 0.05366044120517993,
+   "persistent_km2": 7.4214
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.14083623886108398,
+   "up_cells": 214,
+   "down_cells": 375,
+   "persistent_fraction": 0.01340525285629751,
+   "persistent_km2": 0.5301
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.03463149070739746,
+   "up_cells": 2042,
+   "down_cells": 1986,
+   "persistent_fraction": 0.02475250566886457,
+   "persistent_km2": 3.6252
+  },
+  {
+   "year": 2021,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.03406047821044922,
+   "up_cells": 1996,
+   "down_cells": 1941,
+   "persistent_fraction": 0.0256198347107438,
+   "persistent_km2": 3.5433
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.17907023429870605,
+   "up_cells": 2444,
+   "down_cells": 1286,
+   "persistent_fraction": 0.08489234830898083,
+   "persistent_km2": 3.357
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.24819493293762207,
+   "up_cells": 12153,
+   "down_cells": 6664,
+   "persistent_fraction": 0.11563254696400808,
+   "persistent_km2": 16.9353
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.24442613124847412,
+   "up_cells": 11610,
+   "down_cells": 6416,
+   "persistent_fraction": 0.117303312292575,
+   "persistent_km2": 16.2234
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.17907023429870605,
+   "up_cells": 1308,
+   "down_cells": 677,
+   "persistent_fraction": 0.04517729527971232,
+   "persistent_km2": 1.7865
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.24819493293762207,
+   "up_cells": 6857,
+   "down_cells": 3414,
+   "persistent_fraction": 0.06311643141134757,
+   "persistent_km2": 9.2439
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.24442613124847412,
+   "up_cells": 6586,
+   "down_cells": 3283,
+   "persistent_fraction": 0.06422203422919243,
+   "persistent_km2": 8.8821
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.17907023429870605,
+   "up_cells": 687,
+   "down_cells": 346,
+   "persistent_fraction": 0.023510401019618554,
+   "persistent_km2": 0.9297
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.24819493293762207,
+   "up_cells": 3685,
+   "down_cells": 1712,
+   "persistent_fraction": 0.033165162138744306,
+   "persistent_km2": 4.8573
+  },
+  {
+   "year": 2021,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.24442613124847412,
+   "up_cells": 3551,
+   "down_cells": 1651,
+   "persistent_fraction": 0.033851760265504,
+   "persistent_km2": 4.6818
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.014294981956481934,
+   "up_cells": 754,
+   "down_cells": 935,
+   "persistent_fraction": 0.038440529837498294,
+   "persistent_km2": 1.5201
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.002644062042236328,
+   "up_cells": 6776,
+   "down_cells": 7415,
+   "persistent_fraction": 0.08720526513079868,
+   "persistent_km2": 12.7719
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": -0.0008559226989746094,
+   "up_cells": 6535,
+   "down_cells": 7194,
+   "persistent_fraction": 0.08934079521051604,
+   "persistent_km2": 12.3561
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.014294981956481934,
+   "up_cells": 322,
+   "down_cells": 491,
+   "persistent_fraction": 0.0185033456233784,
+   "persistent_km2": 0.7317
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.002644062042236328,
+   "up_cells": 3146,
+   "down_cells": 3565,
+   "persistent_fraction": 0.041239837523274606,
+   "persistent_km2": 6.0399
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": -0.0008559226989746094,
+   "up_cells": 3037,
+   "down_cells": 3468,
+   "persistent_fraction": 0.04233096895945858,
+   "persistent_km2": 5.8545
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.014294981956481934,
+   "up_cells": 157,
+   "down_cells": 285,
+   "persistent_fraction": 0.010059629477900678,
+   "persistent_km2": 0.3978
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.002644062042236328,
+   "up_cells": 1391,
+   "down_cells": 1633,
+   "persistent_fraction": 0.01858281458357658,
+   "persistent_km2": 2.7216
+  },
+  {
+   "year": 2022,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": -0.0008559226989746094,
+   "up_cells": 1344,
+   "down_cells": 1595,
+   "persistent_fraction": 0.019125398581375675,
+   "persistent_km2": 2.6451
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.03658473491668701,
+   "up_cells": 1799,
+   "down_cells": 1603,
+   "persistent_fraction": 0.07742728390004097,
+   "persistent_km2": 3.0618
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.10431647300720215,
+   "up_cells": 9759,
+   "down_cells": 7431,
+   "persistent_fraction": 0.10563445194830733,
+   "persistent_km2": 15.471
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.10638892650604248,
+   "up_cells": 9362,
+   "down_cells": 7173,
+   "persistent_fraction": 0.1076007028047114,
+   "persistent_km2": 14.8815
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.03658473491668701,
+   "up_cells": 879,
+   "down_cells": 813,
+   "persistent_fraction": 0.03850880786562884,
+   "persistent_km2": 1.5228
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.10431647300720215,
+   "up_cells": 5114,
+   "down_cells": 3719,
+   "persistent_fraction": 0.05427976230712034,
+   "persistent_km2": 7.9497
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.10638892650604248,
+   "up_cells": 4921,
+   "down_cells": 3603,
+   "persistent_fraction": 0.05546951259191774,
+   "persistent_km2": 7.6716
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.03658473491668701,
+   "up_cells": 405,
+   "down_cells": 403,
+   "persistent_fraction": 0.018389548909827483,
+   "persistent_km2": 0.7272
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.10431647300720215,
+   "up_cells": 2586,
+   "down_cells": 1854,
+   "persistent_fraction": 0.027284291253664023,
+   "persistent_km2": 3.996
+  },
+  {
+   "year": 2022,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.10638892650604248,
+   "up_cells": 2498,
+   "down_cells": 1796,
+   "persistent_fraction": 0.027942994728964665,
+   "persistent_km2": 3.8646
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.02703249454498291,
+   "up_cells": 1534,
+   "down_cells": 1403,
+   "persistent_fraction": 0.06684418953980609,
+   "persistent_km2": 2.6433
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.03232002258300781,
+   "up_cells": 9858,
+   "down_cells": 9144,
+   "persistent_fraction": 0.11676939243291075,
+   "persistent_km2": 17.1018
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.030057132244110107,
+   "up_cells": 9375,
+   "down_cells": 8784,
+   "persistent_fraction": 0.11816880327975532,
+   "persistent_km2": 16.3431
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.02703249454498291,
+   "up_cells": 700,
+   "down_cells": 682,
+   "persistent_fraction": 0.03145341162547226,
+   "persistent_km2": 1.2438
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.03232002258300781,
+   "up_cells": 4973,
+   "down_cells": 4716,
+   "persistent_fraction": 0.059539977017286194,
+   "persistent_km2": 8.7201
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.030057132244110107,
+   "up_cells": 4730,
+   "down_cells": 4549,
+   "persistent_fraction": 0.06038263812064814,
+   "persistent_km2": 8.3511
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.02703249454498291,
+   "up_cells": 327,
+   "down_cells": 383,
+   "persistent_fraction": 0.016159133324229597,
+   "persistent_km2": 0.639
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.03232002258300781,
+   "up_cells": 2316,
+   "down_cells": 2278,
+   "persistent_fraction": 0.028230638292642458,
+   "persistent_km2": 4.1346
+  },
+  {
+   "year": 2023,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.030057132244110107,
+   "up_cells": 2203,
+   "down_cells": 2202,
+   "persistent_fraction": 0.028665321793453505,
+   "persistent_km2": 3.9645
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.05144476890563965,
+   "up_cells": 2440,
+   "down_cells": 1994,
+   "persistent_fraction": 0.10091492557694934,
+   "persistent_km2": 3.9906
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.010519027709960938,
+   "up_cells": 10794,
+   "down_cells": 10603,
+   "persistent_fraction": 0.13148693242221826,
+   "persistent_km2": 19.2573
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.005829334259033203,
+   "up_cells": 10229,
+   "down_cells": 10114,
+   "persistent_fraction": 0.1323810763324006,
+   "persistent_km2": 18.3087
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.05144476890563965,
+   "up_cells": 1339,
+   "down_cells": 1035,
+   "persistent_fraction": 0.05403067959397333,
+   "persistent_km2": 2.1366
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.010519027709960938,
+   "up_cells": 5952,
+   "down_cells": 5759,
+   "persistent_fraction": 0.07196539073686022,
+   "persistent_km2": 10.5399
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.005829334259033203,
+   "up_cells": 5652,
+   "down_cells": 5507,
+   "persistent_fraction": 0.0726166460597384,
+   "persistent_km2": 10.0431
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.05144476890563965,
+   "up_cells": 714,
+   "down_cells": 554,
+   "persistent_fraction": 0.02885884655651145,
+   "persistent_km2": 1.1412
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.010519027709960938,
+   "up_cells": 3139,
+   "down_cells": 3061,
+   "persistent_fraction": 0.03809968598484616,
+   "persistent_km2": 5.58
+  },
+  {
+   "year": 2023,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.005829334259033203,
+   "up_cells": 2986,
+   "down_cells": 2934,
+   "persistent_fraction": 0.03852411010607145,
+   "persistent_km2": 5.328
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.2710255980491638,
+   "up_cells": 690,
+   "down_cells": 1395,
+   "persistent_fraction": 0.04745322955073057,
+   "persistent_km2": 1.8765
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.013642311096191406,
+   "up_cells": 3768,
+   "down_cells": 3261,
+   "persistent_fraction": 0.04319398270765865,
+   "persistent_km2": 6.3261
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.015046000480651855,
+   "up_cells": 3622,
+   "down_cells": 3118,
+   "persistent_fraction": 0.043860219951844866,
+   "persistent_km2": 6.066
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.2710255980491638,
+   "up_cells": 386,
+   "down_cells": 661,
+   "persistent_fraction": 0.02382903181756111,
+   "persistent_km2": 0.9423
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.013642311096191406,
+   "up_cells": 1647,
+   "down_cells": 1364,
+   "persistent_fraction": 0.018502928145221254,
+   "persistent_km2": 2.7099
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.015046000480651855,
+   "up_cells": 1594,
+   "down_cells": 1305,
+   "persistent_fraction": 0.018865100540118435,
+   "persistent_km2": 2.6091
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.2710255980491638,
+   "up_cells": 258,
+   "down_cells": 419,
+   "persistent_fraction": 0.015408075014793573,
+   "persistent_km2": 0.6093
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.013642311096191406,
+   "up_cells": 813,
+   "down_cells": 601,
+   "persistent_fraction": 0.008689186448802011,
+   "persistent_km2": 1.2726
+  },
+  {
+   "year": 2024,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.015046000480651855,
+   "up_cells": 799,
+   "down_cells": 573,
+   "persistent_fraction": 0.008928222815123316,
+   "persistent_km2": 1.2348
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.007679462432861328,
+   "up_cells": 1946,
+   "down_cells": 1845,
+   "persistent_fraction": 0.08628066821430197,
+   "persistent_km2": 3.4119
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.27805566787719727,
+   "up_cells": 8005,
+   "down_cells": 3832,
+   "persistent_fraction": 0.07273967467784258,
+   "persistent_km2": 10.6533
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.28068363666534424,
+   "up_cells": 7634,
+   "down_cells": 3624,
+   "persistent_fraction": 0.07326088371185006,
+   "persistent_km2": 10.1322
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.007679462432861328,
+   "up_cells": 1045,
+   "down_cells": 975,
+   "persistent_fraction": 0.04597387227456871,
+   "persistent_km2": 1.818
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.27805566787719727,
+   "up_cells": 3802,
+   "down_cells": 1782,
+   "persistent_fraction": 0.03431429782893241,
+   "persistent_km2": 5.0256
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.28068363666534424,
+   "up_cells": 3627,
+   "down_cells": 1686,
+   "persistent_fraction": 0.03457408732999284,
+   "persistent_km2": 4.7817
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.007679462432861328,
+   "up_cells": 572,
+   "down_cells": 539,
+   "persistent_fraction": 0.02528562975101279,
+   "persistent_km2": 0.9999
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.27805566787719727,
+   "up_cells": 1764,
+   "down_cells": 837,
+   "persistent_fraction": 0.015983432781707236,
+   "persistent_km2": 2.3409
+  },
+  {
+   "year": 2024,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.28068363666534424,
+   "up_cells": 1696,
+   "down_cells": 801,
+   "persistent_fraction": 0.016249105225483177,
+   "persistent_km2": 2.2473
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.02597108483314514,
+   "up_cells": 1263,
+   "down_cells": 1211,
+   "persistent_fraction": 0.05630661386499158,
+   "persistent_km2": 2.2266
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": -0.05158662796020508,
+   "up_cells": 7655,
+   "down_cells": 8885,
+   "persistent_fraction": 0.1016401300305412,
+   "persistent_km2": 14.886
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": -0.05459398031234741,
+   "up_cells": 7379,
+   "down_cells": 8608,
+   "persistent_fraction": 0.10403461963948721,
+   "persistent_km2": 14.3883
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.02597108483314514,
+   "up_cells": 683,
+   "down_cells": 700,
+   "persistent_fraction": 0.03147617096818244,
+   "persistent_km2": 1.2447
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": -0.05158662796020508,
+   "up_cells": 3809,
+   "down_cells": 4550,
+   "persistent_fraction": 0.05136697986247243,
+   "persistent_km2": 7.5231
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": -0.05459398031234741,
+   "up_cells": 3683,
+   "down_cells": 4408,
+   "persistent_fraction": 0.05265178629530813,
+   "persistent_km2": 7.2819
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": 0.02597108483314514,
+   "up_cells": 409,
+   "down_cells": 426,
+   "persistent_fraction": 0.01900405116300241,
+   "persistent_km2": 0.7515
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": -0.05158662796020508,
+   "up_cells": 1779,
+   "down_cells": 2163,
+   "persistent_fraction": 0.024224026153590896,
+   "persistent_km2": 3.5478
+  },
+  {
+   "year": 2025,
+   "polarization": "VV",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": -0.05459398031234741,
+   "up_cells": 1724,
+   "down_cells": 2105,
+   "persistent_fraction": 0.024917029999349256,
+   "persistent_km2": 3.4461
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.11608481407165527,
+   "up_cells": 2097,
+   "down_cells": 2870,
+   "persistent_fraction": 0.11304565524147663,
+   "persistent_km2": 4.4703
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.002307891845703125,
+   "up_cells": 10254,
+   "down_cells": 9640,
+   "persistent_fraction": 0.12225083112621443,
+   "persistent_km2": 17.9046
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.001901388168334961,
+   "up_cells": 9802,
+   "down_cells": 9253,
+   "persistent_fraction": 0.12399947940391749,
+   "persistent_km2": 17.1495
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.11608481407165527,
+   "up_cells": 1182,
+   "down_cells": 1704,
+   "persistent_fraction": 0.06568346306158677,
+   "persistent_km2": 2.5974
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.002307891845703125,
+   "up_cells": 5784,
+   "down_cells": 5229,
+   "persistent_fraction": 0.06767610350824367,
+   "persistent_km2": 9.9117
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.001901388168334961,
+   "up_cells": 5537,
+   "down_cells": 5036,
+   "persistent_fraction": 0.06880327975531984,
+   "persistent_km2": 9.5157
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "study",
+   "valid_cells": 43938,
+   "median_delta_db": -0.11608481407165527,
+   "up_cells": 647,
+   "down_cells": 1035,
+   "persistent_fraction": 0.038281214438527014,
+   "persistent_km2": 1.5138
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control",
+   "valid_cells": 162731,
+   "median_delta_db": 0.002307891845703125,
+   "up_cells": 3174,
+   "down_cells": 2719,
+   "persistent_fraction": 0.036213137017532,
+   "persistent_km2": 5.3037
+  },
+  {
+   "year": 2025,
+   "polarization": "VH",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "valid_cells": 153670,
+   "median_delta_db": 0.001901388168334961,
+   "up_cells": 3047,
+   "down_cells": 2624,
+   "persistent_fraction": 0.03690375479924513,
+   "persistent_km2": 5.1039
+  }
+ ],
+ "interannual": [
+  {
+   "polarization": "VV",
+   "region": "study",
+   "median_delta_db": -0.31990885734558105
+  },
+  {
+   "polarization": "VV",
+   "region": "control",
+   "median_delta_db": -0.13590216636657715
+  },
+  {
+   "polarization": "VV",
+   "region": "control_screened",
+   "median_delta_db": -0.12979716062545776
+  },
+  {
+   "polarization": "VH",
+   "region": "study",
+   "median_delta_db": -0.3560131788253784
+  },
+  {
+   "polarization": "VH",
+   "region": "control",
+   "median_delta_db": 0.09842038154602051
+  },
+  {
+   "polarization": "VH",
+   "region": "control_screened",
+   "median_delta_db": 0.10946869850158691
+  }
+ ],
+ "layers": [
+  {
+   "id": "common_support",
+   "kind": "support",
+   "title": "Support commun des 46 acquisitions",
+   "png": "maps/common_support.png",
+   "tif": "rasters/common_support.tif",
+   "polarization": null,
+   "year": null,
+   "legend": {
+    "label": "Support commun",
+    "classes": [
+     [
+      "#5f6470",
+      "Hors support commun"
+     ],
+     [
+      "#4fa46c",
+      "Valide sur 46 dates"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2020_quality",
+   "kind": "quality",
+   "title": "Été 2020 · Nombre de dates valides",
+   "png": "maps/2020_quality.png",
+   "tif": "rasters/2020_quality.tif",
+   "polarization": null,
+   "year": 2020,
+   "legend": {
+    "label": "Dates valides sur 7",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "7"
+    ]
+   }
+  },
+  {
+   "id": "2020_VV_delta",
+   "kind": "delta",
+   "title": "Été 2020 · Variation VV",
+   "png": "maps/2020_VV_delta.png",
+   "tif": "rasters/2020_VV_delta.tif",
+   "polarization": "VV",
+   "year": 2020,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2020_VV_persistence",
+   "kind": "persistence",
+   "title": "Été 2020 · Persistance VV",
+   "png": "maps/2020_VV_persistence.png",
+   "tif": "rasters/2020_VV_persistence.tif",
+   "polarization": "VV",
+   "year": 2020,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2020_VH_delta",
+   "kind": "delta",
+   "title": "Été 2020 · Variation VH",
+   "png": "maps/2020_VH_delta.png",
+   "tif": "rasters/2020_VH_delta.tif",
+   "polarization": "VH",
+   "year": 2020,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2020_VH_persistence",
+   "kind": "persistence",
+   "title": "Été 2020 · Persistance VH",
+   "png": "maps/2020_VH_persistence.png",
+   "tif": "rasters/2020_VH_persistence.tif",
+   "polarization": "VH",
+   "year": 2020,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2021_quality",
+   "kind": "quality",
+   "title": "Été 2021 · Nombre de dates valides",
+   "png": "maps/2021_quality.png",
+   "tif": "rasters/2021_quality.tif",
+   "polarization": null,
+   "year": 2021,
+   "legend": {
+    "label": "Dates valides sur 8",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "2021_VV_delta",
+   "kind": "delta",
+   "title": "Été 2021 · Variation VV",
+   "png": "maps/2021_VV_delta.png",
+   "tif": "rasters/2021_VV_delta.tif",
+   "polarization": "VV",
+   "year": 2021,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2021_VV_persistence",
+   "kind": "persistence",
+   "title": "Été 2021 · Persistance VV",
+   "png": "maps/2021_VV_persistence.png",
+   "tif": "rasters/2021_VV_persistence.tif",
+   "polarization": "VV",
+   "year": 2021,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2021_VH_delta",
+   "kind": "delta",
+   "title": "Été 2021 · Variation VH",
+   "png": "maps/2021_VH_delta.png",
+   "tif": "rasters/2021_VH_delta.tif",
+   "polarization": "VH",
+   "year": 2021,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2021_VH_persistence",
+   "kind": "persistence",
+   "title": "Été 2021 · Persistance VH",
+   "png": "maps/2021_VH_persistence.png",
+   "tif": "rasters/2021_VH_persistence.tif",
+   "polarization": "VH",
+   "year": 2021,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2022_quality",
+   "kind": "quality",
+   "title": "Été 2022 · Nombre de dates valides",
+   "png": "maps/2022_quality.png",
+   "tif": "rasters/2022_quality.tif",
+   "polarization": null,
+   "year": 2022,
+   "legend": {
+    "label": "Dates valides sur 7",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "7"
+    ]
+   }
+  },
+  {
+   "id": "2022_VV_delta",
+   "kind": "delta",
+   "title": "Été 2022 · Variation VV",
+   "png": "maps/2022_VV_delta.png",
+   "tif": "rasters/2022_VV_delta.tif",
+   "polarization": "VV",
+   "year": 2022,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2022_VV_persistence",
+   "kind": "persistence",
+   "title": "Été 2022 · Persistance VV",
+   "png": "maps/2022_VV_persistence.png",
+   "tif": "rasters/2022_VV_persistence.tif",
+   "polarization": "VV",
+   "year": 2022,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2022_VH_delta",
+   "kind": "delta",
+   "title": "Été 2022 · Variation VH",
+   "png": "maps/2022_VH_delta.png",
+   "tif": "rasters/2022_VH_delta.tif",
+   "polarization": "VH",
+   "year": 2022,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2022_VH_persistence",
+   "kind": "persistence",
+   "title": "Été 2022 · Persistance VH",
+   "png": "maps/2022_VH_persistence.png",
+   "tif": "rasters/2022_VH_persistence.tif",
+   "polarization": "VH",
+   "year": 2022,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2023_quality",
+   "kind": "quality",
+   "title": "Été 2023 · Nombre de dates valides",
+   "png": "maps/2023_quality.png",
+   "tif": "rasters/2023_quality.tif",
+   "polarization": null,
+   "year": 2023,
+   "legend": {
+    "label": "Dates valides sur 8",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "2023_VV_delta",
+   "kind": "delta",
+   "title": "Été 2023 · Variation VV",
+   "png": "maps/2023_VV_delta.png",
+   "tif": "rasters/2023_VV_delta.tif",
+   "polarization": "VV",
+   "year": 2023,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2023_VV_persistence",
+   "kind": "persistence",
+   "title": "Été 2023 · Persistance VV",
+   "png": "maps/2023_VV_persistence.png",
+   "tif": "rasters/2023_VV_persistence.tif",
+   "polarization": "VV",
+   "year": 2023,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2023_VH_delta",
+   "kind": "delta",
+   "title": "Été 2023 · Variation VH",
+   "png": "maps/2023_VH_delta.png",
+   "tif": "rasters/2023_VH_delta.tif",
+   "polarization": "VH",
+   "year": 2023,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2023_VH_persistence",
+   "kind": "persistence",
+   "title": "Été 2023 · Persistance VH",
+   "png": "maps/2023_VH_persistence.png",
+   "tif": "rasters/2023_VH_persistence.tif",
+   "polarization": "VH",
+   "year": 2023,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2024_quality",
+   "kind": "quality",
+   "title": "Été 2024 · Nombre de dates valides",
+   "png": "maps/2024_quality.png",
+   "tif": "rasters/2024_quality.tif",
+   "polarization": null,
+   "year": 2024,
+   "legend": {
+    "label": "Dates valides sur 8",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "2024_VV_delta",
+   "kind": "delta",
+   "title": "Été 2024 · Variation VV",
+   "png": "maps/2024_VV_delta.png",
+   "tif": "rasters/2024_VV_delta.tif",
+   "polarization": "VV",
+   "year": 2024,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2024_VV_persistence",
+   "kind": "persistence",
+   "title": "Été 2024 · Persistance VV",
+   "png": "maps/2024_VV_persistence.png",
+   "tif": "rasters/2024_VV_persistence.tif",
+   "polarization": "VV",
+   "year": 2024,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2024_VH_delta",
+   "kind": "delta",
+   "title": "Été 2024 · Variation VH",
+   "png": "maps/2024_VH_delta.png",
+   "tif": "rasters/2024_VH_delta.tif",
+   "polarization": "VH",
+   "year": 2024,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2024_VH_persistence",
+   "kind": "persistence",
+   "title": "Été 2024 · Persistance VH",
+   "png": "maps/2024_VH_persistence.png",
+   "tif": "rasters/2024_VH_persistence.tif",
+   "polarization": "VH",
+   "year": 2024,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2025_quality",
+   "kind": "quality",
+   "title": "Été 2025 · Nombre de dates valides",
+   "png": "maps/2025_quality.png",
+   "tif": "rasters/2025_quality.tif",
+   "polarization": null,
+   "year": 2025,
+   "legend": {
+    "label": "Dates valides sur 8",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "2025_VV_delta",
+   "kind": "delta",
+   "title": "Été 2025 · Variation VV",
+   "png": "maps/2025_VV_delta.png",
+   "tif": "rasters/2025_VV_delta.tif",
+   "polarization": "VV",
+   "year": 2025,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2025_VV_persistence",
+   "kind": "persistence",
+   "title": "Été 2025 · Persistance VV",
+   "png": "maps/2025_VV_persistence.png",
+   "tif": "rasters/2025_VV_persistence.tif",
+   "polarization": "VV",
+   "year": 2025,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2025_VH_delta",
+   "kind": "delta",
+   "title": "Été 2025 · Variation VH",
+   "png": "maps/2025_VH_delta.png",
+   "tif": "rasters/2025_VH_delta.tif",
+   "polarization": "VH",
+   "year": 2025,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "2025_VH_persistence",
+   "kind": "persistence",
+   "title": "Été 2025 · Persistance VH",
+   "png": "maps/2025_VH_persistence.png",
+   "tif": "rasters/2025_VH_persistence.tif",
+   "polarization": "VH",
+   "year": 2025,
+   "legend": {
+    "label": "Variation de même signe aux trois dates terminales (≥ 2 dB)",
+    "classes": [
+     [
+      "#2366b2",
+      "Baisse persistante"
+     ],
+     [
+      "#e7eaed",
+      "Autre évolution observée"
+     ],
+     [
+      "#c2352b",
+      "Hausse persistante"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2025_2020_VV_delta",
+   "kind": "interannual",
+   "title": "Écart 2025 − 2020 · VV",
+   "png": "maps/2025_2020_VV_delta.png",
+   "tif": "rasters/2025_2020_VV_delta.tif",
+   "polarization": "VV",
+   "year": null,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "VV_recurrence_up",
+   "kind": "recurrence",
+   "title": "Récurrence des hausses · VV",
+   "png": "maps/VV_recurrence_up.png",
+   "tif": "rasters/VV_recurrence_up.tif",
+   "polarization": "VV",
+   "year": null,
+   "legend": {
+    "label": "Nombre d’étés au seuil de 2 dB",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "6"
+    ]
+   }
+  },
+  {
+   "id": "VV_recurrence_down",
+   "kind": "recurrence",
+   "title": "Récurrence des baisses · VV",
+   "png": "maps/VV_recurrence_down.png",
+   "tif": "rasters/VV_recurrence_down.tif",
+   "polarization": "VV",
+   "year": null,
+   "legend": {
+    "label": "Nombre d’étés au seuil de 2 dB",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "6"
+    ]
+   }
+  },
+  {
+   "id": "2025_2020_VH_delta",
+   "kind": "interannual",
+   "title": "Écart 2025 − 2020 · VH",
+   "png": "maps/2025_2020_VH_delta.png",
+   "tif": "rasters/2025_2020_VH_delta.tif",
+   "polarization": "VH",
+   "year": null,
+   "legend": {
+    "label": "Variation en dB",
+    "colors": [
+     "#053061",
+     "#f7f6f6",
+     "#67001f"
+    ],
+    "ticks": [
+     "−5",
+     "0",
+     "+5"
+    ]
+   }
+  },
+  {
+   "id": "VH_recurrence_up",
+   "kind": "recurrence",
+   "title": "Récurrence des hausses · VH",
+   "png": "maps/VH_recurrence_up.png",
+   "tif": "rasters/VH_recurrence_up.tif",
+   "polarization": "VH",
+   "year": null,
+   "legend": {
+    "label": "Nombre d’étés au seuil de 2 dB",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "6"
+    ]
+   }
+  },
+  {
+   "id": "VH_recurrence_down",
+   "kind": "recurrence",
+   "title": "Récurrence des baisses · VH",
+   "png": "maps/VH_recurrence_down.png",
+   "tif": "rasters/VH_recurrence_down.tif",
+   "polarization": "VH",
+   "year": null,
+   "legend": {
+    "label": "Nombre d’étés au seuil de 2 dB",
+    "colors": [
+     "#440154",
+     "#21918c",
+     "#fde725"
+    ],
+    "ticks": [
+     "0",
+     "",
+     "6"
+    ]
+   }
+  }
+ ]
+}

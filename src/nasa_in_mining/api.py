@@ -147,6 +147,26 @@ def create_app(cases_root: str | Path | None = None, web_dist: str | Path | None
             raise ApiError(404, "file_not_found", f"no file '{path}' in study '{study_id}'")
         return FileResponse(target)
 
+    @app.api_route("/api/public-pilot/{path:path}", methods=["GET", "HEAD"])
+    def public_pilot_file(path: str):
+        base = (root / "benguerir-public-pilot" / "output").resolve()
+        target = (base / path).resolve()
+        if base not in target.parents or not target.is_file():
+            raise ApiError(404, "file_not_found", "No published pilot file at this path")
+        return FileResponse(target)
+
+    @app.api_route("/historique/", methods=["GET", "HEAD"])
+    @app.api_route("/historique/{path:path}", methods=["GET", "HEAD"])
+    def opera_history_file(path: str = "index.html"):
+        base = (root / "benguerir-opera-history" / "output").resolve()
+        name = path or "index.html"
+        if name == "index.html" and (base / "atlas-interactif.html").is_file():
+            name = "atlas-interactif.html"
+        target = (base / name).resolve()
+        if base not in target.parents or not target.is_file():
+            raise ApiError(404, "file_not_found", "No published historical atlas file at this path")
+        return FileResponse(target)
+
     @app.get("/api/cases")
     def cases():
         out = []

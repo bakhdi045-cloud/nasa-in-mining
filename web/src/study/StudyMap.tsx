@@ -4,6 +4,7 @@ import { useI18n } from "../i18nContext";
 import { Legend } from "../components/Legend";
 import { supportsWebGL } from "../components/MapView";
 import { ZONE_STYLE } from "../components/zoneStyle";
+import { mapLocale } from "../components/mapLocale";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 
 type MapLib = typeof import("maplibre-gl");
@@ -19,10 +20,12 @@ interface Props {
   focus: [number, number] | null;
   file: (path: string) => string;
   resultLabel: string;
+  zoneStyles?: typeof ZONE_STYLE;
+  showResultFallback?: boolean;
 }
 
 /** Map of the surface study: Sentinel-2 background of the optical pair, the selected result layer, the outlines. */
-export function StudyMap({ centroid, zonesUrl, verificationUrl, base, result, focus, file, resultLabel }: Props) {
+export function StudyMap({ centroid, zonesUrl, verificationUrl, base, result, focus, file, resultLabel, zoneStyles = ZONE_STYLE, showResultFallback }: Props) {
   const { t } = useI18n();
   const holder = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapInstance | null>(null);
@@ -42,6 +45,7 @@ export function StudyMap({ centroid, zonesUrl, verificationUrl, base, result, fo
         container: holder.current,
         style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#3b4246" } }] },
         center: centroid, zoom: 11.2, attributionControl: false, maxZoom: 16, minZoom: 8,
+        locale: mapLocale, touchZoomRotate: false, touchPitch: false,
         canvasContextAttributes: { preserveDrawingBuffer: true },
       });
       map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");
@@ -71,7 +75,7 @@ export function StudyMap({ centroid, zonesUrl, verificationUrl, base, result, fo
     fetch(file(zonesUrl)).then((r) => { if (!r.ok) throw new Error(`zones: HTTP ${r.status}`); return r.json(); }).then((fc) => {
       if (!mapRef.current || map.getSource("zones")) return;
       map.addSource("zones", { type: "geojson", data: fc });
-      for (const [role, st] of Object.entries(ZONE_STYLE)) {
+      for (const [role, st] of Object.entries(zoneStyles)) {
         map.addLayer({ id: `zones-${role}`, type: "line", source: "zones", filter: ["==", ["get", "role"], role],
           paint: { "line-color": st.color, "line-width": st.width, ...(st.dash ? { "line-dasharray": st.dash } : {}) } });
       }
@@ -111,14 +115,15 @@ export function StudyMap({ centroid, zonesUrl, verificationUrl, base, result, fo
   return (
     <div className="map">
       <div className="map__canvas" ref={holder} role="region" aria-label={t("map.label")}>
-        {!webgl ? <p className="map__fallback">{t("map.webgl")}</p> : null}
+        {!webgl ? showResultFallback && result ? <img className="pilot-map-image" src={file(result.url)} alt={resultLabel} />
+          : <p className="map__fallback">{t("map.webgl")}</p> : null}
       </div>
       <figure className="map__print">
         {snapshot ? <img src={snapshot} alt={t("map.label")} /> : <p>{t("print.nomap")}</p>}
         <figcaption>{t("print.map")} · {resultLabel} · {base ? `${t("map.basemap")} ${base.date_start}` : ""} · {t("print.sources")}</figcaption>
       </figure>
       <div className="map__panel">
-        <Legend layer={result} />
+        <Legend layer={result} zoneStyles={zoneStyles} />
         {errors.length ? <div role="alert" className="notice small">{errors.map((e) => <p key={e}>{t("map.error", { m: e })}</p>)}</div> : null}
       </div>
     </div>

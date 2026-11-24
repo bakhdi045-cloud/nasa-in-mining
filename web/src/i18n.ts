@@ -187,7 +187,7 @@ const fr: Dict = {
     : `Comparaison ${p.mode === "strict" ? "stricte" : "exploratoire"} (≤ ${s(p, "max_gap_days")} j), ${s(p, "n_compared")} paires sur ${s(p, "n_pairs")} : là où le radar est sous le seuil, ${f.pct(n(p, "median_p_opt_given_radar"), 1)} des pixels montrent un changement optique (médiane), contre ${f.pct(n(p, "median_p_opt_given_not_radar"), 2)} ailleurs ; rapport médian ${f.num(n(p, "median_ratio"), 1)}, intervalle au-dessus de 1 dans ${s(p, "n_ci_above_1")} paires. Les pixels radar sous le seuil contiennent ${f.pct(n(p, "median_share_explained"), 1)} des changements optiques du périmètre.`,
   "finding.cross_geometry": (p, f) => `${s(p, "n_matched")} fenêtres appariées entre orbites (${s(p, "n_unmatched")} paires sans partenaire) : Jaccard médian ${f.num(n(p, "median_jaccard"), 2)}, rapport médian ${f.num(n(p, "median_ratio"), 1)}, intervalle au-dessus de 1 dans ${s(p, "n_ci_above_1")} fenêtres.`,
   "finding.shared_acquisition": (p, f) => `${s(p, "geometry")} : deux paires consécutives (qui partagent une acquisition) se recouvrent ${p.elevated ? "davantage" : "autant ou moins"} (Jaccard ${f.num(n(p, "jaccard_adjacent"), 2)}) que deux paires distantes d'une (${f.num(n(p, "jaccard_pairs_two_apart"), 2)})${p.elevated ? " : une partie des répétitions peut tenir à une acquisition particulière plutôt qu'à des changements successifs." : "."}`,
-  "finding.pairs_not_used": (p) => `${s(p, "n")} paires écartées, motifs : ${(p.reasons as string[] | undefined)?.join(" ; ")}. Leurs fenêtres restent non observées.`,
+  "finding.pairs_not_used": (p) => `${s(p, "n")} paires écartées, motifs : ${(p.reasons as string[] | undefined)?.map(formatPairReason).join(" ; ")}. Leurs fenêtres restent non observées.`,
   "finding.long_span_pairs": (p) => `${s(p, "n")} paires de ${(p.spans as number[] | undefined)?.join(", ")} jours (${(p.windows as string[] | undefined)?.join(", ")}) : affichées et résumées à part, exclues des répétitions.`,
   "finding.los_reported": (p, f) => `LOS calculée pour ${s(p, "n_pairs")} paires ; bruit du témoin de ${f.num(n(p, "min_sigma_cm"), 1)} à ${f.num(n(p, "max_sigma_cm"), 1)} cm ; les centiles 5–95 du périmètre restent dans ±3σ pour ${s(p, "n_within_3sigma")} paires. Aucune interprétation n'est faite.`,
   "finding.optical_coverage": (p, f) => `${s(p, "n_read")} scènes Sentinel-2 lues, ${s(p, "n_usable")} utilisables ; dernière utilisable : ${f.date(s(p, "last_usable"))}.`,
@@ -713,7 +713,7 @@ export function makeFmt(lang: Lang): Fmt {
 }
 
 export function translate(lang: Lang, key: string, params: Params = {}): string {
-  const entry = DICTS[lang][key] ?? DICTS.en[key];
+  const entry = DICTS[lang][key];
   if (entry === undefined) {
     const i = key.indexOf(":");             // keys such as "criterion.strict_optical:2/3" or "blocker.step_unavailable:x"
     if (i > 0) {
@@ -726,6 +726,16 @@ export function translate(lang: Lang, key: string, params: Params = {}): string 
     return key;
   }
   return typeof entry === "function" ? entry(params, makeFmt(lang), (k, p) => translate(lang, k, p)) : entry;
+}
+
+export function formatPairReason(reason: string): string {
+  const match = /^product mask: (reference|secondary) acquisition \((\d{4}-\d{2}-\d{2})\) marked invalid on (\d+(?:\.\d+)?)% of the analysed zones$/.exec(reason);
+  if (!match) return reason;
+  const [, kind, date, fraction] = match;
+  const fmt = makeFmt("fr");
+  const label = kind === "reference" ? "de référence" : "secondaire";
+  const digits = fraction.split(".")[1]?.length ?? 0;
+  return `masque du produit : acquisition ${label} du ${fmt.date(date)}, invalide sur ${fmt.pct(Number(fraction) / 100, digits)} des zones analysées`;
 }
 
 // Surface-study texts live in study/studyDict.ts; they are merged here so that translate() finds them for every key.

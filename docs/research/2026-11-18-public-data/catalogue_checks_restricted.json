@@ -1,0 +1,62 @@
+{
+  "checked_utc": "2026-11-18T16:59:59+00:00",
+  "bbox_wgs84": [
+    -7.9135,
+    32.1641,
+    -7.7417,
+    32.348
+  ],
+  "purpose": "public-data student feasibility, metadata only, no inference about image quality or mining activity",
+  "queries": [
+    {
+      "name": "opera_2018",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "opera_2020",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "opera_2022",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "opera_2024",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "opera_2025",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "opera_2026",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "nisar_validated_2026",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "pc_s1_rtc_2020",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "s2_2018",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    },
+    {
+      "name": "landsat_2015",
+      "status": "access_failed",
+      "exception": "ConnectionError"
+    }
+  ]
+}

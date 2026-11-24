@@ -1,0 +1,64 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "committed": false,
+  "checks": [
+    {
+      "command": "$trace = 'docs/agent-history/20261119T011856Z-opera-download'\n.\\.venv\\Scripts\\python.exe -B scripts/fetch_opera_history.py --sample *> \"$trace/logs/sample.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 1,
+      "log": "logs/sample.log",
+      "notes": "2020 sample: 6 verified. 2023 sample: 6 HTTP 401 results on Data Pool, after retries."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261119T011856Z-opera-download'\n.\\.venv\\Scripts\\python.exe -B scripts/fetch_opera_history.py --sample *> \"$trace/logs/sample-cloud.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/sample-cloud.log",
+      "notes": "After correcting the official S3-to-HTTPS product route, 12/12 verified including 6 new 2023 products."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261119T011856Z-opera-download'\n.\\.venv\\Scripts\\python.exe -B scripts/fetch_opera_history.py --workers 10 *> \"$trace/logs/download.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/download.log",
+      "notes": "264 newly downloaded and 12 sample files reused; 276/276 verified, 46 complete dates, 1190237926 bytes."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261119T011856Z-opera-download'\n.\\.venv\\Scripts\\python.exe -B scripts/fetch_opera_history.py --verify-only --workers 6 *> \"$trace/logs/verify-offline.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/verify-offline.log",
+      "notes": "Offline file verification. 276 original files match catalogue size and MD5. Internal grids match in all 92 bursts."
+    },
+    {
+      "command": "Inline Python comparison of download.json, verification.json, TIFF paths and the published pilot manifest; see commands.log",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/final-check.log",
+      "notes": "276 SHA-256 match across both passes; no partial files; 43/43 prior-pilot outputs verified. Logs and manifest checked for token/signed-URL patterns."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "No tracked-file whitespace issues."
+    }
+  ],
+  "runs": [],
+  "batch": {
+    "id": "20261119T011856Z-opera-download",
+    "manifest": "download_manifest.json",
+    "code_sha256": "80b3540abf76c9ba7c79a4767e1caf7f6429e075aea97b897c788a5d82d691c1",
+    "files": 276,
+    "dates": 46,
+    "bytes": 1190237926
+  }
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartes radar de Benguerir · 2020–2025</title>
+<style>
+  :root { color-scheme: light; background: #eef0ed; color: #202b37; font-family: system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: #154f72; text-underline-offset: .17em; }
+  header { background: #20333b; color: #fff; padding: 1.5rem max(1rem, calc((100% - 72rem) / 2)); }
+  header a { color: #d8eef0; }
+  header h1 { font-size: clamp(1.7rem, 4vw, 2.75rem); line-height: 1.1; margin: .7rem 0 .5rem; }
+  header p { margin: 0; color: #d8eef0; max-width: 58ch; }
+  main { max-width: 74rem; padding: 1rem; margin: 0 auto; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem; margin: .25rem 0 1rem; }
+  label { display: grid; gap: .25rem; font-weight: 550; }
+  select { font: inherit; border: 1px solid #6e7c83; border-radius: .3rem; background: #fff; padding: .4rem; color: #202b37; max-width: 100%; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  figure, aside { margin: 0; min-width: 0; background: #fff; border: 1px solid #c1caca; border-radius: .4rem; padding: 1rem; }
+  h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
+  figure img { width: 100%; max-height: 65vh; object-fit: contain; background: #f4f5f3; display: block; }
+  figcaption { margin-top: .65rem; }
+  small { color: #495862; }
+  .swatch { width: 1rem; height: .75rem; border: 1px solid #3335; display: inline-block; margin-right: .45rem; }
+  .legend-list { list-style: none; padding: 0; line-height: 1.6; }
+  .ramp { height: .75rem; border-radius: .15rem; margin-top: .55rem; }
+  .ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; margin-block: 1rem; }
+  th, td { border-bottom: 1px solid #ced5d7; padding: .35rem; text-align: start; font-variant-numeric: tabular-nums; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  .meta { margin-top: 1.5rem; overflow-wrap: anywhere; }
+  @media(max-width: 740px) { .layout { grid-template-columns: 1fr; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <a href="/pilot?lang=fr">Pilote public 2025</a>
+  <h1>Cartes radar de Benguerir</h1>
+  <p>Été 2020 à 2025 · Sentinel‑1A T154 · OPERA RTC‑S1 · Grille de 30 m</p>
+</header>
+<main>
+  <div class="controls">
+    <label>Période
+      <select id="period"><option value="2025">Été 2025</option><option value="2024">Été 2024</option><option value="2023">Été 2023</option><option value="2022">Été 2022</option><option value="2021">Été 2021</option><option value="2020">Été 2020</option><option value="all">Comparaison 2020–2025</option></select>
+    </label>
+    <label>Polarisation <select id="pol"><option>VV</option><option>VH</option></select></label>
+    <label>Carte <select id="metric"></select></label>
+  </div>
+  <div class="layout">
+    <figure>
+      <h2 id="map-title"></h2>
+      <img id="map" alt="">
+      <figcaption><small>Nord en haut. Zone d’étude en gris foncé, témoin initial en ocre et témoin filtré en vert.</small></figcaption>
+    </figure>
+    <aside>
+      <h2>Légende</h2>
+      <div id="legend"></div>
+      <p><small id="dates"></small></p>
+      <table id="regions" hidden>
+        <thead><tr><th scope="col">Zone</th><th scope="col">Variation médiane</th><th scope="col">Persistance</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p><a id="geotiff">Télécharger le GeoTIFF</a></p>
+    </aside>
+  </div>
+  <p>La variation compare les médianes des trois premières et trois dernières acquisitions de chaque été. Une hausse ou baisse persistante dépasse le même seuil de 2 dB aux trois dates terminales. L’écart 2025–2020 compare des composites à partir des médianes de juin, juillet et août. Les fonds transparents indiquent les secteurs hors domaine ou hors support valide selon la couche.</p>
+  <p>Le radar mesure un changement de rétrodiffusion. Les causes locales restent indéterminées.</p>
+  <nav aria-label="Données de l’étude">
+    <a href="statistics.csv">Statistiques</a><a href="coverage.csv">Couverture par date</a><a href="zones.geojson">Emprises GeoJSON</a><a href="protocol.json">Protocole</a><a href="manifest.json">Manifeste</a>
+  </nav>
+  <p class="meta"><small>Run __RUN_ID__ · OPERA NASA/JPL · Contains modified Copernicus Sentinel data 2020–2025 · Témoin filtré adapté de Maus et al. (2022), CC BY-SA 4.0.</small></p>
+</main>
+<script type="application/json" id="atlas-data">__ATLAS_DATA__</script>
+<script>
+  const data = JSON.parse(document.getElementById("atlas-data").textContent);
+  const period = document.getElementById("period");
+  const pol = document.getElementById("pol");
+  const metric = document.getElementById("metric");
+  const number = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 2});
+  const pct = new Intl.NumberFormat("fr-FR", {style: "percent", maximumFractionDigits: 2});
+  const names = {study: "Emprise d’étude", control: "Témoin initial", control_screened: "Témoin filtré"};
+  function setMetrics() {
+    const options = period.value === "all"
+      ? [["interannual", "Écart 2025–2020"], ["up", "Récurrence des hausses"], ["down", "Récurrence des baisses"], ["support", "Support commun"]]
+      : [["delta", "Variation dans l’été"], ["persistence", "Persistance"], ["quality", "Qualité par date"]];
+    metric.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+    render();
+  }
+  function render() {
+    const year = Number(period.value), band = pol.value, kind = metric.value;
+    const id = kind === "support" ? "common_support" : kind === "interannual" ? `2025_2020_${band}_delta`
+      : kind === "up" || kind === "down" ? `${band}_recurrence_${kind}`
+      : kind === "quality" ? `${year}_quality` : `${year}_${band}_${kind}`;
+    const layer = data.layers.find(row => row.id === id);
+    const image = document.getElementById("map");
+    document.getElementById("map-title").textContent = layer.title;
+    image.src = layer.png;
+    image.alt = layer.title;
+    document.getElementById("geotiff").href = layer.tif;
+    const legend = document.getElementById("legend");
+    legend.textContent = layer.legend.label;
+    if (layer.legend.classes) {
+      const list = document.createElement("ul");
+      list.className = "legend-list";
+      for (const [color, label] of layer.legend.classes) {
+        const item = list.appendChild(document.createElement("li"));
+        const sample = item.appendChild(document.createElement("span"));
+        sample.className = "swatch";
+        sample.style.background = color;
+        item.append(label);
+      }
+      legend.append(list);
+    } else {
+      const ramp = legend.appendChild(document.createElement("div"));
+      ramp.className = "ramp";
+      ramp.style.background = `linear-gradient(90deg, ${layer.legend.colors.join(",")})`;
+      const ticks = legend.appendChild(document.createElement("div"));
+      ticks.className = "ticks";
+      layer.legend.ticks.forEach(label => ticks.appendChild(document.createElement("span")).textContent = label);
+    }
+    const summer = data.years[period.value];
+    document.getElementById("dates").textContent = summer
+      ? kind === "quality" ? summer.dates.join(" · ") : `Début ${summer.early.join(", ")} → fin ${summer.late.join(", ")}`
+      : "Support commun des 46 acquisitions de juin à août, 2020–2025.";
+    const table = document.getElementById("regions");
+    table.hidden = !summer || kind === "quality";
+    const body = table.tBodies[0];
+    body.replaceChildren();
+    if (!table.hidden) for (const row of data.results.filter(r => r.year === year && r.polarization === band)) {
+      const values = body.insertRow();
+      const heading = values.appendChild(document.createElement("th"));
+      heading.scope = "row";
+      heading.textContent = names[row.region];
+      values.insertCell().textContent = number.format(row.median_delta_db) + " dB";
+      values.insertCell().textContent = pct.format(row.persistent_fraction);
+    }
+  }
+  period.addEventListener("change", setMetrics);
+  pol.addEventListener("change", render);
+  metric.addEventListener("change", render);
+  setMetrics();
+</script>
+</body>
+</html>

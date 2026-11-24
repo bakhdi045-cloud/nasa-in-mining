@@ -2,26 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fileUrl, listStudies, loadCase, loadStudy, LoadError, type CaseListItem, type StudyListItem } from "./api";
 import type { SurfaceStudy } from "./studyContract";
 import { STUDY_STEPS, StudyView } from "./study/StudyView";
+import { PublicPilot, pilotLabel } from "./study/PublicPilot";
 import type { MiningCase } from "./contract";
-import { LANGS, type Lang } from "./i18n";
 import { I18nContext, makeI18n, useI18n } from "./i18nContext";
 import { CaseContext, readUrl, RESULT_KINDS, writeUrl, type ResultKind, type TraceTarget } from "./state";
 import { MapView } from "./components/MapView";
 import { NextSection, ObservationsSection, QualitySection, QuestionSection, SiteSection, SourcesSection, STEPS } from "./components/Sections";
 import { TraceDrawer } from "./components/TraceDrawer";
 
-function initialLang(): Lang {
-  const u = readUrl().lang;
-  if (u === "fr" || u === "en" || u === "ar") return u;
-  try {
-    const v = window.localStorage.getItem("mining.lang");
-    if (v === "fr" || v === "en" || v === "ar") return v;
-  } catch { /* storage unavailable: default language */ }
-  const nav = (navigator.language || "fr").slice(0, 2);
-  return (LANGS as string[]).includes(nav) ? (nav as Lang) : "fr";
-}
+const i18n = makeI18n("fr");
 
-function Header({ data, list, lang, setLang, inert }: { data: MiningCase | null; list: CaseListItem[]; lang: Lang; setLang: (l: Lang) => void; inert: boolean }) {
+function Header({ data, list, inert }: { data: MiningCase | null; list: CaseListItem[]; inert: boolean }) {
   const { t } = useI18n();
   const level = data?.validation.find((v) => v.observable === "low_coherence_location");
   const runs = list.find((c) => c.case_id === data?.case_id)?.runs ?? [];
@@ -32,11 +23,6 @@ function Header({ data, list, lang, setLang, inert }: { data: MiningCase | null;
       <div className="masthead__top">
         <p className="masthead__brand">NASA in Mining</p>
         <div className="masthead__tools">
-          <div className="langs" role="group" aria-label={t("app.language")}>
-            {LANGS.map((l) => (
-              <button key={l} type="button" lang={l} className={l === lang ? "lang is-on" : "lang"} aria-pressed={l === lang} onClick={() => setLang(l)}>{t(`lang.${l}`)}</button>
-            ))}
-          </div>
           {runs.length > 1 ? (
             <label className="select-label">
               <span>{t("app.run")}</span>
@@ -73,15 +59,15 @@ type Mode = "study" | "case";
 function ModeSwitch({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
   const { t } = useI18n();
   return (
-    <div className="langs" role="group" aria-label={t("mode.label")}>
+    <div className="mode-switch" role="group" aria-label={t("mode.label")}>
       {(["study", "case"] as const).map((m) => (
-        <button key={m} type="button" className={m === mode ? "lang is-on" : "lang"} aria-pressed={m === mode} onClick={() => setMode(m)}>{t(`mode.${m}`)}</button>
+        <button key={m} type="button" aria-pressed={m === mode} onClick={() => setMode(m)}>{t(`mode.${m}`)}</button>
       ))}
     </div>
   );
 }
 
-function StudyHeader({ data, lang, setLang, mode, setMode, both }: { data: SurfaceStudy | null; lang: Lang; setLang: (l: Lang) => void; mode: Mode; setMode: (m: Mode) => void; both: boolean }) {
+function StudyHeader({ data, mode, setMode, both }: { data: SurfaceStudy | null; mode: Mode; setMode: (m: Mode) => void; both: boolean }) {
   const { t } = useI18n();
   return (
     <header className="masthead">
@@ -90,11 +76,7 @@ function StudyHeader({ data, lang, setLang, mode, setMode, both }: { data: Surfa
         <p className="masthead__brand">NASA in Mining</p>
         <div className="masthead__tools">
           {both ? <ModeSwitch mode={mode} setMode={setMode} /> : null}
-          <div className="langs" role="group" aria-label={t("app.language")}>
-            {LANGS.map((l) => (
-              <button key={l} type="button" lang={l} className={l === lang ? "lang is-on" : "lang"} aria-pressed={l === lang} onClick={() => setLang(l)}>{t(`lang.${l}`)}</button>
-            ))}
-          </div>
+          <a className="btn btn--quiet" href="/pilot">{pilotLabel("pilot.link")}</a>
           <button type="button" className="btn btn--quiet" onClick={() => window.print()}>{t("app.print")}</button>
         </div>
       </div>
@@ -173,8 +155,7 @@ export function CaseView({ data, onTraceChange }: { data: MiningCase; onTraceCha
   );
 }
 
-export default function App() {
-  const [lang, setLangState] = useState<Lang>(initialLang);
+function RecordedCases() {
   const [data, setData] = useState<MiningCase | null>(null);
   const [study, setStudy] = useState<SurfaceStudy | null>(null);
   const [list, setList] = useState<CaseListItem[]>([]);
@@ -183,22 +164,14 @@ export default function App() {
   const [error, setError] = useState<LoadError | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [traceOpen, setTraceOpen] = useState(false);
-  const i18n = useMemo(() => makeI18n(lang), [lang]);
-  const setLang = (l: Lang) => {
-    setLangState(l);
-    writeUrl({ lang: l });
-    try { window.localStorage.setItem("mining.lang", l); } catch { /* not persisted */ }
-  };
   const setMode = (m: Mode) => {
     writeUrl({ view: m === "case" ? "case" : undefined, pair: undefined, layer: undefined });
     setModeState(m);
     setAttempt((a) => a + 1);
   };
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = `NASA in Mining — ${i18n.t(mode === "study" ? "study.title" : "app.title")}`;
-  }, [lang, i18n, mode]);
+  }, [mode]);
   useEffect(() => {
     let live = true;
     setError(null);
@@ -237,14 +210,18 @@ export default function App() {
   return (
     <I18nContext.Provider value={i18n}>
       {mode === "study" ? (
-        <StudyHeader data={study} lang={lang} setLang={setLang} mode={mode} setMode={setMode} both={both} />
+        <StudyHeader data={study} mode={mode} setMode={setMode} both={both} />
       ) : (
         <>
-          <Header data={data} list={list} lang={lang} setLang={setLang} inert={traceOpen} />
+          <Header data={data} list={list} inert={traceOpen} />
           {both ? <div className="modebar"><ModeSwitch mode="case" setMode={setMode} /></div> : null}
         </>
       )}
       {body}
     </I18nContext.Provider>
   );
+}
+
+export default function App() {
+  return window.location.pathname === "/pilot" ? <PublicPilot /> : <RecordedCases />;
 }

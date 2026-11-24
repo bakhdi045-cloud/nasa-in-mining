@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { compile } from "json-schema-to-typescript";
-import { DICTS, LANGS } from "../i18n";
+import { DICTS } from "../i18n";
 import { I18nContext, makeI18n } from "../i18nContext";
 import { assertSurfaceStudy, type SurfaceStudy } from "../studyContract";
 import { StudyView } from "../study/StudyView";
@@ -33,7 +33,7 @@ describe("surface study contract", () => {
 });
 
 describe("surface study texts", () => {
-  it("translates every key the recorded study refers to, in French, English and Arabic", () => {
+  it("provides French labels for every key in the recorded study", () => {
     const s = realStudy();
     const base = (k: string) => k.split(":")[0];
     const keys = [
@@ -50,16 +50,16 @@ describe("surface study texts", () => {
       ...s.windows.flatMap((w) => w.pols.flatMap((p) => (p.alternatives ?? []).map((a) => `s.alt.${a.method}`))),
       ...s.references.lots!.flatMap((l) => [`s.lot.${l.mode}`, `s.lot.${l.role}`, `s.ref.${l.status}`, ...l.missing.map((m) => `missing.${m.split(" (")[0]}`)]),
     ];
-    for (const l of LANGS) for (const k of keys) expect(DICTS[l][k], `${l}:${k}`).toBeDefined();
+    for (const k of keys) expect(DICTS.fr[k], k).toBeDefined();
   });
 });
 
 describe("surface study view", () => {
-  const renderStudy = (lang: "fr" | "en" | "ar" = "fr") => render(<I18nContext.Provider value={makeI18n(lang)}><StudyView data={realStudy()} /></I18nContext.Provider>);
+  const renderStudy = () => render(<I18nContext.Provider value={makeI18n("fr")}><StudyView data={realStudy()} /></I18nContext.Provider>);
 
   it("shows five steps, the pending states and the optical dependency, and never says validated", () => {
     const s = realStudy();
-    const { container } = renderStudy("fr");
+    const { container } = renderStudy();
     for (const id of ["site", "changes", "quality", "comparison", "conclusion"]) expect(container.querySelector(`#step-${id}`)).not.toBeNull();
     const strict = s.evidence.optical!.find((e) => e.mode === "strict")!;
     expect(within(container.querySelector("#step-comparison") as HTMLElement).getByText(new RegExp(`${strict.n_unique_optical_pairs} couple\\(s\\) Sentinel-2 distinct\\(s\\)`))).toBeInTheDocument();
@@ -70,10 +70,10 @@ describe("surface study view", () => {
 
   it("gives every zone a row, with an undetermined cause", () => {
     const s = realStudy();
-    const { container } = renderStudy("en");
+    const { container } = renderStudy();
     const rows = container.querySelectorAll("table.conclusions tbody tr");
     expect(rows.length).toBe(s.conclusions.length);
-    for (const r of Array.from(rows)) expect(r.textContent).toMatch(/cause undetermined/);
+    for (const r of Array.from(rows)) expect(r.textContent).toMatch(/cause indéterminée/);
   });
 
   it("says why a window has no flags instead of showing zero", () => {
@@ -81,13 +81,13 @@ describe("surface study view", () => {
     const w = s.windows.find((x) => x.pols.some((p) => p.pol === "HH" && p.baseline.status === "insufficient_baseline"));
     if (!w) return;                                    // all windows have a reference: nothing to check
     window.history.replaceState(null, "", `/?pair=${w.window_id}`);
-    renderStudy("en");
-    expect(screen.getAllByText(/insufficient/i).length).toBeGreaterThan(0);
+    renderStudy();
+    expect(screen.getAllByText(/insuffisante/i).length).toBeGreaterThan(0);
   });
 
   it("states the reference lots, the unfit previous packet and the primary reference method", () => {
     const s = realStudy();
-    const { container } = renderStudy("fr");
+    const { container } = renderStudy();
     const cmp = container.querySelector("#step-comparison") as HTMLElement;
     expect(within(cmp).getByText(/laissait deviner la strate/)).toBeInTheDocument();
     expect(cmp.textContent).toContain("réserve");
@@ -95,8 +95,4 @@ describe("surface study view", () => {
     expect(container.textContent).not.toMatch(/validée? par|validé indépendamment/i);
   });
 
-  it("renders in Arabic with the same structure", () => {
-    const { container } = renderStudy("ar");
-    expect(container.querySelectorAll(".step").length).toBe(5);
-  });
 });

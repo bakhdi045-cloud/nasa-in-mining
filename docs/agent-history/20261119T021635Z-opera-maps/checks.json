@@ -1,0 +1,87 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "committed": false,
+  "checks": [
+    {
+      "command": "$trace = 'docs/agent-history/20261119T021635Z-opera-maps'\nNew-Item -ItemType Directory -Force -Path \"$trace/logs\" | Out-Null\nGet-FileHash -Algorithm SHA256 -LiteralPath cases/benguerir-opera-history/protocol.json | Out-File -Encoding utf8 \"$trace/logs/protocol-before-run.log\"\n.\\.venv\\Scripts\\python.exe -B -W ignore scripts/run_opera_history.py --publish *> \"$trace/logs/run-publish.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/run-publish.log",
+      "notes": "Protocol hash recorded before reading pixels. 46 dates, 37 map pairs, 81 manifest outputs and complete common support."
+    },
+    {
+      "command": "$r = 'docs/agent-history/20261119T021635Z-opera-maps'\n.\\.venv\\Scripts\\python.exe -B -W ignore scripts/run_opera_history.py *> \"$r/logs/run-repro.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/run-repro.log",
+      "notes": "Offline reproduction from the same inputs."
+    },
+    {
+      "command": "$r = 'docs/agent-history/20261119T021635Z-opera-maps'\n.\\.venv\\Scripts\\python.exe -B -W ignore \"$r/verify_maps.py\" 20261119T022230505833Z *> \"$r/logs/verify.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/verify.log",
+      "notes": "280 input hashes per run, 79/81 byte-identical files; the remaining two differ only by the run ID. 37 maps, 36 recounted statistics and 108 source checks. 43 pilot and 703 previous NISAR outputs verified."
+    },
+    {
+      "command": "npm.cmd run build *> ../docs/agent-history/20261119T021635Z-opera-maps/logs/build.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/build.log",
+      "notes": "TypeScript check and Vite production build."
+    },
+    {
+      "command": "npm.cmd test *> ../docs/agent-history/20261119T021635Z-opera-maps/logs/vitest.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/vitest.log",
+      "notes": "22/22."
+    },
+    {
+      "command": "npm.cmd run e2e *> ../docs/agent-history/20261119T021635Z-opera-maps/logs/e2e.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/e2e.log",
+      "notes": "26/26, desktop and mobile against the real local API. Autonomous in 100 s, port free, no remaining owned processes."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "No tracked whitespace errors."
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261119T022113123928Z",
+      "published": true,
+      "code_base_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+      "code_uncommitted": true,
+      "code_sha256": "d6e041cb602a92cf52a79f6cf03590a4edfa71e4ddedce5061a947e091224fa2",
+      "protocol_sha256": "c1903f1cb9ed9594007add2f7284584673e789ebde69eb1ed7fdb972cb95f5e4",
+      "input_count": 280,
+      "output_count": 81,
+      "comparison": "First mapping of the T154 Sentinel-1A series; older studies have different sensor geometry and periods."
+    },
+    {
+      "id": "20261119T022230505833Z",
+      "published": false,
+      "code_base_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+      "code_uncommitted": true,
+      "code_sha256": "d6e041cb602a92cf52a79f6cf03590a4edfa71e4ddedce5061a947e091224fa2",
+      "protocol_sha256": "c1903f1cb9ed9594007add2f7284584673e789ebde69eb1ed7fdb972cb95f5e4",
+      "input_count": 280,
+      "output_count": 81,
+      "comparison": "All 37 GeoTIFFs and PNGs identical. Only run IDs differ in index.html and summary.json."
+    }
+  ]
+}

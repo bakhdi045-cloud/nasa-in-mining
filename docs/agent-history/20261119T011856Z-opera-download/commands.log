@@ -1,0 +1,31 @@
+# PowerShell, répertoire racine de nasa-in-mining.
+# La sélection T154 a été lue dans docs/agent-history/20261118T233153Z-opera-history/tables/priority_summers.csv.
+# Les scripts lisent le jeton Earthdata existant sans l'imprimer. Aucun lien signé n'est écrit.
+
+$trace = 'docs/agent-history/20261119T011856Z-opera-download'
+New-Item -ItemType Directory -Force -Path "$trace/logs" | Out-Null
+.\.venv\Scripts\python.exe -B scripts/fetch_opera_history.py --sample *> "$trace/logs/sample.log"
+exit $LASTEXITCODE
+# Exit 1. Six fichiers 2020 vérifiés. Six réponses HTTP 401 de Data Pool sur la date 2023 après réessais.
+# Correction : transformer le chemin S3 officiel de la réponse CMR en URL HTTPS ASF Earthdata Cloud.
+
+$trace = 'docs/agent-history/20261119T011856Z-opera-download'
+.\.venv\Scripts\python.exe -B scripts/fetch_opera_history.py --sample *> "$trace/logs/sample-cloud.log"
+exit $LASTEXITCODE
+# Exit 0. Les six fichiers 2023 correspondent aux tailles et empreintes MD5 CMR. L'échantillon 2020 est relu depuis le cache.
+
+$trace = 'docs/agent-history/20261119T011856Z-opera-download'
+.\.venv\Scripts\python.exe -B scripts/fetch_opera_history.py --workers 10 *> "$trace/logs/download.log"
+exit $LASTEXITCODE
+# Exit 0. 276 fichiers vérifiés pour 46 dates, 1 190 237 926 octets.
+
+$trace = 'docs/agent-history/20261119T011856Z-opera-download'
+.\.venv\Scripts\python.exe -B scripts/fetch_opera_history.py --verify-only --workers 6 *> "$trace/logs/verify-offline.log"
+exit $LASTEXITCODE
+# Exit 0. Relecture entièrement locale des 276 fichiers.
+# Contrôle final en Python dans le shell PowerShell. Comparaison des deux manifestes
+# par clé (path, size_bytes, expected_md5, sha256, transform), vérification des chemins
+# et fichiers .part, contrôle des journaux, et vérification des SHA-256 du pilote publié.
+# Exit 0. Résultats consignés dans logs/final-check.log.
+
+git diff --check

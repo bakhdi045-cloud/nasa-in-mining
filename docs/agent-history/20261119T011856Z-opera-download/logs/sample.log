@@ -1,0 +1,9 @@
+Starting 12 files from 2 dates
+{"path": "2023/2023-06-07/OPERA_L2_RTC-S1_T154-329518-IW3_20230607T062909Z_20250204T123042Z_S1A_30_v1.0_VH.tif", "status": "download_failed", "failures": ["datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401"]}
+{"path": "2023/2023-06-07/OPERA_L2_RTC-S1_T154-329517-IW3_20230607T062906Z_20250204T123042Z_S1A_30_v1.0_VV.tif", "status": "download_failed", "failures": ["datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401"]}
+{"path": "2023/2023-06-07/OPERA_L2_RTC-S1_T154-329517-IW3_20230607T062906Z_20250204T123042Z_S1A_30_v1.0_VH.tif", "status": "download_failed", "failures": ["datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401"]}
+{"path": "2023/2023-06-07/OPERA_L2_RTC-S1_T154-329517-IW3_20230607T062906Z_20250204T123042Z_S1A_30_v1.0_mask.tif", "status": "download_failed", "failures": ["datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401"]}
+{"path": "2023/2023-06-07/OPERA_L2_RTC-S1_T154-329518-IW3_20230607T062909Z_20250204T123042Z_S1A_30_v1.0_mask.tif", "status": "download_failed", "failures": ["datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401"]}
+{"path": "2023/2023-06-07/OPERA_L2_RTC-S1_T154-329518-IW3_20230607T062909Z_20250204T123042Z_S1A_30_v1.0_VV.tif", "status": "download_failed", "failures": ["datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401", "datapool.asf.alaska.edu:HTTPError:401"]}
+Progress 12/12: {'downloaded_verified': 6, 'download_failed': 6}
+{"status": "incomplete", "checked_utc": "2026-11-19T01:21:02+00:00", "cache": ".cache/opera-history-t154", "planned_files": 12, "verified_files": 6, "verified_bytes": 25862629, "complete_dates": 1}

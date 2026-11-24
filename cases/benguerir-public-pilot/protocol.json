@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "design": "Retrospective pilot specified before processing its pixels. Review of catalogue geometry preceded specification.",
+  "collection": "OPERA_L2_RTC-S1_V1",
+  "period": ["2025-04-15", "2025-10-31"],
+  "latest_product_generation_day": "2026-03-12",
+  "track": "T045",
+  "platform": "S1C",
+  "product_version": "1.0",
+  "bursts": ["T045-094696-IW2", "T045-094697-IW2"],
+  "polarizations": ["VV", "VH"],
+  "minimum_dates": 12,
+  "minimum_daily_coverage": 0.9,
+  "baseline_count": 5,
+  "terminal_count": 3,
+  "maximum_terminal_gap_days": 15,
+  "threshold_db": 2.0,
+  "sensitivity_thresholds_db": [1.5, 2.5],
+  "mining_buffer_m": 90,
+  "optical_max_distance_days": 10,
+  "optical_min_coverage": 0.8,
+  "rain_days": 3,
+  "rules": {
+    "selection": "Use all in-period chronologically sorted dates with both bursts, both polarizations and matching dynamic masks. Keep the most recently generated eligible product per burst and acquisition day. Select the series by metadata and complete footprints before reading the pixels.",
+    "alignment": "UTM 29N, native 30 m grid, exact aligned placement. Keep mask code 0 and finite positive gamma-0 in both polarizations. Mosaic only for daily coverage screening. For analysis assign a pixel to the first burst that supplies valid support for all retained dates. Same native sample support in every reported comparison.",
+    "reference": "First five retained dates form a per-pixel median gamma-0 reference. Convert positive power ratios to dB before descriptive comparisons. No calibration using the terminal dates.",
+    "persistence": "Each of the last three valid daily deltas must exceed the same signed threshold relative to the reference; gaps between terminal dates must be at most 15 days. Other dates show trajectory, not independent repetitions. Estimate area and fractions on common support with three fixed thresholds.",
+    "control": "Compare original mapped controls with the same controls after exclusion of the 2019 published polygons and a 90 m margin, about three grid cells. The buffer is a sensitivity scenario, not a surveyed accuracy bound. Report descriptive results without calling the controls matched or independent.",
+    "optical": "Select the first sufficiently clear Sentinel-2 scene ranked by temporal distance to the last baseline date and the last radar date, with ties resolved by scene id. Screen with the SCL on the site and original controls; at most 10 days from each anchor. Compare NDVI descriptively on shared valid support. This compares two states, not dates of operations.",
+    "rain": "Use NASA POWER daily UTC IMERG precipitation for the cell containing the research area centroid. Sum the three full UTC days preceding each radar acquisition, with missing days reported as missing.",
+    "nisar": "Existing run is contextual. Its displayed acquisition dates do not overlap the 2025 pilot. Do not calculate agreement between these unlike periods."
+  }
+}

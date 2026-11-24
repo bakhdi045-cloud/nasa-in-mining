@@ -1,0 +1,33 @@
+# Catalogue and inventory commands, PowerShell, repository root.
+# Requests 2021 and 2023 first. No Earthdata credential or raster requested.
+$trace = 'docs/agent-history/20261118T233153Z-opera-history'
+New-Item -ItemType Directory -Force -Path "$trace/logs" | Out-Null
+.\.venv\Scripts\python.exe -B "$trace/fetch_metadata.py" 2021 2023 *> "$trace/logs/fetch-priority.log"
+exit $LASTEXITCODE
+# Exit 0, 358 / 186 granules, counts equal CMR-Hits.
+
+$trace = 'docs/agent-history/20261118T233153Z-opera-history'
+.\.venv\Scripts\python.exe -B "$trace/fetch_metadata.py" 2020 2022 2024 2025 *> "$trace/logs/fetch-other-years.log"
+exit $LASTEXITCODE
+# Exit 0, four additional years match CMR-Hits.
+
+$trace = 'docs/agent-history/20261118T233153Z-opera-history'
+.\.venv\Scripts\python.exe -B -W ignore "$trace/build_inventory.py" *> "$trace/logs/build.log"
+exit $LASTEXITCODE
+# Initial code: exit 0 but incomplete recognition of metadata links from the Data Pool host.
+# Initial log copied to logs/build-cumulus-only.log before accepting the two official ASF hosts.
+# Same command rerun after repair and again after generating the summer shortlist.
+# Final build: exit 0, 780 pass rows, 516 meet the catalogue filter, 46 shortlisted.
+
+$trace = 'docs/agent-history/20261118T233153Z-opera-history'
+.\.venv\Scripts\python.exe -B -W ignore "$trace/build_inventory.py" --output .cache/opera-history-repro *> "$trace/logs/repro.log"
+exit $LASTEXITCODE
+# Exit 0, separate offline output folder.
+
+$trace = 'docs/agent-history/20261118T233153Z-opera-history'
+.\.venv\Scripts\python.exe -B "$trace/verify_inventory.py" .cache/opera-history-repro *> "$trace/logs/verify.log"
+exit $LASTEXITCODE
+# Exit 0, six identical inventory files, 1,612 metadata IDs, 780 pass rows, 46 shortlist dates and 43 prior-pilot output hashes checked.
+
+git diff --check
+# Exit 0, no tracked diff whitespace problems.

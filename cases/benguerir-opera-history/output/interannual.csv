@@ -1,0 +1,7 @@
+polarization,region,median_delta_db
+VV,study,-0.31990885734558105
+VV,control,-0.13590216636657715
+VV,control_screened,-0.12979716062545776
+VH,study,-0.3560131788253784
+VH,control,0.09842038154602051
+VH,control_screened,0.10946869850158691

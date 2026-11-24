@@ -1,0 +1,80 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "changes_committed": false,
+  "scope": "Public catalogue feasibility, mining-map intersection and research framing; no new radar study run",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/research/2026-11-18-public-data/probe_catalogues.py *> docs/research/2026-11-18-public-data/logs/catalogue-probe.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 0,
+      "log": "logs/catalogue-probe-restricted.log",
+      "notes": "First execution in restricted network: 0/10 queries succeeded, ConnectionError. Script writes per-query failure states then exits 0. Original results preserved as catalogue_checks_restricted.json. No evidence of data absence."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/research/2026-11-18-public-data/probe_catalogues.py *> docs/research/2026-11-18-public-data/logs/catalogue-probe.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 0,
+      "log": "logs/catalogue-probe.log",
+      "notes": "Approved public network access: 8/10 queries succeeded; OPERA 2018 and 2026 ReadTimeout. Useful partial evidence preserved; the all-queries-success target was not met. Snapshot before retry retained."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/research/2026-11-18-public-data/probe_catalogues.py --retry-failed *> docs/research/2026-11-18-public-data/logs/catalogue-retry.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 0,
+      "log": "logs/catalogue-retry.log",
+      "notes": "Approved retry of two failed requests only: OPERA 2026 recovered; OPERA 2018 ReadTimeout again. Final evidence 9/10 successful, 2018 unresolved. No intervention terminated the commands."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -W ignore docs/research/2026-11-18-public-data/check_mining_polygons.py *> docs/research/2026-11-18-public-data/logs/mining-polygons.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/mining-polygons.log",
+      "notes": "Final offline recomputation, 1.72 s, using the public GeoPackage downloaded earlier with approved network access. Three polygons; control overlap 6.46329053 km2, fraction 0.04412989. No changes to study boundaries."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/research/2026-11-18-public-data/verify_research.py *> docs/research/2026-11-18-public-data/logs/verification.log; exit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/verification.log",
+      "notes": "2.12 s. Nine saved catalogue responses verified; downloaded GeoPackage hash matches; counts, syntax and research links pass. All 703 published output hashes match; study.json equals the archived published run. OPERA 2018 remains unresolved. Not a scientific validation."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/diff-check.log",
+      "notes": "Tracked-file patch whitespace check."
+    },
+    {
+      "command": null,
+      "cwd": ".",
+      "status": "not_run",
+      "exit_code": null,
+      "log": null,
+      "notes": "Python/Web/Playwright application suites not repeated: no application code changed. See prior closure reception for its own observed test results."
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261118T035545Z",
+      "published": true,
+      "executed_this_mission": false,
+      "code_commit": "4052c5abf51402aec2a6b1198eb169e2ece681c9",
+      "config_sha256": "24e48ebc62aa5174a81ce97eb1bc68b3e80f96009d516de1760b03aaa88084e9",
+      "study_protocol": "1.2.0",
+      "optical_inventory_protocol": "1.3.1",
+      "packet_id": "PK-61e8c6ff068319c9",
+      "comparison": "No recalculation or replacement; 703/703 output hashes match, published study.json identical to the archived run."
+    }
+  ],
+  "new_scientific_run": false,
+  "human_annotations_created": 0,
+  "scientific_validation_claimed": false
+}

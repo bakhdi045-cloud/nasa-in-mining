@@ -18,29 +18,29 @@ async function study(page: Page) {
   return (await page.request.get(`${LOCAL}/api/studies/${list[0].study_id}`)).json();
 }
 
-for (const lang of ["fr", "en", "ar"] as const) {
-  test(`surface study: five steps, accessibility, no overflow in ${lang}`, async ({ page }) => {
-    const external = await offline(page);
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`/?lang=${lang}`);
-    await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    await expect(page.locator(".steps li")).toHaveCount(5);
-    await expect(page.locator("#step-conclusion table.conclusions tbody tr").first()).toBeVisible();
-    const axe = await new AxeBuilder({ page }).exclude(".maplibregl-canvas").analyze();
-    const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-    expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`)).toEqual([]);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
-    expect(external).toEqual([]);
-    expect(errors).toEqual([]);
-  });
-}
+test("étude de surface : cinq étapes et accessibilité sur ordinateur", async ({ page }) => {
+  const external = await offline(page);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/?lang=ar");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.getByRole("link", { name: "Pilote public 2025" })).toBeVisible();
+  await expect(page.locator(".steps li")).toHaveCount(5);
+  await expect(page.locator("#step-conclusion table.conclusions tbody tr").first()).toBeVisible();
+  const axe = await new AxeBuilder({ page }).exclude(".maplibregl-canvas").analyze();
+  const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`)).toEqual([]);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  expect(external).toEqual([]);
+  expect(errors).toEqual([]);
+});
 
 test("surface study: numbers, dependencies and pending states match the recorded run; files are served", async ({ page }) => {
   const external = await offline(page);
   const data = await study(page);
-  await page.goto("/?lang=fr");
+  await page.goto("/");
   // optical support is counted per distinct optical pair
   const strict = data.evidence.optical.find((e: { mode: string }) => e.mode === "strict");
   await expect(page.locator("#step-comparison")).toContainText(`${strict.n_unique_optical_pairs} couple(s) Sentinel-2 distinct(s)`);
@@ -53,7 +53,7 @@ test("surface study: numbers, dependencies and pending states match the recorded
   await expect(page.locator("#step-conclusion table.conclusions tbody tr").first()).toContainText("indéterminée");
   // the selected window is shareable through the URL
   const w = data.windows.find((x: { status: string }) => x.status === "computed");
-  await page.goto(`/?lang=fr&pair=${w.window_id}&layer=quality`);
+  await page.goto(`/?pair=${w.window_id}&layer=quality`);
   await expect(page.getByRole("combobox").first()).toHaveValue(w.window_id);
   // every layer and export is served locally
   for (const l of data.layers) expect((await page.request.get(`${LOCAL}/api/studies/${data.study_id}/files/${l.url}`)).ok(), l.url).toBeTruthy();
@@ -68,13 +68,13 @@ test("surface study: the v2 case stays readable and its optical dependency is st
   const strict = data.evidence.optical.find((e: { mode: string }) => e.mode === "strict");
   expect([strict.n_radar_comparisons, strict.n_unique_optical_pairs]).toEqual([3, 2]);
   expect(data.evidence.derived_at_read).toBe(true);
-  await page.goto("/?lang=en&view=case");
+  await page.goto("/?view=case");
   await expect(page.locator(".kpi--lead .value__num")).toBeVisible();
 });
 
 test("surface study: print keeps the map snapshot, limits and sources", async ({ page }) => {
   await offline(page);
-  await page.goto("/?lang=en");
+  await page.goto("/");
   await expect(page.locator(".map__canvas canvas")).toHaveCount(1);
   await page.waitForTimeout(1500);
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));

@@ -1,0 +1,1412 @@
+{
+ "run_id": "20261118T214803755657Z",
+ "code_base_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+ "code_uncommitted": true,
+ "code": [
+  {
+   "path": "scripts/run_public_pilot.py",
+   "sha256": "b9895d667faa064ad52dc3f99e08cbf5644f0e39e8024927ccfcecdddd1710c3"
+  },
+  {
+   "path": "scripts/fetch_public_pilot.py",
+   "sha256": "22a00a4779074986b13380f402ffa32363b7a840d163b25bb7a58db2369c5d3c"
+  }
+ ],
+ "protocol_sha256": "59e67443f2dec9dba145d4d971bb7793227ca3e33a90b8e57732e54b230b67c5",
+ "inputs": [
+  {
+   "path": "cases/benguerir-public-pilot/protocol.json",
+   "sha256": "59e67443f2dec9dba145d4d971bb7793227ca3e33a90b8e57732e54b230b67c5"
+  },
+  {
+   "path": "docs/research/2026-11-18-public-data/catalogue_responses/opera_2025.json.gz",
+   "sha256": "8ba71e9edc1ff57523d8eae45fae22e86f93e825b7f4856af9209a2a25a85107"
+  },
+  {
+   "path": "cases/benguerir-surface-study/zones.geojson",
+   "sha256": "969e38262c30ebb5ccfdbe2b30773dc8154cc19c07c0fb6e39ea12e7e352e325"
+  },
+  {
+   "path": "cases/benguerir-surface-study/output/study.json",
+   "sha256": "cf0104c623dc6d4de7fed176cb070a8ab25d1e22bb5298d9705a6bc6bd8e7253"
+  },
+  {
+   "path": ".cache/public-research/global_mining_polygons_v2.gpkg",
+   "sha256": "6936e2743a21ba952b4de3e4b6f77099a0aa4479f7e2639d9d1b0787876a3ea1"
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0_VV.tif",
+   "sha256": "4c2d73c890a4a334bc31272b75bbaeeca252a630ac70e602e9814f81ef8961e0",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7248017,
+   "source_bytes": 7248017,
+   "bytes_crop": 786797
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0_VH.tif",
+   "sha256": "6092432b6b8b4c49584ee4493d701c6c6ddbcff9451ed6b51eb4991a209297be",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7323795,
+   "source_bytes": 7323795,
+   "bytes_crop": 792449
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0_mask.tif",
+   "sha256": "bd23c1e911008adc8fcb605b5cecb347cb43eb044abcef990b54207867dc511a",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250525T183248Z_20250926T024709Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49046,
+   "source_bytes": 49046,
+   "bytes_crop": 3174
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0_VV.tif",
+   "sha256": "2055dd997b02a096c909e75d91486ab7764c29d8c6ee7ab62dee4dce254dfbeb",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7224365,
+   "source_bytes": 7224365,
+   "bytes_crop": 653873
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0_VH.tif",
+   "sha256": "4eb408903499d19682dba8140ea7bb1116365f887619a92062df3d03a7816599",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7338001,
+   "source_bytes": 7338001,
+   "bytes_crop": 659602
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0_mask.tif",
+   "sha256": "0cf8e713403d514231aa067cca461916e3b79df7747b339e4b67c59831d008d1",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250525T183251Z_20250926T024709Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49084,
+   "source_bytes": 49084,
+   "bytes_crop": 3030
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0_VV.tif",
+   "sha256": "15ec6e2abbcf6e0542c3f102f3d17f50f06b8ce777249acb032cf44244d2c8bc",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7245135,
+   "source_bytes": 7245135,
+   "bytes_crop": 786729
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0_VH.tif",
+   "sha256": "a44957187b687117c0ad402d6a8ede43a62b96db2337e4f983428b8bd2997da9",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7325452,
+   "source_bytes": 7325452,
+   "bytes_crop": 793037
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0_mask.tif",
+   "sha256": "75fdaf08f62458bc6127930b83484608dd83fea2666b603abb7cd7f468a8eb96",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250606T183249Z_20250926T135738Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48228,
+   "source_bytes": 48228,
+   "bytes_crop": 3176
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0_VV.tif",
+   "sha256": "99eeadc53c8029801ece8ae7f46bd7753eaa78903dfcb3f6893c44a7c11d96db",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7225669,
+   "source_bytes": 7225669,
+   "bytes_crop": 653379
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0_VH.tif",
+   "sha256": "02e7341ed8fed52f6cb34dfacc77439d25f376494a9fe3c1b1de21313f4b4d66",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7347563,
+   "source_bytes": 7347563,
+   "bytes_crop": 659638
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0_mask.tif",
+   "sha256": "290c5254ac5a954def68f6382a65fe7389e8dfe21bf42ff9b00477c9857ada67",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250606T183252Z_20250926T135738Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48288,
+   "source_bytes": 48288,
+   "bytes_crop": 3033
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0_VV.tif",
+   "sha256": "3d0d76b12ffbe526ca8634c16ac9f0d7d5a29725e299619e04c65ba7b6cf4525",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7251574,
+   "source_bytes": 7251574,
+   "bytes_crop": 786087
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0_VH.tif",
+   "sha256": "23e097cba504f2767a974e39c3452313dec92b01c7e75a2895a183a682906751",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7327852,
+   "source_bytes": 7327852,
+   "bytes_crop": 792778
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0_mask.tif",
+   "sha256": "f9eaefd390b40e5a2762f622fcf5dba8ac598b173e3ee08c55cccd7a2211528b",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250618T183250Z_20250926T203040Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48239,
+   "source_bytes": 48239,
+   "bytes_crop": 3172
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0_VV.tif",
+   "sha256": "656bc215ad96b9c848b90f1cab3ccd50c5f29bc5428804de066e63fd7d7eaad0",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7233015,
+   "source_bytes": 7233015,
+   "bytes_crop": 655443
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0_VH.tif",
+   "sha256": "6ebe79860081577b6c79004bb60f1d4b735f51790fe813a56cf6402aa2384f3e",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7355760,
+   "source_bytes": 7355760,
+   "bytes_crop": 661502
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0_mask.tif",
+   "sha256": "5b846583ecfdc54078e7aa827a9f0777d932d326dce8fe3dbe69f28bf8b25aa2",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250618T183252Z_20250926T203040Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48288,
+   "source_bytes": 48288,
+   "bytes_crop": 3030
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0_VV.tif",
+   "sha256": "f7e15e10b954324c02bd116b58178c53fde22596b56ffde1904243f35087ec59",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7240470,
+   "source_bytes": 7240470,
+   "bytes_crop": 785024
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0_VH.tif",
+   "sha256": "3ec229b9801ca0b2808184ac6e150fa18973f35fa4f44c0578fbebe94aac76f4",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7324680,
+   "source_bytes": 7324680,
+   "bytes_crop": 792047
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0_mask.tif",
+   "sha256": "948745dd6c2c99379c00e2b3b7110280d8c21a4733b9aace6f94fd9199f2f70b",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250630T183250Z_20250927T025350Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48245,
+   "source_bytes": 48245,
+   "bytes_crop": 3172
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0_VV.tif",
+   "sha256": "7619493aae27f4a80f682e0ecbbc5b2a4f4895481c2e96ff5599c2c2aa7c354b",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7233022,
+   "source_bytes": 7233022,
+   "bytes_crop": 657816
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0_VH.tif",
+   "sha256": "1616ff7d3a8616bd19d03ee61ae045d42a0671fd33704c62eceda80cc3f7d7c4",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7354077,
+   "source_bytes": 7354077,
+   "bytes_crop": 664038
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0_mask.tif",
+   "sha256": "494c0d8fe413e3fc50a95b6c8ec385636f2926153623ff8d3f552204e86f0f05",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250630T183253Z_20250927T025350Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48293,
+   "source_bytes": 48293,
+   "bytes_crop": 3022
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0_VV.tif",
+   "sha256": "af7f5abf8f9bb25d38d1e60e7c11091742cb25aace8befc8ea24254ea0411d7e",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7247906,
+   "source_bytes": 7247906,
+   "bytes_crop": 787090
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0_VH.tif",
+   "sha256": "1970542ed0381e9d10eee960080f572ecb0fa3d11f006942b81d846aa01e6129",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7330635,
+   "source_bytes": 7330635,
+   "bytes_crop": 793789
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0_mask.tif",
+   "sha256": "8b9ef002b17c5293efad87e4be40d5c52b85f0ea5901a63313820203c9425f68",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250712T183251Z_20250928T023904Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48238,
+   "source_bytes": 48238,
+   "bytes_crop": 3174
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0_VV.tif",
+   "sha256": "a927fedb005f75a5bf4f9d9e071d616fefdd209fededc70d47e26505fa859f26",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7230130,
+   "source_bytes": 7230130,
+   "bytes_crop": 656386
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0_VH.tif",
+   "sha256": "ce555b2295fc1f03f0d21b62f4c5ba504ae1d25d6f716af09003cc8a903d6d69",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7352977,
+   "source_bytes": 7352977,
+   "bytes_crop": 662653
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0_mask.tif",
+   "sha256": "f92768bca07d9275401f42b81deebe0dea7afc854c0c9ecb50f77e6aaf37749a",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250712T183254Z_20250928T023904Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48290,
+   "source_bytes": 48290,
+   "bytes_crop": 3023
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0_VV.tif",
+   "sha256": "efe767ee9f1cb8de560693abc9ab40f49ce9d6c434693eeb5f0c28536410c222",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7250307,
+   "source_bytes": 7250307,
+   "bytes_crop": 785719
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0_VH.tif",
+   "sha256": "e8a3c106ca23a22662562912aaacfe0258cac2e05a0ba543c8a46e3be528aea9",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7331897,
+   "source_bytes": 7331897,
+   "bytes_crop": 792253
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0_mask.tif",
+   "sha256": "722d3333ae2650c2757fd88f320ee812da7510305d824e6d58438731d98cdb69",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250724T183252Z_20250927T123254Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49035,
+   "source_bytes": 49035,
+   "bytes_crop": 3172
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0_VV.tif",
+   "sha256": "dd69d5d3093a2bed75b400b5a3cb01d5806b852e97ded3792f9df5917a6480f4",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7230353,
+   "source_bytes": 7230353,
+   "bytes_crop": 655619
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0_VH.tif",
+   "sha256": "d73ee82b6bc6128129f9060eb7c34becc89b27bca165e828510d897d074865e1",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7355887,
+   "source_bytes": 7355887,
+   "bytes_crop": 661978
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0_mask.tif",
+   "sha256": "69c68a41a34a64abfc5de667431f2d77fdf1c5da4e9418bdfeaa12b6dfec2ef2",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250724T183255Z_20250927T123254Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49086,
+   "source_bytes": 49086,
+   "bytes_crop": 3032
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0_VV.tif",
+   "sha256": "52d41bec7ca512ffe3ad33fa288842c10edd5465dda81a8012a5eab0b9943e6d",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7249265,
+   "source_bytes": 7249265,
+   "bytes_crop": 786949
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0_VH.tif",
+   "sha256": "6ce9ea41c322e30d19b88945f5d5ee21403faf44d2fe4d9ffea5e3096a9450e1",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7330223,
+   "source_bytes": 7330223,
+   "bytes_crop": 793433
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0_mask.tif",
+   "sha256": "42ee8c258b1511ae0c8fac63905832f08d449d74cd35e95bebafbcdeb55c93c4",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250805T183253Z_20250927T183828Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49039,
+   "source_bytes": 49039,
+   "bytes_crop": 3177
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0_VV.tif",
+   "sha256": "a832b79e4a993ce6bb1eead4db2b9f9ab26baacdb5ec4d14ac9ed9b662655e2d",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7232237,
+   "source_bytes": 7232237,
+   "bytes_crop": 654756
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0_VH.tif",
+   "sha256": "caab5c8af29d48b58e97c13c62f836191c51ba4329e60fd81ec8f7d7b95dc1fa",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7356266,
+   "source_bytes": 7356266,
+   "bytes_crop": 660977
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0_mask.tif",
+   "sha256": "e0a3b8a50d5b459c012dc23e701a27d4c9d290d82fc526f0d0b9467e7541bc18",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250805T183255Z_20250927T183828Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49077,
+   "source_bytes": 49077,
+   "bytes_crop": 3030
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0_VV.tif",
+   "sha256": "3ac54a0f5671f9a27b2ccc751878220df2f1157f3b393ad23ea459c6728fe38a",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7239466,
+   "source_bytes": 7239466,
+   "bytes_crop": 790374
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0_VH.tif",
+   "sha256": "ba2367dd06d46fb7f65087c1e6165ccbeb41083eb389f6c0af0ae2278b2e6948",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7319022,
+   "source_bytes": 7319022,
+   "bytes_crop": 796974
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0_mask.tif",
+   "sha256": "e347fb653ff7d02e1d3f8e9afaddbd768ef5d75d14963834956d01ca9d630bc6",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250817T183253Z_20250928T032357Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48236,
+   "source_bytes": 48236,
+   "bytes_crop": 3169
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0_VV.tif",
+   "sha256": "31fb28ded1829db6499b9f86dc792e6afc7b50c7ed191dc6f3c91576187ea20b",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7227907,
+   "source_bytes": 7227907,
+   "bytes_crop": 651240
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0_VH.tif",
+   "sha256": "4fef499346f567c33673a0491a74c3628c11d58aa86cb9557aefc7e4890b2500",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7347576,
+   "source_bytes": 7347576,
+   "bytes_crop": 657405
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0_mask.tif",
+   "sha256": "a5aea47422a2a56bea399cf379763c445b23b65b77cb47debe18ca9fbbc89ad4",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250817T183256Z_20250928T032357Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 48276,
+   "source_bytes": 48276,
+   "bytes_crop": 3030
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0_VV.tif",
+   "sha256": "d1b8702964150a7537399511cff246449e18c5ed7eff7b3c84f46308d3d0447c",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7250409,
+   "source_bytes": 7250409,
+   "bytes_crop": 791816
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0_VH.tif",
+   "sha256": "5d787eee6d352713f31e37cbf2028264406756ed98db1314c80f8646c65abbe6",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7331214,
+   "source_bytes": 7331214,
+   "bytes_crop": 798311
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0_mask.tif",
+   "sha256": "5534c8660af9c87c8fbc961a9b8966e4f87d4b079d3024bcb5452f4464668f15",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250829T183253Z_20250928T095722Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49027,
+   "source_bytes": 49027,
+   "bytes_crop": 3167
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0_VV.tif",
+   "sha256": "a69b2d6a1da0d2fd73061287b92ae38ad4e65676e6d6fa9db766e97ca9d5c52c",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7232967,
+   "source_bytes": 7232967,
+   "bytes_crop": 650549
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0_VH.tif",
+   "sha256": "f2801f40fb767991dfb6af59a2d179f307aeec874c09aed2bacf9a488b98127a",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7356274,
+   "source_bytes": 7356274,
+   "bytes_crop": 656551
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0_mask.tif",
+   "sha256": "38b0350b09653021d8df17740eab163a91d05def79eb38942c83044e7fe333f8",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250829T183256Z_20250928T095722Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49078,
+   "source_bytes": 49078,
+   "bytes_crop": 3029
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0_VV.tif",
+   "sha256": "6d02b42e0deafdc610a6ea59e901551cb2fabc1a9143d89ecb6d21c43c306b2b",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7250554,
+   "source_bytes": 7250554,
+   "bytes_crop": 792048
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0_VH.tif",
+   "sha256": "f00e3b5b1817dfddfe0f4010cd8b6141e7c11932548f55e80fd83885fbb00a6a",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7329532,
+   "source_bytes": 7329532,
+   "bytes_crop": 798431
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0_mask.tif",
+   "sha256": "1dcc46b3762dc3f85cfa012626f2fd3f5f35d1401fa647477dd7f4e4b2887738",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250910T183254Z_20250928T152320Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49032,
+   "source_bytes": 49032,
+   "bytes_crop": 3166
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0_VV.tif",
+   "sha256": "a270a36357dcf3ba3ed1ae0600277a5720a176eedfe8d42729f26731828cb7e1",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7232353,
+   "source_bytes": 7232353,
+   "bytes_crop": 649313
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0_VH.tif",
+   "sha256": "2961e617d28985bcbaf22badaa235be5a55bcb9abbaf7b6f1f7ec531eb3ba363",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7355831,
+   "source_bytes": 7355831,
+   "bytes_crop": 655444
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0_mask.tif",
+   "sha256": "bfd4ee8af12dd8e9c3cc1d141e186119a5901eb1a4bb7543a6459089ce77bc3c",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250910T183257Z_20250928T152320Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49067,
+   "source_bytes": 49067,
+   "bytes_crop": 3038
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0_VV.tif",
+   "sha256": "200c195029807427d1853e29436532d4e2ad032e5c9793c35bd96e62c12b01a2",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7251103,
+   "source_bytes": 7251103,
+   "bytes_crop": 791320
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0_VH.tif",
+   "sha256": "4dc012ce2cfa456c99b0043af13b30c5d53c3be7137e61b4652ca5a9627b9a02",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7329182,
+   "source_bytes": 7329182,
+   "bytes_crop": 797553
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0_mask.tif",
+   "sha256": "7a6b76ffdd24e93902b5196d23522ab984d7107e98ad2caf12d0916aa33c9bed",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20250922T183254Z_20250923T153418Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49057,
+   "source_bytes": 49057,
+   "bytes_crop": 3169
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0_VV.tif",
+   "sha256": "8790cd0e6ee01eb4308ef668c713acd363636563f8f1f0a7e31d18a72a746e8e",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7228132,
+   "source_bytes": 7228132,
+   "bytes_crop": 649298
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0_VH.tif",
+   "sha256": "fb8ebc2ed7736a3cf9bf51673d639fa831a8aa5b51a0d8a6f7cc8dae4dc82aac",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7350873,
+   "source_bytes": 7350873,
+   "bytes_crop": 655318
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0_mask.tif",
+   "sha256": "0cce28b8fda0365a5f16bb543a38ca39924063286dd9ea9a96ea041f82b050bc",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20250922T183257Z_20250923T153418Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49078,
+   "source_bytes": 49078,
+   "bytes_crop": 3037
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0_VV.tif",
+   "sha256": "6d306ae1f31aabc17a6419c242cd406945d2a0dbac2c676025b51e4a07a63f8b",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7253108,
+   "source_bytes": 7253108,
+   "bytes_crop": 791040
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0_VH.tif",
+   "sha256": "f3854eb06811e2f5654353d0708a4bdd54356888d5fbe8ce4de3d5e07a391f17",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7331757,
+   "source_bytes": 7331757,
+   "bytes_crop": 797173
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0_mask.tif",
+   "sha256": "264e13e07e38ec4acec2f7da4c89fb700c170116a74294d1efa6e1765ce9f56f",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251004T183254Z_20251005T004831Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49048,
+   "source_bytes": 49048,
+   "bytes_crop": 3169
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0_VV.tif",
+   "sha256": "bac9a1404153d9b298d77f8eeb8059279f985207b699a5c48630bbf60c70eb70",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7227465,
+   "source_bytes": 7227465,
+   "bytes_crop": 649262
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0_VH.tif",
+   "sha256": "04cc80b80f8c90bec7c530ee57402ebecba110882c587c3b6e0641ed8729dd91",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7350065,
+   "source_bytes": 7350065,
+   "bytes_crop": 655344
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0_mask.tif",
+   "sha256": "3cff7155b0876d28cc1ca12eb8f1c1c3206c781c55f324f53009d287b3a28a23",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251004T183257Z_20251005T004831Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49087,
+   "source_bytes": 49087,
+   "bytes_crop": 3036
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0_VV.tif",
+   "sha256": "c0e073536763c65f68c39c36d4bc364baf8938d14fdebc2a771cd139b1092b9f",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7253264,
+   "source_bytes": 7253264,
+   "bytes_crop": 793173
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0_VH.tif",
+   "sha256": "d3e455fa61bc8aac60f6a2745005bf3e96af8882f8866bb55b07f56c4aa38d3d",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7333884,
+   "source_bytes": 7333884,
+   "bytes_crop": 799599
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0_mask.tif",
+   "sha256": "6e80a9e203c14844b53eb98f7e78ea5b82ac8e279407cfa8e0dde07f4e333e70",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251016T183255Z_20251016T221552Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49049,
+   "source_bytes": 49049,
+   "bytes_crop": 3163
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0_VV.tif",
+   "sha256": "1dc0cd8cf9648c6680999670ae6ed6f82e7113c621cdf0884dbeed2fb99f180b",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7232608,
+   "source_bytes": 7232608,
+   "bytes_crop": 648189
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0_VH.tif",
+   "sha256": "4e0d55775a03306a2567867bce61f61db5643d73d599500b14c9b122b23ab9b5",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7359172,
+   "source_bytes": 7359172,
+   "bytes_crop": 654272
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0_mask.tif",
+   "sha256": "f1a604b2470ae339044807b9c060cbec42921069ddcc60de121359609330ebfd",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251016T183257Z_20251016T221552Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49056,
+   "source_bytes": 49056,
+   "bytes_crop": 3038
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0_VV.tif",
+   "sha256": "0dd7ee89cee6e8ea8e54a1fa94fc3fc9595c171157248f3474e9bc5af4dc281e",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7254627,
+   "source_bytes": 7254627,
+   "bytes_crop": 793339
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0_VH.tif",
+   "sha256": "425a86bbc6cd37d50c46335f1f82e43d1a4835c2debfee00a26dde2ad554e135",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7334589,
+   "source_bytes": 7334589,
+   "bytes_crop": 799546
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0_mask.tif",
+   "sha256": "a48771421cc930fd77d2cbb3841c9513a3c0891bf7f1d9ed947777c8e435c9ca",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094696-IW2_20251028T183254Z_20251031T042942Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49048,
+   "source_bytes": 49048,
+   "bytes_crop": 3167
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0_VV.tif",
+   "sha256": "bd9ac3bf7850328d38ec59aa48673d2f1fd4dc757df82e4fd11f64f9dca35fda",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0_VV.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7234171,
+   "source_bytes": 7234171,
+   "bytes_crop": 648037
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0_VH.tif",
+   "sha256": "8c2f86fcdbadb29a4d49b9d1cf17cc33b1543f90718f3ee6c2dff2b8fff00a77",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0_VH.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 7361942,
+   "source_bytes": 7361942,
+   "bytes_crop": 654248
+  },
+  {
+   "path": ".cache/public-pilot/radar/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0_mask.tif",
+   "sha256": "badddabf6269300609113760b4043c1fac2b906dbe2e3530ada05484fe6146f3",
+   "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0/OPERA_L2_RTC-S1_T045-094697-IW2_20251028T183257Z_20251031T042942Z_S1C_30_v1.0_mask.tif",
+   "bounds": [
+    602280,
+    3559260,
+    618600,
+    3579600
+   ],
+   "bytes_transferred": 49071,
+   "source_bytes": 49071,
+   "bytes_crop": 3038
+  },
+  {
+   "path": ".cache/public-pilot/rain.json",
+   "sha256": "c7648f311cda5cb344a115f16ab537f0fc9ca5f8ca1ea81011f6c349d2ae6360"
+  },
+  {
+   "path": ".cache/public-pilot/context.json",
+   "sha256": "cff661e1b1e823c4dfd6edacf6f908f5e3d987c638245898b207e3b0d97385b2"
+  },
+  {
+   "path": ".cache/public-pilot/optical/S2A_29SPR_20250711_1_L2A/stack.tif",
+   "sha256": "de1b886b99325996ccb87b21af899b8423b5a2ccdab09c39a7990067598a21c1"
+  },
+  {
+   "path": ".cache/public-pilot/optical/S2A_29SPR_20250711_1_L2A/scl.tif",
+   "sha256": "c85e3d8f3bbdcdad42ff82a63658c578b7a46351c937ca15fc25cb67c04b922e"
+  },
+  {
+   "path": ".cache/public-pilot/optical/S2B_29SPR_20251101_0_L2A/stack.tif",
+   "sha256": "5e55c704e92fb22345827b4dcc275cda94aafc9e7354c111ed7ba84b1e101a68"
+  },
+  {
+   "path": ".cache/public-pilot/optical/S2B_29SPR_20251101_0_L2A/scl.tif",
+   "sha256": "be156590441b2d828ddecc97160c6377dd755517d56d449bd87fa79d749ec1d2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "layers/common_support.png",
+   "sha256": "26196b8ebf2307455c41f30b4d0be0839cedcbfd6e5b47c3c20295fa06018567"
+  },
+  {
+   "path": "layers/ndvi_delta.png",
+   "sha256": "6ba435604d3e13a69e5fbad55847204f0bee202b3cf147c75dd4f2a70706d758"
+  },
+  {
+   "path": "layers/VH_2025-05-25.png",
+   "sha256": "7b09ecd6e692ccb5dded86b416a0ffa80d31ca7866689d7a4ce7f54a3cee2821"
+  },
+  {
+   "path": "layers/VH_2025-06-06.png",
+   "sha256": "6a294f9dd95609a61988b17fa8139ef7209af78285e8a2cf9db8de72020cde49"
+  },
+  {
+   "path": "layers/VH_2025-06-18.png",
+   "sha256": "829cdf1131a25a0a2681c40d77b669d001a570b1fa9c2a6cc24ce30b0491a5c2"
+  },
+  {
+   "path": "layers/VH_2025-06-30.png",
+   "sha256": "274b6d728fd46590ed23a5fb393c8c0f30c7ffa474c79c6656af7f1ffa127643"
+  },
+  {
+   "path": "layers/VH_2025-07-12.png",
+   "sha256": "c868808140c21fa6726b59f988f0f616e52fa7b89921fa8b786ece1cf134f350"
+  },
+  {
+   "path": "layers/VH_2025-07-24.png",
+   "sha256": "089bb0a26a6eaf21dbb7b207317ee24c9077adf6af281230f4735c8986b6acad"
+  },
+  {
+   "path": "layers/VH_2025-08-05.png",
+   "sha256": "b742d9bae0523729d7c9c944636d2bb6663bd108bf1c0f33c81336429daf48f8"
+  },
+  {
+   "path": "layers/VH_2025-08-17.png",
+   "sha256": "54b059c504aa85b330ff364659d0fbce27ae37035ce3d0f0a704e3d63d0307f8"
+  },
+  {
+   "path": "layers/VH_2025-08-29.png",
+   "sha256": "fb1b59313853dcec7ad3751682461411428bd2d27454fb6372e3587e0f0f6b45"
+  },
+  {
+   "path": "layers/VH_2025-09-10.png",
+   "sha256": "504b68dd0920e2df705af7c16e219966693549e425380144a666cad0658f78bb"
+  },
+  {
+   "path": "layers/VH_2025-09-22.png",
+   "sha256": "debebee42de1de51aa868a2811f3d76df0ea74385a54daec627586bf4c8d85ef"
+  },
+  {
+   "path": "layers/VH_2025-10-04.png",
+   "sha256": "ef46ac4071ae01e46e2eeab066948aab4d958e68d9886339166581381b40bc1d"
+  },
+  {
+   "path": "layers/VH_2025-10-16.png",
+   "sha256": "635a172d4c6713178b0448a9490768be37955b6663cb1d371e77a3598d60ae43"
+  },
+  {
+   "path": "layers/VH_2025-10-28.png",
+   "sha256": "8ce60900b65eef4bd04f8d25081960b778beddf99c9dac7d5358e4a9ea4bae9a"
+  },
+  {
+   "path": "layers/VH_persistence.png",
+   "sha256": "ff6d0d8c8140198194986ab1239ae5df7e7ba908940507607fb1134c41de1061"
+  },
+  {
+   "path": "layers/VV_2025-05-25.png",
+   "sha256": "c523a98e903a09b33f83ae7c9d9815446703cb46dffda52460fbf21e1935e624"
+  },
+  {
+   "path": "layers/VV_2025-06-06.png",
+   "sha256": "60578851f97ece7e79acc398097b41928576b90beae1e931209fea439a7080c7"
+  },
+  {
+   "path": "layers/VV_2025-06-18.png",
+   "sha256": "896c1f501d6e2d3dc1f593ee14521fca444525c65cc115970c1dc8eab050138b"
+  },
+  {
+   "path": "layers/VV_2025-06-30.png",
+   "sha256": "9bd3e050881534bc6884df7497bcdbc1b8d21bf9bf975688f1fc925fef6bf45a"
+  },
+  {
+   "path": "layers/VV_2025-07-12.png",
+   "sha256": "954570c2497d71cda1d3e0e5c2b61f024ffc89d22ab1996d38151ef1122e3700"
+  },
+  {
+   "path": "layers/VV_2025-07-24.png",
+   "sha256": "cc3587fe5b3d3e73613b64975d02512e296bd1f67b6845ee638a5b21743b5eed"
+  },
+  {
+   "path": "layers/VV_2025-08-05.png",
+   "sha256": "cf9d08eccf9bf0c29b2b9ea8cb911fd0ad75bd11affd97fe89756a1e45c02749"
+  },
+  {
+   "path": "layers/VV_2025-08-17.png",
+   "sha256": "db4d9a68dad60fced2596667f568dc6c983de7da90cc428bac1322fe68afdc16"
+  },
+  {
+   "path": "layers/VV_2025-08-29.png",
+   "sha256": "553cfaa97ae83c68f366ffd042a1c8d499b87c543ea6d86a994b977ec326e07a"
+  },
+  {
+   "path": "layers/VV_2025-09-10.png",
+   "sha256": "5b3e5ff0e1e55b776a7b6b470c32e392011a683abbe77c34cdaf97d33f85d068"
+  },
+  {
+   "path": "layers/VV_2025-09-22.png",
+   "sha256": "199094904b7fcc95d982be95ae562c80bd10cf41ea9db12e9f53ac89278e9aea"
+  },
+  {
+   "path": "layers/VV_2025-10-04.png",
+   "sha256": "d4e8a18bbbe89f17e8c61a2b2e1b9dc2cd15f61bf5e2d237a042d006b2e9229b"
+  },
+  {
+   "path": "layers/VV_2025-10-16.png",
+   "sha256": "6ae1bf0cacbc4d7df590e8f7a714ad1ccc431b6326712834efe322504e0d651e"
+  },
+  {
+   "path": "layers/VV_2025-10-28.png",
+   "sha256": "395f0cb774c5ce6031b8d23f2ad51f10680fa70be459824cc14b500fda1f5cdf"
+  },
+  {
+   "path": "layers/VV_persistence.png",
+   "sha256": "248ae0c5de607032629918cff1505e923a268988ada436b245284f869457261e"
+  },
+  {
+   "path": "protocol.json",
+   "sha256": "1c0463fd1d633257e9a92e5bd8e4a0a0b110ab758ffc3f5c5eceabce32e4461f"
+  },
+  {
+   "path": "rasters/common_support.tif",
+   "sha256": "4ee06224a666c779ddd18c9c4828956116b5656c422a93106a29953d17823fff"
+  },
+  {
+   "path": "rasters/ndvi_delta.tif",
+   "sha256": "130b4be0a1b5e65876e2ea992f83464cb8e944d00e23fa639335f863b305e213"
+  },
+  {
+   "path": "rasters/VH_persistence.tif",
+   "sha256": "62d21a0f09fd4881461dd7ad4c4e5f3965b7e9c097a0da06094f9bedaccc8047"
+  },
+  {
+   "path": "rasters/VH_time_series.tif",
+   "sha256": "18bc17d190738eec536f35a1e57fbb094a2456fcbf89717f2a33e4025c0dfcd9"
+  },
+  {
+   "path": "rasters/VV_persistence.tif",
+   "sha256": "27fc564cf450c38f0dfb118cf27c5949b04de8cc39ec7eff4cbb975cee22aa59"
+  },
+  {
+   "path": "rasters/VV_time_series.tif",
+   "sha256": "ccbb9a36148e5bb49ddbabdb9836701cf6fc5d44239cbc3c787f36768c739e05"
+  },
+  {
+   "path": "statistics.csv",
+   "sha256": "20d8e77e8786e62c5b5abbc384f515351cdf773d57c9bf7211c5e3824f72d76a"
+  },
+  {
+   "path": "summary.json",
+   "sha256": "1b7ffc933cc3197f4f30e126c24e8b00e95277d91602ef219d1ea0685eb96ede"
+  },
+  {
+   "path": "time_series.csv",
+   "sha256": "1dc262ee6fe87a3e09edb7fdc7b83c120b167a928e59e1481c98130575eeb62e"
+  },
+  {
+   "path": "zones.geojson",
+   "sha256": "3bfcfc99d78fd598ff9926793884a197fa0528a7cf2e9b737b8312a1d357b0ba"
+  }
+ ]
+}

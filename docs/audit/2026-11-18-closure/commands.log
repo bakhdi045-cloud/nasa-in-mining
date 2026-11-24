@@ -1,0 +1,36 @@
+2026-11-18 - Réception de la clôture technique
+Racine : C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining
+
+[root] git status --short
+Initial : ?? .vscode/ uniquement, non touché.
+[root] git branch --show-current
+feature/technical-closure
+[root] git rev-parse HEAD
+c33ae08a6e8a1de5f1273235602f8cefc877763b
+[root] git log -8 --oneline
+Les huit commits annoncés ont été retrouvés, de 8821cbf à c33ae08.
+
+[root] .\.venv\Scripts\python.exe -B -W ignore -m unittest discover -s tests *> .cache/closure-reception/python.log; exit $LASTEXITCODE
+Code 0, 148 tests, 306.593 s, OK. Journal copié dans logs/python.log.
+
+[root] .\.venv\Scripts\python.exe -B scripts/verify_optical_quality.py *> .cache/closure-reception/optical.log; exit $LASTEXITCODE
+Code 0, 84 crops, 9 pairs, catalogue 4 / possible 2 / confirmed 1. Journal copié dans logs/optical.log.
+
+[web, environnement restreint] npm.cmd run test:launcher *> ../.cache/closure-reception/launcher.log; exit $LASTEXITCODE
+Code 1, 10/14 tests, 30.799 s ; retour autonome, aucune intervention. Quatre assertions attendant un arrêt réussi échouent.
+Journal copié dans logs/launcher-restricted.log.
+
+[web, hors restriction après approbation de l'environnement] npm.cmd run test:launcher *> ../.cache/closure-reception/launcher-unrestricted.log; exit $LASTEXITCODE
+Code 0, 14/14, 13.875 s, retour autonome. Journal copié dans logs/launcher-unrestricted.log.
+
+[web] npm.cmd test *> ../.cache/closure-reception/web.log; exit $LASTEXITCODE
+Code 0, 22 tests, 13.01 s. Journal copié dans logs/web.log.
+
+[root] .\.venv\Scripts\python.exe -B docs/audit/2026-11-18-closure/verify_reception.py *> docs/audit/2026-11-18-closure/logs/evidence.log; exit $LASTEXITCODE
+Code 0. Voir evidence.json : empreintes, chaîne produits/CSV/paires, dates, bornes par énumération indépendante, comparaison du run de reproduction conservé.
+
+[root] git diff --check
+Code 0. Contrôle local JSON/liens dans logs/artifact-check.log.
+
+Lectures ciblées : AGENTS.md, AGENT_HANDOFF.md, README, dernière passation, scripts d'inventaire/vérification, optical_quality.py, packet.py, test de séparation historique, lanceur et ses tests, HUMAN_INPUTS_NEEDED.md et dossier de revue du périmètre.
+Non exécutés : nouveau run scientifique, téléchargement de données, nouvelle interrogation de catalogue, Playwright complet, build, typecheck, npm ci, clone vierge, annotation, revue humaine, envoi externe, commit/push/PR.

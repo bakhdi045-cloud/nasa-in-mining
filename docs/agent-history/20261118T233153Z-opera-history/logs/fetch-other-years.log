@@ -1,0 +1,4 @@
+{"year": 2020, "status": "ok", "hits": 367, "pages": 1, "snapshot": "catalogue/2020.json.gz", "sha256": "eb4a541b0d7bd30847fb7eaddc7b313104d32bb6f8bbd7bd7cea6dd35f8f3ac2"}
+{"year": 2022, "status": "ok", "hits": 170, "pages": 1, "snapshot": "catalogue/2022.json.gz", "sha256": "7240e191a274af3f86dec2be754cb1db6c629516598518accfe042ebe861e342"}
+{"year": 2024, "status": "ok", "hits": 225, "pages": 1, "snapshot": "catalogue/2024.json.gz", "sha256": "92f1139bb0919ca89f52e0bc4bd77f423072131536a83d292da634da435aec97"}
+{"year": 2025, "status": "ok", "hits": 306, "pages": 1, "snapshot": "catalogue/2025.json.gz", "sha256": "a1581d733ddddbc9c12fac68e2603d626867eb60a5c3b7ba5fb5a8b66bfcba4d"}

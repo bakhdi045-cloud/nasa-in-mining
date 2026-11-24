@@ -1,0 +1,13 @@
+﻿{
+  "published_run": "20261118T214803755657Z",
+  "reproduction": "20261118T214829509699Z",
+  "input_hashes_verified": 95,
+  "outputs_verified_per_run": 43,
+  "bit_identical_outputs": 42,
+  "output_difference": [
+    "summary.json"
+  ],
+  "summary_identical_excluding_run_id": true,
+  "persistence_stats_recounted": 18,
+  "historical_outputs_verified": 703
+}

@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "data_nature": "real",
+  "scope": "Retrospective descriptive radar comparison of Benguerir and the existing controls. Rules specified after catalogue inventory and before reading the historical pixel values.",
+  "period": [2020, 2021, 2022, 2023, 2024, 2025],
+  "season_months": [6, 7, 8],
+  "orbit": "T154",
+  "platform": "Sentinel-1A",
+  "product": "OPERA RTC-S1 v1.0",
+  "software": {"SAS": "1.0.2", "ISCE3": "0.15.0", "S1Reader": "0.2.4"},
+  "polarizations": ["VV", "VH"],
+  "bursts": ["T154-329517-IW3", "T154-329518-IW3"],
+  "grid_epsg": 32629,
+  "pixel_spacing_m": 30,
+  "mask_code": 0,
+  "endpoint_date_count": 3,
+  "terminal_spacing_days": 12,
+  "main_threshold_db": 2.0,
+  "sensitivity_thresholds_db": [1.5, 2.0, 2.5],
+  "roles": {"2020": "historical", "2021": "historical", "2022": "historical", "2023": "historical", "2024": "reserved_temporal_readout", "2025": "separate_from_S1C_pilot"},
+  "rules": {
+    "domain": "Pilot research footprint, original control and screened control. Area is based on 30 m projected cell centres. Controls are geographic comparators without land-cover matching.",
+    "quality": "Finite positive VV and VH and product validity mask code 0. Place data on their original, aligned UTM grid with no resampling. Per-date and per-summer valid counts use the union of the two burst supports.",
+    "common_support": "A cell must have both polarizations valid on all 46 dates in the same burst. Where both bursts qualify, choose the first listed burst for every date. Mask all other cells in every change output.",
+    "within_summer": "Use the first three and last three selected acquisitions. Delta = 10 log10(ratio of late to early median linear gamma-zero). Persistence = all three terminal acquisitions at least +threshold dB or all three at most -threshold dB relative to the median early power. Reference and terminal dates are disjoint.",
+    "between_summers": "Within each summer compute monthly medians in linear power, then the median of the three monthly medians. Delta = 10 log10(ratio of summer 2025 to summer 2020). Report upward and downward summer recurrence as separate counts from zero to six at the main threshold.",
+    "interpretation": "Descriptive pixel maps and area fractions. No claim of mining activity, significance or causal attribution. No labels, optical or precipitation comparison in this radar mapping step."
+  }
+}

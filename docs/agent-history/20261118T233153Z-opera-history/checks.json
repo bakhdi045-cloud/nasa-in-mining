@@ -1,0 +1,76 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "committed": false,
+  "checks": [
+    {
+      "command": "$trace = 'docs/agent-history/20261118T233153Z-opera-history'\nNew-Item -ItemType Directory -Force -Path \"$trace/logs\" | Out-Null\n.\\.venv\\Scripts\\python.exe -B \"$trace/fetch_metadata.py\" 2021 2023 *> \"$trace/logs/fetch-priority.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/fetch-priority.log",
+      "notes": "2021: 358 metadata entries; 2023: 186. Each matches CMR-Hits in one page."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261118T233153Z-opera-history'\n.\\.venv\\Scripts\\python.exe -B \"$trace/fetch_metadata.py\" 2020 2022 2024 2025 *> \"$trace/logs/fetch-other-years.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/fetch-other-years.log",
+      "notes": "2020/2022/2024/2025: 367, 170, 225, 306 granules. Each matches CMR-Hits in one page."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261118T233153Z-opera-history'\n.\\.venv\\Scripts\\python.exe -B -W ignore \"$trace/build_inventory.py\" *> \"$trace/logs/build.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "failed",
+      "exit_code": 0,
+      "log": "logs/build-cumulus-only.log",
+      "notes": "Initial computation exited normally but recognized only Cumulus HTTPS URLs. Comparison of CMR metadata showed that older valid catalogue links use ASF Data Pool. Initial counts were superseded."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261118T233153Z-opera-history'\n.\\.venv\\Scripts\\python.exe -B -W ignore \"$trace/build_inventory.py\" *> \"$trace/logs/build.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/build.log",
+      "notes": "Final computation recognizes both ASF hosts. 780 pass/processing-chain rows, 516 eligible under the catalogue filter and 46 summer priority rows."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261118T233153Z-opera-history'\n.\\.venv\\Scripts\\python.exe -B -W ignore \"$trace/build_inventory.py\" --output .cache/opera-history-repro *> \"$trace/logs/repro.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/repro.log",
+      "notes": "Independent offline table build from the same stored snapshots."
+    },
+    {
+      "command": "$trace = 'docs/agent-history/20261118T233153Z-opera-history'\n.\\.venv\\Scripts\\python.exe -B \"$trace/verify_inventory.py\" .cache/opera-history-repro *> \"$trace/logs/verify.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/verify.log",
+      "notes": "Six input checksums, 1,612 concept IDs, 780 pass rows, 46 shortlist dates. Six byte-identical tables/summary files; 43 prior published pilot output hashes verified."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "No whitespace problems in tracked changes."
+    },
+    {
+      "command": null,
+      "cwd": ".",
+      "status": "not_run",
+      "exit_code": null,
+      "log": null,
+      "notes": "App suites were not rerun because this change adds an offline inventory and the README link only."
+    }
+  ],
+  "runs": [],
+  "prior_pilot_integrity": {
+    "run_id": "20261118T214803755657Z",
+    "verified_outputs": 43
+  }
+}

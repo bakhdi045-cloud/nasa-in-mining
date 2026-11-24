@@ -1,0 +1,7 @@
+﻿year,cmr_granules,calendar_dates,pass_groups,eligible_pass_groups,eligible_calendar_dates,relative_orbits,platforms,product_versions,sas_versions
+2020,367,182,182,122,122,T045|T052|T154,Sentinel-1A|Sentinel-1B,1.0,1.0.2
+2021,358,179,179,120,120,T045|T052|T154,Sentinel-1A|Sentinel-1B,1.0,1.0.2
+2022,170,85,85,57,57,T045|T052|T154,Sentinel-1A,1.0,1.0.2
+2023,186,90,90,60,60,T045|T052|T154,Sentinel-1A,1.0,1.0.1|1.0.2
+2024,225,91,96,59,59,T045|T052|T154,Sentinel-1A,1.0,1.0.1|1.0.2|1.0.4
+2025,306,148,148,98,98,T045|T052|T154,Sentinel-1A|Sentinel-1C,1.0,1.0.2|1.0.4

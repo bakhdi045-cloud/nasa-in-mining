@@ -4,14 +4,14 @@ import { ZONE_STYLE } from "./zoneStyle";
 
 const rgb = (c: number[]) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${(c[3] ?? 255) / 255})`;
 
-export function Legend({ layer }: { layer?: Layer }) {
+export function Legend({ layer, zoneStyles = ZONE_STYLE }: { layer?: Layer; zoneStyles?: typeof ZONE_STYLE }) {
   const { t, f } = useI18n();
   const lg = layer?.legend;
   return (
     <div className="legend" role="group" aria-label={t("map.legend")}>
       <p className="legend__title">{t("map.legend")}</p>
       <ul className="legend__zones">
-        {Object.entries(ZONE_STYLE).map(([role, st]) => (
+        {Object.entries(zoneStyles).map(([role, st]) => (
           <li key={role}>
             <svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke={st.color} strokeWidth={st.width + 0.6} strokeDasharray={st.dash ? "4 3" : undefined} /></svg>
             {t(st.key)}

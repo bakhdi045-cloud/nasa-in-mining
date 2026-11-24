@@ -1,0 +1,25 @@
+Starting 276 files from 46 dates
+Progress 12/276: {'cached_verified': 6, 'downloaded_verified': 6}
+Progress 24/276: {'cached_verified': 6, 'downloaded_verified': 18}
+Progress 36/276: {'cached_verified': 6, 'downloaded_verified': 30}
+Progress 48/276: {'cached_verified': 6, 'downloaded_verified': 42}
+Progress 60/276: {'cached_verified': 6, 'downloaded_verified': 54}
+Progress 72/276: {'cached_verified': 6, 'downloaded_verified': 66}
+Progress 84/276: {'cached_verified': 6, 'downloaded_verified': 78}
+Progress 96/276: {'cached_verified': 6, 'downloaded_verified': 90}
+Progress 108/276: {'cached_verified': 6, 'downloaded_verified': 102}
+Progress 120/276: {'cached_verified': 6, 'downloaded_verified': 114}
+Progress 132/276: {'cached_verified': 12, 'downloaded_verified': 120}
+Progress 144/276: {'cached_verified': 12, 'downloaded_verified': 132}
+Progress 156/276: {'cached_verified': 12, 'downloaded_verified': 144}
+Progress 168/276: {'cached_verified': 12, 'downloaded_verified': 156}
+Progress 180/276: {'cached_verified': 12, 'downloaded_verified': 168}
+Progress 192/276: {'cached_verified': 12, 'downloaded_verified': 180}
+Progress 204/276: {'cached_verified': 12, 'downloaded_verified': 192}
+Progress 216/276: {'cached_verified': 12, 'downloaded_verified': 204}
+Progress 228/276: {'cached_verified': 12, 'downloaded_verified': 216}
+Progress 240/276: {'cached_verified': 12, 'downloaded_verified': 228}
+Progress 252/276: {'cached_verified': 12, 'downloaded_verified': 240}
+Progress 264/276: {'cached_verified': 12, 'downloaded_verified': 252}
+Progress 276/276: {'cached_verified': 12, 'downloaded_verified': 264}
+{"status": "complete", "checked_utc": "2026-11-19T01:26:01+00:00", "cache": ".cache/opera-history-t154", "planned_files": 276, "verified_files": 276, "verified_bytes": 1190237926, "complete_dates": 46}

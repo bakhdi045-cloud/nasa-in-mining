@@ -1,0 +1,159 @@
+{
+  "collection": "C2777436413-ASF",
+  "search_bbox_wgs84": [
+    -7.9136,
+    32.1641,
+    -7.7416,
+    32.348
+  ],
+  "epsg_for_area": 32629,
+  "generation_cutoff_for_candidates": "2026-03-12",
+  "min_geometric_fraction_each_zone": 0.99,
+  "season_rules": {
+    "minimum_eligible_dates": 4,
+    "full_three_calendar_months_represented": true,
+    "minimum_span_days": 45,
+    "maximum_internal_gap_days": 24
+  },
+  "region_areas_km2": {
+    "study": 39.54763952619512,
+    "control": 146.46060789355815,
+    "control_screened": 138.33045095940233
+  },
+  "zone_file": "cases/benguerir-public-pilot/output/zones.geojson",
+  "zone_sha256": "3bfcfc99d78fd598ff9926793884a197fa0528a7cf2e9b737b8312a1d357b0ba",
+  "pilot_sha256": "1b7ffc933cc3197f4f30e126c24e8b00e95277d91602ef219d1ea0685eb96ede",
+  "pilot_dates_matched": 14,
+  "metadata_granules": 1612,
+  "pass_groups": 780,
+  "duplicate_generations_within_series": 50,
+  "unique_physical_passes": 775,
+  "eligible_pass_groups": 516,
+  "orbit_groups": {
+    "T045": 261,
+    "T052": 259,
+    "T154": 260
+  },
+  "years": [
+    {
+      "year": 2020,
+      "cmr_granules": 367,
+      "calendar_dates": 182,
+      "pass_groups": 182,
+      "eligible_pass_groups": 122,
+      "eligible_calendar_dates": 122,
+      "relative_orbits": "T045|T052|T154",
+      "platforms": "Sentinel-1A|Sentinel-1B",
+      "product_versions": "1.0",
+      "sas_versions": "1.0.2"
+    },
+    {
+      "year": 2021,
+      "cmr_granules": 358,
+      "calendar_dates": 179,
+      "pass_groups": 179,
+      "eligible_pass_groups": 120,
+      "eligible_calendar_dates": 120,
+      "relative_orbits": "T045|T052|T154",
+      "platforms": "Sentinel-1A|Sentinel-1B",
+      "product_versions": "1.0",
+      "sas_versions": "1.0.2"
+    },
+    {
+      "year": 2022,
+      "cmr_granules": 170,
+      "calendar_dates": 85,
+      "pass_groups": 85,
+      "eligible_pass_groups": 57,
+      "eligible_calendar_dates": 57,
+      "relative_orbits": "T045|T052|T154",
+      "platforms": "Sentinel-1A",
+      "product_versions": "1.0",
+      "sas_versions": "1.0.2"
+    },
+    {
+      "year": 2023,
+      "cmr_granules": 186,
+      "calendar_dates": 90,
+      "pass_groups": 90,
+      "eligible_pass_groups": 60,
+      "eligible_calendar_dates": 60,
+      "relative_orbits": "T045|T052|T154",
+      "platforms": "Sentinel-1A",
+      "product_versions": "1.0",
+      "sas_versions": "1.0.1|1.0.2"
+    },
+    {
+      "year": 2024,
+      "cmr_granules": 225,
+      "calendar_dates": 91,
+      "pass_groups": 96,
+      "eligible_pass_groups": 59,
+      "eligible_calendar_dates": 59,
+      "relative_orbits": "T045|T052|T154",
+      "platforms": "Sentinel-1A",
+      "product_versions": "1.0",
+      "sas_versions": "1.0.1|1.0.2|1.0.4"
+    },
+    {
+      "year": 2025,
+      "cmr_granules": 306,
+      "calendar_dates": 148,
+      "pass_groups": 148,
+      "eligible_pass_groups": 98,
+      "eligible_calendar_dates": 98,
+      "relative_orbits": "T045|T052|T154",
+      "platforms": "Sentinel-1A|Sentinel-1C",
+      "product_versions": "1.0",
+      "sas_versions": "1.0.2|1.0.4"
+    }
+  ],
+  "recommended_summer_series": {
+    "series": {
+      "relative_orbit": "T154",
+      "orbit_direction": "DESCENDING",
+      "platform": "Sentinel-1A",
+      "product_version": "1.0",
+      "sas_version": "1.0.2",
+      "isce3_version": "0.15.0",
+      "s1reader_version": "0.2.4",
+      "pixel_spacing_m": 30,
+      "burst_ids": "T154-329517-IW3|T154-329518-IW3",
+      "season": "JJA"
+    },
+    "seasons": [
+      {
+        "year": 2020,
+        "eligible_dates": 7,
+        "max_gap_days": 12
+      },
+      {
+        "year": 2021,
+        "eligible_dates": 8,
+        "max_gap_days": 12
+      },
+      {
+        "year": 2022,
+        "eligible_dates": 7,
+        "max_gap_days": 12
+      },
+      {
+        "year": 2023,
+        "eligible_dates": 8,
+        "max_gap_days": 12
+      },
+      {
+        "year": 2024,
+        "eligible_dates": 8,
+        "max_gap_days": 12
+      },
+      {
+        "year": 2025,
+        "eligible_dates": 8,
+        "max_gap_days": 12
+      }
+    ]
+  },
+  "recommended_summer_passes": 46,
+  "recommended_summer_bytes_vv_vh_mask": 1190237926
+}

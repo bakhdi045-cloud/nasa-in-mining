@@ -35,7 +35,6 @@ export function useCase(): CaseState {
 
 /** Shareable view state kept in the URL: language, case, run, pair and layer. */
 export interface UrlState {
-  lang?: string;
   case?: string;
   run?: string;
   pair?: string;
@@ -48,7 +47,7 @@ export function readUrl(): UrlState {
   try {
     const q = new URLSearchParams(window.location.search);
     const out: UrlState = {};
-    for (const k of ["lang", "case", "run", "pair", "layer", "view", "study"] as const) {
+    for (const k of ["case", "run", "pair", "layer", "view", "study"] as const) {
       const v = q.get(k);
       if (v) out[k] = v;
     }

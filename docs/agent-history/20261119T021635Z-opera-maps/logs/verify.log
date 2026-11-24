@@ -1,0 +1,15 @@
+{
+  "outputs_per_run": 81,
+  "bit_identical_outputs": 79,
+  "run_id_only": [
+    "index.html",
+    "summary.json"
+  ],
+  "verified_maps": 37,
+  "regional_stats_recounted": 36,
+  "source_cell_year_polarization_comparisons": 108,
+  "previous_outputs": {
+    "benguerir-public-pilot": 43,
+    "benguerir-surface-study": 703
+  }
+}

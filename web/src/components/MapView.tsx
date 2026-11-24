@@ -4,6 +4,7 @@ import { useI18n } from "../i18nContext";
 import { useCase, type ResultKind } from "../state";
 import { Legend } from "./Legend";
 import { ZONE_STYLE } from "./zoneStyle";
+import { mapLocale } from "./mapLocale";
 // The MapLibre 6 worker is a self-contained module; it is shipped as a local asset (works offline).
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 
@@ -66,6 +67,7 @@ export function MapView() {
         container: holder.current,
         style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#3b4246" } }] },
         center: [lon, lat], zoom: 11.2, attributionControl: false, maxZoom: 16, minZoom: 8,
+        locale: mapLocale, touchZoomRotate: false, touchPitch: false,
         canvasContextAttributes: { preserveDrawingBuffer: true },
       });
       map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");

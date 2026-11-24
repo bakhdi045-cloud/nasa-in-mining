@@ -1,0 +1,44 @@
+{
+ "started_utc": "2026-11-18T21:56:15.182Z",
+ "port": 8799,
+ "timeout_ms": 900000,
+ "grace_ms": 10000,
+ "port_before": "free",
+ "ended_utc": "2026-11-18T21:57:47.958Z",
+ "duration_s": 93,
+ "playwright_exit_code": 0,
+ "playwright_exit_seen": true,
+ "spawn_error": null,
+ "timed_out": false,
+ "owned": [
+  {
+   "pid": 11936,
+   "role": "spawned by the runner"
+  },
+  {
+   "pid": 8404,
+   "role": "server (pid file written by the server itself)"
+  },
+  {
+   "pid": 30672,
+   "role": "launcher's child (written by e2e/serve.mjs)"
+  },
+  {
+   "pid": 37052,
+   "role": "launcher (written by e2e/serve.mjs)"
+  }
+ ],
+ "ownership_rejected": [],
+ "owned_alive_when_playwright_ended": [],
+ "termination_actions": [],
+ "owned_survivors": [],
+ "port_after": "free",
+ "listener_pids_after": [],
+ "listener_inspection": "n/a",
+ "finalization_overran": false,
+ "exitCode": 0,
+ "status": "passed",
+ "autonomous": true,
+ "notes": [],
+ "exit_code": 0
+}

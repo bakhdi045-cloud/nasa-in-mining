@@ -1,10 +1,20 @@
 # NASA in Mining
 
 Observation de sites miniers avec les produits radar NISAR : une étude exploratoire réelle (mine de phosphate de
-Benguerir, Maroc, juin–octobre 2026), un pipeline reproductible, une API légère et une interface web FR/EN/AR.
+Benguerir, Maroc, juin–octobre 2026), un pipeline reproductible, une API légère et une interface web sur ordinateur, en français.
+
+**Périmètre de l’interface.** Concevoir et tester les nouvelles fonctionnalités sur ordinateur, en français, avec souris et clavier. Le même périmètre s’applique à l’atlas et aux vues NISAR.
 
 **Niveau de présentation : étude exploratoire calculée, avec associations entre observations et limites explicites.**
 Aucune observation de terrain n'a été utilisée ; les produits NISAR sont provisoires.
+
+**Orientation prioritaire — 18 novembre 2026 : projet étudiant fondé exclusivement sur des sources publiques.** Le propriétaire n'a pas d'accès opérateur OCP ; le livrable vise une étude reproductible des changements de surface, de leur persistance et de leur contexte optique/pluviométrique, sans revendiquer de validation terrain ou de contour officiel.
+La [recherche de sources et ses vérifications](docs/research/2026-11-18-public-data/REPORT.md) confirme des archives OPERA/Sentinel-1 sur Benguerir et un jeu public d'emprises minières : [sources](docs/research/2026-11-18-public-data/SOURCES.md), [plan scientifique](docs/research/2026-11-18-public-data/PLAN_ETUDE.md), [prochain prompt : pilote public](docs/research/2026-11-18-public-data/PROMPT_AGENT.md).
+Le **pilote public 2025 est calculé et disponible dans l'interface** via « Pilote public 2025 » (`/pilot`). Il couvre 14 dates OPERA/Sentinel‑1C, deux scènes Sentinel‑2 et la pluie IMERG. Le [rapport d'exécution](docs/agent-history/20261118T214803Z-public-data-pilot/REPORT.md) donne les résultats, les limites et les commandes pour reproduire l'analyse. [Vérifications](docs/agent-history/20261118T214803Z-public-data-pilot/checks.json).
+L’**inventaire OPERA 2020–2025 est complet sur l’emprise interrogée**, avec 2021 et 2023 vérifiés au catalogue NASA CMR. La [passation](docs/agent-history/20261118T233153Z-opera-history/REPORT.md) décrit la [table par passage](docs/agent-history/20261118T233153Z-opera-history/tables/acquisitions.csv) et la [sélection recommandée de 46 dates estivales](docs/agent-history/20261118T233153Z-opera-history/tables/priority_summers.csv) sur Sentinel‑1A T154. La couverture est estimée à partir des empreintes géométriques du catalogue.
+Les **276 GeoTIFF des 46 dates T154 sont téléchargés et vérifiés** dans le cache local `.cache/opera-history-t154/`. Le [rapport de téléchargement](docs/agent-history/20261119T011856Z-opera-download/REPORT.md) contient la provenance et le [manifeste des fichiers](docs/agent-history/20261119T011856Z-opera-download/download_manifest.json).
+Les **37 cartes historiques T154 sont calculées**. L’atlas local est disponible via « Cartes 2020–2025 » depuis le pilote ou à l’adresse `/historique/`. Les [résultats et contrôles](docs/agent-history/20261119T021635Z-opera-maps/REPORT.md) couvrent les variations saisonnières VV/VH, leur persistance et leur récurrence, l’écart 2025–2020 et le support commun des pixels.
+L’[atlas interactif](cases/benguerir-opera-history/output/atlas-interactif.html) permet de zoomer à la molette ou avec +/− et de se déplacer à la souris ou au clavier. [Passation de la version ordinateur en français](docs/agent-history/20261123T162604Z-interface-fr-ordinateur/REPORT.md).
 
 **Orientation du 16 novembre 2026 : Benguerir OCP uniquement, étude de changements de surface.** À partir de l'[audit](docs/audit/2026-11-16/AUDIT.md)
 et du [plan](docs/audit/2026-11-16/PLAN_EXECUTION.md), la branche `feature/benguerir-surface-study` ajoute une étude de variation de
@@ -30,6 +40,11 @@ aucun lot strict à trois groupes n'est constitué et il ne peut pas l'être ave
 
 **Revue reçue — 18 novembre 2026 (état avant cette clôture) :** [revue et erratum](docs/audit/2026-11-18-readiness/REVIEW.md), [contrôles observés](docs/audit/2026-11-18-readiness/checks.json) et [prompt exécuté](docs/audit/2026-11-18-readiness/PROMPT_AGENT.md).
 Ses constats sur l'inventaire (qualités non évaluées, désaccords masqués) et sur le lanceur (attente indéfinie si l'arrêt échoue) sont traités ; son erratum (28 unités partiellement observées) est confirmé.
+
+**Réception de la clôture — 18 novembre 2026 :** [évaluation vérifiée](docs/audit/2026-11-18-closure/REVIEW.md),
+[contrôles](docs/audit/2026-11-18-closure/checks.json) et [prochaine mission : dossier scientifique et collecte](docs/audit/2026-11-18-closure/PROMPT_AGENT.md).
+148 tests Python, 22 tests web et l'inventaire 4/2/1 confirmés. Le lanceur rend la main sans intervention en environnement restreint
+(10/14 tests, quatre assertions d'arrêt échouées) et passe 14/14 hors restriction. La suite porte sur les preuves indépendantes et le périmètre ; l'étude reste non validée.
 
 ## Question et observable
 

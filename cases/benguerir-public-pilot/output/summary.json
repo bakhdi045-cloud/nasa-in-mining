@@ -1,0 +1,2157 @@
+{
+ "schema_version": 1,
+ "id": "benguerir-public-pilot",
+ "run_id": "20261118T214803755657Z",
+ "site": "Benguerir",
+ "data_nature": "real",
+ "dates": [
+  "2025-05-25",
+  "2025-06-06",
+  "2025-06-18",
+  "2025-06-30",
+  "2025-07-12",
+  "2025-07-24",
+  "2025-08-05",
+  "2025-08-17",
+  "2025-08-29",
+  "2025-09-10",
+  "2025-09-22",
+  "2025-10-04",
+  "2025-10-16",
+  "2025-10-28"
+ ],
+ "reference_dates": [
+  "2025-05-25",
+  "2025-06-06",
+  "2025-06-18",
+  "2025-06-30",
+  "2025-07-12"
+ ],
+ "terminal_dates": [
+  "2025-10-04",
+  "2025-10-16",
+  "2025-10-28"
+ ],
+ "coverage": [
+  {
+   "date": "2025-05-25",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-05-25T18:32:48.000Z",
+    "2025-05-25T18:32:51.000Z"
+   ]
+  },
+  {
+   "date": "2025-06-06",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-06-06T18:32:49.000Z",
+    "2025-06-06T18:32:52.000Z"
+   ]
+  },
+  {
+   "date": "2025-06-18",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-06-18T18:32:50.000Z",
+    "2025-06-18T18:32:52.000Z"
+   ]
+  },
+  {
+   "date": "2025-06-30",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-06-30T18:32:50.000Z",
+    "2025-06-30T18:32:53.000Z"
+   ]
+  },
+  {
+   "date": "2025-07-12",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-07-12T18:32:51.000Z",
+    "2025-07-12T18:32:54.000Z"
+   ]
+  },
+  {
+   "date": "2025-07-24",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-07-24T18:32:52.000Z",
+    "2025-07-24T18:32:55.000Z"
+   ]
+  },
+  {
+   "date": "2025-08-05",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-08-05T18:32:53.000Z",
+    "2025-08-05T18:32:55.000Z"
+   ]
+  },
+  {
+   "date": "2025-08-17",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-08-17T18:32:53.000Z",
+    "2025-08-17T18:32:56.000Z"
+   ]
+  },
+  {
+   "date": "2025-08-29",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-08-29T18:32:53.000Z",
+    "2025-08-29T18:32:56.000Z"
+   ]
+  },
+  {
+   "date": "2025-09-10",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-09-10T18:32:54.000Z",
+    "2025-09-10T18:32:57.000Z"
+   ]
+  },
+  {
+   "date": "2025-09-22",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-09-22T18:32:54.000Z",
+    "2025-09-22T18:32:57.000Z"
+   ]
+  },
+  {
+   "date": "2025-10-04",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-10-04T18:32:54.000Z",
+    "2025-10-04T18:32:57.000Z"
+   ]
+  },
+  {
+   "date": "2025-10-16",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-10-16T18:32:55.000Z",
+    "2025-10-16T18:32:57.000Z"
+   ]
+  },
+  {
+   "date": "2025-10-28",
+   "coverage": {
+    "study": 1.0,
+    "control": 1.0,
+    "control_screened": 1.0
+   },
+   "accepted": true,
+   "acquisitions_utc": [
+    "2025-10-28T18:32:54.000Z",
+    "2025-10-28T18:32:57.000Z"
+   ]
+  }
+ ],
+ "threshold_db": 2.0,
+ "buffer_m": 90,
+ "threshold_sensitivity": [
+  {
+   "pol": "VV",
+   "threshold_db": 1.5,
+   "region": "study",
+   "grid_cells": 43938,
+   "observed_cells": 43938,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.09882106604761255,
+   "persistent_km2": 3.9078
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 1.5,
+   "region": "control",
+   "grid_cells": 162731,
+   "observed_cells": 162731,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.15295794900787188,
+   "persistent_km2": 22.4019
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "grid_cells": 153670,
+   "observed_cells": 153670,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.15557363180842065,
+   "persistent_km2": 21.5163
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 2.0,
+   "region": "study",
+   "grid_cells": 43938,
+   "observed_cells": 43938,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.060403295552824435,
+   "persistent_km2": 2.3886
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 2.0,
+   "region": "control",
+   "grid_cells": 162731,
+   "observed_cells": 162731,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.08296513878732387,
+   "persistent_km2": 12.1509
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "grid_cells": 153670,
+   "observed_cells": 153670,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.08440814732869135,
+   "persistent_km2": 11.6739
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 2.5,
+   "region": "study",
+   "grid_cells": 43938,
+   "observed_cells": 43938,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.0401247211980518,
+   "persistent_km2": 1.5867
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 2.5,
+   "region": "control",
+   "grid_cells": 162731,
+   "observed_cells": 162731,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.04369173666971874,
+   "persistent_km2": 6.399
+  },
+  {
+   "pol": "VV",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "grid_cells": 153670,
+   "observed_cells": 153670,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.044647621526648015,
+   "persistent_km2": 6.1749
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 1.5,
+   "region": "study",
+   "grid_cells": 43938,
+   "observed_cells": 43938,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.14270107879284447,
+   "persistent_km2": 5.643
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 1.5,
+   "region": "control",
+   "grid_cells": 162731,
+   "observed_cells": 162731,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.15390429604685033,
+   "persistent_km2": 22.5405
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 1.5,
+   "region": "control_screened",
+   "grid_cells": 153670,
+   "observed_cells": 153670,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.1548122600377432,
+   "persistent_km2": 21.411
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 2.0,
+   "region": "study",
+   "grid_cells": 43938,
+   "observed_cells": 43938,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.0865082616414038,
+   "persistent_km2": 3.4209
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 2.0,
+   "region": "control",
+   "grid_cells": 162731,
+   "observed_cells": 162731,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.08817619261234799,
+   "persistent_km2": 12.9141
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 2.0,
+   "region": "control_screened",
+   "grid_cells": 153670,
+   "observed_cells": 153670,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.0888917810893473,
+   "persistent_km2": 12.294
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 2.5,
+   "region": "study",
+   "grid_cells": 43938,
+   "observed_cells": 43938,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.05430379170649552,
+   "persistent_km2": 2.1474
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 2.5,
+   "region": "control",
+   "grid_cells": 162731,
+   "observed_cells": 162731,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.048220683213401255,
+   "persistent_km2": 7.0623
+  },
+  {
+   "pol": "VH",
+   "threshold_db": 2.5,
+   "region": "control_screened",
+   "grid_cells": 153670,
+   "observed_cells": 153670,
+   "observed_fraction": 1.0,
+   "persistent_fraction": 0.048571614498600896,
+   "persistent_km2": 6.7176
+  }
+ ],
+ "series": [
+  {
+   "pol": "VV",
+   "date": "2025-05-25",
+   "phase": "reference",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-06-06",
+   "phase": "reference",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-06-18",
+   "phase": "reference",
+   "rain_mm": 4.57,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-06-30",
+   "phase": "reference",
+   "rain_mm": 1.39,
+   "median_db": {
+    "study": 0.02927958220243454,
+    "control": 0.13117042183876038,
+    "control_screened": 0.13025736808776855
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-07-12",
+   "phase": "reference",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-07-24",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.06571726500988007,
+    "control": -0.03874395415186882,
+    "control_screened": -0.03853815048933029
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-08-05",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.04667995125055313,
+    "control": -0.009637418203055859,
+    "control_screened": -0.008820146322250366
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-08-17",
+   "phase": "evaluation",
+   "rain_mm": 0.04,
+   "median_db": {
+    "study": 0.22982919216156006,
+    "control": 0.302977979183197,
+    "control_screened": 0.3019506335258484
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-08-29",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.1330878734588623,
+    "control": -0.07674151659011841,
+    "control_screened": -0.07269682735204697
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-09-10",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.0625653862953186,
+    "control": -0.04480597376823425,
+    "control_screened": -0.04385824501514435
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-09-22",
+   "phase": "evaluation",
+   "rain_mm": 0.05,
+   "median_db": {
+    "study": -0.05077367275953293,
+    "control": -0.01821761205792427,
+    "control_screened": -0.01624973490834236
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-10-04",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.054830361157655716,
+    "control": -0.10677822679281235,
+    "control_screened": -0.10770291090011597
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-10-16",
+   "phase": "evaluation",
+   "rain_mm": 0.47,
+   "median_db": {
+    "study": -0.04904414340853691,
+    "control": -0.08236348628997803,
+    "control_screened": -0.07887038588523865
+   }
+  },
+  {
+   "pol": "VV",
+   "date": "2025-10-28",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.09595687687397003,
+    "control": -0.15215149521827698,
+    "control_screened": -0.1508501172065735
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-05-25",
+   "phase": "reference",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-06-06",
+   "phase": "reference",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-06-18",
+   "phase": "reference",
+   "rain_mm": 4.57,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-06-30",
+   "phase": "reference",
+   "rain_mm": 1.39,
+   "median_db": {
+    "study": 0.1645745187997818,
+    "control": 0.26149246096611023,
+    "control_screened": 0.25644081830978394
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-07-12",
+   "phase": "reference",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": 0.0,
+    "control": 0.0,
+    "control_screened": 0.0
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-07-24",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.2963213622570038,
+    "control": -0.0448044054210186,
+    "control_screened": -0.04558989405632019
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-08-05",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.04602324217557907,
+    "control": 0.13291461765766144,
+    "control_screened": 0.12785965204238892
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-08-17",
+   "phase": "evaluation",
+   "rain_mm": 0.04,
+   "median_db": {
+    "study": 0.5939130783081055,
+    "control": 0.7082504034042358,
+    "control_screened": 0.70298171043396
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-08-29",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.42060744762420654,
+    "control": -0.11491473019123077,
+    "control_screened": -0.10924186557531357
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-09-10",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.29667529463768005,
+    "control": -0.04094886779785156,
+    "control_screened": -0.03639423847198486
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-09-22",
+   "phase": "evaluation",
+   "rain_mm": 0.05,
+   "median_db": {
+    "study": -0.27406442165374756,
+    "control": 0.0037699490785598755,
+    "control_screened": 0.0066065071150660515
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-10-04",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.4600462317466736,
+    "control": -0.18841923773288727,
+    "control_screened": -0.1807747334241867
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-10-16",
+   "phase": "evaluation",
+   "rain_mm": 0.47,
+   "median_db": {
+    "study": -0.4921557903289795,
+    "control": -0.18194299936294556,
+    "control_screened": -0.17325656116008759
+   }
+  },
+  {
+   "pol": "VH",
+   "date": "2025-10-28",
+   "phase": "evaluation",
+   "rain_mm": 0.0,
+   "median_db": {
+    "study": -0.6548190116882324,
+    "control": -0.2930343747138977,
+    "control_screened": -0.286432683467865
+   }
+  }
+ ],
+ "layers": [
+  {
+   "id": "common_support",
+   "url": "layers/common_support.png",
+   "kind": "support",
+   "pol": null,
+   "date": null,
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": 0,
+   "vmax": 1,
+   "cmap": "viridis",
+   "levels": 254,
+   "stops": [
+    "#440154",
+    "#472b7a",
+    "#3b518a",
+    "#2c718e",
+    "#208f8c",
+    "#27ad80",
+    "#5bc862",
+    "#aadb32",
+    "#fde724"
+   ],
+   "sha256": "26196b8ebf2307455c41f30b4d0be0839cedcbfd6e5b47c3c20295fa06018567"
+  },
+  {
+   "id": "VV_persistence",
+   "url": "layers/VV_persistence.png",
+   "kind": "persistence",
+   "pol": "VV",
+   "date": null,
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "classes": {
+    "-1": [
+     45,
+     117,
+     207,
+     255
+    ],
+    "0": [
+     204,
+     209,
+     211,
+     195
+    ],
+    "1": [
+     223,
+     96,
+     37,
+     255
+    ]
+   },
+   "sha256": "248ae0c5de607032629918cff1505e923a268988ada436b245284f869457261e"
+  },
+  {
+   "id": "VV_2025-05-25",
+   "url": "layers/VV_2025-05-25.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-05-25",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "c523a98e903a09b33f83ae7c9d9815446703cb46dffda52460fbf21e1935e624"
+  },
+  {
+   "id": "VV_2025-06-06",
+   "url": "layers/VV_2025-06-06.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-06-06",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "60578851f97ece7e79acc398097b41928576b90beae1e931209fea439a7080c7"
+  },
+  {
+   "id": "VV_2025-06-18",
+   "url": "layers/VV_2025-06-18.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-06-18",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "896c1f501d6e2d3dc1f593ee14521fca444525c65cc115970c1dc8eab050138b"
+  },
+  {
+   "id": "VV_2025-06-30",
+   "url": "layers/VV_2025-06-30.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-06-30",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "9bd3e050881534bc6884df7497bcdbc1b8d21bf9bf975688f1fc925fef6bf45a"
+  },
+  {
+   "id": "VV_2025-07-12",
+   "url": "layers/VV_2025-07-12.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-07-12",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "954570c2497d71cda1d3e0e5c2b61f024ffc89d22ab1996d38151ef1122e3700"
+  },
+  {
+   "id": "VV_2025-07-24",
+   "url": "layers/VV_2025-07-24.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-07-24",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "cc3587fe5b3d3e73613b64975d02512e296bd1f67b6845ee638a5b21743b5eed"
+  },
+  {
+   "id": "VV_2025-08-05",
+   "url": "layers/VV_2025-08-05.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-08-05",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "cf9d08eccf9bf0c29b2b9ea8cb911fd0ad75bd11affd97fe89756a1e45c02749"
+  },
+  {
+   "id": "VV_2025-08-17",
+   "url": "layers/VV_2025-08-17.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-08-17",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "db4d9a68dad60fced2596667f568dc6c983de7da90cc428bac1322fe68afdc16"
+  },
+  {
+   "id": "VV_2025-08-29",
+   "url": "layers/VV_2025-08-29.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-08-29",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "553cfaa97ae83c68f366ffd042a1c8d499b87c543ea6d86a994b977ec326e07a"
+  },
+  {
+   "id": "VV_2025-09-10",
+   "url": "layers/VV_2025-09-10.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-09-10",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "5b3e5ff0e1e55b776a7b6b470c32e392011a683abbe77c34cdaf97d33f85d068"
+  },
+  {
+   "id": "VV_2025-09-22",
+   "url": "layers/VV_2025-09-22.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-09-22",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "199094904b7fcc95d982be95ae562c80bd10cf41ea9db12e9f53ac89278e9aea"
+  },
+  {
+   "id": "VV_2025-10-04",
+   "url": "layers/VV_2025-10-04.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-10-04",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "d4e8a18bbbe89f17e8c61a2b2e1b9dc2cd15f61bf5e2d237a042d006b2e9229b"
+  },
+  {
+   "id": "VV_2025-10-16",
+   "url": "layers/VV_2025-10-16.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-10-16",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "6ae1bf0cacbc4d7df590e8f7a714ad1ccc431b6326712834efe322504e0d651e"
+  },
+  {
+   "id": "VV_2025-10-28",
+   "url": "layers/VV_2025-10-28.png",
+   "kind": "delta",
+   "pol": "VV",
+   "date": "2025-10-28",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "395f0cb774c5ce6031b8d23f2ad51f10680fa70be459824cc14b500fda1f5cdf"
+  },
+  {
+   "id": "ndvi_delta",
+   "url": "layers/ndvi_delta.png",
+   "kind": "ndvi",
+   "pol": null,
+   "date": null,
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -0.3,
+   "vmax": 0.3,
+   "cmap": "BrBG",
+   "levels": 254,
+   "stops": [
+    "#543005",
+    "#975b11",
+    "#ce9f52",
+    "#efddaf",
+    "#f5f4f4",
+    "#b6e3dc",
+    "#5bb2a8",
+    "#0e726a",
+    "#003c30"
+   ],
+   "sha256": "6ba435604d3e13a69e5fbad55847204f0bee202b3cf147c75dd4f2a70706d758"
+  },
+  {
+   "id": "VH_persistence",
+   "url": "layers/VH_persistence.png",
+   "kind": "persistence",
+   "pol": "VH",
+   "date": null,
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "classes": {
+    "-1": [
+     45,
+     117,
+     207,
+     255
+    ],
+    "0": [
+     204,
+     209,
+     211,
+     195
+    ],
+    "1": [
+     223,
+     96,
+     37,
+     255
+    ]
+   },
+   "sha256": "ff6d0d8c8140198194986ab1239ae5df7e7ba908940507607fb1134c41de1061"
+  },
+  {
+   "id": "VH_2025-05-25",
+   "url": "layers/VH_2025-05-25.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-05-25",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "7b09ecd6e692ccb5dded86b416a0ffa80d31ca7866689d7a4ce7f54a3cee2821"
+  },
+  {
+   "id": "VH_2025-06-06",
+   "url": "layers/VH_2025-06-06.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-06-06",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "6a294f9dd95609a61988b17fa8139ef7209af78285e8a2cf9db8de72020cde49"
+  },
+  {
+   "id": "VH_2025-06-18",
+   "url": "layers/VH_2025-06-18.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-06-18",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "829cdf1131a25a0a2681c40d77b669d001a570b1fa9c2a6cc24ce30b0491a5c2"
+  },
+  {
+   "id": "VH_2025-06-30",
+   "url": "layers/VH_2025-06-30.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-06-30",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "274b6d728fd46590ed23a5fb393c8c0f30c7ffa474c79c6656af7f1ffa127643"
+  },
+  {
+   "id": "VH_2025-07-12",
+   "url": "layers/VH_2025-07-12.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-07-12",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "c868808140c21fa6726b59f988f0f616e52fa7b89921fa8b786ece1cf134f350"
+  },
+  {
+   "id": "VH_2025-07-24",
+   "url": "layers/VH_2025-07-24.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-07-24",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "089bb0a26a6eaf21dbb7b207317ee24c9077adf6af281230f4735c8986b6acad"
+  },
+  {
+   "id": "VH_2025-08-05",
+   "url": "layers/VH_2025-08-05.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-08-05",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "b742d9bae0523729d7c9c944636d2bb6663bd108bf1c0f33c81336429daf48f8"
+  },
+  {
+   "id": "VH_2025-08-17",
+   "url": "layers/VH_2025-08-17.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-08-17",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "54b059c504aa85b330ff364659d0fbce27ae37035ce3d0f0a704e3d63d0307f8"
+  },
+  {
+   "id": "VH_2025-08-29",
+   "url": "layers/VH_2025-08-29.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-08-29",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "fb1b59313853dcec7ad3751682461411428bd2d27454fb6372e3587e0f0f6b45"
+  },
+  {
+   "id": "VH_2025-09-10",
+   "url": "layers/VH_2025-09-10.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-09-10",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "504b68dd0920e2df705af7c16e219966693549e425380144a666cad0658f78bb"
+  },
+  {
+   "id": "VH_2025-09-22",
+   "url": "layers/VH_2025-09-22.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-09-22",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "debebee42de1de51aa868a2811f3d76df0ea74385a54daec627586bf4c8d85ef"
+  },
+  {
+   "id": "VH_2025-10-04",
+   "url": "layers/VH_2025-10-04.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-10-04",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "ef46ac4071ae01e46e2eeab066948aab4d958e68d9886339166581381b40bc1d"
+  },
+  {
+   "id": "VH_2025-10-16",
+   "url": "layers/VH_2025-10-16.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-10-16",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "635a172d4c6713178b0448a9490768be37955b6663cb1d371e77a3598d60ae43"
+  },
+  {
+   "id": "VH_2025-10-28",
+   "url": "layers/VH_2025-10-28.png",
+   "kind": "delta",
+   "pol": "VH",
+   "date": "2025-10-28",
+   "corners": [
+    [
+     -7.915239318241676,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.34863985569078
+    ],
+    [
+     -7.739568156130217,
+     32.16361531871967
+    ],
+    [
+     -7.915239318241676,
+     32.16361531871967
+    ]
+   ],
+   "vmin": -5,
+   "vmax": 5,
+   "cmap": "RdBu_r",
+   "levels": 254,
+   "stops": [
+    "#24527e",
+    "#4377a6",
+    "#84accf",
+    "#c4dae9",
+    "#f2f1ed",
+    "#f0cbb3",
+    "#de9772",
+    "#c25d3c",
+    "#8f2f1f"
+   ],
+   "sha256": "8ce60900b65eef4bd04f8d25081960b778beddf99c9dac7d5358e4a9ea4bae9a"
+  }
+ ],
+ "centroid": [
+  -7.823553099703044,
+  32.25825421328988
+ ],
+ "exclusion": {
+  "intersection_km2": 6.4632905299052705,
+  "excluded_km2": 8.130156934154362
+ },
+ "optical": {
+  "status": "computed",
+  "scenes": [
+   {
+    "scene": "S2A_29SPR_20250711_1_L2A",
+    "date_utc": "2025-07-11T11:22:44.988000Z",
+    "radar_date": "2025-07-12",
+    "distance_days": 1,
+    "clear_fraction": {
+     "study": 1.0,
+     "control": 0.9999972688564975
+    }
+   },
+   {
+    "scene": "S2B_29SPR_20251101_0_L2A",
+    "date_utc": "2025-11-01T11:22:23.562000Z",
+    "radar_date": "2025-10-28",
+    "distance_days": 4,
+    "clear_fraction": {
+     "study": 1.0,
+     "control": 1.0
+    }
+   }
+  ],
+  "summary": [
+   {
+    "region": "study",
+    "category": "persistent_vv",
+    "pixels": 2654,
+    "median_ndvi_change": 0.000406597217079252
+   },
+   {
+    "region": "study",
+    "category": "other_vv",
+    "pixels": 41284,
+    "median_ndvi_change": -0.00023916197824291885
+   },
+   {
+    "region": "control",
+    "category": "persistent_vv",
+    "pixels": 13500,
+    "median_ndvi_change": -0.007168368902057409
+   },
+   {
+    "region": "control",
+    "category": "other_vv",
+    "pixels": 149227,
+    "median_ndvi_change": -0.006103200372308493
+   },
+   {
+    "region": "control_screened",
+    "category": "persistent_vv",
+    "pixels": 12970,
+    "median_ndvi_change": -0.007249802350997925
+   },
+   {
+    "region": "control_screened",
+    "category": "other_vv",
+    "pixels": 140696,
+    "median_ndvi_change": -0.006304779089987278
+   }
+  ]
+ },
+ "rain": {
+  "status": "computed",
+  "days": 3,
+  "units": "mm/day",
+  "request": {
+   "parameters": "IMERG_PRECTOT",
+   "community": "AG",
+   "latitude": 32.2583,
+   "longitude": -7.8236,
+   "time-standard": "UTC",
+   "format": "JSON",
+   "start": "20250522",
+   "end": "20251028"
+  },
+  "source": {
+   "title": "NASA/POWER Source Native Resolution Daily Data",
+   "api": {
+    "version": "v2.10.4",
+    "name": "POWER Daily API"
+   },
+   "sources": [
+    "IMERG"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "UTC",
+   "start": "20250522",
+   "end": "20251028"
+  }
+ },
+ "nisar_context": {
+  "run_id": "20261118T035545Z",
+  "status": "no_temporal_overlap",
+  "first": "2026-06-17",
+  "last": "2026-11-06"
+ },
+ "radar": {
+  "collection": "OPERA_L2_RTC-S1_V1",
+  "track": "T045",
+  "platform": "S1C",
+  "product_version": "1.0",
+  "bursts": [
+   "T045-094696-IW2",
+   "T045-094697-IW2"
+  ],
+  "polarizations": [
+   "VV",
+   "VH"
+  ]
+ }
+}

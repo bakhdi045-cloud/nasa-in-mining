@@ -1,0 +1,62 @@
+# Journal des commandes de recherche et de verification
+# CWD des commandes : C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining
+# PowerShell. Les recherches documentaires web sont referencees dans SOURCES.md.
+# Les lectures preparatoires de fichiers ne sont pas un nouveau calcul scientifique.
+
+# 1. Metadonnees, premiere tentative restreinte : exit 0 du script, 10 echecs reseau.
+.\.venv\Scripts\python.exe -B docs/research/2026-11-18-public-data/probe_catalogues.py *> docs/research/2026-11-18-public-data/logs/catalogue-probe.log; exit $LASTEXITCODE
+# Resultats conserves sous catalogue_checks_restricted.json et logs/catalogue-probe-restricted.log avant la nouvelle tentative.
+
+# 2. Meme commande, acces reseau public autorise : exit 0, 8 succes / 2 ReadTimeout.
+.\.venv\Scripts\python.exe -B docs/research/2026-11-18-public-data/probe_catalogues.py *> docs/research/2026-11-18-public-data/logs/catalogue-probe.log; exit $LASTEXITCODE
+
+# 3. Relance des seuls echecs avec reseau autorise : exit 0, recuperation 2026 ; 2018 toujours ReadTimeout.
+.\.venv\Scripts\python.exe -B docs/research/2026-11-18-public-data/probe_catalogues.py --retry-failed *> docs/research/2026-11-18-public-data/logs/catalogue-retry.log; exit $LASTEXITCODE
+
+# 4. Telechargement public borne et premiere intersection (acces reseau autorise) : exit 0.
+.\.venv\Scripts\python.exe -B docs/research/2026-11-18-public-data/check_mining_polygons.py *> docs/research/2026-11-18-public-data/logs/mining-polygons.log; exit $LASTEXITCODE
+# Le script a ensuite ete complete pour mesurer le recouvrement des temoins et relance hors ligne depuis le cache.
+# Le journal mining-polygons.log conserve la derniere execution, pas toutes les versions intermediaires.
+
+# 5. Preservation de la passation avant ajout du cadrage public : exit 0.
+Copy-Item -LiteralPath docs/HUMAN_INPUTS_NEEDED.md -Destination docs/research/2026-11-18-public-data/HUMAN_INPUTS_NEEDED_before.md
+
+# 6. Verification Git et cache : branche feature/technical-closure, SHA c33ae08a6e8a1de5f1273235602f8cefc877763b ; cache ignore.
+git branch --show-current
+git rev-parse HEAD
+git check-ignore .cache/public-research/global_mining_polygons_v2.gpkg
+
+# 7. Normalisation des chemins des reponses pour la portabilite Windows/Linux ; aucune reponse ni empreinte modifiee.
+@'
+import json
+from pathlib import Path
+root = Path('docs/research/2026-11-18-public-data')
+for name in ('catalogue_checks.json', 'catalogue_checks_before_retry.json', 'catalogue_checks_restricted.json'):
+    p = root / name
+    obj = json.loads(p.read_text(encoding='utf-8'))
+    for row in obj['queries']:
+        if 'response' in row:
+            row['response']['path'] = row['response']['path'].replace(chr(92), '/')
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+study = json.loads(Path('cases/benguerir-surface-study/output/study.json').read_text(encoding='utf-8'))
+print(json.dumps({k: study['manifest'][k] for k in ('run_id', 'code_commit', 'config_sha256')}, indent=2))
+print('Catalogue response paths normalized; payloads and hashes unchanged.')
+'@ | .\.venv\Scripts\python.exe -B -
+
+# 8. Recalcul final hors ligne de l'intersection : exit 0, 1.72 s ; trois polygones, 6.46329053 km2 du temoin.
+.\.venv\Scripts\python.exe -B -W ignore docs/research/2026-11-18-public-data/check_mining_polygons.py *> docs/research/2026-11-18-public-data/logs/mining-polygons.log; exit $LASTEXITCODE
+
+# 9. Verification hors ligne : exit 0, 2.12 s ; 9 reponses conservees, hash GeoPackage, 703 sorties et study.json passes.
+.\.venv\Scripts\python.exe -B docs/research/2026-11-18-public-data/verify_research.py *> docs/research/2026-11-18-public-data/logs/verification.log; exit $LASTEXITCODE
+
+# 10. Espaces du patch suivi : exit 0, aucune sortie.
+git diff --check *> docs/research/2026-11-18-public-data/logs/diff-check.log; exit $LASTEXITCODE
+
+# 11. Lecture des resultats et etat final : aucun changement applicatif, trois fichiers suivis modifies (AGENTS, README, HUMAN_INPUTS_NEEDED), recherche et reception locales non commitees.
+Get-Content docs/research/2026-11-18-public-data/logs/verification.log -Encoding unicode
+Get-Content docs/research/2026-11-18-public-data/mining_polygons_check.json -Encoding utf8
+git status --short
+git diff --stat
+git check-ignore docs/research/2026-11-18-public-data/catalogue_responses/opera_2020.json.gz
+Get-Content .gitignore -Encoding utf8
+# Le .gz des metadonnees n'est pas ignore ; le cache GeoPackage est ignore. Rien n'a ete ajoute a Git.

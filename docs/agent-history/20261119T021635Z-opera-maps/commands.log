@@ -1,0 +1,30 @@
+# PowerShell. Work from the repository root except for the npm commands inside web/.
+# 1. Protocol hash snapshot, mapping, publication (exit 0).
+$trace = 'docs/agent-history/20261119T021635Z-opera-maps'
+New-Item -ItemType Directory -Force -Path "$trace/logs" | Out-Null
+Get-FileHash -Algorithm SHA256 -LiteralPath cases/benguerir-opera-history/protocol.json | Out-File -Encoding utf8 "$trace/logs/protocol-before-run.log"
+.\.venv\Scripts\python.exe -B -W ignore scripts/run_opera_history.py --publish *> "$trace/logs/run-publish.log"
+exit $LASTEXITCODE
+
+# 2. Independent output folder, same cached inputs (exit 0).
+$r = 'docs/agent-history/20261119T021635Z-opera-maps'
+.\.venv\Scripts\python.exe -B -W ignore scripts/run_opera_history.py *> "$r/logs/run-repro.log"
+exit $LASTEXITCODE
+
+# 3. Offline reproduction and source pixel verification (exit 0).
+$r = 'docs/agent-history/20261119T021635Z-opera-maps'
+.\.venv\Scripts\python.exe -B -W ignore "$r/verify_maps.py" 20261119T022230505833Z *> "$r/logs/verify.log"
+exit $LASTEXITCODE
+
+# 4. In web/. Build, unit checks, and browser tests (each exit 0).
+npm.cmd run build *> ../docs/agent-history/20261119T021635Z-opera-maps/logs/build.log
+exit $LASTEXITCODE
+
+npm.cmd test *> ../docs/agent-history/20261119T021635Z-opera-maps/logs/vitest.log
+exit $LASTEXITCODE
+
+npm.cmd run e2e *> ../docs/agent-history/20261119T021635Z-opera-maps/logs/e2e.log
+exit $LASTEXITCODE
+
+# 5. Final tracked diff check (exit 0).
+git diff --check

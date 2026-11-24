@@ -1,0 +1,55 @@
+# Commandes de calcul et de verification. PowerShell, racine du depot sauf mention de web/.
+# L'acces par plage a ete teste sur deux fichiers ASF. HTTP 401 en anonyme, HTTP 206 avec Earthdata.
+# Les sondes n'impriment ni le jeton, ni l'URL signee. La premiere sonde s'est arretee avant la requete a cause d'un nom de variable masque.
+
+# 1. Sondage GDAL/Python des six fichiers de la premiere date : exit 1, 0/6.
+New-Item -ItemType Directory -Force -Path .cache/public-pilot | Out-Null
+.\.venv\Scripts\python.exe -B scripts/fetch_public_pilot.py radar --probe *> .cache/public-pilot/probe.log
+exit $LASTEXITCODE
+# Le diagnostic mono-fichier a identifie une fermeture du flux lors du test de taille de l'opener.
+# Une nouvelle instance de flux par appel de GDAL n'a pas resolu la lecture.
+.\.venv\Scripts\python.exe -B -W ignore scripts/fetch_public_pilot.py radar *> .cache/public-pilot/fetch.log
+exit $LASTEXITCODE
+# 0/84, exit 1. Ces deux tentatives sont conservees dans leur propre journal.
+
+# 2. En parallele, contexte public : exit 0. 160 valeurs IMERG UTC et deux scenes retenues aux dates requises.
+.\.venv\Scripts\python.exe -B -W ignore scripts/fetch_public_pilot.py context *> .cache/public-pilot/context.log
+exit $LASTEXITCODE
+
+# 3. Recuperation des petits fichiers complets avec plafond 12 Mio et conservation des recadrages : exit 0, 84/84.
+.\.venv\Scripts\python.exe -B -W ignore scripts/fetch_public_pilot.py radar *> .cache/public-pilot/fetch-bounded.log
+exit $LASTEXITCODE
+
+# 4. Calcul, publication locale et reproduction dans un autre dossier : exit 0 pour chaque.
+.\.venv\Scripts\python.exe -B -W ignore scripts/run_public_pilot.py --publish *> .cache/public-pilot/run-publish.log
+exit $LASTEXITCODE
+.\.venv\Scripts\python.exe -B -W ignore scripts/run_public_pilot.py *> .cache/public-pilot/run-repro.log
+exit $LASTEXITCODE
+
+# 5. Verification des fichiers, des 18 proportions et des 703 sorties historiques : exit 0.
+.\.venv\Scripts\python.exe -B -W ignore docs/agent-history/20261118T214803Z-public-data-pilot/verify_public_pilot.py 20261118T214829509699Z *> .cache/public-pilot/verify.log
+exit $LASTEXITCODE
+
+# 6. Regresions API : exit 0, 4 tests passes.
+.\.venv\Scripts\python.exe -B -W ignore -m unittest tests.test_mining.Api *> .cache/public-pilot/api-tests.log
+exit $LASTEXITCODE
+
+# 7. Dans web/. Build et Vitest, exit 0. Le build a ete rejoue apres correction des libelles du pilote.
+npm.cmd run build *> ../.cache/public-pilot/build.log
+exit $LASTEXITCODE
+npm.cmd test *> ../.cache/public-pilot/vitest.log
+exit $LASTEXITCODE
+
+# 8. Dans web/. Premiers parcours E2E, exit 1 et reprises documentees.
+npm.cmd run e2e *> ../.cache/public-pilot/e2e.log
+exit $LASTEXITCODE
+npm.cmd run e2e -- public-pilot.spec.ts *> ../.cache/public-pilot/e2e-pilot.log
+exit $LASTEXITCODE
+# L'URL attendue de la carte VH etait ecrite sans les tirets de la date. Le contexte Playwright confirmait la selection.
+
+# 9. Dans web/. Suite E2E apres correction de l'assertion : exit 0, 24/24, autonome en 93 s, port libre, aucun survivant.
+npm.cmd run e2e *> ../.cache/public-pilot/e2e-final.log
+exit $LASTEXITCODE
+
+# 10. Controle des espaces des changements suivis.
+git diff --check

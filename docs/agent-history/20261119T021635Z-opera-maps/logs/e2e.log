@@ -1,0 +1,54 @@
+
+> nasa-in-mining-web@0.2.0 e2e
+> node scripts/run_e2e.mjs
+
+
+Running 26 tests using 4 workers
+
+npm.cmd : (node:48484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:1
++ npm.cmd run e2e *> ../docs/agent-history/20261119T021635Z-opera-maps/ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:48484) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop] › e2e\opera-history.spec.ts:3:1 › the 2020–2025 atlas serves computed maps and GeoTIFFs (2.6s)
+(node:16968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (5.8s)
+(node:55136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in fr (9.8s)
+  ok  6 [mobile] › e2e\opera-history.spec.ts:3:1 › the 2020–2025 atlas serves computed maps and GeoTIFFs (2.8s)
+  ok  3 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr (11.0s)
+  ok  5 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr (10.0s)
+  ok  8 [mobile] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (5.5s)
+  ok  7 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in en (7.8s)
+  ok  9 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in en (10.3s)
+  ok 10 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in en (11.0s)
+  ok 11 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in fr (9.8s)
+  ok 12 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in ar (10.2s)
+  ok 13 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in ar (12.2s)
+  ok 15 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in en (8.3s)
+  ok 14 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in ar (9.8s)
+  ok 18 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in ar (8.0s)
+  ok 17 [desktop] › e2e\journey.spec.ts:54:1 › values, dates and shareable state match the recorded run, offline (26.4s)
+  ok 19 [mobile] › e2e\journey.spec.ts:54:1 › values, dates and shareable state match the recorded run, offline (25.2s)
+  ok 21 [desktop] › e2e\journey.spec.ts:84:1 › print view keeps a static map with legend, dates and sources (5.3s)
+  ok 22 [mobile] › e2e\journey.spec.ts:84:1 › print view keeps a static map with legend, dates and sources (6.2s)
+  ok 16 [desktop] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (55.2s)
+  ok 23 [desktop] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (2.3s)
+  ok 20 [mobile] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (44.0s)
+  ok 25 [mobile] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (3.5s)
+  ok 24 [desktop] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (4.7s)
+  ok 26 [mobile] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (3.9s)
+
+  26 passed (1.7m)
+run_e2e: {"status":"passed","autonomous":true,"exit_code":0,"duration_s":100,"port_after":"free","owned_survivors":[],"notes":[]}

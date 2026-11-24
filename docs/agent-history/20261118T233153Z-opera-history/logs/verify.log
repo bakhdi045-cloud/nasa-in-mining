@@ -1,0 +1,22 @@
+{
+  "metadata_verified": 1612,
+  "pass_rows_checked": 780,
+  "summer_candidates_verified": 46,
+  "dates_per_summer": {
+    "2020": 7,
+    "2021": 8,
+    "2022": 7,
+    "2023": 8,
+    "2024": 8,
+    "2025": 8
+  },
+  "identical_inventory_files": [
+    "acquisitions.csv",
+    "granules.csv",
+    "priority_summers.csv",
+    "seasons.csv",
+    "summary.json",
+    "years.csv"
+  ],
+  "pilot_outputs_verified": 43
+}

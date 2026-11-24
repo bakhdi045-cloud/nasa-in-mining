@@ -1,0 +1,71 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/technical-closure",
+  "committed": false,
+  "checks": [
+    {
+      "command": "$r='docs/agent-history/20261123T162604Z-interface-fr-ordinateur'\nNew-Item -ItemType Directory -Force -Path \"$r/logs\" | Out-Null\n.\\.venv\\Scripts\\python.exe -B scripts/render_opera_viewer.py *> \"$r/logs/render.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/render.log",
+      "notes": "Regenerated the French desktop atlas from the verified index."
+    },
+    {
+      "command": "npm.cmd run build *> ../docs/agent-history/20261123T162604Z-interface-fr-ordinateur/logs/build.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/build.log",
+      "notes": "TypeScript and Vite build passed."
+    },
+    {
+      "command": "npm.cmd test *> ../docs/agent-history/20261123T162604Z-interface-fr-ordinateur/logs/vitest.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/vitest.log",
+      "notes": "20 tests passed. French contract texts and scientific views verified."
+    },
+    {
+      "command": "npm.cmd run e2e *> ../docs/agent-history/20261123T162604Z-interface-fr-ordinateur/logs/e2e.log\nexit $LASTEXITCODE",
+      "cwd": "web",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/e2e.log",
+      "notes": "10 computer journeys passed in Chromium at 1440×900. Legacy URL/storage preferences remain French. Autonomous in 47 seconds, port free, no owned survivors."
+    },
+    {
+      "command": "$r='docs/agent-history/20261123T162604Z-interface-fr-ordinateur'\n@'\nimport hashlib,json\nfrom pathlib import Path\n\nchecked={}\nfor name in ('benguerir-surface-study','benguerir-public-pilot','benguerir-opera-history'):\n out=Path('cases')/name/'output'\n if (out/'manifest.json').is_file():\n  published=json.loads((out/'manifest.json').read_text(encoding='utf8'))\n else:\n  published=json.loads((out/'study.json').read_text(encoding='utf8'))['manifest']\n for item in published['outputs']:\n  assert hashlib.sha256((out/item['path']).read_bytes()).hexdigest()==item['sha256'], item['path']\n checked[name]={'run':published['run_id'],'files':len(published['outputs'])}\nviewer=Path('cases/benguerir-opera-history/output/atlas-interactif.html')\nhtml=viewer.read_text(encoding='utf8')\nassert 'lang=\"fr\"' in html and 'pincement' not in html\nprint(json.dumps({'verified_scientific_outputs':checked,'viewer_sha256':hashlib.sha256(viewer.read_bytes()).hexdigest()}))\n'@ | .\\.venv\\Scripts\\python.exe -B - *> \"$r/logs/integrity.log\"\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "logs/integrity.log",
+      "notes": "All 827 scientific output hashes verified across 3 existing published runs. Atlas rendered in French with mouse and keyboard guidance."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "Final whitespace check."
+    }
+  ],
+  "runs": [],
+  "verified_runs": [
+    {
+      "id": "20261118T035545Z",
+      "outputs": 703
+    },
+    {
+      "id": "20261118T214803755657Z",
+      "outputs": 43
+    },
+    {
+      "id": "20261119T022113123928Z",
+      "outputs": 81
+    }
+  ],
+  "viewer_sha256": "005b58eb6b558a2ab947a58fe4c52a0ea60fe1a24b70041c4e905ef39bb02832"
+}

@@ -1,0 +1,116 @@
+﻿
+> nasa-in-mining-web@0.2.0 e2e
+> node scripts/run_e2e.mjs
+
+
+Running 24 tests using 4 workers
+
+npm.cmd : (node:32668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:1
++ npm.cmd run e2e *> ../.cache/public-pilot/e2e.log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:32668) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in fr (10.5s)
+  ok  4 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr (11.8s)
+  ok  3 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in fr (11.8s)
+  ok  5 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in en (6.4s)
+  ok  7 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in en (8.4s)
+  ok  6 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in en (8.7s)
+  ok  8 [desktop] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in ar (7.1s)
+  ok  9 [desktop] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in ar (8.2s)
+  ok 10 [mobile] › e2e\journey.spec.ts:22:3 › accessibility and keyboard in ar (8.1s)
+  ok 12 [desktop] › e2e\journey.spec.ts:54:1 › values, dates and shareable state match the recorded run, offline (17.7s)
+  ok 13 [mobile] › e2e\journey.spec.ts:54:1 › values, dates and shareable state match the recorded run, offline (17.6s)
+  ok 14 [desktop] › e2e\journey.spec.ts:84:1 › print view keeps a static map with legend, dates and sources (5.0s)
+  ok 15 [mobile] › e2e\journey.spec.ts:84:1 › print view keeps a static map with legend, dates and sources (5.5s)
+(node:8824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 16 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in fr (6.2s)
+  x   1 [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (1.0m)
+  ok 11 [desktop] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (37.1s)
+  ok 18 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in en (4.9s)
+  ok 19 [desktop] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (2.4s)
+  ok 21 [desktop] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (4.0s)
+  ok 20 [mobile] › e2e\study.spec.ts:22:3 › surface study: five steps, accessibility, no overflow in ar (5.6s)
+  ok 22 [mobile] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (16.0s)
+  ok 23 [mobile] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (1.6s)
+  ok 24 [mobile] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (3.8s)
+  x  17 [mobile] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (1.0m)
+
+
+  1) [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 60000ms exceeded.
+
+      14 |   await expect(page.getByText("S2A_29SPR_20250711_1_L2A", { exact: true })).toBeVisible();
+      15 |
+    > 16 |   const image = page.waitForResponse(r => r.url().endsWith("/layers/VH_20251016.png") && r.ok());
+         |                      ^
+      17 |   await page.getByLabel("Polarisation").selectOption("VH");
+      18 |   await page.getByLabel("Couche", { exact: true }).selectOption("delta");
+      19 |   await page.getByLabel("Date UTC", { exact: true }).selectOption("2025-10-16");
+        at C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\web\e2e\public-pilot.spec.ts:16:22
+
+    Error: locator.selectOption: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Couche', { exact: true })
+
+
+      16 |   const image = page.waitForResponse(r => r.url().endsWith("/layers/VH_20251016.png") && r.ok());
+      17 |   await page.getByLabel("Polarisation").selectOption("VH");
+    > 18 |   await page.getByLabel("Couche", { exact: true }).selectOption("delta");
+         |                                                    ^
+      19 |   await page.getByLabel("Date UTC", { exact: true }).selectOption("2025-10-16");
+      20 |   await image;
+      21 |   await expect(page.getByRole("heading", { name: "Série temporelle et pluie · VH" })).toBeVisible();
+        at C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\web\e2e\public-pilot.spec.ts:18:52
+
+    Error Context: test-results\public-pilot-the-public-pi-aa926-s-dates-and-optical-context-desktop\error-context.md
+
+  2) [mobile] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 60000ms exceeded.
+
+      14 |   await expect(page.getByText("S2A_29SPR_20250711_1_L2A", { exact: true })).toBeVisible();
+      15 |
+    > 16 |   await page.getByRole("combobox", { name: "Polarisation", exact: true }).selectOption("VH");
+         |                      ^
+      17 |   await page.getByRole("combobox", { name: "Couche", exact: true }).selectOption("delta");
+      18 |   await Promise.all([
+      19 |     page.waitForResponse(r => r.url().endsWith("/layers/VH_20251016.png") && r.ok(), { timeout: 15_000 }),
+        at C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\web\e2e\public-pilot.spec.ts:16:22
+
+    Error: locator.selectOption: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Couche', { exact: true })
+
+
+      16 |   await page.getByRole("combobox", { name: "Polarisation", exact: true }).selectOption("VH");
+      17 |   await page.getByRole("combobox", { name: "Couche", exact: true }).selectOption("delta");
+    > 18 |   await Promise.all([
+         |                      ^
+      19 |     page.waitForResponse(r => r.url().endsWith("/layers/VH_20251016.png") && r.ok(), { timeout: 15_000 }),
+      20 |     page.getByRole("combobox", { name: "Date UTC", exact: true }).selectOption("2025-10-16"),
+      21 |   ]);
+        at C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\web\e2e\public-pilot.spec.ts:18:52
+
+    Error Context: test-results\public-pilot-the-public-pi-aa926-s-dates-and-optical-context-mobile\error-context.md
+
+  2 failed
+    [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+    [mobile] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context 
+  22 passed (2.0m)
+run_e2e: {"status":"tests_failed","autonomous":false,"exit_code":1,"duration_s":120,"port_after":"free","owned_survivors":[],"notes":[]}

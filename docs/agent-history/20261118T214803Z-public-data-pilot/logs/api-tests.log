@@ -1,0 +1,11 @@
+﻿.\.venv\Scripts\python.exe : ....
+Au caractère Ligne:2 : 1
++ .\.venv\Scripts\python.exe -B -W ignore -m unittest tests.test_mining ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (....:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 4 tests in 5.702s
+
+OK

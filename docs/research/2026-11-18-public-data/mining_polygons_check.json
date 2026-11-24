@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-11-18T17:14:15+00:00",
+  "source_url": "https://download.pangaea.de/dataset/942325/files/global_mining_polygons_v2.gpkg",
+  "doi": "10.1594/PANGAEA.942325",
+  "license": "CC-BY-SA-4.0",
+  "imagery_baseline": "2019",
+  "scope": "spatial intersection with mapped study area; not an operator boundary or a change reference",
+  "bytes": 24657920,
+  "sha256": "6936e2743a21ba952b4de3e4b6f77099a0aa4479f7e2639d9d1b0787876a3ea1",
+  "status": "downloaded_and_intersection_checked",
+  "polygons_intersecting_bbox": 3,
+  "historical_study_area_km2": 39.54763952619512,
+  "mining_polygons_area_inside_bbox_km2": 66.6389940532391,
+  "fraction_historical_study_overlapping_published_polygons": 0.993101886693736,
+  "control_area_km2": 146.46060789355815,
+  "control_overlap_published_mining_km2": 6.4632905299052705,
+  "fraction_control_overlapping_published_polygons": 0.04412989009715526,
+  "warning": "Containment is not boundary accuracy; polygons may include mining infrastructure and predate the radar observations."
+}

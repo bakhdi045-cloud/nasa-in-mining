@@ -1,0 +1,116 @@
+{
+  "review_utc": "2026-11-18T15:51:50+00:00",
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "run_id": "20261118T035545Z",
+  "code_commit": "4052c5abf51402aec2a6b1198eb169e2ece681c9",
+  "config_sha256": "24e48ebc62aa5174a81ce97eb1bc68b3e80f96009d516de1760b03aaa88084e9",
+  "study_protocol": {
+    "supersedes": {
+      "version": "1.1.0",
+      "file": "cases/benguerir-surface-study/protocol_v1.1.0.json",
+      "sha256": "4c2369d839f5e5fc3d605fed76109c54526624375249042199595c9de796ffba",
+      "git_commit": "b6f2fad",
+      "published_run_using_it": "20261116T151130Z",
+      "earlier": {
+        "version": "1.0.0",
+        "file": "cases/benguerir-surface-study/protocol.json",
+        "sha256": "fb78392cd275ce7170af698f9968c80b3543b0de6f55844f1419d5ecd6f92396",
+        "git_commit": "0b90f3f49b5fdaf429a6d8a538507113f594a514",
+        "git_commit_utc": "2026-11-16T11:59:51Z",
+        "published_run_using_it": "20261116T131850Z"
+      }
+    },
+    "id": "benguerir-surface-study-protocol",
+    "version": "1.2.0",
+    "frozen_utc": "2026-11-18T01:31:05Z",
+    "status": "amended_before_annotation_not_a_preregistration",
+    "sha256": "e6cd4ff859dc3bd8037dd4e0ce9bfebc022b1d915fc86b78afc155f26358c5ea",
+    "history_note": "Version 1.2.0 clarifies the unit definition and the delivery identity BEFORE any annotation exists (none exists). It is NOT a pre-registration: it follows two reviews and the results of 1.0.0 and 1.1.0.",
+    "primary_observable": "delta_gamma0_hh_db",
+    "parameters": {
+      "k_sigma": 3.0,
+      "noise_margin_linear": 2.0,
+      "min_disjoint_pairs": 3,
+      "bootstrap_block_m": 1000,
+      "min_valid_subpixel_fraction": 0.75
+    }
+  },
+  "inventory_protocol_sha256": "c3172502cb56924277b8845cf45fd7a2e1d397e1de3e51910db258b180a0e5b3",
+  "inputs": {
+    "count": 286,
+    "bad": []
+  },
+  "outputs": {
+    "count": 703,
+    "bad": []
+  },
+  "verify_run_errors": [],
+  "maps": {
+    "all_count": 108,
+    "radar_count": 104,
+    "rgb_count": 4,
+    "changed": []
+  },
+  "changed_study_top_level_keys": [
+    "exports",
+    "manifest",
+    "references",
+    "run_id"
+  ],
+  "packet": {
+    "id": "PK-61e8c6ff068319c9",
+    "errors": [],
+    "annotations": 0,
+    "status": "awaiting_annotations"
+  },
+  "inventory": {
+    "products": 84,
+    "statuses": {
+      "rejected_coverage": 30,
+      "accepted": 34,
+      "rejected_quality": 20
+    },
+    "catalogues": {
+      "s2_l2a_earthsearch": {
+        "items": 67,
+        "hash_ok": true,
+        "reported_complete": true
+      },
+      "hls_s30_cmr": {
+        "items": 65,
+        "hash_ok": true,
+        "reported_complete": true
+      },
+      "hls_l30_cmr": {
+        "items": 32,
+        "hash_ok": true,
+        "reported_complete": true
+      },
+      "landsat_c2_l2_earthsearch": {
+        "items": 34,
+        "hash_ok": true,
+        "reported_complete": true
+      }
+    },
+    "crosslink_errors": [],
+    "independent_bounds": {
+      "catalogue_availability": 4,
+      "possible_with_unknowns": 2,
+      "confirmed": 1
+    }
+  },
+  "stored_reproduction": {
+    "run_id": "20261118T035801Z",
+    "new_run_executed": false,
+    "matching_outputs": 702,
+    "different": [
+      "report/report.html"
+    ],
+    "html_equal_except_run_id": true
+  },
+  "limits": [
+    "Stored local files and catalogue snapshots; no fresh network retrieval.",
+    "Stored reproduction compared, not a new scientific run.",
+    "Neither hashes nor passing software tests constitute independent scientific validation."
+  ]
+}
