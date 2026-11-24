@@ -1,0 +1,36 @@
+[
+ {
+  "key": "concordance",
+  "title": "Concordance",
+  "unit": {
+   "year": "2024",
+   "unit_label": "O-98a2a3",
+   "stratum": "flagged_study",
+   "radar_direction": "baisse",
+   "optical_class": "changement visible (automatique)",
+   "d_ndvi": "-0.014803486625353662",
+   "d_b11": "-0.041999999999999926",
+   "clear_both_fraction": "1.0",
+   "scene_debut": "S2A_29SPR_20240624_0_L2A",
+   "scene_fin": "S2B_29SPR_20240818_0_L2A"
+  },
+  "png": "/historique/robustesse/optique/fiches/fiche_concordance.png"
+ },
+ {
+  "key": "divergence",
+  "title": "Divergence",
+  "unit": {
+   "year": "2024",
+   "unit_label": "O-04b5cd",
+   "stratum": "unflagged_study",
+   "radar_direction": "aucune",
+   "optical_class": "changement visible (automatique)",
+   "d_ndvi": "-0.008007003857845293",
+   "d_b11": "-0.045499999999999985",
+   "clear_both_fraction": "1.0",
+   "scene_debut": "S2A_29SPR_20240624_0_L2A",
+   "scene_fin": "S2B_29SPR_20240818_0_L2A"
+  },
+  "png": "/historique/robustesse/optique/fiches/fiche_divergence.png"
+ }
+]

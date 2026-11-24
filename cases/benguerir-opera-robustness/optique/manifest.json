@@ -1,0 +1,127 @@
+{
+ "run_id": "20261124T191205641904Z",
+ "code_commit": "709b2d97ebd2ce0f5324f1b1bcbe25791d499840",
+ "code_dirty": false,
+ "code": [
+  {
+   "path": "scripts/run_optical_check.py",
+   "sha256": "9e5b5e9952567d0ceaefed9cf0fed10722a95d0214741373ba7e50f69a43b2ae"
+  },
+  {
+   "path": "scripts/run_opera_robustness.py",
+   "sha256": "1440789dc0132b4a2bfb7aa8af66a56fbc81aa074f5eaea743c7d98cc9e54fe1"
+  },
+  {
+   "path": "scripts/run_opera_history.py",
+   "sha256": "d6e041cb602a92cf52a79f6cf03590a4edfa71e4ddedce5061a947e091224fa2"
+  },
+  {
+   "path": "cases/benguerir-opera-robustness/protocol.json",
+   "sha256": "107828bd55aa53020d7c24e2ec84ccb04432b235ebfda1a16fd373acdc7faefe"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "cases/benguerir-opera-robustness/output/rasters/controls.tif",
+   "sha256": "8665424b9dfe6dcd835d4ec9e4b6882739c0747b2828825aa825e60bdaabd267"
+  },
+  {
+   "path": "docs/agent-history/20261119T011856Z-opera-download/download_manifest.json",
+   "sha256": "c4c874ee9ec49208431cdd335f635d5031ddb48da43458419175027170184b48"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "accord_radar_optique.csv",
+   "sha256": "8043232d5a8a5c84e3e6bace6c10333009d373df72758208427660d95f0a9d4e"
+  },
+  {
+   "path": "analyste/unites_et_statut_radar.csv",
+   "sha256": "ef59f164bdde6fdb838f0592e8fe361cb7624f58706e1094fee6a8f81a9c9df0"
+  },
+  {
+   "path": "LECTURE.md",
+   "sha256": "57fdfa2a4bb2502bd0579c16ba69aeffe00f287380c6d6a311811a3fca6afe25"
+  },
+  {
+   "path": "planches/planche_2020_1.png",
+   "sha256": "64402ce51894583f308ed51ed6df0bdc8db5a68bbdd3c09ecbe5133e7b3673f2"
+  },
+  {
+   "path": "planches/planche_2020_2.png",
+   "sha256": "30d6c01d08d736895bead7195f7ec92afaaa73c4cdac70b6358c22c3cdd65531"
+  },
+  {
+   "path": "planches/planche_2021_1.png",
+   "sha256": "5e48bba08bb5bc30615c6b5ef3b72bdc127c826052d7f76e8781f489e7ae65f5"
+  },
+  {
+   "path": "planches/planche_2021_2.png",
+   "sha256": "ef0f03a577b3bdc9e91b04d72e8b139b51da79d8dac695f88bd92de833b3f61e"
+  },
+  {
+   "path": "planches/planche_2022_1.png",
+   "sha256": "3e5fd96b32f5d0118f317a846332bce29309535ea2b835245c1eee24d3002e4a"
+  },
+  {
+   "path": "planches/planche_2022_2.png",
+   "sha256": "eedbbab039be5bc58860b11d39ed9b69fe276d81f7aa30fea659ca1ae66f335d"
+  },
+  {
+   "path": "planches/planche_2023_1.png",
+   "sha256": "7859bc214ff6feaf9c620407ec2ca926aa24a6c26c458e09a58752ed857c7430"
+  },
+  {
+   "path": "planches/planche_2023_2.png",
+   "sha256": "2707678e920a46a064b1edb698eaeabc64122b95223a9615286ea02c65e403ba"
+  },
+  {
+   "path": "planches/planche_2024_1.png",
+   "sha256": "00af02e12225c44d23c37c167aa3f49bd37772b66b54bf35de690383e6d21126"
+  },
+  {
+   "path": "planches/planche_2024_2.png",
+   "sha256": "aabfc70b0af6da1df02a3ce8d72c7021b53f024b2d9bcf080e926fcc5e2d441c"
+  },
+  {
+   "path": "planches/planche_2025_1.png",
+   "sha256": "b066f5c6f2ed6ec2a5b2f0b3a581c602f206495c74a77600a017dfabaaf0d615"
+  },
+  {
+   "path": "planches/planche_2025_2.png",
+   "sha256": "efb705eb520e8f4a9cade30a40955234aa1bc6a9cebd6a0b598234764d6e7b04"
+  },
+  {
+   "path": "planches/vignettes_2020.npz",
+   "sha256": "1cf8141d48ef30e7fa8c37d6c1708e1b898db028916b771e26fb93136d30b7db"
+  },
+  {
+   "path": "planches/vignettes_2021.npz",
+   "sha256": "c483c9d55967a552afd859b076b365a1e7e549d009ea55d45acd65cf2b1473ee"
+  },
+  {
+   "path": "planches/vignettes_2022.npz",
+   "sha256": "fcf8af175e7e1a4e2280fa0b1cf69cb937ad3ab9b5beebf220063e1a81128285"
+  },
+  {
+   "path": "planches/vignettes_2023.npz",
+   "sha256": "fd373ce6a70e1e99c0b79a3b3e71115cb554f3c51b8406ebbb1d42ef5730959c"
+  },
+  {
+   "path": "planches/vignettes_2024.npz",
+   "sha256": "247213b93106785043039afd67fd8bd27ddd72c708e75be7b6964c96bd4a5478"
+  },
+  {
+   "path": "planches/vignettes_2025.npz",
+   "sha256": "9fb30a722ab167d1665ed93e97950d707f36de1d26cadc555c37c27b50824862"
+  },
+  {
+   "path": "scenes.csv",
+   "sha256": "694025a8167035f2efda394ca0bdb5b4f1aa9d759616f29f556d0be21bfc42a6"
+  },
+  {
+   "path": "summary.json",
+   "sha256": "ced41caf6c5468737c0c8022c62a131972e65638894a5acdd6a0147b0c458cbe"
+  }
+ ]
+}
