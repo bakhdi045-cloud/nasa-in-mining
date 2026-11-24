@@ -1,0 +1,99 @@
+{
+ "run_id": "20261124T185501813761Z",
+ "code_commit": "7ba6b66c36d2b4daa687c8e4ca3a8c9dc20778a5",
+ "code_dirty": false,
+ "code": [
+  {
+   "path": "scripts/run_t045_comparison.py",
+   "sha256": "f746c5c58c7a21dc2b613e31e8f1fa042582172174e037dc2c8352f7af7f71f5"
+  },
+  {
+   "path": "scripts/run_opera_robustness.py",
+   "sha256": "1440789dc0132b4a2bfb7aa8af66a56fbc81aa074f5eaea743c7d98cc9e54fe1"
+  },
+  {
+   "path": "scripts/run_opera_history.py",
+   "sha256": "d6e041cb602a92cf52a79f6cf03590a4edfa71e4ddedce5061a947e091224fa2"
+  },
+  {
+   "path": "scripts/fetch_t045.py",
+   "sha256": "8ccb145309e2985bab00b85891005747eef1ea17571d0714b070201bee4eb57a"
+  },
+  {
+   "path": "cases/benguerir-opera-robustness/protocol.json",
+   "sha256": "107828bd55aa53020d7c24e2ec84ccb04432b235ebfda1a16fd373acdc7faefe"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "cases/benguerir-opera-robustness/output/manifest.json",
+   "sha256": "343126d339dac0b908df624f8851d10991bd96806f38433700fda67b532e6b75"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "accord_2020_VH.tif",
+   "sha256": "fb841d880978b5514ab146801a1ea4b5fac191d0f47856abfcbf08d4bc8c2a8b"
+  },
+  {
+   "path": "accord_2020_VV.tif",
+   "sha256": "1869d75ff20927b1245aa116332f89f4cc19a8169f26f643569da851af25b4b0"
+  },
+  {
+   "path": "accord_2021_VH.tif",
+   "sha256": "e6e26d545be5d5926c820a121008a1e559d255c21e3de892b276ae6fb87eab68"
+  },
+  {
+   "path": "accord_2021_VV.tif",
+   "sha256": "66c8d98111df25233827914d9509451600fd77b5d1865c062b6e004553880ace"
+  },
+  {
+   "path": "accord_2023_VH.tif",
+   "sha256": "1912588b3a7e6abcd4b2f9bfa6ba6d99fe8a59c289bcdd5597de30872d36b451"
+  },
+  {
+   "path": "accord_2023_VV.tif",
+   "sha256": "90c5a7e2ac3b9ff4923c8604acd74763b3cdbe9eb21102bc26f202862fdf6111"
+  },
+  {
+   "path": "accord_2024_VH.tif",
+   "sha256": "be15c53036b239b1c17e59ebcc5d8765dd7246edb84a6628c77c9a26f81f3161"
+  },
+  {
+   "path": "accord_2024_VV.tif",
+   "sha256": "069b242ab3bc532e7f31c32b1932a49977221de6de8d5e30aa3e7e01c78d4450"
+  },
+  {
+   "path": "accord_2025_VH.tif",
+   "sha256": "739ec0518118548a15ccde64d1ac6b546af9eccdc3d18ed6662aeaca7c2b17eb"
+  },
+  {
+   "path": "accord_2025_VV.tif",
+   "sha256": "b782b4254e0bc4ec7ca8a9139ef58a993d327462099e752f94f1525cda9558d7"
+  },
+  {
+   "path": "accord_cellules.csv",
+   "sha256": "b67ccb0c6012e75607c5059641148de0924c381c2dc4ac5e9acd13a7baf6c03e"
+  },
+  {
+   "path": "carte_accord_divergence.png",
+   "sha256": "a78495f1a496cff2dc4af37d03d367b4dd45bea55e69a92c6c26e779730694c0"
+  },
+  {
+   "path": "comparaison.csv",
+   "sha256": "81cfeff4a065f1e5d3e9d8be483023ee4f0e507be4773dd9de3af05655aab6e3"
+  },
+  {
+   "path": "dates_appariees.csv",
+   "sha256": "6e0ebf5c77d0f2868002ceca0408361725b5701dc4c44f6cfd2e6efcb0df6a84"
+  },
+  {
+   "path": "download_manifest.json",
+   "sha256": "cc72414e002fad328e10c31066d2302de1072a2e7d8b9ecab596d751c096ae70"
+  },
+  {
+   "path": "selection.csv",
+   "sha256": "4a19a78ed3ebf7be698ebd5360fe195150b10adaac2ec1fe5922912074ce4713"
+  }
+ ]
+}
