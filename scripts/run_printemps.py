@@ -4,7 +4,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 import numpy as np
 import rasterio
@@ -218,15 +218,22 @@ def main():
     parser.add_argument("--output", type=Path, default=SITE)
     target = parser.parse_args().output.resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=target.parent) as scratch:
-        stage = Path(scratch)/"resultat"
-        stage.mkdir()
+    # A regular sibling inherits the atlas access rights on Windows. A directory
+    # moved out of TemporaryDirectory would retain its owner-only access list.
+    stage = target.with_name(f".{target.name}-{uuid4().hex}.pending")
+    stage.mkdir()
+    try:
         calculate(stage)
         if target.exists():
             if {p.name:robust.sha(p) for p in stage.iterdir()} != {p.name:robust.sha(p) for p in target.iterdir()}:
                 raise ValueError("La sortie existante diffère. Utiliser --output pour comparer les versions.")
         else:
             stage.rename(target)
+    finally:
+        if stage.exists():
+            for artifact in stage.iterdir():
+                artifact.unlink()
+            stage.rmdir()
 
 
 if __name__ == "__main__":
