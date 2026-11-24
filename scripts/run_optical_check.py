@@ -52,17 +52,17 @@ def search(start: date, end: date) -> list[dict]:
 
 
 def read_unit_windows(href: str, units: list[dict], res: float, pad_px: int, transform0) -> list[np.ndarray]:
-    """One window per unit (unit square + padding), from one open COG."""
+    """One 33 x 33 window at 10 m per unit (the 90 m unit is pixels 12..20), nearest resampling for 20 m bands. One open COG."""
+    from rasterio.enums import Resampling
+    from rasterio.windows import from_bounds
     out = []
     with rasterio.Env(**s2acc.GDAL_ENV):
         with rasterio.open(href) as src:
             if src.crs.to_epsg() != 32629:
                 raise ValueError("unexpected CRS")
             for u in units:
-                col, row = ~src.transform * (u["x0"], u["y1"])
-                c, r = int(round(col)) - pad_px, int(round(row)) - pad_px
-                n = int(round(90 / res)) + 2 * pad_px
-                out.append(src.read(1, window=Window(c, r, n, n), boundless=True, fill_value=0))
+                w = from_bounds(u["x0"] - 120, u["y1"] - 210, u["x0"] + 210, u["y1"] + 120, src.transform)
+                out.append(src.read(1, window=w, out_shape=(33, 33), boundless=True, fill_value=0, resampling=Resampling.nearest))
     return out
 
 
@@ -112,7 +112,7 @@ def run(out: Path, run_id: str) -> dict:
             best = None
             for it in search(a, b):
                 scl = read_unit_windows(it["assets"]["scl"]["href"], chosen, 20.0, 0, None)
-                clear = float(np.mean([np.isin(w, (4, 5, 6)).mean() for w in scl]))
+                clear = float(np.mean([np.isin(w[12:21, 12:21], (4, 5, 6)).mean() for w in scl]))
                 mid = a + (b - a) / 2
                 dt_ = abs((date.fromisoformat(it["properties"]["datetime"][:10]) - mid).days)
                 scenes_rows.append({"year": year, "window": wname, "window_start": a.isoformat(), "window_end": b.isoformat(), "item": it["id"],
@@ -136,15 +136,15 @@ def run(out: Path, run_id: str) -> dict:
             obs, med = {}, {}
             for wname in ("debut", "fin"):
                 b = bands[wname]
-                s20 = b["SCL20"][k]
-                s10 = np.kron(s20, np.ones((2, 2), s20.dtype))[:9, :9]
-                core = lambda a: a[12:21, 12:21].astype("float64") / 10000.0  # noqa: E731
-                red, nir = core(b["B04"][k]), core(b["B08"][k])
+                core = lambda a: a[12:21, 12:21].astype("float64")  # noqa: E731
+                s10 = core(b["SCL20"][k])
+                red, nir = core(b["B04"][k]) / 10000.0, core(b["B08"][k]) / 10000.0
                 clear10 = np.isin(s10, (4, 5, 6)) & (red > 0) & (nir > 0)
                 obs[wname] = clear10
-                ndvi = (nir - red) / (nir + red)
-                b11 = b["B11"][k].astype("float64") / 10000.0
-                clear20 = np.isin(s20, (4, 5, 6)) & (b11 > 0)
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    ndvi = (nir - red) / (nir + red)
+                b11 = core(b["B11"][k]) / 10000.0
+                clear20 = np.isin(s10, (4, 5, 6)) & (b11 > 0)
                 med[wname] = (float(np.median(ndvi[clear10])) if clear10.any() else None, float(np.median(b11[clear20])) if clear20.any() else None)
             joint = float((obs["debut"] & obs["fin"]).mean())
             u.update({"clear_both_fraction": round(joint, 3), "observable": joint >= 0.8,
