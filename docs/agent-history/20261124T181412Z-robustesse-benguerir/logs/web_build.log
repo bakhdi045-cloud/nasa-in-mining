@@ -1,0 +1,20 @@
+﻿
+> nasa-in-mining-web@0.2.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 128 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                0.47 kB │ gzip:   0.31 kB
+dist/assets/archivo-vietnamese-wght-normal-XAtsl5Q_.woff2     13.24 kB
+dist/assets/archivo-latin-ext-wght-normal-C4zznr8T.woff2      32.60 kB
+dist/assets/archivo-latin-wght-normal-E0tuGl4L.woff2          34.92 kB
+dist/assets/maplibre-gl-worker-Boc9pDRP.mjs                  519.54 kB
+dist/assets/index-DOQR7r_u.css                                90.99 kB │ gzip:  15.46 kB
+dist/assets/index-BkSBg7Le.js                                678.06 kB │ gzip: 188.13 kB
+dist/assets/maplibre-gl-CwWYsvXe.js                        1,065.45 kB │ gzip: 290.32 kB
+
+✓ built in 966ms
+

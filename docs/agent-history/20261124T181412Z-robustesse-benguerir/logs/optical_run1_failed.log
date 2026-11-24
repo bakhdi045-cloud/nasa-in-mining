@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_optical_check.py", line 252, in <module>
+    main()
+  File "c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_optical_check.py", line 236, in main
+    summary = run(out, run_id)
+              ^^^^^^^^^^^^^^^^
+  File "c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_optical_check.py", line 143, in run
+    clear10 = np.isin(s10, (4, 5, 6)) & (red > 0) & (nir > 0)
+              ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (8,8) (9,9) 
+
+real	4m51.324s
+user	0m0.015s
+sys	0m0.000s
+exit 1

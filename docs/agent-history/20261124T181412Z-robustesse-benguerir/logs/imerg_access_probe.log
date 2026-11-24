@@ -1,0 +1,10 @@
+# 2026-11-24T18:28:41Z IMERG access probe (token sent as Bearer, never printed)
+GET https://data.gesdisc.earthdata.nasa.gov/data/GPM_L3/GPM_3IMERGHH.07/2024/153/3B-HHR.MS.MRG.3IMERG.20240601-S000000-E002959.0000.V07B.HDF5
+HTTP 403
+{"status_code":403,"error_description":"EULA Acceptance Failure","resolution_url":"https://urs.earthdata.nasa.gov/approve_app?client_id=e2WVk8Pw6weeLUKZYOxvTQ"}
+GET https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGHH.07/2024/153/3B-HHR.MS.MRG.3IMERG.20240601-S000000-E002959.0000.V07B.HDF5.dap.csv?dap4.ce=/Grid/precipitation%5B0%5D%5B1721%5D%5B1222%5D
+HTTP 401
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN"> <html><head> <title>401 Unauthorized</title> </head><body> <h1>Unauthorized</h1> <p>This server could not ver
+GET https://opendap.earthdata.nasa.gov/collections/C2723754847-GES_DISC/granules/GPM_3IMERGHH.07%3A3B-HHR.MS.MRG.3IMERG.20240601-S000000-E002959.0000.V07B.HDF5.dmr.xml
+HTTP 403
+<?xml version="1.0" encoding="UTF-8"?>  <dap4:Error xmlns:dap4="http://xml.opendap.org/ns/DAP/4.0#" httpcode="403">    <dap4:Message>Failed to read the DMR++ fr

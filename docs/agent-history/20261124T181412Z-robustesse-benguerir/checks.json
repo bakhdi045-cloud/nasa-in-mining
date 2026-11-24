@@ -1,0 +1,34 @@
+{
+  "reviewed_commit": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "start_sha": "c33ae08a6e8a1de5f1273235602f8cefc877763b",
+  "branch": "feature/robustesse-benguerir",
+  "commits": ["7816aef (team work committed unchanged)", "9b52fef", "d621db8", "229ca4e", "7894e09", "c52c21d", "23bc729", "5c6703b", "fce22b3", "ec3dc7b", "b04d22c", "750237a", "fb7d7b5", "7ba6b66", "252b4ae", "d08cbd0", "b168095", "0f4ad13", "709b2d9", "1b2d222"],
+  "delivery": "local only: no push, no pull request; the commit containing this file follows",
+  "uncommitted_foreign_files": [".vscode/", "files of the parallel portfolio agent (docs/agent-history/20261124T182745Z-portfolio-benguerir, scripts/portfolio_context.py, scripts/render_portfolio.py, cases/benguerir-opera-history/{output/portfolio/, protocole-portfolio.json, rapport-portfolio.html, atlas_zoom.js}, web/e2e/portfolio.spec.ts, its README and render_opera_viewer.py lines)", "cases/benguerir-opera-history/output/atlas-interactif.html (generated presentation file, also carries the portfolio link)"],
+  "protocols": {"robustness_1.0.0": "107828bd55aa53020d7c24e2ec84ccb04432b235ebfda1a16fd373acdc7faefe", "amendment_1.0.1": "file cases/benguerir-opera-robustness/protocol_amendment_1.0.1.json (commit d621db8)", "historical_1.0.0": "c1903f1cb9ed9594007add2f7284584673e789ebde69eb1ed7fdb972cb95f5e4"},
+  "checks": [
+    {"command": "python (manifest integrity of historical outputs)", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/integrity_before.log", "notes": "opera-history 81/81 outputs, 280/280 inputs; public-pilot 43/43, 95/95; before any change"},
+    {"command": ".venv/Scripts/python.exe -W ignore scripts/run_opera_robustness.py --publish", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/robustness_publish2.log", "notes": "run 20261124T183314892396Z; recomputed persistence equals the published historical GeoTIFFs on 206669 cells x 12 summer-polarisations (0 mismatch); 72/72 historical control rows equal statistics.csv"},
+    {"command": ".venv/Scripts/python.exe -W ignore scripts/run_opera_robustness.py (reproduction)", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/robustness_reproduction_final.log", "notes": "20261124T193458518737Z: 10/11 outputs identical, summary.json identical apart from run_id"},
+    {"command": ".venv/Scripts/python.exe -W ignore scripts/run_rain_context.py (twice)", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/rain_repro.log", "notes": "4/5 outputs identical (summary.json carries the run id)"},
+    {"command": ".venv/Scripts/python.exe -W ignore scripts/run_optical_check.py (twice)", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/optical_reproduction.log", "notes": "243 units, identical values between 184336 and 191205; a first attempt failed (20 m window), logs/optical_run1_failed.log"},
+    {"command": ".venv/Scripts/python.exe -W ignore scripts/fetch_t045.py", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/fetch_t045.log", "notes": "180/180 files verified (size, MD5, SHA-256, grid), 876918609 bytes"},
+    {"command": ".venv/Scripts/python.exe -W ignore scripts/run_t045_comparison.py", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/t045_run.log", "notes": "run 20261124T185501813761Z; not reproduced"},
+    {"command": "curl GES DISC IMERG half-hourly (Bearer token, not printed)", "cwd": ".", "status": "failed", "exit_code": 0, "log": "logs/imerg_access_probe.log", "notes": "HTTP 403 EULA Acceptance Failure / 401: access refused, replaced by NASA POWER (amendment 1.0.1)"},
+    {"command": ".venv/Scripts/python.exe -B -W ignore -m unittest discover -s tests", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/python_tests.log", "notes": "148 tests, 908 s (machine loaded by the parallel calculations)"},
+    {"command": "npm run typecheck ; npm run test ; npm run build", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/web_exit_codes.log", "notes": "Vitest 20/20"},
+    {"command": "npm run e2e", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/e2e.log", "notes": "12/12 including e2e/robustesse.spec.ts (graph first, keyboard, sheets, files served, analyst key 404); autonomous end in 53 s, port free, no survivor (logs/e2e_teardown.json)"},
+    {"command": ".venv/Scripts/python.exe docs/agent-history/20261124T181412Z-robustesse-benguerir/verify_robustness.py", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/verify_robustness.log", "notes": "4 manifests, historical 81/81 and 43/43, key 2024 figures, historical control rows"},
+    {"command": "clean clone, npm ci, T045 reproduction", "cwd": ".", "status": "not_run", "exit_code": null, "log": null, "notes": "not replayed in this mission"}
+  ],
+  "runs": [
+    {"id": "20261119T022113123928Z", "published": true, "code_commit": "historical", "comparison": "reference run, untouched (81/81 outputs)"},
+    {"id": "20261124T183314892396Z", "published": true, "code_commit": "c52c21d6919dd406dc172d97ecfa0e956832926b", "comparison": "2024 at 2 dB: VV +0.73 pp [+0.01; +1.42] (1 km), [-0.19; +1.67] (2 km); VH +1.41 [+0.76; +2.07], [+0.46; +2.38]; historical screened control +0.50 / +1.14"},
+    {"id": "20261124T183003413205Z", "published": false, "code_commit": "7894e09", "comparison": "withdrawn publication (code_dirty flag set by foreign files); scientific outputs equal"},
+    {"id": "20261124T183537363074Z", "published": true, "code_commit": "23bc729", "comparison": "rain 72 h 0-2.03 mm; 1 'together' transition, 0 'localised'"},
+    {"id": "20261124T185501813761Z", "published": true, "code_commit": "7ba6b66", "comparison": "T045 2024 excess VV +1.40, VH +2.26; 2022 excluded"},
+    {"id": "20261124T184336267268Z", "published": false, "code_commit": "b04d22c", "comparison": "withdrawn (saturated plates); values equal to 191205"},
+    {"id": "20261124T191205641904Z", "published": true, "code_commit": "709b2d9", "comparison": "243 units; controls 127/144 agreements, study 53/99; no visual reading"}
+  ],
+  "remaining_limits": ["retrospective analysis, not a preregistration", "causes undetermined; research footprint, not an official boundary", "WorldCover matching cannot represent active pits", "VV 2024 interval depends on block size", "IMERG half-hourly blocked by an unaccepted GES DISC licence; daily UTC sums exclude the morning of the passage", "no visual reading of the plates", "T045 not reproduced; clean clone not run"]
+}

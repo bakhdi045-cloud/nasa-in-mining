@@ -1,0 +1,32 @@
+﻿
+> nasa-in-mining-web@0.2.0 e2e
+> node scripts/run_e2e.mjs
+
+
+Running 12 tests using 4 workers
+
+  ok  2 [desktop] â€º e2e\portfolio.spec.ts:3:1 â€º le rapport relie les rÃ©sultats aux cartes de la bonne annÃ©e (3.7s)
+  ok  3 [desktop] â€º e2e\opera-history.spec.ts:3:1 â€º the 2020â€“2025 atlas serves computed maps and GeoTIFFs (3.5s)
+  ok  6 [desktop] â€º e2e\robustesse.spec.ts:4:1 â€º the six-summer graph comes first and the results are reachable with the keyboard (1.5s)
+  ok  5 [desktop] â€º e2e\opera-history.spec.ts:23:1 â€º the atlas zooms, pans and retains the view across layers (1.8s)
+  ok  1 [desktop] â€º e2e\public-pilot.spec.ts:3:1 â€º the public pilot serves real map layers, dates and optical context (6.9s)
+  ok  4 [desktop] â€º e2e\journey.spec.ts:21:1 â€º cas historique : accessibilitÃ© et clavier sur ordinateur (11.9s)
+  ok  7 [desktop] â€º e2e\study.spec.ts:21:1 â€º Ã©tude de surface : cinq Ã©tapes et accessibilitÃ© sur ordinateur (7.3s)
+  ok  8 [desktop] â€º e2e\journey.spec.ts:55:1 â€º values, dates and shareable state match the recorded run, offline (13.8s)
+  ok 10 [desktop] â€º e2e\journey.spec.ts:85:1 â€º print view keeps a static map with legend, dates and sources (3.9s)
+  ok  9 [desktop] â€º e2e\study.spec.ts:40:1 â€º surface study: numbers, dependencies and pending states match the recorded run; files are served (24.6s)
+  ok 11 [desktop] â€º e2e\study.spec.ts:65:1 â€º surface study: the v2 case stays readable and its optical dependency is stated (1.8s)
+  ok 12 [desktop] â€º e2e\study.spec.ts:75:1 â€º surface study: print keeps the map snapshot, limits and sources (3.6s)
+
+  12 passed (50.0s)
+run_e2e: {"status":"passed","autonomous":true,"exit_code":0,"duration_s":52,"port_after":"free","owned_survivors":[],"notes":[]}
+(node:64060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:60948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+npm run e2e: ended_by_itself=True exit=0 seconds=53

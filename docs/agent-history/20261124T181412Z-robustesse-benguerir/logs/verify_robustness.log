@@ -1,0 +1,11 @@
+cases\benguerir-opera-robustness\output: run 20261124T183314892396Z, code c52c21d dirty=False, outputs 11, problems 0
+cases\benguerir-opera-robustness\pluie: run 20261124T183537363074Z, code 23bc729 dirty=False, outputs 5, problems 0
+cases\benguerir-opera-robustness\optique: run 20261124T191205641904Z, code 709b2d9 dirty=False, outputs 23, problems 0
+cases\benguerir-opera-robustness\t045: run 20261124T185501813761Z, code 7ba6b66 dirty=False, outputs 16, problems 0
+historical benguerir-opera-history 20261119T022113123928Z: 81/81 outputs identical
+historical benguerir-public-pilot 20261118T214803755657Z: 43/43 outputs identical
+2024 VV matched difference (0.73, 0.01, 1.42)
+2024 VH matched difference (1.41, 0.76, 2.07)
+historical control rows re-derived from statistics.csv: checked
+OK
+exit 0

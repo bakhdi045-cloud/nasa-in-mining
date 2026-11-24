@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_opera_robustness.py", line 481, in <module>
+    main()
+  File "c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_opera_robustness.py", line 455, in main
+    res = run(folder, run_id)
+          ^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_opera_robustness.py", line 240, in run
+    mismatch[f"{year}_{pol}"] = int(np.sum(sub[valid] != h[valid].astype(np.int8)))
+                                           ~~~^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 0 but size of corresponding boolean axis is 678
+
+real	0m54.984s
+user	0m0.000s
+sys	0m0.015s
+exit 1

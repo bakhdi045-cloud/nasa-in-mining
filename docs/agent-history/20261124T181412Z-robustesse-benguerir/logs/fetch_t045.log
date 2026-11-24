@@ -1,0 +1,22 @@
+{"admissible": [2020, 2021, 2023, 2024, 2025], "excluded": {"2022": "consecutive acquisitions not all 12 days apart (gaps [12, 12, 12, 12, 12, 24])"}, "dates": 30, "files": 180, "bytes": 876918609}
+Progress 12/180: {'downloaded_verified': 12}
+Progress 24/180: {'downloaded_verified': 24}
+Progress 36/180: {'downloaded_verified': 36}
+Progress 48/180: {'downloaded_verified': 48}
+Progress 60/180: {'downloaded_verified': 60}
+Progress 72/180: {'downloaded_verified': 72}
+Progress 84/180: {'downloaded_verified': 84}
+Progress 96/180: {'downloaded_verified': 96}
+Progress 108/180: {'downloaded_verified': 108}
+Progress 120/180: {'downloaded_verified': 120}
+Progress 132/180: {'downloaded_verified': 132}
+Progress 144/180: {'downloaded_verified': 144}
+Progress 156/180: {'downloaded_verified': 156}
+Progress 168/180: {'downloaded_verified': 168}
+Progress 180/180: {'downloaded_verified': 180}
+{"status": "complete", "planned_files": 180, "verified_files": 180, "verified_bytes": 876918609, "selection_sha256": "4a19a78ed3ebf7be698ebd5360fe195150b10adaac2ec1fe5922912074ce4713"}
+
+real	2m39.926s
+user	0m0.000s
+sys	0m0.015s
+exit 0

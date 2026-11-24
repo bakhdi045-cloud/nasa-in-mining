@@ -1,0 +1,6 @@
+{"run_id": "20261124T191205641904Z", "units": 243, "observable": 243, "study_totals": {"year": "toutes", "region": "emprise", "flagged_units": 9, "flagged_optical_change": 5, "flagged_no_change": 4, "flagged_unobservable": 0, "unflagged_units": 90, "unflagged_optical_change": 42, "unflagged_no_change": 48, "unflagged_unobservable": 0, "agreements": 53, "disagreements": 46, "unobservable": 0}, "control_totals": {"year": "toutes", "region": "témoins appariés", "flagged_units": 54, "flagged_optical_change": 48, "flagged_no_change": 6, "flagged_unobservable": 0, "unflagged_units": 90, "unflagged_optical_change": 11, "unflagged_no_change": 79, "unflagged_unobservable": 0, "agreements": 127, "disagreements": 17, "unobservable": 0}}
+
+real	20m41.020s
+user	0m0.000s
+sys	0m0.031s
+exit 0

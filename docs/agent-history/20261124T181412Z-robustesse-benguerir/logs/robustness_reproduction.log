@@ -1,0 +1,4 @@
+published 20261124T183003413205Z code 7894e09dd23ac02f0b3fbc9abfc9f160ff70b4c0 dirty True | repro 20261124T183133303990Z
+published outputs verified: 11 / 11 []
+identical with reproduction: 10 / 11 differing: ['summary.json']
+summary identical apart from run_id: True

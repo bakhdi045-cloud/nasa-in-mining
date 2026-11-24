@@ -1,0 +1,31 @@
+# Journal des commandes (UTC, 24 novembre 2026), racine du dépôt sauf mention ; heures d'après les commits et les journaux
+18:14Z  git status / git log ; lecture AGENTS.md, README.md, docs/AGENT_HANDOFF.md, PLAN_ETUDE.md, rapport opera-maps ; départ c33ae08 (feature/technical-closure, travaux d'équipe non commités)
+18:16Z  python (contrôle d'intégrité) -> logs/integrity_before.log : opera-history 81/81 sorties, 280/280 entrées ; public-pilot 43/43, 95/95 ; download manifest complete 276
+18:17Z  git checkout -b feature/robustesse-benguerir ; git commit (travaux d'équipe tels quels) -> 7816aef
+18:19Z  git commit cases/benguerir-opera-robustness/protocol.json -> 9b52fef (avant tout nouveau calcul)
+18:21Z  python scripts/fetch_robustness_context.py -> exit 0 ; logs/fetch_context.log (1er essai : fiona absent, exit 1 ; 2e : erreur de syntaxe de mon correctif ; 3e : OK)
+18:24Z  python scripts/run_opera_robustness.py -> run 20261124T182420373157Z échec (IndexError, forme du tableau), dossier .pending supprimé ; logs/robustness_run1.log
+18:25Z  python scripts/run_opera_robustness.py -> run 20261124T182515078091Z exit 0, reproduction historique 0 écart ; logs/robustness_run2.log
+18:2xZ  curl CMR / OPeNDAP GES DISC (jeton en en-tête, jamais affiché) -> 403 EULA / 401 ; logs/imerg_access_probe.log ; lecture des docs POWER (agent web-fetch)
+18:28Z  git commit amendement 1.0.1 + scripts -> d621db8, 229ca4e
+18:29Z  python scripts/fetch_power_rain.py -> exit 0 mais toutes valeurs -999 (standard LST) ; logs/fetch_power_attempt1_lst_all_missing.log ; correctif time-standard=UTC ; relance exit 0 ; logs/fetch_power.log ; commit 7894e09
+18:30Z  python scripts/run_opera_robustness.py --publish -> 20261124T183003413205Z (code_dirty faussé par des fichiers étrangers) ; reproduction 20261124T183133303990Z 10/11 ; logs/robustness_publish.log, robustness_repro.log, robustness_reproduction.log
+18:33Z  commit c52c21d (code_dirty limité aux fichiers exécutés) ; publication retirée déplacée dans runs/withdrawn_publication_20261124T183003413205Z
+18:33Z  python scripts/run_opera_robustness.py --publish -> 20261124T183314892396Z PUBLIÉ, exit 0 ; logs/robustness_publish2.log
+18:35Z  python scripts/run_rain_context.py -> 20261124T183537363074Z, exit 0 ; logs/rain_run.log ; commit 23bc729, 5c6703b
+18:36Z  python scripts/fetch_t045.py --plan-only -> 5 étés admissibles, 2022 exclu ; commit fce22b3
+18:37Z  python scripts/fetch_t045.py -> 180/180 fichiers vérifiés, 876 918 609 octets, exit 0 ; logs/fetch_t045.log
+18:38Z  python scripts/run_optical_check.py -> échec après 4 min 51 (fenêtre 20 m de 4 px) ; logs/optical_run1_failed.log ; correctif b04d22c
+18:43Z  python scripts/run_optical_check.py -> 20261124T184336267268Z exit 0 (23 min 36) ; logs/optical_run2.log
+18:55Z  python scripts/run_t045_comparison.py -> 20261124T185501813761Z exit 0 (2 min 56) ; logs/t045_run.log
+18:58Z  python -B -W ignore -m unittest discover -s tests -> 148 tests OK, 908 s, exit 0 ; logs/python_tests.log
+19:10Z  python scripts/render_robustness_page.py -> planches saturées constatées ; correctif d'affichage b168095 ; publication optique 184336 retirée (0f4ad13)
+19:11Z  python scripts/run_optical_check.py -> 20261124T191205641904Z exit 0 (20 min 41) ; logs/optical_run3.log ; mêmes 243 unités et valeurs que 184336 (logs/optical_reproduction.log)
+19:12Z  commit 709b2d9 (route API, bloc de render_opera_viewer.py seul, test E2E)
+19:2xZ  npm run typecheck | test | build (web, PowerShell) -> exit 0 ×3 ; Vitest 20/20 ; logs/web_exit_codes.log
+19:33Z  python scripts/render_robustness_page.py ; python scripts/render_opera_viewer.py -> exit 0 ; logs/render_page.log, render_viewer.log ; commit 1b2d222
+19:33Z  npm run e2e (web, PowerShell, borné 600 s) -> 12/12, exit 0, 53 s, fin autonome, port libre ; logs/e2e.log, e2e_teardown.json
+19:35Z  python scripts/run_opera_robustness.py -> reproduction 20261124T193458518737Z : 10/11 identiques (summary.json hors run_id identique) ; logs/robustness_reproduction_final.log
+19:35Z  python docs/agent-history/20261124T181412Z-robustesse-benguerir/verify_robustness.py -> OK, exit 0 ; logs/verify_robustness.log
+19:36Z  python scripts/run_rain_context.py -> reproduction pluie_20261124T193624504159Z : 4/5 identiques (summary.json) ; logs/rain_repro.log
+# Interventions : aucune sur les processus ; deux publications retirées (P1 code_dirty, P2 affichage) conservées sous runs/ et dans l'historique Git. Aucun secret affiché.

@@ -1,0 +1,6 @@
+{"run": "20261124T182515078091Z", "outputs": 11, "repro": {"historical_cells_compared": 206669, "support_mismatch_cells": 0, "persistence_mismatch_cells": {"2020_VV": 0, "2020_VH": 0, "2021_VV": 0, "2021_VH": 0, "2022_VV": 0, "2022_VH": 0, "2023_VV": 0, "2023_VH": 0, "2024_VV": 0, "2024_VH": 0, "2025_VV": 0, "2025_VH": 0}, "historical_statistics_rows_equal": "72/72"}, "unmatched_km2": 0.0126}
+
+real	1m16.080s
+user	0m0.015s
+sys	0m0.015s
+exit 0
