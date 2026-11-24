@@ -457,7 +457,9 @@ def main() -> None:
     R.render(folder, res)
     outputs = [{"path": p.relative_to(folder).as_posix(), "sha256": sha(p)} for p in sorted(folder.rglob("*")) if p.is_file()]
     code = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--", "scripts", "src", "cases/benguerir-opera-robustness/protocol.json"], cwd=ROOT, text=True).strip())
+    code_files = ["scripts/run_opera_robustness.py", "scripts/run_opera_history.py", "scripts/render_robustness.py", "src/nasa_in_mining/mining/export.py",
+                  "cases/benguerir-opera-robustness/protocol.json", "cases/benguerir-opera-robustness/protocol_amendment_1.0.1.json"]
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--", *code_files], cwd=ROOT, text=True).strip())   # only the files this run executes
     dl = read_json(H.DOWNLOAD)
     export.write_json(folder / "manifest.json", {"run_id": run_id, "code_commit": code, "code_dirty": dirty,
                       "code": [{"path": p.relative_to(ROOT).as_posix(), "sha256": sha(p)} for p in (Path(__file__), ROOT / "scripts/run_opera_history.py", ROOT / "scripts/render_robustness.py", ROOT / "src/nasa_in_mining/mining/export.py")],
