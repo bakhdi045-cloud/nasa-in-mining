@@ -272,7 +272,34 @@ def _case(root: Path) -> dict | None:
     }
 
 
-BUILDERS = (_robustness, _printemps, _atlas, _portfolio, _pilot, _study, _case)
+def _optical(root: Path) -> dict | None:
+    base = root / "benguerir-opera-history/output/optique"
+    summary = _json(base / "resume.json")
+    manifest = _json(base / "manifest.json")
+    if not summary or not manifest or not (base / "index.html").is_file():
+        return None
+    years = summary["years"]
+    period = f"{years[0]}-{years[-1]}"
+    row = next((r for r in summary["primary"] if r["pair"] == period and r["zone"] == "study"), None)
+    if row is None:
+        return None
+    url = "/historique/optique/"
+    return {
+        "id": "comparateur-optique", "rang": "complement", "titre": "Comparateur optique de Benguerir",
+        "periode": {"debut": years[0], "fin": years[-1], "libelle": f"Étés {years[0]} à {years[-1]}"},
+        "donnees": "Sentinel‑2A L2A, couleurs naturelles à 10 m et réflectance multispectrale à 20 m",
+        "question": "Quelle surface présente un changement spectral entre deux étés ?",
+        "constat": f"Sur {_num(row['common_ha'], 1, False)} ha comparables dans l’emprise, "
+                   f"{_num(row['changed_ha'], 1, False)} ha franchissent le seuil de "
+                   f"{_num(summary['threshold'], 2, False)} entre {years[0]} et {years[-1]}.",
+        "statut": {"donnees": "Données réelles", "calcul": "Calcul terminé",
+                   "comparaison": "Témoin géographique et acquisitions optiques distinctes", "validation": NO_FIELD},
+        "run_id": manifest["run_id"], "page": url + "index.html", "image": None,
+        "preuves": _files(base, url, [("Surfaces", "surfaces.csv"), ("Acquisitions", "scenes.json"), ("Manifeste", "manifest.json")]),
+    }
+
+
+BUILDERS = (_robustness, _optical, _printemps, _atlas, _portfolio, _pilot, _study, _case)
 
 
 def inventory(root: Path) -> list[dict]:

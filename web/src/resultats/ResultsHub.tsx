@@ -132,7 +132,7 @@ export function ResultsHub() {
       <header className="masthead masthead--hub">
         <a className="skip" href="#main">Aller au contenu</a>
         <div className="masthead__top"><SiteNav current="resultats" /></div>
-        <h1 className="masthead__title">Ce que les archives radar publiques montrent à Benguerir</h1>
+        <h1 className="masthead__title">Ce que les archives radar et optiques montrent à Benguerir</h1>
         <p className="masthead__tagline">
           {items ? `${items.length} résultats publiés, de 2020 à 2026.` : "Résultats publiés, de 2020 à 2026."} Pour chacun : la question posée,
           ce qui a été mesuré, ce qui a été calculé et ce qui reste à valider.

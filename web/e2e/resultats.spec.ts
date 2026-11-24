@@ -12,7 +12,7 @@ test("vue d’ensemble : tous les résultats publiés, au clavier sur ordinateur
   await page.goto("/");
   await page.getByRole("navigation", { name: "Navigation du site" }).getByRole("link", { name: "Vue d’ensemble" }).press("Enter");
   await expect(page).toHaveURL(/\/resultats$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ce que les archives radar publiques montrent à Benguerir");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ce que les archives radar et optiques montrent à Benguerir");
   await expect(page.locator("article.result")).toHaveCount(items.length);
   await expect(page.locator("article.result").first()).toContainText("Résultat principal");
   await expect(page.locator("#r-robustesse .result__finding")).toContainText("+1,41 point en VH");
