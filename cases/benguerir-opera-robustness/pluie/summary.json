@@ -1,0 +1,34 @@
+{
+ "run_id": "20261124T183537363074Z",
+ "source": "NASA POWER daily IMERG_PRECTOT (UTC), amendment 1.0.1",
+ "rain_points": 9,
+ "acquisitions": 46,
+ "missing_values_72h": 0,
+ "missing_values_7d": 0,
+ "rain_72h_mm_range": [
+  0.0,
+  2.03
+ ],
+ "acquisitions_with_72h_rain_ge_1mm": [
+  "2021-06-05",
+  "2022-06-12",
+  "2024-07-19",
+  "2025-06-20"
+ ],
+ "covariation_counts": {
+  "VV": {
+   "mixte ou faible": 40
+  },
+  "VH": {
+   "mixte ou faible": 39,
+   "ensemble": 1
+  }
+ },
+ "covariation_together": [
+  [
+   "VH",
+   "2021-07-11"
+  ]
+ ],
+ "covariation_localised": []
+}

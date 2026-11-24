@@ -1,0 +1,55 @@
+{
+ "run_id": "20261124T183537363074Z",
+ "code_commit": "23bc7294a299103f12569ba5a0c1f34c5f72dfd3",
+ "code_dirty": false,
+ "code": [
+  {
+   "path": "scripts/run_rain_context.py",
+   "sha256": "663cf705704254f75e0e56f7ff29f2b6a941af5071a343073dfab8076a10e62f"
+  },
+  {
+   "path": "cases/benguerir-opera-robustness/protocol_amendment_1.0.1.json",
+   "sha256": "32d885eb1fd816a83ca661ce2d2faf9c77f35014794e5834e9ca0a652773b67a"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "cases/benguerir-opera-robustness/inputs/power_provenance.json",
+   "sha256": "c7bf41fae1fc0297a468670de82e66de243a3918b30997ade5d055b42dbddf2a"
+  },
+  {
+   "path": "docs/agent-history/20261118T233153Z-opera-history/tables/acquisitions.csv",
+   "sha256": "c0295a22b3285c38ed0bfaf906c5117c14faced0d9201b0787b49f92e3962399"
+  },
+  {
+   "path": "cases/benguerir-opera-robustness/output/radar_series.csv",
+   "sha256": "875ad7ed3681d57db311c5b088ca242ba4ad87a7f9dcb9607bee7de474312496"
+  },
+  {
+   "path": "cases/benguerir-opera-robustness/output/manifest.json",
+   "sha256": "343126d339dac0b908df624f8851d10991bd96806f38433700fda67b532e6b75"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "covariation.csv",
+   "sha256": "706299de6cd93cabfe650497f008092a831451c26fb5da8b89aefc175a1005bd"
+  },
+  {
+   "path": "figure_pluie_radar.png",
+   "sha256": "64db60d741a0a822f3fa657fcfeb6b70ba84cc5f7d4773f7afc35459a350fcc5"
+  },
+  {
+   "path": "figure_pluie_radar.svg",
+   "sha256": "0f5849706e7bc76621441f3a565b3f32c5b136ca6180866bf7408233b23b87c2"
+  },
+  {
+   "path": "pluie_acquisitions.csv",
+   "sha256": "477d5117a52383a27425bd65d65f7e04efb8b672dc4b3c02b1167da85f3bb17c"
+  },
+  {
+   "path": "summary.json",
+   "sha256": "06867d21bc5268ddef910853aefefdc88027b45948d4141ad260828409891f8b"
+  }
+ ]
+}
