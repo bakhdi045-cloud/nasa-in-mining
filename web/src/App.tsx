@@ -12,6 +12,7 @@ import { TraceDrawer } from "./components/TraceDrawer";
 import { SiteNav } from "./components/SiteNav";
 import { ResultsHub } from "./resultats/ResultsHub";
 import { OpticalStudy } from "./optique/OpticalStudy";
+import { VolumesScenario } from "./volumes/VolumesScenario";
 
 const i18n = makeI18n("fr");
 
@@ -229,5 +230,6 @@ export default function App() {
   if (path === "/pilot") return <PublicPilot />;
   if (path === "/resultats") return <ResultsHub />;
   if (path === "/optique") return <OpticalStudy />;
+  if (path === "/volumes") return <VolumesScenario />;
   return <RecordedCases />;
 }

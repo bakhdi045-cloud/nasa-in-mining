@@ -1,5 +1,5 @@
 /** Navigation shared by every view of the interface: the overview first, then each place where results are read. */
-export type SiteSection = "resultats" | "etude" | "pilote" | "atlas" | "optique";
+export type SiteSection = "resultats" | "etude" | "pilote" | "atlas" | "optique" | "volumes";
 
 const LINKS: { id: SiteSection; href: string; label: string }[] = [
   { id: "resultats", href: "/resultats", label: "Vue d’ensemble" },
@@ -7,6 +7,7 @@ const LINKS: { id: SiteSection; href: string; label: string }[] = [
   { id: "pilote", href: "/pilot", label: "Pilote public 2025" },
   { id: "atlas", href: "/historique/", label: "Cartes radar 2020–2025" },
   { id: "optique", href: "/optique", label: "Images optiques" },
+  { id: "volumes", href: "/volumes", label: "Volumes (scénario)" },
 ];
 
 export function SiteNav({ current }: { current: SiteSection }) {

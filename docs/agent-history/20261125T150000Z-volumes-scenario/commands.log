@@ -1,0 +1,7 @@
+# Journal des commandes (UTC, 25 novembre 2026), racine du dépôt sauf mention
+14:55Z  lecture des passations geologie-volumes et aster-deblais, de cases/benguerir-aster/protocole.json et de surfaces.csv / resume.json (calcul S2-ef920fa68d4d18ae)
+14:57Z  écriture de web/src/volumes/model.ts, VolumesScenario.tsx, route /volumes, entrée de navigation, styles
+14:59Z  npx tsc --noEmit ; npm run build -> exit 0 ; serveur local 8811 ; contrôle visuel (titre, axe, barres nulles corrigés)
+15:01Z  npx vitest run -> 35/35 (7 nouveaux)
+15:02Z  npm run build ; npm run e2e -> 23/23, exit 0, 68 s, fin autonome, port libre
+15:03Z  capture captures/volumes.png

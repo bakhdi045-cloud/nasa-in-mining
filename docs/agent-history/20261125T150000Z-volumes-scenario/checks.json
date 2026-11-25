@@ -1,0 +1,15 @@
+{
+  "start_sha": "49b73be1c654fe099845c59c12a3794b3de6a0a9",
+  "branch": "feature/robustesse-benguerir",
+  "delivery": "local only: no push, no pull request",
+  "nature": "scenario from stated field hypotheses; no volume or tonnage measured",
+  "observed_input": "cases/benguerir-opera-history/output/optique/surfaces.csv, run S2-ef920fa68d4d18ae, threshold 0.05",
+  "checks": [
+    {"command": "npx tsc --noEmit ; npm run build", "cwd": "web", "status": "passed", "exit_code": 0},
+    {"command": "npx vitest run", "cwd": "web", "status": "passed", "exit_code": 0, "notes": "35/35 including 7 new volume-model tests on the published surfaces.csv"},
+    {"command": "npm run e2e", "cwd": "web", "status": "passed", "exit_code": 0, "notes": "23/23 including e2e/volumes.spec.ts; autonomous end, port free"},
+    {"command": "python -m unittest discover -s tests", "status": "not_run", "exit_code": null, "notes": "no Python code changed"}
+  ],
+  "default_scenario_2018_2025": {"retained_ha": 1291, "excavated_ha": 258, "volume_Mm3": 77, "volume_range_Mm3": [6.5, 465], "phosphate_Mt": 18, "waste_Mt": 121},
+  "remaining_limits": ["optical change does not separate pits, dumps and backfill", "phosphate thickness default has no transcribed public figure", "no calibration against dated topography or published production", "unstable control years 2021-2022 and 2022-2023 give ~0"]
+}

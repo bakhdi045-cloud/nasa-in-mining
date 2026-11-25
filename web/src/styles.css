@@ -447,3 +447,54 @@ html { scroll-behavior: smooth; }
 .pilot-day dt { font-size: 0.8rem; color: var(--ink-2); }
 .pilot-day dd { margin: 0; font-size: 1.05rem; font-weight: 650; }
 .pilot-current th, .pilot-current td { background: var(--signal-soft); }
+
+/* ---- volume scenario (hypotheses as parameters) ---- */
+.vol { padding: 1.4rem clamp(1rem, 3vw, 2.5rem) 3rem; max-width: 96rem; }
+.vol-layout { display: grid; grid-template-columns: minmax(22rem, 30rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.vol-form { position: sticky; top: 0.8rem; max-height: calc(100vh - 1.6rem); overflow: auto; padding: 1rem 1.1rem; background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 6px; overscroll-behavior: contain; }
+.vol-form h2, .vol-results h2 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+.vol-source { border: 0; padding: 0; margin: 0 0 1rem; }
+.vol-source legend { font-weight: 650; margin-bottom: 0.4rem; }
+.vol-radio { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; align-items: start; margin-bottom: 0.45rem; cursor: pointer; }
+.vol-radio input { margin-top: 0.3rem; accent-color: var(--signal); }
+.vol-param { padding: 0.8rem 0 0.7rem; border-top: 1px solid var(--rule); }
+.vol-param--provisional { border-top-color: var(--ochre); }
+.vol-param__head { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; }
+.vol-param__head label { font-weight: 650; }
+.vol-flag { flex: none; font-size: 0.75rem; padding: 0.05rem 0.45rem; border: 1px solid var(--ochre); color: var(--ochre); border-radius: 3px; }
+.vol-param__inputs { display: grid; grid-template-columns: 1fr 5.5rem auto; gap: 0.6rem; align-items: center; margin-top: 0.35rem; }
+.vol-param__inputs input[type="range"] { width: 100%; accent-color: var(--signal); }
+.vol-param__inputs input[type="number"] { font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); text-align: right; }
+.vol-unit { font-size: 0.85rem; color: var(--ink-2); min-width: 2.2rem; }
+.vol-param__range { font-size: 0.8rem; color: var(--ink-2); margin: 0.25rem 0; }
+.vol-param details { font-size: 0.86rem; }
+.vol-param summary { cursor: pointer; color: var(--ink-2); }
+.vol-param details p, .vol-param details ul { margin: 0.35rem 0; }
+.vol-link { font: inherit; padding: 0; border: 0; background: none; color: var(--signal); text-decoration: underline; cursor: pointer; }
+.vol-form__actions { margin-top: 0.8rem; }
+.vol-form__actions .btn:disabled { opacity: 0.5; cursor: default; }
+.vol-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.8rem 1.4rem; margin: 0 0 1.2rem; }
+.vol-kpis div { border-top: 3px solid var(--ink); padding-top: 0.4rem; }
+.vol-kpis div:first-child { border-top-color: var(--signal); }
+.vol-kpis dt { font-size: 0.85rem; color: var(--ink-2); }
+.vol-kpis dd { margin: 0; font-size: 2rem; font-weight: 750; font-stretch: 90%; line-height: 1.1; }
+.vol-kpis dd span { font-size: 1rem; font-weight: 500; color: var(--ink-2); }
+.vol-kpis .vol-kpis__range { font-size: 0.8rem; font-weight: 400; color: var(--ink-2); margin-top: 0.2rem; }
+.vol-chart { margin: 0.5rem 0 1rem; max-width: 52rem; }
+.vol-chart figcaption { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 0.3rem; }
+.vol-chart svg { width: 100%; height: auto; display: block; }
+.vol-chart__grid { stroke: var(--rule-soft); }
+.vol-chart__axis { stroke: var(--ink-2); }
+.vol-chart__tick { font-size: 11px; fill: var(--ink-2); }
+.vol-chart__value { font-size: 11px; fill: var(--ink); font-weight: 650; }
+.vol-chart__bar path { fill: var(--signal); }
+.vol-chart__hit { fill: transparent; }
+.vol-chart__bar:hover .vol-chart__hit { fill: var(--signal-soft); }
+.vol-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.vol-table th, .vol-table td { padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); text-align: right; }
+.vol-table th[scope="row"], .vol-table thead th:first-child { text-align: left; }
+.vol-table tfoot th, .vol-table tfoot td { font-weight: 700; border-top: 2px solid var(--ink-2); }
+.vol-note { font-weight: 400; font-size: 0.8rem; color: var(--ochre); }
+.vol-method { max-width: 75ch; }
+.vol-method li + li { margin-top: 0.25rem; }
