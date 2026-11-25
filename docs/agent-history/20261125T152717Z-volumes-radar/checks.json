@@ -1,0 +1,56 @@
+{
+  "reviewed_commit": "864778e1cd0d9880e65d5809243c1df142ba347c",
+  "checks": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/run_radar_volume_surface.py",
+      "cwd": ".",
+      "exit_code": 0,
+      "notes": "15 résultats, 276 fichiers vérifiés, deux rasters reproduits",
+      "status": "passed",
+      "log": null
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "cwd": ".",
+      "exit_code": 0,
+      "notes": "TypeScript et Vite",
+      "status": "passed",
+      "log": null
+    },
+    {
+      "command": "npm.cmd --prefix web test",
+      "cwd": ".",
+      "exit_code": 0,
+      "notes": "35 tests",
+      "status": "passed",
+      "log": null
+    },
+    {
+      "command": ".\\node_modules\\.bin\\playwright.cmd test volumes.spec.ts",
+      "cwd": "web",
+      "exit_code": 1,
+      "notes": "attente initiale 0,71 au lieu de 7,08",
+      "status": "failed",
+      "log": null
+    },
+    {
+      "command": ".\\node_modules\\.bin\\playwright.cmd test volumes.spec.ts",
+      "cwd": "web",
+      "exit_code": 0,
+      "notes": "1 parcours Chromium réussi",
+      "status": "passed",
+      "log": null
+    }
+  ],
+  "runs": [
+    {
+      "id": "volumes-radar-20261125T152717Z",
+      "published": false,
+      "code_commit": "8adedd2",
+      "comparison": "Première comparaison radar des cinq intervalles consécutifs pour la page Volumes",
+      "atlas_run": "20261119T022113123928Z",
+      "output": "web/src/volumes/radar-surfaces.json",
+      "sha256_working_copy": "1635F3A1BB624F078979AF74486705516BDF863BE36F0439F034F7909194F788"
+    }
+  ]
+}
