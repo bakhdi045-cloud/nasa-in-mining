@@ -1,0 +1,70 @@
+{
+  "status": "exploratory_single_pair",
+  "volume_m3": null,
+  "dates": [
+    "2018-02-20",
+    "2025-03-16"
+  ],
+  "concepts": [
+    "G3671323278-LPCLOUD",
+    "G3914360163-LPCLOUD"
+  ],
+  "registration": [
+    {
+      "dy": -1,
+      "dx": -1,
+      "offset_m": -14.172027587890625,
+      "fit_median_absolute_error_m": 15.17730712890625,
+      "test_rank_correlation": 0.7991286344214337,
+      "fit_cells": 8475,
+      "boundary": false
+    },
+    {
+      "dy": 1,
+      "dx": -2,
+      "offset_m": 15.71240234375,
+      "fit_median_absolute_error_m": 3.8292236328125,
+      "test_rank_correlation": 0.9663026574422269,
+      "fit_cells": 8475,
+      "boundary": false
+    }
+  ],
+  "block_counts": [
+    36,
+    34,
+    37
+  ],
+  "pairs": {
+    "fit_bias_m": 0.0257568359375,
+    "lod_m": 55.969207763671875,
+    "test_cells": 7949,
+    "test_bias_m": -0.070556640625,
+    "test_fraction_above": 0.03522455654799346,
+    "test_block_median_abs_q95_m": 24.18309020996088
+  },
+  "study_ha": 3953.25,
+  "observable_ha": 3953.25,
+  "classes_ha": {
+    "1": 0.0,
+    "2": 2650.5,
+    "4": 251.73,
+    "5": 1051.02
+  },
+  "inputs": {
+    "relief-inventaire.json": "0c4c96f67ac5dd8d795bfa796176915711e257df55ab7480638ebfb7b538da74",
+    "qualite.tif": "f429e82d7ffa254b86e67fc026683a1b1b22b69382984ee9c68121462f216005",
+    "protocole.json": "67d083fbf3963fc15ed1d85f58aea4fd2aa0f7ea0e9a0f33749b622834082ce3",
+    "run_aster_single_pair.py": "17a4c7fc3d664ec35de3d41c2eb825075cbdce0d0034cbfb86aa4ceba179f219",
+    "run_aster_benguerir.py": "bdc3a17be5b67960a6eb89e19b971f1270fe0b03847e835734f41b3d0594f850",
+    "copernicus_dem_glo30_crop.tif": "f4fbc160865b8646b2dacff7f5a3046285a2b008bd18d9a2718d9bf89fcb252c",
+    "worldcover2020_v100_crop.tif": "6324f547b3736a610e3ba0fd7664127edf4b92d0ee9027e3a4a27fdd819820b9",
+    "distance-2018-2025.tif": "d3457b3d93d2675683c58b3fb5e2e324cd303fc45176d38dd07cb3403ef42f80",
+    "zones.geojson": "42ad626a34c9258ea77d9d8d342d91e594ca587a5ab3653179d8aaa8fc9c0dec"
+  },
+  "products": {
+    "difference.tif": "60bfa94cd03f6dee1475b95ecd72667141234f287fc8303c0faee0d422ed8df9",
+    "classes.tif": "3324c7c8976a7c868ad4d57b2f3e4fb278728ab54ff56598134c5f17e51dc8e9",
+    "carte.png": "ec1a1882e32c80b0e7315cf98c51df113994377c87f2917e8fec0fa2a98cf2fa"
+  },
+  "run_id": "ASTER-PAIR-212ddb7011e71eaf"
+}

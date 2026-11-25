@@ -1,0 +1,136 @@
+{
+  "protocol": "1.0",
+  "sources": {
+    "2018": {
+      "concept": "G3673728499-LPCLOUD",
+      "name": "AST14DEM_00405272018112253_20250827105302.tif",
+      "sha256": "03d71c6f826927c383e4ff2dd3ef13e19b66191e1ffb496fb471bce4c4de9dbf",
+      "dem_type": "Relative",
+      "acquired": "2018-05-27T11:22:53.16700Z"
+    },
+    "2025": {
+      "concept": "G4414290634-LPCLOUD",
+      "name": "AST14DEM_00406212025101658_20261117002647.tif",
+      "sha256": "b6b5ded9c187374775e84ca2e105daca929ecf2779bc615b7cbab4ce56fc41a6",
+      "dem_type": "Relative",
+      "acquired": "2025-06-21T10:16:58.71500Z"
+    },
+    "2018_check": {
+      "concept": "G3673187235-LPCLOUD",
+      "name": "AST14DEM_00405112018112243_20250827004118.tif",
+      "sha256": "e8f4f7471df7874ce4af10f914fc4750da2fd452e0c6a6885e64aec9624be422",
+      "dem_type": "Relative",
+      "acquired": "2018-05-11T11:22:43.72800Z"
+    },
+    "2025_check": {
+      "concept": "G3914360163-LPCLOUD",
+      "name": "AST14DEM_00403162025101535_20251211152247.tif",
+      "sha256": "3ef647b6348f7de7978b2c85c1ff4a81a8b6feead073a77d502759e4f9506bec",
+      "dem_type": "Relative",
+      "acquired": "2025-03-16T10:15:35.63800Z"
+    }
+  },
+  "inputs": {
+    "cases/benguerir-aster/protocole.json": "67d083fbf3963fc15ed1d85f58aea4fd2aa0f7ea0e9a0f33749b622834082ce3",
+    "scripts/run_aster_benguerir.py": "bdc3a17be5b67960a6eb89e19b971f1270fe0b03847e835734f41b3d0594f850",
+    "cases/benguerir-opera-history/output/zones.geojson": "42ad626a34c9258ea77d9d8d342d91e594ca587a5ab3653179d8aaa8fc9c0dec",
+    "cases/benguerir-opera-robustness/inputs/copernicus_dem_glo30_crop.tif": "f4fbc160865b8646b2dacff7f5a3046285a2b008bd18d9a2718d9bf89fcb252c",
+    "cases/benguerir-opera-robustness/inputs/worldcover2020_v100_crop.tif": "6324f547b3736a610e3ba0fd7664127edf4b92d0ee9027e3a4a27fdd819820b9",
+    "cases/benguerir-opera-history/output/optique/distance-2018-2025.tif": "d3457b3d93d2675683c58b3fb5e2e324cd303fc45176d38dd07cb3403ef42f80"
+  },
+  "groups_blocks": [
+    2,
+    4,
+    2
+  ],
+  "groups_cells": [
+    202,
+    291,
+    172
+  ],
+  "registration": {
+    "2018": {
+      "dy": 2,
+      "dx": 3,
+      "offset_m": 3267.0087890625,
+      "fit_median_absolute_error_m": 146.5787353515625,
+      "test_rank_correlation": -0.6129002018829214,
+      "fit_cells": 202,
+      "boundary": true
+    },
+    "2025": {
+      "dy": -3,
+      "dx": 3,
+      "offset_m": 2926.140869140625,
+      "fit_median_absolute_error_m": 88.7843017578125,
+      "test_rank_correlation": -0.7848772354329835,
+      "fit_cells": 202,
+      "boundary": true
+    },
+    "2018_check": {
+      "dy": -2,
+      "dx": -1,
+      "offset_m": -34.04766845703125,
+      "fit_median_absolute_error_m": 10.396774291992188,
+      "test_rank_correlation": 0.5809048094089234,
+      "fit_cells": 202,
+      "boundary": false
+    },
+    "2025_check": {
+      "dy": -3,
+      "dx": 2,
+      "offset_m": 9.722625732421875,
+      "fit_median_absolute_error_m": 3.1146240234375,
+      "test_rank_correlation": 0.5420224846293715,
+      "fit_cells": 202,
+      "boundary": true
+    }
+  },
+  "pairs": {
+    "main": {
+      "fit_bias_m": 93.0584716796875,
+      "lod_m": 1049.6954345703125,
+      "test_cells": 172,
+      "test_bias_m": 165.341064453125,
+      "test_fraction_above": 0.0,
+      "test_block_median_abs_q95_m": 256.971630859375
+    },
+    "check": {
+      "fit_bias_m": 2.978240966796875,
+      "lod_m": 127.98956298828125,
+      "test_cells": 172,
+      "test_bias_m": 8.50506591796875,
+      "test_fraction_above": 0.0755813953488372,
+      "test_block_median_abs_q95_m": 20.641961669921873
+    }
+  },
+  "coverage": 0.0,
+  "study_ha": 3953.25,
+  "observable_ha": 0.0,
+  "classes_ha": {
+    "1": 3953.25,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+  },
+  "problems": [
+    "Nombre de blocs témoins insuffisant",
+    "Couverture commune insuffisante",
+    "Calage horizontal en limite de recherche (2018)",
+    "Accord topographique insuffisant (2018)",
+    "Calage horizontal en limite de recherche (2025)",
+    "Accord topographique insuffisant (2025)",
+    "Accord topographique insuffisant (2018_check)",
+    "Calage horizontal en limite de recherche (2025_check)",
+    "Accord topographique insuffisant (2025_check)"
+  ],
+  "volume_m3": null,
+  "products": {
+    "carte.png": "687f1de056211ca08ae2a0cf3affa02e68e6504115d1018adaddf0c58835363e",
+    "difference-check.tif": "4bcc8fb179a42242400607fc2fa50c1d22defe6fb202f9f835931512b76fa06e",
+    "difference-main.tif": "af89dccd73cdac0c391c3c2ec47effb9b96c888155878ab3362a831bf4ea8d0c",
+    "qualite.tif": "f429e82d7ffa254b86e67fc026683a1b1b22b69382984ee9c68121462f216005"
+  },
+  "run_id": "ASTER-c5f59eb941160261"
+}

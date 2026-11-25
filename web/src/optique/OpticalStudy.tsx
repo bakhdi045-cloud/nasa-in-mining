@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { SiteNav } from "../components/SiteNav";
+import { AsterRelief } from "./AsterRelief";
 import "./optique.css";
 
 const base = "/historique/optique/";
@@ -114,7 +115,7 @@ function Explorer({ study }: { study: Study }) {
   return <>
     <div className="opt-period"><label>Période <select id="period" value={pair} onChange={e => setPair(e.target.value)}>
       {pairs.map(p => <option key={p} value={p}>{p.replace("-", " → ")}</option>)}
-    </select></label><nav aria-label="Sections de l’étude optique"><a href="#mesures">Mesures</a><a href="#acquisitions">Acquisitions</a><a href="#fichiers">Fichiers</a></nav></div>
+    </select></label><nav aria-label="Sections de l’étude optique"><a href="#mesures">Mesures</a><a href="#relief">Relief ASTER</a><a href="#acquisitions">Acquisitions</a><a href="#fichiers">Fichiers</a></nav></div>
     <div className="opt-layout"><MapPanel pair={pair} grid={study.grid} />
       <aside className="opt-panel" id="mesures"><h2>Surfaces mesurées</h2>
         <p className="opt-number">{fmt(mine.changed_pct)} %</p>
@@ -133,6 +134,7 @@ function Explorer({ study }: { study: Study }) {
         <tbody>{rows.map(r => <tr key={r.zone+r.threshold}><td>{fmt(r.threshold)}</td><th scope="row">{zoneName(r)}</th><td>{fmt(r.common_ha)}</td><td>{fmt(r.changed_ha)}</td><td>{fmt(r.changed_pct)}</td></tr>)}</tbody></table>
       <p>Chaque composite utilise la médiane d’au moins deux acquisitions claires sur trois. Le masque Sentinel‑2 retient les classes 4, 5 et 6. La distance est la racine de la moyenne des écarts au carré sur quatre bandes de réflectance. Les zones témoins sont filtrées selon les emprises minières cartographiées. <FileLink file="protocole.json">Protocole complet</FileLink></p>
     </details>
+    <AsterRelief />
     <section id="acquisitions" className="opt-panel"><h2>Images et dates d’acquisition</h2>
       <label><input type="checkbox" checked={allScenes} onChange={e => setAllScenes(e.target.checked)} /> Afficher les {study.scenes.length} acquisitions de l’étude</label>
       <Acquisitions scenes={allScenes ? study.scenes : selected} /></section>

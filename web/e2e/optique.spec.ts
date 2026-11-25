@@ -1,5 +1,21 @@
 import { test, expect } from "@playwright/test";
 
+test("le relief ASTER conserve ses dates et affiche le résultat des contrôles", async ({ page, request }) => {
+  await page.goto("/optique#relief");
+  const panel = page.locator("#relief");
+  await expect(panel).toContainText("Volume et tonnage indéterminés");
+  await expect(panel).toContainText("55,97 m");
+  await expect(panel).toContainText("20 février 2018");
+  await expect(panel).toContainText("251,73");
+  await expect.poll(() => panel.locator("img").evaluate(e => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await panel.getByLabel("Agrandissement du relief").selectOption("2");
+  await page.getByLabel("Période").selectOption("2021-2022");
+  await expect(panel).toContainText("16 mars 2025");
+  for (const url of await panel.locator("a").evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href))) {
+    expect((await request.head(url)).ok()).toBeTruthy();
+  }
+});
+
 test("le comparateur autonome conserve ses cartes et ses commandes", async ({ page, request }) => {
   await page.goto("/historique/optique/index.html");
   await expect(page.getByLabel("Période")).toHaveValue("2018-2025");

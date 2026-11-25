@@ -1,5 +1,6 @@
 """Fetch the dated ASTER DEMs into the ignored cache. Never log redirected URLs."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -38,6 +39,9 @@ def fetch(year, concept):
             if not verified(tmp):
                 raise ValueError("Empreinte différente du manifeste NASA")
             tmp.replace(path)
+        except requests.RequestException as exc:
+            # A requests error may embed a temporarily signed redirect URL.
+            raise RuntimeError(f"Échec du transfert NASA ({type(exc).__name__})") from None
         finally:
             tmp.unlink(missing_ok=True)
     (CACHE / f"{year}.json").write_text(json.dumps(meta), encoding="utf-8")
@@ -45,6 +49,15 @@ def fetch(year, concept):
         print(year, concept, path.name, ds.crs, ds.res, ds.shape, ds.count, ds.nodata, flush=True)
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all-endpoints", action="store_true", help="Inventorier les produits 2018 et 2025")
+    args = parser.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
-    for year, concept in SCENES.items():
+    selected = dict(SCENES)
+    if args.all_endpoints:
+        catalogue = ROOT / "docs/agent-history/20261125T102746Z-geologie-volumes/catalogue.json"
+        for row in json.loads(catalogue.read_text(encoding="utf-8-sig"))["records"]:
+            if row["acquired"].startswith(("2018", "2025")) and row["id"] not in selected.values():
+                selected[row["id"]] = row["id"]
+    for year, concept in selected.items():
         fetch(year, concept)
