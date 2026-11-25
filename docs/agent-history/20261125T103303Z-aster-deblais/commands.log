@@ -1,0 +1,37 @@
+.\.venv\Scripts\python.exe -X utf8 scripts/fetch_aster_benguerir.py
+[sortie 0] Quatre scènes du test initial, contrôle des empreintes NASA.
+
+.\.venv\Scripts\python.exe -X utf8 scripts/fetch_aster_benguerir.py --all-endpoints
+[sortie 0] Inventaire exhaustif des onze produits recensés pour les années extrêmes.
+
+.\.venv\Scripts\python.exe -X utf8 scripts/screen_aster_benguerir.py --output docs/agent-history/20261125T103303Z-aster-deblais/disponibilite.json
+[sortie 0] Calage individuel de onze produits, deux dates candidates. Copie publiée comme relief-inventaire.json.
+
+npm.cmd --prefix web run build
+[sortie 0] Compilation TypeScript et bundle de production.
+
+.\.venv\Scripts\python.exe -X utf8 scripts/run_aster_benguerir.py
+[sortie 0] Recalcul hors ligne identique aux fichiers publiés.
+
+.\.venv\Scripts\python.exe -X utf8 scripts/run_aster_single_pair.py
+[sortie 0] Recalcul hors ligne identique aux fichiers publiés.
+
+.\.venv\Scripts\python.exe -X utf8 scripts/screen_aster_benguerir.py --output .cache/aster-benguerir/controle-inventaire.json
+if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+if ((Get-FileHash .cache/aster-benguerir/controle-inventaire.json).Hash -ne (Get-FileHash cases/benguerir-opera-history/output/relief-inventaire.json).Hash) {throw 'Écart entre inventaires'}
+Write-Output 'Inventaire identique pour les 11 produits.'
+[sortie 0] Inventaire identique pour les onze produits.
+
+.\.venv\Scripts\python.exe -X utf8 docs/agent-history/20261125T103303Z-aster-deblais/verifier.py
+[sortie 0] Toutes les classes et surfaces, 512 différences et les empreintes des onze sources et sept produits vérifiées.
+
+$env:E2E_TIMEOUT_MS='180000'
+npm.cmd --prefix web run e2e -- optique.spec.ts
+[sortie 0] 3 tests Chromium réussis ; arrêt autonome, port de test libre.
+
+@'
+const {chromium}=require("./web/node_modules/playwright");
+(async()=>{const b=await chromium.launch();try{const p=await b.newPage();await p.goto("http://127.0.0.1:8000/optique#relief");await p.locator("#relief table").waitFor();await p.locator("#relief img").evaluate(el=>el.decode());console.log(await p.locator("#relief h2").innerText(),await p.locator("#relief table tbody tr").count(),"classes");}finally{await b.close();}})().catch(e=>{console.error(e.message);process.exitCode=1;});
+'@ | node
+exit $LASTEXITCODE
+[sortie 0] Serveur local 8000 : carte décodée, quatre classes rendues.

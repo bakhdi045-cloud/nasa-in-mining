@@ -78,6 +78,8 @@ Détails : [docs/SCIENTIFIC_VALIDATION.md](docs/SCIENTIFIC_VALIDATION.md), compa
 
 ## Comparer huit étés en images optiques
 
+Dans **Images optiques → Relief ASTER**, consulter la [carte topographique exploratoire](http://127.0.0.1:8000/optique#relief) et les GeoTIFF du 20 février 2018 au 16 mars 2025. Les témoins donnent un seuil de détection de 55,97 m ; une seule paire exploitable ne permet pas de chiffrer les volumes ou le tonnage. [Résultats et contrôles](docs/agent-history/20261125T103303Z-aster-deblais/REPORT.md).
+
 Pour approfondir la mesure des matériaux déplacés, la [note sur les sondages publics de Benguerir et la stéréoscopie ASTER](docs/agent-history/20261125T102746Z-geologie-volumes/REPORT.md) identifie deux modèles d’altitude candidats et les paramètres géologiques disponibles par couche.
 
 Ouvrir **Images optiques** dans le menu principal, ou directement [la rubrique locale](http://127.0.0.1:8000/optique). Le sélecteur de période synchronise les cartes, les surfaces, les acquisitions et les fichiers à télécharger. L’option « Afficher les 32 acquisitions » ouvre le catalogue complet. [Passation de l’intégration et contrôles](docs/agent-history/20261125T100335Z-interface-optique/REPORT.md).

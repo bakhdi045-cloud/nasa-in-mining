@@ -1,0 +1,99 @@
+{
+  "reviewed_commit": "cd3ffe4b46d7d7c6c42167759b7695eea59d9550",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/fetch_aster_benguerir.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T103303Z-aster-deblais/logs/acquisition.log",
+      "notes": "Quatre scènes du test initial, contrôle des empreintes NASA."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/fetch_aster_benguerir.py --all-endpoints",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T103303Z-aster-deblais/logs/archives.log",
+      "notes": "Inventaire exhaustif des onze produits recensés pour les années extrêmes."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/screen_aster_benguerir.py --output docs/agent-history/20261125T103303Z-aster-deblais/disponibilite.json",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "Calage individuel de onze produits, deux dates candidates. Copie publiée comme relief-inventaire.json."
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T103303Z-aster-deblais/logs/build.log",
+      "notes": "Compilation TypeScript et bundle de production."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/run_aster_benguerir.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T103303Z-aster-deblais/logs/reproduction-principale.log",
+      "notes": "Recalcul hors ligne identique aux fichiers publiés."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/run_aster_single_pair.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T103303Z-aster-deblais/logs/reproduction-repli.log",
+      "notes": "Recalcul hors ligne identique aux fichiers publiés."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/screen_aster_benguerir.py --output .cache/aster-benguerir/controle-inventaire.json\nif ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}\nif ((Get-FileHash .cache/aster-benguerir/controle-inventaire.json).Hash -ne (Get-FileHash cases/benguerir-opera-history/output/relief-inventaire.json).Hash) {throw 'Écart entre inventaires'}\nWrite-Output 'Inventaire identique pour les 11 produits.'",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "Inventaire identique pour les onze produits."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 docs/agent-history/20261125T103303Z-aster-deblais/verifier.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T103303Z-aster-deblais/logs/verification.log",
+      "notes": "Toutes les classes et surfaces, 512 différences et les empreintes des onze sources et sept produits vérifiées."
+    },
+    {
+      "command": "$env:E2E_TIMEOUT_MS='180000'\nnpm.cmd --prefix web run e2e -- optique.spec.ts",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T103303Z-aster-deblais/logs/interface.log",
+      "notes": "3 tests Chromium réussis ; arrêt autonome, port de test libre."
+    },
+    {
+      "command": "@'\nconst {chromium}=require(\"./web/node_modules/playwright\");\n(async()=>{const b=await chromium.launch();try{const p=await b.newPage();await p.goto(\"http://127.0.0.1:8000/optique#relief\");await p.locator(\"#relief table\").waitFor();await p.locator(\"#relief img\").evaluate(el=>el.decode());console.log(await p.locator(\"#relief h2\").innerText(),await p.locator(\"#relief table tbody tr\").count(),\"classes\");}finally{await b.close();}})().catch(e=>{console.error(e.message);process.exitCode=1;});\n'@ | node\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "Serveur local 8000 : carte décodée, quatre classes rendues."
+    }
+  ],
+  "runs": [
+    {
+      "id": "ASTER-c5f59eb941160261",
+      "code_commit": "cd3ffe4b46d7d7c6c42167759b7695eea59d9550",
+      "published": true,
+      "comparison": "Quatre dates, couverture commune de l'emprise nulle, volume suspendu."
+    },
+    {
+      "id": "ASTER-PAIR-212ddb7011e71eaf",
+      "code_commit": "cd3ffe4b46d7d7c6c42167759b7695eea59d9550",
+      "published": true,
+      "comparison": "Repli exploratoire sur deux autres acquisitions sélectionnées dans les années extrêmes ; 3 953,25 ha observables et seuil de 55,97 m. Pas de réplication sur deux paires."
+    }
+  ]
+}
