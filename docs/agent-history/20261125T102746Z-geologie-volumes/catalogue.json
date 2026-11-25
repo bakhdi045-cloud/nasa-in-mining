@@ -1,0 +1,345 @@
+﻿{
+  "catalogue": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=AST14DEM&version=004&temporal=2018-01-01T00%3A00%3A00Z%2C2025-12-31T23%3A59%3A59Z&bounding_box=-7.8710607%2C32.2002018%2C-7.7841142%2C32.3119094&page_size=200",
+  "total_records": 47,
+  "years": {
+    "2018": 7,
+    "2019": 8,
+    "2020": 4,
+    "2021": 3,
+    "2022": 7,
+    "2023": 11,
+    "2024": 3,
+    "2025": 4
+  },
+  "records": [
+    {
+      "id": "G3671319527-LPCLOUD",
+      "product": "AST14DEM_00402202018112130_20250825230408",
+      "acquired": "2018-02-20T11:21:30.859Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 78.9
+    },
+    {
+      "id": "G3671323278-LPCLOUD",
+      "product": "AST14DEM_00402202018112139_20250825230414",
+      "acquired": "2018-02-20T11:21:39.703Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3673187235-LPCLOUD",
+      "product": "AST14DEM_00405112018112243_20250827004118",
+      "acquired": "2018-05-11T11:22:43.728Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3673293689-LPCLOUD",
+      "product": "AST14DEM_00405202018111638_20250827025414",
+      "acquired": "2018-05-20T11:16:38.637Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 87.5
+    },
+    {
+      "id": "G3673728499-LPCLOUD",
+      "product": "AST14DEM_00405272018112253_20250827105302",
+      "acquired": "2018-05-27T11:22:53.167Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3675451119-LPCLOUD",
+      "product": "AST14DEM_00407212018112904_20250828114726",
+      "acquired": "2018-07-21T11:29:04.977Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 60.9
+    },
+    {
+      "id": "G3678103931-LPCLOUD",
+      "product": "AST14DEM_00410092018112836_20250829231754",
+      "acquired": "2018-10-09T11:28:36.530Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3681572631-LPCLOUD",
+      "product": "AST14DEM_00403182019112748_20250901172916",
+      "acquired": "2019-03-18T11:27:48.881Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3682052535-LPCLOUD",
+      "product": "AST14DEM_00404122019112138_20250902013736",
+      "acquired": "2019-04-12T11:21:38.998Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 73.6
+    },
+    {
+      "id": "G3682472151-LPCLOUD",
+      "product": "AST14DEM_00404282019112141_20250902070330",
+      "acquired": "2019-04-28T11:21:41.634Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 72.7
+    },
+    {
+      "id": "G3682481853-LPCLOUD",
+      "product": "AST14DEM_00404282019112150_20250902070357",
+      "acquired": "2019-04-28T11:21:50.478Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3682832184-LPCLOUD",
+      "product": "AST14DEM_00405142019112141_20250902121949",
+      "acquired": "2019-05-14T11:21:41.415Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 72.4
+    },
+    {
+      "id": "G3682842863-LPCLOUD",
+      "product": "AST14DEM_00405142019112150_20250902122029",
+      "acquired": "2019-05-14T11:21:50.260Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3694724277-LPCLOUD",
+      "product": "AST14DEM_00411222019112103_20250906013640",
+      "acquired": "2019-11-22T11:21:03.631Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 76.7
+    },
+    {
+      "id": "G3694756810-LPCLOUD",
+      "product": "AST14DEM_00411222019112112_20250906013646",
+      "acquired": "2019-11-22T11:21:12.475Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3700545930-LPCLOUD",
+      "product": "AST14DEM_00402262020112207_20250907181626",
+      "acquired": "2020-02-26T11:22:07.250Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3701060250-LPCLOUD",
+      "product": "AST14DEM_00403042020112807_20250907215907",
+      "acquired": "2020-03-04T11:28:07.813Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3708195666-LPCLOUD",
+      "product": "AST14DEM_00407262020112732_20250909231802",
+      "acquired": "2020-07-26T11:27:32.302Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3714612653-LPCLOUD",
+      "product": "AST14DEM_00410142020112728_20250911205942",
+      "acquired": "2020-10-14T11:27:28.645Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3724514471-LPCLOUD",
+      "product": "AST14DEM_00403232021112616_20250914172631",
+      "acquired": "2021-03-23T11:26:16.464Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3736960993-LPCLOUD",
+      "product": "AST14DEM_00410262021111625_20250918042048",
+      "acquired": "2021-10-26T11:16:25.996Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 75.5
+    },
+    {
+      "id": "G3736974280-LPCLOUD",
+      "product": "AST14DEM_00410262021111634_20250918042054",
+      "acquired": "2021-10-26T11:16:34.840Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3742229255-LPCLOUD",
+      "product": "AST14DEM_00401302022111420_20250919120534",
+      "acquired": "2022-01-30T11:14:20.363Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3743928038-LPCLOUD",
+      "product": "AST14DEM_00402152022111344_20250920005636",
+      "acquired": "2022-02-15T11:13:44.578Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 72.6
+    },
+    {
+      "id": "G3743966706-LPCLOUD",
+      "product": "AST14DEM_00402152022111353_20250920005816",
+      "acquired": "2022-02-15T11:13:53.422Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3746505990-LPCLOUD",
+      "product": "AST14DEM_00403192022111300_20250920160053",
+      "acquired": "2022-03-19T11:13:00.258Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3757136962-LPCLOUD",
+      "product": "AST14DEM_00410042022111227_20250923163011",
+      "acquired": "2022-10-04T11:12:27.871Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3757149064-LPCLOUD",
+      "product": "AST14DEM_00410042022111236_20250923163123",
+      "acquired": "2022-10-04T11:12:36.713Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 0.0
+    },
+    {
+      "id": "G3757533419-LPCLOUD",
+      "product": "AST14DEM_00410202022110431_20250923184035",
+      "acquired": "2022-10-20T11:04:31.241Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3773470051-LPCLOUD",
+      "product": "AST14DEM_00404102023110604_20250927074145",
+      "acquired": "2023-04-10T11:06:04.860Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3774757091-LPCLOUD",
+      "product": "AST14DEM_00404292023105820_20250927135036",
+      "acquired": "2023-04-29T10:58:20.359Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 76.4
+    },
+    {
+      "id": "G3774743091-LPCLOUD",
+      "product": "AST14DEM_00404292023105829_20250927135031",
+      "acquired": "2023-04-29T10:58:29.188Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3775680450-LPCLOUD",
+      "product": "AST14DEM_00405232023105806_20250927204912",
+      "acquired": "2023-05-23T10:58:06.524Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 1.7
+    },
+    {
+      "id": "G3775675405-LPCLOUD",
+      "product": "AST14DEM_00405232023105815_20250927204923",
+      "acquired": "2023-05-23T10:58:15.351Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 76.0
+    },
+    {
+      "id": "G3781803363-LPCLOUD",
+      "product": "AST14DEM_00406162023105708_20250930155728",
+      "acquired": "2023-06-16T10:57:08.632Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 53.7
+    },
+    {
+      "id": "G3781789883-LPCLOUD",
+      "product": "AST14DEM_00406162023105717_20250930155624",
+      "acquired": "2023-06-16T10:57:17.461Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3778697587-LPCLOUD",
+      "product": "AST14DEM_00408032023105340_20250929102335",
+      "acquired": "2023-08-03T10:53:40.627Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 68.2
+    },
+    {
+      "id": "G3780951058-LPCLOUD",
+      "product": "AST14DEM_00409132023105829_20250930080711",
+      "acquired": "2023-09-13T10:58:29.121Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 0.0
+    },
+    {
+      "id": "G3784636047-LPCLOUD",
+      "product": "AST14DEM_00410192023105324_20251002004754",
+      "acquired": "2023-10-19T10:53:24.565Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 11.0
+    },
+    {
+      "id": "G3784639987-LPCLOUD",
+      "product": "AST14DEM_00410192023105333_20251002004847",
+      "acquired": "2023-10-19T10:53:33.396Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3790003924-LPCLOUD",
+      "product": "AST14DEM_00403242024104620_20251004055142",
+      "acquired": "2024-03-24T10:46:20.931Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 24.8
+    },
+    {
+      "id": "G3790922466-LPCLOUD",
+      "product": "AST14DEM_00405042024103558_20251004170616",
+      "acquired": "2024-05-04T10:35:58.993Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3797595066-LPCLOUD",
+      "product": "AST14DEM_00410172024103636_20251007135918",
+      "acquired": "2024-10-17T10:36:36.936Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3914360163-LPCLOUD",
+      "product": "AST14DEM_00403162025101535_20251211152247",
+      "acquired": "2025-03-16T10:15:35.638Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G3802332948-LPCLOUD",
+      "product": "AST14DEM_00403212025101710_20251009044752",
+      "acquired": "2025-03-21T10:17:10.318Z",
+      "full_footprint": false,
+      "approximate_footprint_pct": 91.5
+    },
+    {
+      "id": "G3804127871-LPCLOUD",
+      "product": "AST14DEM_00406212025101658_20251009192712",
+      "acquired": "2025-06-21T10:16:58.715Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    },
+    {
+      "id": "G4414290634-LPCLOUD",
+      "product": "AST14DEM_00406212025101658_20261117002647",
+      "acquired": "2025-06-21T10:16:58.715Z",
+      "full_footprint": true,
+      "approximate_footprint_pct": 100.0
+    }
+  ]
+}

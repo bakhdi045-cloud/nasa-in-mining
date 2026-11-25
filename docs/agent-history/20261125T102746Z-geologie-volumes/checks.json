@@ -1,0 +1,22 @@
+{
+  "reviewed_commit": "467b9449ce370adeab74a2b9302534a819742553",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B docs/agent-history/20261125T102746Z-geologie-volumes/catalogue.py | Out-File -Encoding utf8 docs/agent-history/20261125T102746Z-geologie-volumes/catalogue.json\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T102746Z-geologie-volumes/catalogue.json",
+      "notes": "Consultation NASA en lecture. Les 47 fiches étaient contenues dans la page reçue. Aucune altitude lue."
+    },
+    {
+      "command": "@'\nimport json\nfrom pathlib import Path\nfrom rasterio.warp import transform_geom\nfrom shapely.geometry import shape,box,Point\nd=Path(\"docs/agent-history/20261125T102746Z-geologie-volumes\")\ndata=json.loads((d/\"catalogue.json\").read_text(encoding=\"utf-8-sig\"))\nrows=data[\"records\"]\nassert len(rows)==data[\"total_records\"]==47\nfor day in (\"2018-05-27\",\"2025-06-21\"):\n assert any(r[\"full_footprint\"] for r in rows if r[\"acquired\"].startswith(day))\nassert len({r[\"acquired\"] for r in rows if r[\"acquired\"].startswith(\"2025-06-21\")})==1\nfeatures=json.loads(Path(\"cases/benguerir-opera-history/output/zones.geojson\").read_text(encoding=\"utf-8\"))[\"features\"]\nmine=shape(transform_geom(\"EPSG:4326\",\"EPSG:26191\",next(f[\"geometry\"] for f in features if f[\"id\"]==\"study\")))\narea=mine.intersection(box(268754.71,179002,276000.1,181984.81)).area/10000\nassert round(area,1)==209.1\nassert not any(mine.covers(Point(x,y)) for x,y in [(273753.63,179752.19),(269504.11,181740.84)])\nprint(\"47 fiches, 2 dates couvrantes, rectangle du panneau sous hypothese EPSG:26191\",round(area,1),\"ha\")\n'@ | .\\.venv\\Scripts\\python.exe -B -\nexit $LASTEXITCODE",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": null,
+      "notes": "47 fiches, deux dates candidates à couverture complète et doublon temporel de juin 2025 vérifiés. Intersection du rectangle Lambert sous hypothèse de projection 209,1 ha. Les deux puits illustratifs sont à l’extérieur sous cette hypothèse."
+    }
+  ],
+  "runs": []
+}
