@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "scope": "Essai rétrospectif de différence de modèles de surface relatifs à Benguerir. Paramètres écrits avant la première soustraction des rasters.",
+  "main": [
+    "2018",
+    "2025"
+  ],
+  "check": [
+    "2018_check",
+    "2025_check"
+  ],
+  "cell_m": 30,
+  "block_m": 1200,
+  "shift_radius_cells": 3,
+  "optical_stable_max": 0.03,
+  "stable_worldcover": [
+    60
+  ],
+  "min_blocks_per_group": 6,
+  "min_control_pixels_per_block": 10,
+  "min_control_correlation": 0.65,
+  "min_common_fraction": 0.8,
+  "max_test_false_fraction": 0.1,
+  "lod_quantile": 0.95,
+  "method": "Grille UTM 29N alignée sur ASTER 2018. Témoins hors emprises minières filtrées du pilote, sol nu WorldCover 2020 et faible changement optique 2018–2025. Les blocs sont répartis en trois groupes disjoints par (colonne + 2 × ligne) modulo 3. Ajustement horizontal entier et biais vertical de chaque date par rapport à Copernicus GLO-30 sur le groupe 0. Choix du décalage par écart absolu médian résiduel sur le même support pour tous les candidats. Une solution en bord de recherche ou une corrélation de rang insuffisante avec la topographie sur les blocs de test interdit toute publication de volume. Pour chaque paire, corriger le biais médian des différences sur le groupe 0, apprendre le quantile 95 % des écarts absolus sur le groupe 1, mesurer les faux signaux sur le groupe 2. Aucun ajustement sur le périmètre minier.",
+  "volume": "Seules les cellules communes aux quatre dates franchissant le seuil des deux paires dans le même sens sont cumulées. Intégrer les hauteurs principales par cellule de 900 m² en déblai et en remblai distincts. Sensibilité entre les deux paires sur le même support, descriptive et dépendante des dates. Une incertitude spatiale de l'erreur systématique est évaluée par les médianes des blocs de test ; cette mesure ne représente pas une validation terrain. Les mouvements compensés et les matériaux restent indéterminés. Une couverture commune inférieure au seuil, un calage insuffisant, un excès de faux signaux ou l'absence d'échantillons témoins suffisants suspend la publication de volumes.",
+  "quality": "Fond exclu selon les métadonnées NASA. Érosion d’une cellule autour des lacunes avant interpolation. Un seul canal d’altitude, sans bande locale de qualité stéréo. La carte publie les cellules manquantes, les signaux discordants, sous les seuils ou concordants. Les seuils restent exploratoires."
+}
