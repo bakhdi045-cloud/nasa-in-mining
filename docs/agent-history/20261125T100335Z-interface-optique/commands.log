@@ -1,0 +1,28 @@
+.\.venv\Scripts\python.exe -X utf8 scripts/render_opera_viewer.py
+[0] Régénération de la vue interactive depuis l’atlas et contrôle de son HTML source. docs/agent-history/20261125T100335Z-interface-optique/logs/atlas.log
+
+npm.cmd --prefix web run build
+[0] Compilation initiale. docs/agent-history/20261125T100335Z-interface-optique/logs/build.log
+
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p test_resultats.py
+[0] 6 tests de l’inventaire des résultats. docs/agent-history/20261125T100335Z-interface-optique/logs/api.log
+
+$env:E2E_TIMEOUT_MS='240000'
+npm.cmd --prefix web run e2e
+[0] 16 parcours initiaux réussis. docs/agent-history/20261125T100335Z-interface-optique/logs/e2e.log
+
+npm.cmd --prefix web test
+[0] 23 tests unitaires réussis. docs/agent-history/20261125T100335Z-interface-optique/logs/vitest.log
+
+npm.cmd --prefix web run build
+[0] TypeScript et compilation finale. docs/agent-history/20261125T100335Z-interface-optique/logs/build-final.log
+
+$env:E2E_TIMEOUT_MS='240000'
+npm.cmd --prefix web run e2e
+[0] 16 parcours finaux réussis, arrêt autonome et port de test libéré. docs/agent-history/20261125T100335Z-interface-optique/logs/e2e-final.log
+
+node docs/agent-history/20261125T100335Z-interface-optique/verifier-interface.cjs
+[0] Parcours réel via la vue d’ensemble sur le service déjà ouvert au port 8000. 9 périodes, 32 acquisitions et composite chargé. docs/agent-history/20261125T100335Z-interface-optique/logs/interface-live.log
+
+npm.cmd --prefix web test
+[0] 23 tests sur la version finale. docs/agent-history/20261125T100335Z-interface-optique/logs/vitest-final.log

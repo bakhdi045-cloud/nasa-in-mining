@@ -1,0 +1,19 @@
+# Consultation de l’étude optique dans l’application
+
+Le propriétaire a demandé d’intégrer tous les résultats à l’interface après la publication des huit étés. La rubrique **Images optiques** du menu commun ouvre `/optique` depuis l’accueil, le pilote et la vue d’ensemble. L’atlas radar y mène également. Un lecteur qui ouvre l’atlas depuis son disque accède au comparateur autonome. [Étude et protocole de départ](../20261125T013012Z-optique-2018/REPORT.md) · [Rapport de la vue d’ensemble](../20261124T201500Z-interface-resultats/REPORT.md).
+
+## Ce qui est accessible
+
+- Neuf périodes, huit composites couleur à 10 m, les cartes de changement et de surface comparable à 20 m. Le curseur, les contours, le zoom et le défilement sont utilisables sur ordinateur en français.
+- Le choix de période synchronise la carte, les surfaces dans l’emprise et le témoin, les résultats du contrôle sur deux autres dates, la table des trois seuils, les scènes et les téléchargements. Les zones sans observation gardent un fond opaque dans chaque composite.
+- Le tableau des acquisitions présente les dates, le rôle de chaque scène et la nébulosité de la tuile. Il peut passer des huit scènes de la paire aux 32 scènes de l’étude. Chaque scène donne accès aux sept bandes ou masques du catalogue public. Les adresses externes sont celles qui figurent dans la sélection publiée. L’intégration a vérifié les liens locaux et le format d’un lien source. Elle n’a pas retéléchargé toutes les bandes distantes.
+- Les 49 produits décrits dans le manifeste, ainsi que le manifeste lui-même, sont accessibles au fil des périodes. La synthèse, les seuils, la liste des acquisitions et les références du calcul proviennent des fichiers publiés. Les liens de la rubrique permettent d’ouvrir le comparateur autonome, le protocole et les exports. Les bornes affichées dans la vue d’ensemble sont désormais déduites des résultats disponibles.
+- Les surfaces sont des changements spectraux exploratoires. Les comparaisons de juillet relèvent du même capteur. Les cartes et les témoins cartographiés ne déterminent pas la cause d’un changement ni la surface excavée.
+
+## Vérification et traçabilité
+
+Depuis **Vue d’ensemble**, le test réalisé dans Chromium sur le service utilisateur en cours (`http://127.0.0.1:8000`) a ouvert la rubrique, lu 53,38 % pour l’emprise sur 2018–2025 et vérifié que l’image était effectivement décodée et affichée. Le test de la suite sur un serveur distinct a parcouru les neuf périodes, contrôlé les téléchargements par rapport aux 49 clés du manifeste et vérifié la navigation vers et depuis l’atlas. Les 16 parcours de la suite et les 23 tests unitaires du frontal passent. Le rendu reste destiné aux ordinateurs. [Contrôles](checks.json) · [Commandes](commands.log).
+
+La première implémentation utilisait une nouvelle route de données. Le service utilisateur déjà ouvert renvoyait HTTP 404 à cette route. La version finale utilise directement les trois fichiers publiés `resume.json`, `manifest.json` et `surfaces.csv`, disponibles sur ce service. Le test sur le port 8000 a confirmé le fonctionnement après la compilation du frontal, sans redémarrer le serveur. Le test peut être rejoué depuis la racine avec `node docs/agent-history/20261125T100335Z-interface-optique/verifier-interface.cjs`.
+
+Branche locale `feature/robustesse-benguerir`, départ `203541609b2c20cfd20aa8e331818de7e5c51216`, intégration `d95999686eda3c1d2122c1c4109211e6d2c24fb7`. Le calcul optique présenté est `S2-ef920fa68d4d18ae`, produit sur `44b0ca2`. Aucun nouveau calcul scientifique pour cette intégration. La vue interactive de l’atlas radar a été régénérée à partir de l’exécution `20261119T022113123928Z`. Ses sources et les résultats scientifiques archivés ont été conservés. Les modifications locales antérieures pour le printemps 2023, leur passation et `.vscode/` restent hors de ces commits. La vérification de l’interface a eu lieu sur le poste local.

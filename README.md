@@ -78,6 +78,8 @@ Détails : [docs/SCIENTIFIC_VALIDATION.md](docs/SCIENTIFIC_VALIDATION.md), compa
 
 ## Comparer huit étés en images optiques
 
+Ouvrir **Images optiques** dans le menu principal, ou directement [la rubrique locale](http://127.0.0.1:8000/optique). Le sélecteur de période synchronise les cartes, les surfaces, les acquisitions et les fichiers à télécharger. L’option « Afficher les 32 acquisitions » ouvre le catalogue complet. [Passation de l’intégration et contrôles](docs/agent-history/20261125T100335Z-interface-optique/REPORT.md).
+
 Dans **Vue d’ensemble → Comparateur optique de Benguerir**, déplacer le séparateur pour comparer les étés **2018 et 2025**. Le menu propose aussi les sept intervalles annuels et la comparaison historique 2021–2025. La vue « Changement spectral » indique où la réflectance franchit le seuil de changement. La vue « Surface comparable » indique où les observations permettent la mesure. De 2018 à 2025, au seuil de 0,05, le changement concerne 2 110,72 ha sur 3 954,44 ha comparables dans l’emprise de recherche (53,38 %), contre 20,71 % dans la zone témoin. La part attribuable aux opérations minières reste indéterminée. [Comparateur hors ligne](cases/benguerir-opera-history/output/optique/index.html) · [Étude étendue et vérifications](docs/agent-history/20261125T013012Z-optique-2018/REPORT.md) · [Publication historique 2021–2025](docs/agent-history/20261124T224504Z-atlas-optique/REPORT.md).
 
 ## Lancer la démonstration (Windows / PowerShell)

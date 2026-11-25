@@ -1,0 +1,86 @@
+{
+  "reviewed_commit": "d95999686eda3c1d2122c1c4109211e6d2c24fb7",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/render_opera_viewer.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/atlas.log",
+      "notes": "Régénération de la vue interactive depuis l’atlas et contrôle de son HTML source."
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/build.log",
+      "notes": "Compilation initiale."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m unittest discover -s tests -p test_resultats.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/api.log",
+      "notes": "6 tests de l’inventaire des résultats."
+    },
+    {
+      "command": "$env:E2E_TIMEOUT_MS='240000'\nnpm.cmd --prefix web run e2e",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/e2e.log",
+      "notes": "16 parcours initiaux réussis."
+    },
+    {
+      "command": "npm.cmd --prefix web test",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/vitest.log",
+      "notes": "23 tests unitaires réussis."
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/build-final.log",
+      "notes": "TypeScript et compilation finale."
+    },
+    {
+      "command": "$env:E2E_TIMEOUT_MS='240000'\nnpm.cmd --prefix web run e2e",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/e2e-final.log",
+      "notes": "16 parcours finaux réussis, arrêt autonome et port de test libéré."
+    },
+    {
+      "command": "node docs/agent-history/20261125T100335Z-interface-optique/verifier-interface.cjs",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/interface-live.log",
+      "notes": "Parcours réel via la vue d’ensemble sur le service déjà ouvert au port 8000. 9 périodes, 32 acquisitions et composite chargé."
+    },
+    {
+      "command": "npm.cmd --prefix web test",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T100335Z-interface-optique/logs/vitest-final.log",
+      "notes": "23 tests sur la version finale."
+    }
+  ],
+  "runs": [
+    {
+      "id": "S2-ef920fa68d4d18ae",
+      "published": true,
+      "recalculated": false,
+      "code_commit": "44b0ca2dadd4fd694945121bb9e34487e29bc7cd",
+      "comparison": "Les mêmes 49 produits publiés sont consultables dans la nouvelle rubrique."
+    }
+  ]
+}
