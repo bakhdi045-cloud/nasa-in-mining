@@ -1,0 +1,27 @@
+.opt-study { max-width: 100rem; min-width: 62rem; margin: 0 auto; padding: 1.25rem clamp(1rem,3vw,2.5rem) 3rem; }
+.opt-period,.opt-controls,.opt-period nav,.opt-links,.opt-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; }
+.opt-period { justify-content: space-between; margin-bottom: 1rem; }
+.opt-period label { font-weight: 650; }
+.opt-study select { margin-inline-start: .25rem; padding: .35rem .6rem; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); }
+.opt-layout { display: grid; grid-template-columns: minmax(32rem,1.8fr) minmax(19rem,1fr); gap: 1rem; align-items: start; }
+.opt-panel { padding: 1.1rem 1.35rem; border: 1px solid var(--rule); background: var(--panel); margin: 0 0 1rem; }
+.opt-study h2 { font-size: 1.4rem; margin: 0 0 .75rem; }
+.opt-study h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
+.opt-study summary { cursor: pointer; font-weight: 600; }
+.opt-controls { margin-bottom: 1rem; }
+.opt-viewport { height: clamp(23rem,53vh,39rem); overflow: auto; background: #25343a; container-type: size; }
+.opt-plane { display: grid; place-items: center; }
+.opt-layers { position: relative; }
+.opt-layers img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.opt-color { background: #707b82; }
+.opt-divider { position: absolute; top: 0; bottom: 0; border-left: 2px solid white; box-shadow: 1px 0 #172126; }
+.opt-slider { display: grid; margin: .6rem 0; }
+.opt-slider input { width: 100%; }
+.opt-legend { margin: .75rem 0; font-size: .87rem; }
+.opt-legend i { display: inline-block; width: .85em; height: .85em; margin-right: .35rem; border: 1px solid #717a7b; }
+.opt-number { font-size: clamp(2rem,4vw,3.75rem); color: var(--ochre); font-weight: 720; line-height: 1; margin: .75rem 0; }
+.opt-study table { width: 100%; border-collapse: collapse; margin: .9rem 0; }
+.opt-study caption { font-weight: 650; text-align: left; padding-bottom: .4rem; }
+.opt-study td,.opt-study th { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--rule); }
+.opt-links { padding: .4rem 0; }
+.opt-study input[type="range"],.opt-study input[type="checkbox"] { accent-color: var(--signal); }

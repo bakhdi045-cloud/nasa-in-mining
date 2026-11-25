@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("the 2020–2025 atlas serves computed maps and GeoTIFFs", async ({ page, request }) => {
   await page.goto("/pilot");
-  await page.getByRole("link", { name: "Cartes 2020–2025" }).click();
+  await page.getByRole("link", { name: "Cartes radar 2020–2025" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cartes radar de Benguerir");
   await expect(page.getByRole("img", { name: "Été 2025 · Variation VV" })).toBeVisible();
   await page.getByRole("combobox", { name: "Période" }).selectOption("2021");

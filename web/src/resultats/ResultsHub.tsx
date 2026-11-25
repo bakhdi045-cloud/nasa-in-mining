@@ -95,7 +95,7 @@ function Result({ entry }: { entry: ResultEntry }) {
         <p className="result__data">{entry.donnees}</p>
         <Status entry={entry} />
         <p className="result__actions">
-          <a className="btn" href={entry.page}>Ouvrir « {entry.titre} »</a>
+          <a className="btn" href={entry.id === "comparateur-optique" ? "/optique" : entry.page}>Ouvrir « {entry.titre} »</a>
           {entry.run_id ? <span className="result__run">Exécution <code translate="no">{entry.run_id}</code></span> : null}
         </p>
         <Evidence entry={entry} />
@@ -134,8 +134,7 @@ export function ResultsHub() {
         <div className="masthead__top"><SiteNav current="resultats" /></div>
         <h1 className="masthead__title">Ce que les archives radar et optiques montrent à Benguerir</h1>
         <p className="masthead__tagline">
-          {items ? `${items.length} résultats publiés, de 2020 à 2026.` : "Résultats publiés, de 2020 à 2026."} Pour chacun : la question posée,
-          ce qui a été mesuré, ce qui a été calculé et ce qui reste à valider.
+          {items?.length ? `${items.length} résultats publiés, de ${Math.min(...items.map(e => e.periode.debut))} à ${Math.max(...items.map(e => e.periode.fin))}.` : "Résultats publiés."} Chaque étude présente ses mesures et leurs limites.
         </p>
         {items?.length ? <Timeline items={items} /> : null}
       </header>

@@ -1,8 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-test("comparer les couleurs, les changements et le support sur ordinateur", async ({ page, request }) => {
-  await page.goto("/resultats");
-  await page.getByRole("link", { name: "Ouvrir « Comparateur optique de Benguerir »" }).press("Enter");
+test("le comparateur autonome conserve ses cartes et ses commandes", async ({ page, request }) => {
+  await page.goto("/historique/optique/index.html");
   await expect(page.getByLabel("Période")).toHaveValue("2018-2025");
   await expect(page.locator("#years")).toHaveText("8 étés de 2018 à 2025");
   await expect(page.locator("#period option")).toHaveCount(9);
@@ -25,4 +24,53 @@ test("comparer les couleurs, les changements et le support sur ordinateur", asyn
   await expect(page.locator("#overlay")).toBeHidden();
   await page.getByLabel("Zoom").selectOption("2");
   expect((await request.head("/historique/optique/distance-2022-2023.tif")).ok()).toBeTruthy();
+});
+
+test("images, mesures et acquisitions dans la navigation de l’application", async ({ page, request }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Images optiques", exact: true }).press("Enter");
+  await expect(page).toHaveURL(/\/optique$/);
+  await expect(page.locator("#years")).toContainText("8 étés de 2018 à 2025");
+  await expect(page.getByRole("link", { name: "Images optiques", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#period option")).toHaveCount(9);
+  await expect(page.locator("#mesures")).toContainText("53,38 %");
+  await expect(page.locator("#mesures")).toContainText("20,71 %");
+  const sources = page.getByRole("table", { name: "Acquisitions et bandes sources Sentinel‑2A" });
+  await expect(sources.locator("tbody tr")).toHaveCount(8);
+  await page.getByLabel("Afficher les 32 acquisitions").check();
+  await expect(sources.locator("tbody tr")).toHaveCount(32);
+  await sources.locator("summary").first().click();
+  await expect(sources.getByRole("link", { name: "Masque de qualité" }).first()).toHaveAttribute("href", /^https:.*SCL\.tif$/i);
+  await page.getByLabel("Période").selectOption("2019-2020");
+  await expect(page.locator("#mesures")).toContainText("455,76");
+  await page.getByRole("slider").press("ArrowRight");
+  await expect(page.getByRole("slider")).toHaveValue("51");
+  await expect(page.locator("#start")).toHaveCSS("background-color", "rgb(112, 123, 130)");
+  await page.getByLabel("Zoom").selectOption("4");
+  const viewport = page.getByRole("region", { name: /Carte, utiliser/ });
+  expect(await viewport.evaluate(el => el.scrollWidth > el.clientWidth && el.scrollHeight > el.clientHeight)).toBeTruthy();
+  for (const [view, file] of [["change", "changement"], ["support", "support"]]) {
+    await page.getByRole("combobox", { name: "Vue", exact: true }).selectOption(view);
+    await expect(page.locator("#end")).toHaveAttribute("src", `/historique/optique/${file}-2019-2020.png`);
+    await expect.poll(() => page.locator("#end").evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.getByLabel("Contours").uncheck();
+  await expect(page.locator("#overlay")).toHaveCount(0);
+  await page.getByText("Sensibilité aux seuils et méthode", { exact: true }).click();
+  await expect(page.getByRole("table", { name: "Surfaces pour 2019–2020" }).locator("tbody tr")).toHaveCount(6);
+  const manifest = await (await request.get("/historique/optique/manifest.json")).json();
+  const files = new Set<string>();
+  for (const pair of await page.locator("#period option").evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))) {
+    await page.getByLabel("Période").selectOption(pair);
+    for (const name of await page.locator("#fichiers a").evaluateAll(links => links.map(l => (l as HTMLAnchorElement).pathname.split("/").pop()!))) files.add(name);
+  }
+  expect([...files].sort()).toEqual([...Object.keys(manifest.outputs), "manifest.json"].sort());
+  for (const file of files) expect((await request.head("/historique/optique/" + file)).ok(), file).toBeTruthy();
+  await page.goto("/historique/");
+  await page.getByRole("link", { name: "Images optiques de Benguerir" }).click();
+  await expect(page).toHaveURL(/\/optique$/);
+  await page.getByRole("link", { name: "Vue d’ensemble", exact: true }).click();
+  await expect(page.locator(".masthead__tagline")).toContainText("2018 à 2026");
+  await page.getByRole("link", { name: "Ouvrir « Comparateur optique de Benguerir »" }).click();
+  await expect(page).toHaveURL(/\/optique$/);
 });

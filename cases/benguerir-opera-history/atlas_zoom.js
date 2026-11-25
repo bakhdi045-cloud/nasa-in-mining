@@ -1,5 +1,11 @@
 (() => {
   "use strict";
+  const opticalLink = document.createElement("a");
+  opticalLink.href = location.protocol === "file:" ? "optique/index.html" : "/optique";
+  opticalLink.textContent = "Images optiques de Benguerir";
+  const opticalNav = document.createElement("p");
+  opticalNav.append(opticalLink);
+  document.querySelector("header").append(opticalNav);
   function ouvrirEteDuRapport() {
     const annee = new URLSearchParams(location.hash.slice(1)).get("ete");
     const periode = document.getElementById("period");

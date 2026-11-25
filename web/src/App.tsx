@@ -11,6 +11,7 @@ import { NextSection, ObservationsSection, QualitySection, QuestionSection, Site
 import { TraceDrawer } from "./components/TraceDrawer";
 import { SiteNav } from "./components/SiteNav";
 import { ResultsHub } from "./resultats/ResultsHub";
+import { OpticalStudy } from "./optique/OpticalStudy";
 
 const i18n = makeI18n("fr");
 
@@ -227,5 +228,6 @@ export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "");
   if (path === "/pilot") return <PublicPilot />;
   if (path === "/resultats") return <ResultsHub />;
+  if (path === "/optique") return <OpticalStudy />;
   return <RecordedCases />;
 }

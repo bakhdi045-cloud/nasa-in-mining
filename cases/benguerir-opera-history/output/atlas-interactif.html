@@ -55,6 +55,7 @@
  .robust .fiche { border:1px solid #c1caca; border-radius:.3rem; padding:.6rem; } .robust .fiche img { width:100%; }
  .robust .small { color:#495862; font-size:.88rem; }
 </style>
+<p class="small"><a href="/resultats">Vue d’ensemble de tous les résultats publiés</a></p>
 <h2 id="robustesse-titre">L’écart observé en 2024 persiste‑t‑il avec des témoins comparables ?</h2>
 <nav aria-label="Sections de la robustesse"><a href="#rob-figure">Six étés</a> <a href="#rob-temoins">Témoins</a> <a href="#rob-optique">Sentinel‑2</a> <a href="#rob-pluie">Pluie</a> <a href="#rob-t045">Seconde géométrie</a> <a href="#rob-fiches">Fiches</a> <a href="#atlas">Atlas des cartes</a></nav>
 <figure id="rob-figure">
@@ -194,6 +195,12 @@
 <script>
 (() => {
   "use strict";
+  const opticalLink = document.createElement("a");
+  opticalLink.href = location.protocol === "file:" ? "optique/index.html" : "/optique";
+  opticalLink.textContent = "Images optiques de Benguerir";
+  const opticalNav = document.createElement("p");
+  opticalNav.append(opticalLink);
+  document.querySelector("header").append(opticalNav);
   function ouvrirEteDuRapport() {
     const annee = new URLSearchParams(location.hash.slice(1)).get("ete");
     const periode = document.getElementById("period");
