@@ -107,13 +107,16 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     protocol = load(CASE/"protocole.json")
     selection_path = CASE/"scenes.json"
-    if selection_path.exists():
-        rows = load(selection_path)
-    elif args.offline:
-        raise ValueError("Sélection absente")
-    else:
-        rows = select(protocol)
-        save(selection_path, rows)
+    rows = load(selection_path) if selection_path.exists() else []
+    missing = [year for year in protocol["years"] if not any(r["year"] == year for r in rows)]
+    if missing:
+        if args.offline:
+            raise ValueError(f"Sélection absente pour {missing}")
+        rows.extend(select({**protocol, "years": missing}))
+        rows.sort(key=lambda row: row["year"])
+        pending = selection_path.with_suffix(".pending.json")
+        save(pending, rows)
+        pending.replace(selection_path)
     _, extent = geometry()
     with ThreadPoolExecutor(max_workers=3) as pool:
         for row, fingerprint in zip(rows, pool.map(lambda r:collect(r,extent,args.offline),rows)):

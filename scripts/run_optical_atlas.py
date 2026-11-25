@@ -1,4 +1,4 @@
-"""Build the five-summer optical study from checksummed native Sentinel-2 crops."""
+"""Build the summer optical study from checksummed native Sentinel-2 crops."""
 import argparse
 import json
 from pathlib import Path
@@ -139,8 +139,8 @@ def build(out):
         data[year] = annual(rows,config,out,transform)
     outline(zones,transform,shape,out)
     stats = []
-    pairs = [(years[0],years[-1]),*zip(years,years[1:])]
-    for a,b in pairs:
+    pairs = [(years[0], years[-1]), *map(tuple, config.get("additional_pairs", [])), *zip(years, years[1:])]
+    for a,b in dict.fromkeys(pairs):
         stats.extend(compare(a,b,data,masks,config,transform,out))
     write_csv(out/"surfaces.csv",stats)
     summary = {"years":years,"threshold":config["main_threshold"],"dates":scenes,
