@@ -23,6 +23,10 @@ test("volumes : les hypothèses de terrain se modifient à la souris et au clavi
   await expect(page).toHaveURL(/\/volumes$/);
   await expect(page.locator(".presentation")).toContainText("pas une mesure");
   await expect(page.locator(".vol-table tbody tr")).toHaveCount(7);
+  const radar = page.getByRole("table", { name: /Changements radar/ });
+  await expect(radar.locator("tbody tr")).toHaveCount(5);
+  const firstRadarVolume = radar.locator("tbody tr").first().locator("td").last();
+  await expect(firstRadarVolume).toHaveText("0,71");
   const kpi = page.locator(".vol-kpis div").first().locator("dd").first();
   await expect(kpi).toContainText(fr0(volume(20, 30)));
 
@@ -31,6 +35,7 @@ test("volumes : les hypothèses de terrain se modifient à la souris et au clavi
   await depth.focus();
   await depth.press("ArrowRight");
   await expect(page).toHaveURL(/profondeur=31/);
+  await expect(firstRadarVolume).toHaveText("0,73");
   await expect(kpi).toContainText(fr0(volume(20, 31)));
 
   // typed value, clamped to the range, shared through the URL and kept on reload

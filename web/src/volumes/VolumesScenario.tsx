@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { SiteNav } from "../components/SiteNav";
+import radar from "./radar-surfaces.json";
 import {
   bounds, DEFAULTS, intervals, PARAMS, readHypotheses, scenario, SOURCES, toCsv, total, writeHypotheses,
   type Hypotheses, type Interval, type ParamSpec, type SurfaceRow, type YearResult,
@@ -118,7 +119,7 @@ export function VolumesScenario() {
         <div className="masthead__top"><SiteNav current="volumes" /></div>
         <h1 className="masthead__title">Scénario des volumes exploités chaque année</h1>
         <p className="masthead__tagline">
-          Seule la surface qui change d’un été au suivant est observée (Sentinel‑2). Profondeur, part excavée, épaisseur de phosphate
+          Les images optiques et radar renseignent la surface qui change d’un été au suivant. Profondeur, part excavée, épaisseur de phosphate
           et masses volumiques sont des hypothèses de terrain : modifiez‑les pour voir leur effet.
         </p>
         <p className="presentation">Scénario calculé, pas une mesure : aucun volume ni tonnage n’a été mesuré à Benguerir. Les chiffres valent ce que valent les hypothèses.</p>
@@ -183,6 +184,24 @@ export function VolumesScenario() {
                 </table>
               </div>
               <p><a className="btn btn--quiet" href={csvHref} download="scenario-volumes-benguerir.csv">Télécharger ce scénario (CSV, hypothèses incluses)</a></p>
+
+              <h3>Scénario sur les images radar Sentinel‑1A</h3>
+              <p>Pour chaque été, on calcule la médiane des trois médianes mensuelles de puissance radar.
+                Une cellule de {radar.pixel_m} m est retenue si VV et VH augmentent ensemble ou diminuent ensemble d’au moins {radar.main_threshold} dB
+                entre deux étés. On soustrait la surface attendue au taux du témoin et on ramène un excès négatif à zéro.</p>
+              <table><caption>Changements radar et volume conditionnel, sur le support commun aux {radar.dates.length} passages</caption>
+                <thead><tr><th>Étés</th><th>Changement dans l’emprise (ha)</th><th>Témoin changé (%)</th><th>Excès (ha)</th><th>Scénario (Mm³)</th></tr></thead>
+                <tbody>{radar.rows.filter(row => row.threshold === radar.main_threshold).map(row =>
+                  <tr key={row.start}><th scope="row">{row.start} → {row.end}</th>
+                    <td>{n2.format(row.study.changed * radar.pixel_m ** 2 / 10000)}</td>
+                    <td>{n2.format(100 * row.control_screened.changed / row.control_screened.valid)}</td>
+                    <td>{n2.format(row.excess_ha)}</td>
+                    <td>{n2.format(row.excess_ha * 10000 * h.excavatedShare / 100 * h.depth / 1e6)}</td>
+                  </tr>)}</tbody>
+              </table>
+              <p>Calcul avec {n0.format(h.excavatedShare)} % de l’excès attribué à l’excavation et {n0.format(h.depth)} m de profondeur supposée.
+                Un excès nul peut coexister avec des travaux. Rugosité, humidité et remblais peuvent aussi modifier le signal.
+                La couverture radar de cet atlas commence en 2020. Les deux premiers intervalles depuis 2018 figurent dans le tableau optique.</p>
 
               <h3>Calcul</h3>
               <ol className="vol-method">
