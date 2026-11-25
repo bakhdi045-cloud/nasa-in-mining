@@ -13,6 +13,6 @@ test("le rapport relie les résultats aux cartes de la bonne année", async ({ p
     expect((await request.get("/historique/portfolio/" + name)).ok()).toBeTruthy();
   }
   await page.getByRole("link", { name: "2024", exact: true }).press("Enter");
-  await expect(page.getByRole("combobox", { name: "Période" })).toHaveValue("2024");
+  await expect(page.getByRole("slider", { name: "Été affiché" })).toHaveAttribute("data-value", "2024");
   await expect(page.getByRole("img", { name: "Été 2024 · Persistance VV" })).toBeVisible();
 });

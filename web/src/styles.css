@@ -402,3 +402,48 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) { .timeline__bar, .sitenav a { transition: none; } .timeline__bar:hover { transform: none; } }
 @media print { .sitenav ul, .timeline { display: none; } .result { break-inside: avoid; } }
+
+/* ---- date timeline (replaces the date drop-downs) ---- */
+.dtl { margin: 1.2rem 0 1rem; padding: 0.9rem 1rem 0.6rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+.dtl__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.6rem 1.2rem; flex-wrap: wrap; }
+.dtl__now { display: grid; gap: 0.1rem; min-width: 0; }
+.dtl__caption { font-size: 0.82rem; color: var(--ink-2); }
+.dtl__value { font-size: 1.2rem; font-weight: 700; font-stretch: 92%; }
+.dtl__detail { font-size: 0.85rem; color: var(--ink-2); }
+.dtl__buttons { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.dtl__buttons .btn:disabled { opacity: 0.45; cursor: default; }
+.dtl__play[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); }
+.dtl__track { margin-top: 0.8rem; padding: 0.35rem 0.2rem 0.2rem; border-radius: 4px; cursor: pointer; }
+.dtl__track:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dtl__lane, .dtl__axis { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.dtl__track:has(.dtl__lane-label) .dtl__lane, .dtl__track:has(.dtl__lane-label) .dtl__axis { grid-template-columns: 8.5rem minmax(0, 1fr); }
+.dtl__lane + .dtl__lane { margin-top: 0.35rem; }
+.dtl__lane-label { font-size: 0.82rem; color: var(--ink-2); padding-inline-end: 0.6rem; }
+.dtl__rail { position: relative; height: 1.6rem; border-bottom: 1px solid var(--rule); }
+.dtl__rail--axis { height: 1.3rem; border: 0; }
+.dtl__rail--axis span { position: absolute; top: 0.15rem; transform: translateX(-50%); font-size: 0.75rem; color: var(--ink-2); white-space: nowrap; }
+.dtl__rail--axis span::before { content: ""; position: absolute; left: 50%; top: -0.55rem; height: 0.35rem; border-left: 1px solid var(--rule); }
+.dtl__mark { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; margin: 0; padding: 0; transform: translate(-50%, -50%);
+  border: 2px solid var(--ink-2); border-radius: 50%; background: var(--paper); cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease; }
+.dtl__mark--span { transform: translateY(-50%); height: 0.75rem; border-radius: 3px; min-width: 0.6rem; background: var(--rule-soft);
+  display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.dtl__mark--span span { font-size: 0.68rem; line-height: 1; color: var(--ink); white-space: nowrap; }
+.dtl__mark:hover { border-color: var(--ink); background: var(--rule); }
+.dtl__mark--reference { border-color: var(--ochre); }
+.dtl__mark--terminal { border-color: var(--signal); }
+.dtl__mark--warn { border-style: dashed; border-color: var(--ochre); }
+.dtl__mark.is-disabled { opacity: 0.4; cursor: not-allowed; border-style: dotted; }
+.dtl__mark span { pointer-events: none; }
+.dtl__mark.is-active { background: var(--signal); border-color: var(--signal); z-index: 2; box-shadow: 0 0 0 3px var(--signal-soft); }
+.dtl__mark--span.is-active { height: 1.05rem; }
+.dtl__mark--span.is-active span { color: var(--paper); font-weight: 650; }
+.dtl__help { margin: 0.35rem 0 0; font-size: 0.78rem; color: var(--ink-2); max-width: none; }
+@media (prefers-reduced-motion: reduce) { .dtl__mark { transition: none; } }
+@media print { .dtl__buttons, .dtl__help { display: none; } }
+.pilot-day { margin: 0.8rem 0 0; padding: 0.7rem 1rem; border-inline-start: 3px solid var(--signal); background: var(--panel); }
+.pilot-day h3 { margin: 0 0 0.4rem; }
+.pilot-day dl { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin: 0 0 0.3rem; }
+.pilot-day dt { font-size: 0.8rem; color: var(--ink-2); }
+.pilot-day dd { margin: 0; font-size: 1.05rem; font-weight: 650; }
+.pilot-current th, .pilot-current td { background: var(--signal-soft); }

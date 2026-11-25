@@ -1,0 +1,19 @@
+{
+  "start_sha": "b278cce00603e40fe88e22679195695f2285e3ae",
+  "branch": "feature/robustesse-benguerir",
+  "delivery": "local only: no push, no pull request",
+  "uncommitted_foreign_changes": ["printemps lot: README.md paragraph, scripts/render_opera_viewer.py printemps link, web/e2e/portfolio.spec.ts printemps test, cases/benguerir-opera-history/output/printemps/, docs/agent-history/20261124T200546Z-printemps-2023/", ".vscode/"],
+  "checks": [
+    {"command": "npx tsc --noEmit", "cwd": "web", "status": "passed", "exit_code": 0},
+    {"command": "npx vitest run", "cwd": "web", "status": "passed", "exit_code": 0, "notes": "28/28 including 5 new timeline tests"},
+    {"command": "npm run build", "cwd": "web", "status": "passed", "exit_code": 0},
+    {"command": "npm run e2e (first run)", "cwd": "web", "status": "failed", "exit_code": 1, "notes": "20 passed; 2 axe nested-interactive failures (buttons inside the slider); fixed with non-interactive marks and delegated click"},
+    {"command": "npm run e2e (final)", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/e2e.log", "notes": "22/22 including e2e/frise.spec.ts (5 views, mouse + keyboard + automatic reading, map layer / legend / measurements checked against published files, scoped axe audit)"},
+    {"command": "node --check cases/benguerir-opera-history/atlas_zoom.js ; python scripts/render_opera_viewer.py", "status": "passed", "exit_code": 0, "notes": "archived output/index.html unchanged (sha checked by the script)"},
+    {"command": "python docs/agent-history/20261124T181412Z-robustesse-benguerir/verify_robustness.py", "status": "passed", "exit_code": 0, "notes": "opera-history 81/81, public-pilot 43/43"},
+    {"command": "python (sha256 of cases/benguerir-opera-history/output/optique against its manifest)", "status": "passed", "exit_code": 0, "notes": "49/49 identical; the standalone comparator index.html is a sealed output and was not changed"},
+    {"command": "python -m unittest discover -s tests", "status": "not_run", "exit_code": null, "notes": "no Python code changed"}
+  ],
+  "runs": "no scientific computation run",
+  "remaining_limits": ["automatic reading steps at a fixed pace and does not wait for the map image to be decoded", "standalone optical comparator keeps its drop-down (sealed output)", "pilot timeline only for the per-date variation layer, as before"]
+}

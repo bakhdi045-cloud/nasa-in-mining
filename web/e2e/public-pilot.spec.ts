@@ -17,7 +17,7 @@ test("the public pilot serves real map layers, dates and optical context", async
   await page.getByRole("combobox", { name: "Couche", exact: true }).selectOption("delta");
   await Promise.all([
     page.waitForResponse(r => r.url().endsWith("/layers/VH_2025-10-16.png") && r.ok(), { timeout: 15_000 }),
-    page.getByRole("combobox", { name: "Date UTC", exact: true }).selectOption("2025-10-16"),
+    page.locator('.dtl__mark[data-id="2025-10-16"]').click(),
   ]);
   await expect(page.getByRole("heading", { name: "Série temporelle et pluie · VH" })).toBeVisible();
   await expect(page.getByRole("row", { name: /^2025-10-16/ })).toContainText("0,47");

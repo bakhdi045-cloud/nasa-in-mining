@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { SiteNav } from "../components/SiteNav";
 import { AsterRelief } from "./AsterRelief";
+import { DateTimeline } from "../components/DateTimeline";
 import "./optique.css";
 
 const base = "/historique/optique/";
 const format = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
 const fmt = (value: number | string) => value === "" ? "Indisponible" : format.format(Number(value));
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+/** Consecutive summers on one row, each longer gap (2018–2025, 2021–2025) on its own row so that spans do not overlap. */
+const lane = (pair: string) => { const [a, b] = pair.split("-").map(Number); return b - a > 1 ? `ecart-${b - a}` : "suite"; };
 const bands: Record<string, string> = { blue: "Bleu", green: "Vert", red: "Rouge", nir: "Proche infrarouge", swir16: "Infrarouge 1,6 µm", swir22: "Infrarouge 2,2 µm", scl: "Masque de qualité" };
 
 type Surface = { pair: string; zone: string; threshold: string; common_ha: string; changed_ha: string; changed_pct: string;
@@ -113,9 +116,20 @@ function Explorer({ study }: { study: Study }) {
   const selected = study.scenes.filter(s => s.year === Number(before) || s.year === Number(after));
   const zoneName = (r: Surface) => r.zone === "study" ? "Emprise" : "Témoin";
   return <>
-    <div className="opt-period"><label>Période <select id="period" value={pair} onChange={e => setPair(e.target.value)}>
-      {pairs.map(p => <option key={p} value={p}>{p.replace("-", " → ")}</option>)}
-    </select></label><nav aria-label="Sections de l’étude optique"><a href="#mesures">Mesures</a><a href="#relief">Relief ASTER</a><a href="#acquisitions">Acquisitions</a><a href="#fichiers">Fichiers</a></nav></div>
+    <div className="opt-period"><nav aria-label="Sections de l’étude optique"><a href="#mesures">Mesures</a><a href="#relief">Relief ASTER</a><a href="#acquisitions">Acquisitions</a><a href="#fichiers">Fichiers</a></nav></div>
+    <DateTimeline
+      label="Période"
+      unit="year"
+      lanes={[...new Set(pairs.map(lane))].sort((a, b) => (a === "suite" ? -1 : b === "suite" ? 1 : b.localeCompare(a, "fr", { numeric: true })))
+        .map(id => ({ id, label: id === "suite" ? "Étés consécutifs" : `Écart de ${id.slice(6)} ans` }))}
+      items={pairs.map(p => {
+        const [a, b] = p.split("-");
+        return { id: p, start: `${a}-07-01`, end: `${b}-07-01`, lane: lane(p), label: `Été ${a} → été ${b}`, short: `${a}→${b}` };
+      })}
+      value={pair}
+      onChange={setPair}
+      detail={`${Number(after) - Number(before)} an${Number(after) - Number(before) > 1 ? "s" : ""} d’écart · composites Sentinel‑2 d’été`}
+    />
     <div className="opt-layout"><MapPanel pair={pair} grid={study.grid} />
       <aside className="opt-panel" id="mesures"><h2>Surfaces mesurées</h2>
         <p className="opt-number">{fmt(mine.changed_pct)} %</p>

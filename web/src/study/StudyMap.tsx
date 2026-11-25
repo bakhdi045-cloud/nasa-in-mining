@@ -105,6 +105,11 @@ export function StudyMap({ centroid, zonesUrl, verificationUrl, base, result, fo
       map.addSource("result", { type: "image", url, coordinates: result.corners as Corners });
       map.addLayer({ id: "result", type: "raster", source: "result", paint: { "raster-fade-duration": 0, "raster-resampling": "nearest", "raster-opacity": 0.95 } }, above);
     }
+    // what the map really carries, read by the end-to-end checks that the map follows the displayed date
+    if (holder.current) {
+      holder.current.dataset.result = result?.corners ? result.id : "";
+      holder.current.dataset.basemap = base?.corners ? base.id : "";
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, base?.id, result?.id, file]);
 

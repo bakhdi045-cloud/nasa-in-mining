@@ -110,6 +110,7 @@ export function MapView() {
       map.addSource("basemap", { type: "image", url: file(base.url), coordinates: base.corners as Corners });
       map.addLayer({ id: "basemap", type: "raster", source: "basemap", paint: { "raster-fade-duration": 0, "raster-saturation": -0.35, "raster-brightness-max": 0.92 } }, before);
     }
+    if (holder.current) holder.current.dataset.basemap = effective === "osm" ? "osm" : base?.corners ? base.id : "";
   }, [ready, effective, base, file]);
 
   useEffect(() => {
@@ -137,6 +138,7 @@ export function MapView() {
       map.addSource("result", { type: "image", url, coordinates: shown.corners as Corners });
       map.addLayer({ id: "result", type: "raster", source: "result", paint: { "raster-fade-duration": 0, "raster-resampling": "nearest", "raster-opacity": 0.95 } }, before);
     }
+    if (holder.current) holder.current.dataset.result = shown?.corners ? shown.id : "";   // read by the end-to-end checks
     const exp = pairId ? data.exports.find((e) => e.id === `clusters_${pairId}`) : undefined;
     if (exp && result !== "recurrence" && result !== "observed") {
       map.addSource("clusters", { type: "geojson", data: file(exp.path) });

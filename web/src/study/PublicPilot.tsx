@@ -5,6 +5,10 @@ import { I18nContext, makeI18n, useI18n } from "../i18nContext";
 import { ZONE_STYLE } from "../components/zoneStyle";
 import { StudyMap } from "./StudyMap";
 import { SiteNav } from "../components/SiteNav";
+import { DateTimeline } from "../components/DateTimeline";
+
+const dateLongFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dateLong = { format: (d: Date) => dateLongFmt.format(d).replace(/^1 /, "1er ") };
 
 const labels: Record<string, string> = {
   "pilot.title": "Benguerir · Pilote radar 2025",
@@ -119,6 +123,7 @@ function PilotResults({ data }: { data: PilotData }) {
   const thresholds = [...new Set(stats.map(r => r.threshold_db))].sort((a, b) => a - b);
   const coverage = (region: Region) => stats.find(r => r.region === region)?.observed_fraction ?? null;
   const series = data.series.filter(row => row.pol === pol);
+  const dayRow = series.find(row => row.date === day);
   return (
     <main id="main" className="pilot">
       <section>
@@ -132,10 +137,28 @@ function PilotResults({ data }: { data: PilotData }) {
             </select>
           </label>
           <label>{t("pilot.pol")}<select value={pol} onChange={e => setPol(e.target.value)}>{data.radar.polarizations.map(p => <option key={p}>{p}</option>)}</select></label>
-          {kind === "delta" && <label>{t("pilot.date")}<select value={day} onChange={e => setDay(e.target.value)}>{data.dates.map(d => <option key={d}>{d}</option>)}</select></label>}
         </div>
+        {kind === "delta" && <DateTimeline
+          label={t("pilot.date")}
+          lanes={[{ id: "s1", label: data.radar.track }]}
+          items={data.dates.map(d => ({
+            id: d, start: d, lane: "s1", label: dateLong.format(new Date(d)),
+            tone: data.reference_dates.includes(d) ? "reference" as const : data.terminal_dates.includes(d) ? "terminal" as const : undefined,
+          }))}
+          value={day}
+          onChange={setDay}
+          detail={data.reference_dates.includes(day) ? "Date de référence (cercle ocre)" : data.terminal_dates.includes(day) ? "Date du test de persistance (cercle bleu‑vert)" : "Date intermédiaire"}
+        />}
         <StudyMap centroid={data.centroid} zonesUrl="zones.geojson" focus={null} result={result} file={pilotFile}
           resultLabel={t(`pilot.${kind}`)} zoneStyles={zoneStyles} showResultFallback />
+        {kind === "delta" && dayRow ? <section className="pilot-day" aria-labelledby="pilot-day-title" data-date={day}>
+          <h3 id="pilot-day-title">Mesures du {dateLong.format(new Date(day))} · {pol}</h3>
+          <dl>
+            {regionNames.map(r => <div key={r}><dt>{t(`pilot.${r}`)}</dt><dd>{f.num(dayRow.median_db[r], 2)} dB</dd></div>)}
+            <div><dt>{t("pilot.rain")}</dt><dd>{f.num(dayRow.rain_mm, 2)}</dd></div>
+          </dl>
+          <p className="small muted">Rétrodiffusion médiane de chaque zone à cette date (même série que le tableau ci-dessous).</p>
+        </section> : null}
       </section>
       <section>
         <h2>{t("pilot.sensitivity")} · {pol}</h2>
@@ -154,7 +177,7 @@ function PilotResults({ data }: { data: PilotData }) {
         <p>{t("pilot.series_note")}</p>
         <div className="pilot-table"><table>
           <thead><tr><th scope="col">{t("pilot.date")}</th>{regionNames.map(r => <th key={r} scope="col">{t(`pilot.${r}`)}</th>)}<th scope="col">{t("pilot.rain")}</th></tr></thead>
-          <tbody>{series.map(row => <tr key={row.date}><th scope="row" dir="ltr">{row.date}</th>
+          <tbody>{series.map(row => <tr key={row.date} className={kind === "delta" && row.date === day ? "pilot-current" : undefined}><th scope="row" dir="ltr">{row.date}</th>
             {regionNames.map(r => <td key={r}>{f.num(row.median_db[r], 2)}</td>)}<td>{f.num(row.rain_mm, 2)}</td></tr>)}</tbody>
         </table></div>
       </section>

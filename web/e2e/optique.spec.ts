@@ -9,7 +9,7 @@ test("le relief ASTER conserve ses dates et affiche le résultat des contrôles"
   await expect(panel).toContainText("251,73");
   await expect.poll(() => panel.locator("img").evaluate(e => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await panel.getByLabel("Agrandissement du relief").selectOption("2");
-  await page.getByLabel("Période").selectOption("2021-2022");
+  await page.locator('.dtl__mark[data-id="2021-2022"]').click();
   await expect(panel).toContainText("16 mars 2025");
   for (const url of await panel.locator("a").evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href))) {
     expect((await request.head(url)).ok()).toBeTruthy();
@@ -48,7 +48,7 @@ test("images, mesures et acquisitions dans la navigation de l’application", as
   await expect(page).toHaveURL(/\/optique$/);
   await expect(page.locator("#years")).toContainText("8 étés de 2018 à 2025");
   await expect(page.getByRole("link", { name: "Images optiques", exact: true })).toHaveAttribute("aria-current", "page");
-  await expect(page.locator("#period option")).toHaveCount(9);
+  await expect(page.locator(".dtl__mark")).toHaveCount(9);
   await expect(page.locator("#mesures")).toContainText("53,38 %");
   await expect(page.locator("#mesures")).toContainText("20,71 %");
   const sources = page.getByRole("table", { name: "Acquisitions et bandes sources Sentinel‑2A" });
@@ -57,10 +57,11 @@ test("images, mesures et acquisitions dans la navigation de l’application", as
   await expect(sources.locator("tbody tr")).toHaveCount(32);
   await sources.locator("summary").first().click();
   await expect(sources.getByRole("link", { name: "Masque de qualité" }).first()).toHaveAttribute("href", /^https:.*SCL\.tif$/i);
-  await page.getByLabel("Période").selectOption("2019-2020");
+  await page.locator('.dtl__mark[data-id="2019-2020"]').click();
   await expect(page.locator("#mesures")).toContainText("455,76");
-  await page.getByRole("slider").press("ArrowRight");
-  await expect(page.getByRole("slider")).toHaveValue("51");
+  const separator = page.getByRole("slider", { name: "Position du séparateur avant / après" });
+  await separator.press("ArrowRight");
+  await expect(separator).toHaveValue("51");
   await expect(page.locator("#start")).toHaveCSS("background-color", "rgb(112, 123, 130)");
   await page.getByLabel("Zoom").selectOption("4");
   const viewport = page.getByRole("region", { name: /Carte, utiliser/ });
@@ -76,8 +77,8 @@ test("images, mesures et acquisitions dans la navigation de l’application", as
   await expect(page.getByRole("table", { name: "Surfaces pour 2019–2020" }).locator("tbody tr")).toHaveCount(6);
   const manifest = await (await request.get("/historique/optique/manifest.json")).json();
   const files = new Set<string>();
-  for (const pair of await page.locator("#period option").evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))) {
-    await page.getByLabel("Période").selectOption(pair);
+  for (const pair of await page.locator(".dtl__mark").evaluateAll(marks => marks.map(m => (m as HTMLElement).dataset.id!))) {
+    await page.locator(`.dtl__mark[data-id="${pair}"]`).click();
     for (const name of await page.locator("#fichiers a").evaluateAll(links => links.map(l => (l as HTMLAnchorElement).pathname.split("/").pop()!))) files.add(name);
   }
   expect([...files].sort()).toEqual([...Object.keys(manifest.outputs), "manifest.json"].sort());

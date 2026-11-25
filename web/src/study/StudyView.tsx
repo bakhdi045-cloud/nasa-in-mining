@@ -5,6 +5,7 @@ import { useI18n } from "../i18nContext";
 import { readUrl, writeUrl } from "../state";
 import type { ChangeWindow, SurfaceStudy } from "../studyContract";
 import { StudyMap } from "./StudyMap";
+import { DateTimeline } from "../components/DateTimeline";
 
 export const STUDY_STEPS = ["site", "changes", "quality", "comparison", "conclusion"] as const;
 type Step = (typeof STUDY_STEPS)[number];
@@ -140,18 +141,18 @@ export function StudyView({ data, run }: { data: SurfaceStudy; run?: string }) {
 
       <Section id="changes" n={2}>
         <p className="lede">{t("s.changes.lede")}</p>
-        <label className="picker">
-          <span>{t("s.changes.choose")}</span>
-          <select value={wid} onChange={(e) => select(e.target.value)}>
-            {["ascending", "descending"].map((d) => (
-              <optgroup key={d} label={t(`geometry.${d}`)}>
-                {windowRows.filter((x) => x.direction === d).map((x) => (
-                  <option key={x.window_id} value={x.window_id}>{windowLabel(x, f)} ({x.span_days} d){x.status === "rejected" ? ` — ${t("s.window.rejected")}` : ""}{x.development_window ? ` · ${t("s.col.dev")}` : ""}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        <DateTimeline
+          label={t("s.changes.choose")}
+          lanes={["ascending", "descending"].filter((d) => windowRows.some((x) => x.direction === d)).map((d) => ({ id: d, label: t(`geometry.${d}`) }))}
+          items={windowRows.map((x) => ({
+            id: x.window_id, start: x.before_date, end: x.after_date, lane: x.direction,
+            label: `${windowLabel(x, f)} (${x.span_days} j)`,
+            tone: x.status === "rejected" ? "warn" as const : undefined,
+          }))}
+          value={wid}
+          onChange={select}
+          detail={w ? `${t(`geometry.${w.direction}`)}${w.status === "rejected" ? ` · ${t("s.window.rejected")}` : ""}${w.development_window ? ` · ${t("s.col.dev")}` : ""}` : undefined}
+        />
         <fieldset className="map__group">
           <legend>{t("s.layer.choose")}</legend>
           {kinds.map((o) => (

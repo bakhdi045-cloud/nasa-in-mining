@@ -117,8 +117,9 @@ describe("recorded Benguerir case", () => {
     const ok = c.pairs.filter((p) => p.status === "ok");
     window.history.replaceState(null, "", `/?pair=${ok[1].pair_id}&layer=coh`);
     renderCase(c);
-    expect((screen.getByRole("combobox", { name: /Paire affichée/ }) as HTMLSelectElement).value).toBe(ok[1].pair_id);
-    act(() => { fireEvent.change(screen.getByRole("combobox", { name: /Paire affichée/ }), { target: { value: ok[2].pair_id } }); });
+    expect(screen.getByRole("slider", { name: /Paire affichée/ })).toHaveAttribute("data-value", ok[1].pair_id);
+    act(() => { fireEvent.click(document.querySelector(`.dtl__mark[data-id="${ok[2].pair_id}"]`)!); });
+    expect(screen.getByRole("slider", { name: /Paire affichée/ })).toHaveAttribute("data-value", ok[2].pair_id);
     expect(new URLSearchParams(window.location.search).get("pair")).toBe(ok[2].pair_id);
   });
 

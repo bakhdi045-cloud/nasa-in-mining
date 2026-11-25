@@ -32,5 +32,5 @@ test("the six-summer graph comes first and the results are reachable with the ke
   expect((await request.get("/historique/robustesse/../benguerir-opera-history/protocol.json")).ok()).toBeFalsy();
   // the scientific atlas below still works
   await page.getByRole("link", { name: "Atlas des cartes" }).click();
-  await expect(page.getByRole("combobox", { name: "Période" })).toBeVisible();
+  await expect(page.getByRole("slider", { name: "Été affiché" })).toBeVisible();
 });

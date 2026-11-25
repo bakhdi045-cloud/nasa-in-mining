@@ -12,6 +12,8 @@ Aucune observation de terrain n'a été utilisée ; les produits NISAR sont prov
 
 **Vue d’ensemble de tous les résultats (24 novembre 2026).** La page `/resultats` présente chaque résultat publié. On y lit sa question, son constat recalculé depuis les fichiers publiés, son statut (données, calcul, comparaison, absence de validation terrain), son exécution et ses fichiers. Une barre de navigation commune la relie à l’étude NISAR, au pilote et aux cartes 2020–2025. [Passation](docs/agent-history/20261124T201500Z-interface-resultats/REPORT.md).
 
+**Frises de dates (25 novembre 2026).** Dans l’étude NISAR, le cas v2, le pilote, les images optiques et l’atlas, les listes de dates sont remplacées par une frise. On la parcourt à la souris, au clavier (flèches, Début, Fin, Espace) ou en lecture automatique, et la carte, sa légende et ses mesures suivent la date affichée. [Passation](docs/agent-history/20261125T110900Z-frise-dates/REPORT.md).
+
 **Démo de portfolio.** Dans l’atlas, ouvrir **Résultats de l’étude et témoins appariés**. La [synthèse des six étés](cases/benguerir-opera-history/output/portfolio/index.html) présente l’incertitude du contraste radar, douze images optiques datées et le contexte de pluie pour 46 passages. Chaque année du tableau ouvre sa carte de persistance. [Rapport de passation et reproduction](docs/agent-history/20261124T182745Z-portfolio-benguerir/REPORT.md).
 
 **Orientation prioritaire — 18 novembre 2026 : projet étudiant fondé exclusivement sur des sources publiques.** Le propriétaire n'a pas d'accès opérateur OCP ; le livrable vise une étude reproductible des changements de surface, de leur persistance et de leur contexte optique/pluviométrique, sans revendiquer de validation terrain ou de contour officiel.

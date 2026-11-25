@@ -4,6 +4,7 @@ import { formatPairReason } from "../i18n";
 import { useCase } from "../state";
 import { SeriesChart } from "./SeriesChart";
 import { formatMeasurement, intervalText, Value } from "./Value";
+import { DateTimeline } from "./DateTimeline";
 
 export const STEPS = ["question", "site", "observations", "quality", "next"] as const;
 
@@ -109,21 +110,22 @@ export function SiteSection() {
 function PairPicker() {
   const { t, f } = useI18n();
   const { data, pairId, setPairId } = useCase();
+  const pair = data.pairs.find((p) => p.pair_id === pairId);
+  const geom = data.geometries.find((g) => g.geometry_id === pair?.geometry_id);
   return (
-    <label className="picker">
-      <span>{t("obs.choose")}</span>
-      <select value={pairId ?? ""} onChange={(e) => setPairId(e.target.value)}>
-        {data.geometries.map((g) => (
-          <optgroup key={g.geometry_id} label={`${t(`geometry.${g.direction}`)} · T${g.track}/F${g.frame}`}>
-            {data.pairs.filter((p) => p.geometry_id === g.geometry_id).map((p) => (
-              <option key={p.pair_id} value={p.pair_id} disabled={p.status !== "ok"}>
-                {f.date(p.reference_date)} → {f.date(p.secondary_date)} ({t("site.table.days", { d: p.span_days })}){p.status !== "ok" ? ` — ${t(`status.${p.status}`)}` : ""}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-    </label>
+    <DateTimeline
+      label={t("obs.choose")}
+      lanes={data.geometries.map((g) => ({ id: g.geometry_id, label: `${t(`geometry.${g.direction}`)} · T${g.track}` }))}
+      items={data.pairs.map((p) => ({
+        id: p.pair_id, start: p.reference_date, end: p.secondary_date, lane: p.geometry_id,
+        label: `${f.date(p.reference_date)} → ${f.date(p.secondary_date)} (${t("site.table.days", { d: p.span_days })})`,
+        disabled: p.status !== "ok",
+      }))}
+      value={pairId ?? ""}
+      onChange={setPairId}
+      detail={geom ? `${t(`geometry.${geom.direction}`)} · T${geom.track}/F${geom.frame}${data.pairs.some((p) => p.status !== "ok" && p.geometry_id === geom.geometry_id)
+        ? " · paires grisées : écartées par le contrôle qualité" : ""}` : undefined}
+    />
   );
 }
 

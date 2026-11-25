@@ -54,7 +54,7 @@ test("surface study: numbers, dependencies and pending states match the recorded
   // the selected window is shareable through the URL
   const w = data.windows.find((x: { status: string }) => x.status === "computed");
   await page.goto(`/?pair=${w.window_id}&layer=quality`);
-  await expect(page.getByRole("combobox").first()).toHaveValue(w.window_id);
+  await expect(page.locator("#step-changes [role=slider]")).toHaveAttribute("data-value", w.window_id);
   // every layer and export is served locally
   for (const l of data.layers) expect((await page.request.get(`${LOCAL}/api/studies/${data.study_id}/files/${l.url}`)).ok(), l.url).toBeTruthy();
   for (const e of data.exports) expect((await page.request.get(`${LOCAL}/api/studies/${data.study_id}/files/${e.path}`)).ok(), e.path).toBeTruthy();

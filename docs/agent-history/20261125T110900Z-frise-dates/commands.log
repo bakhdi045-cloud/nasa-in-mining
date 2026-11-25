@@ -1,0 +1,14 @@
+# Journal des commandes (UTC, 25 novembre 2026), racine du dépôt sauf mention
+11:09Z  git status / git log : 13 commits d'autres agents depuis 84bd925 (optique, ASTER) ; fichiers non commités du lot printemps (README, render_opera_viewer.py, portfolio.spec.ts, output/printemps/)
+11:10Z  grep des <select> dans web/src, l'atlas et les pages statiques -> 5 sélecteurs de dates (fenêtre NISAR, paire v2, date du pilote, période optique, été de l'atlas) ; comparateur optique autonome scellé par manifeste
+11:11Z  écriture de web/src/components/DateTimeline.tsx et des styles ; intégration StudyView, Sections (PairPicker), PublicPilot, OpticalStudy ; data-result/data-basemap sur StudyMap et MapView
+11:13Z  atlas_zoom.js : frise des étés (script ajouté) ; node --check ; python scripts/render_opera_viewer.py -> exit 0
+11:14Z  npx tsc --noEmit ; npm run build ; serveur local 8811 ; contrôles Playwright à la main : étude, cas v2, pilote, optique, atlas (carte, légende, mesures suivent la date)
+11:15Z  optique : les écarts 2018–2025 et 2021–2025 se superposaient -> une série par écart long
+11:16Z  atlas : « 1 juin » -> « 1er juin » ; copie en cache du navigateur constatée puis rechargée
+11:18Z  adaptation des tests (opera-history, optique, portfolio, robustesse, study, public-pilot, app.test) ; timeline.test.tsx ; npx vitest run -> 28/28
+11:20Z  npm run e2e -> 20 passés, 2 échecs axe nested-interactive (boutons dans le slider)
+11:21Z  repères non interactifs + clic délégué (React et atlas) ; audit axe ciblé ajouté à frise.spec.ts
+11:22Z  npx vitest run -> 28/28 ; npm run build ; npm run e2e -> 22/22, exit 0, 57 s, fin autonome, port libre
+11:23Z  verify_robustness.py -> OK (81/81, 43/43) ; manifeste optique 49/49 identiques
+11:24Z  captures des cinq frises

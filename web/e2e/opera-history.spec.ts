@@ -5,7 +5,7 @@ test("the 2020–2025 atlas serves computed maps and GeoTIFFs", async ({ page, r
   await page.getByRole("link", { name: "Cartes radar 2020–2025" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cartes radar de Benguerir");
   await expect(page.getByRole("img", { name: "Été 2025 · Variation VV" })).toBeVisible();
-  await page.getByRole("combobox", { name: "Période" }).selectOption("2021");
+  await page.locator('.atlas-frise__mark[data-id="2021"]').click();
   await page.getByRole("combobox", { name: "Polarisation" }).selectOption("VH");
   await page.getByRole("combobox", { name: "Carte" }).selectOption("persistence");
   const map = page.getByRole("img", { name: "Été 2021 · Persistance VH" });
@@ -14,7 +14,7 @@ test("the 2020–2025 atlas serves computed maps and GeoTIFFs", async ({ page, r
   const tiff = await request.head("/historique/rasters/2021_VH_persistence.tif");
   expect(tiff.ok()).toBeTruthy();
   expect(Number(tiff.headers()["content-length"])).toBeGreaterThan(0);
-  await page.getByRole("combobox", { name: "Période" }).selectOption("all");
+  await page.getByRole("button", { name: "Comparaison 2020–2025" }).click();
   await page.getByRole("combobox", { name: "Carte" }).selectOption("support");
   await expect(page.getByRole("img", { name: "Support commun des 46 acquisitions" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
@@ -46,7 +46,7 @@ test("the atlas zooms, pans and retains the view across layers", async ({ page }
   await page.mouse.move(x + 35, y);
   await page.mouse.up();
   expect((await map.boundingBox())!.x).toBeGreaterThan(before - 30);
-  await page.getByRole("combobox", { name: "Période" }).selectOption("2022");
+  await page.locator('.atlas-frise__mark[data-id="2022"]').click();
   await expect(map).toHaveAttribute("alt", "Été 2022 · Variation VV");
   await expect(zoom).toHaveText("338 %");
   await reset.click();
