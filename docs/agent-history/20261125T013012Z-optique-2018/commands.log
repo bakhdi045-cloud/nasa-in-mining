@@ -1,0 +1,27 @@
+.\.venv\Scripts\python.exe -X utf8 scripts/fetch_optical_atlas.py
+[sortie 0] 12 nouvelles scènes recadrées et 20 découpes historiques contrôlées. docs/agent-history/20261125T013012Z-optique-2018/logs/acquisition.log
+
+.\.venv\Scripts\python.exe -X utf8 scripts/run_optical_atlas.py --output .cache/extension-optique-2018-2025
+[sortie 0] 49 produits dans le répertoire candidat avant publication. docs/agent-history/20261125T013012Z-optique-2018/logs/calcul.log
+
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p test_resultats.py
+[sortie 0] 6 tests du catalogue des résultats. docs/agent-history/20261125T013012Z-optique-2018/logs/tests.log
+
+npm.cmd --prefix web run build
+[sortie 0] Compilation de l’interface. docs/agent-history/20261125T013012Z-optique-2018/logs/build.log
+
+.\.venv\Scripts\python.exe -X utf8 docs/agent-history/20261125T013012Z-optique-2018/historique.py .cache/extension-optique-2018-2025
+[sortie 0] 26 cartes identiques, 20 scènes et empreintes conservées, 30 lignes de mesures identiques. docs/agent-history/20261125T013012Z-optique-2018/logs/historique.log
+
+.\.venv\Scripts\python.exe -X utf8 scripts/verify_optical_atlas.py --output .cache/extension-optique-2018-2025
+[sortie 0] Contrôle des produits et des entrées, des 54 lignes et de 4 608 distances depuis les bandes natives. docs/agent-history/20261125T013012Z-optique-2018/logs/verifier.log
+
+.\.venv\Scripts\python.exe -X utf8 scripts/run_optical_atlas.py
+[sortie 0] Nouveau calcul hors ligne. Le producteur a comparé tous les fichiers avec ceux publiés, manifeste inclus. docs/agent-history/20261125T013012Z-optique-2018/logs/reproduction.log
+
+$env:E2E_TIMEOUT_MS='120000'
+npm.cmd --prefix web run e2e -- optique.spec.ts resultats.spec.ts
+[sortie 0] Deux parcours Chromium sur ordinateur, fin autonome et port libre. docs/agent-history/20261125T013012Z-optique-2018/logs/interface.log
+
+.\.venv\Scripts\python.exe -B -c "import subprocess,json,pathlib,hashlib; base='cases/benguerir-opera-history/output/optique/'; m=json.loads(pathlib.Path(base+'manifest.json').read_text(encoding='utf-8')); errors=[name for name,h in m['outputs'].items() if hashlib.sha256(subprocess.check_output(['git','show',':'+base+name])).hexdigest()!=h]; print(len(m['outputs']), 'produits indexes, ecarts:', errors); assert not errors"
+[sortie 0] 49 empreintes dans l’index Git identiques au manifeste. docs/agent-history/20261125T013012Z-optique-2018/logs/index-git.log

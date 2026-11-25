@@ -1,0 +1,88 @@
+{
+  "reviewed_commit": "9abf753610a7d140a5957f70acac93268776bd42",
+  "checks": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/fetch_optical_atlas.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/acquisition.log",
+      "notes": "12 nouvelles scènes recadrées et 20 découpes historiques contrôlées."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/run_optical_atlas.py --output .cache/extension-optique-2018-2025",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/calcul.log",
+      "notes": "49 produits dans le répertoire candidat avant publication."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m unittest discover -s tests -p test_resultats.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/tests.log",
+      "notes": "6 tests du catalogue des résultats."
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/build.log",
+      "notes": "Compilation de l’interface."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 docs/agent-history/20261125T013012Z-optique-2018/historique.py .cache/extension-optique-2018-2025",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/historique.log",
+      "notes": "26 cartes identiques, 20 scènes et empreintes conservées, 30 lignes de mesures identiques."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/verify_optical_atlas.py --output .cache/extension-optique-2018-2025",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/verifier.log",
+      "notes": "Contrôle des produits et des entrées, des 54 lignes et de 4 608 distances depuis les bandes natives."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -X utf8 scripts/run_optical_atlas.py",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/reproduction.log",
+      "notes": "Nouveau calcul hors ligne. Le producteur a comparé tous les fichiers avec ceux publiés, manifeste inclus."
+    },
+    {
+      "command": "$env:E2E_TIMEOUT_MS='120000'\nnpm.cmd --prefix web run e2e -- optique.spec.ts resultats.spec.ts",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/interface.log",
+      "notes": "Deux parcours Chromium sur ordinateur, fin autonome et port libre."
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -c \"import subprocess,json,pathlib,hashlib; base='cases/benguerir-opera-history/output/optique/'; m=json.loads(pathlib.Path(base+'manifest.json').read_text(encoding='utf-8')); errors=[name for name,h in m['outputs'].items() if hashlib.sha256(subprocess.check_output(['git','show',':'+base+name])).hexdigest()!=h]; print(len(m['outputs']), 'produits indexes, ecarts:', errors); assert not errors\"",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "docs/agent-history/20261125T013012Z-optique-2018/logs/index-git.log",
+      "notes": "49 empreintes dans l’index Git identiques au manifeste."
+    }
+  ],
+  "runs": [
+    {
+      "id": "S2-ef920fa68d4d18ae",
+      "code_commit": "44b0ca2dadd4fd694945121bb9e34487e29bc7cd",
+      "published": true,
+      "previous": "S2-d826e010f1664ee4",
+      "comparison": "26 cartes identiques, 20 scènes et empreintes conservées, 30 lignes de mesures identiques.",
+      "protocol_sha256": "a2b9713163d31eb3c3b9c128672715ef473354eef84c8ec12995d12b1eaffc81",
+      "scenes_sha256": "040dc897cf0eac1864b6c4129f8db069df1de1a25225631b6546e1fd16a4a10b"
+    }
+  ]
+}
