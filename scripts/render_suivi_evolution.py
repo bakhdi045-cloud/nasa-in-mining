@@ -1,0 +1,132 @@
+"""Evolution maps for long-term mine planning, derived from the published yearly class maps (no new learning).
+
+Amendment: cases/benguerir-suivi-surfaces/amendement-1.0.2.json. Reads cases/benguerir-suivi-surfaces/output/classes-YYYY.tif
+and domaine.geojson, writes output/evolution/ with its own manifest that references the class maps by SHA-256.
+
+Run from the repository root:  .venv/Scripts/python.exe scripts/render_suivi_evolution.py
+"""
+import hashlib
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import rasterio
+from PIL import Image
+from rasterio.features import geometry_mask
+from shapely.geometry import shape
+
+ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "src"))
+from nasa_in_mining.mining.export import write_geotiff  # noqa: E402
+
+CASE = ROOT / "cases/benguerir-suivi-surfaces"
+OUT = CASE / "output"
+# sequential ramp for years (light to dark, one hue family), opening year 2018 = already exploited (grey)
+YEAR_COLORS = ["#9aa3a6", "#fde0c5", "#facba6", "#f8b58b", "#f59e72", "#f2855d", "#ef6a4c", "#c8453a", "#8f2d2d"]
+CHANGE = {1: ("Ouverture", "#e8590c"), 2: ("Mise en résidus", "#8f2d2d"), 3: ("Nivellement ou décapage", "#f2d675"),
+          4: ("Retour à « hors exploitation »", "#2b8a3e"), 5: ("Installations nouvelles", "#1c5fd1")}
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def rgba(hexcolor: str, alpha: int = 230):
+    h = hexcolor.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (alpha,)
+
+
+def main():
+    summary = json.loads((OUT / "resume.json").read_text(encoding="utf-8"))
+    years = summary["annees"]
+    first = years[0]
+    srcs = {y: OUT / f"classes-{y}.tif" for y in years}
+    with rasterio.open(srcs[first]) as ds:
+        transform, shape_ = ds.transform, (ds.height, ds.width)
+    classes = {y: rasterio.open(p).read(1) for y, p in srcs.items()}
+    dom_geojson = json.loads((OUT / "domaine.geojson").read_text(encoding="utf-8"))
+    dom = ~geometry_mask([shape(dom_geojson["features"][0]["geometry"])], out_shape=shape_, transform=transform)
+    cell_ha = summary["grille"]["pas_m"] ** 2 / 10_000
+
+    tmp = OUT / "evolution.pending"
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    tmp.mkdir()
+
+    # opening year and first residue year (0 = never), inside the counting domain
+    opening = np.zeros(shape_, "uint16")
+    residue = np.zeros(shape_, "uint16")
+    for y in years:
+        c = classes[y]
+        observed = (c > 0) & dom
+        opening[(opening == 0) & observed & np.isin(c, (2, 3))] = y
+        residue[(residue == 0) & observed & (c == 3)] = y
+    for name, arr in (("annee-ouverture", opening), ("annee-residus", residue)):
+        write_geotiff(tmp / f"{name}.tif", arr, transform, 32629, nodata=0, tags={"definition": "premier été", "run_classes": summary["run_id"]})
+        img = np.zeros((*shape_, 4), "uint8")
+        for i, y in enumerate(years):
+            img[arr == y] = rgba(YEAR_COLORS[min(i, len(YEAR_COLORS) - 1)])
+        Image.fromarray(img).save(tmp / f"{name}.png", optimize=True)
+
+    rows = []
+    for prev, y in zip(years, years[1:]):
+        a, b = classes[prev], classes[y]
+        both = (a > 0) & (b > 0) & dom
+        ch = np.zeros(shape_, "uint8")
+        ch[both & (a == 1) & np.isin(b, (2, 3))] = 1
+        ch[both & (a == 2) & (b == 3)] = 2
+        ch[both & (a == 3) & (b == 2)] = 3
+        ch[both & np.isin(a, (2, 3)) & (b == 1)] = 4
+        ch[both & (a != 4) & (b == 4)] = 5
+        write_geotiff(tmp / f"changements-{y}.tif", ch, transform, 32629, nodata=None,
+                      tags={"classes": json.dumps({k: v[0] for k, v in CHANGE.items()}, ensure_ascii=False), "de": prev, "a": y})
+        img = np.zeros((*shape_, 4), "uint8")
+        for k, (_, color) in CHANGE.items():
+            img[ch == k] = rgba(color, 240)
+        Image.fromarray(img).save(tmp / f"changements-{y}.png", optimize=True)
+        row = {"de": prev, "a": y, "observe_deux_etes_ha": float(both.sum() * cell_ha)}
+        for k, (label, _) in CHANGE.items():
+            row[f"t{k}_ha"] = float((ch == k).sum() * cell_ha)
+        row["ouverture_annee_ha"] = float((opening == y).sum() * cell_ha)
+        rows.append(row)
+
+    # consistency with the published indicator: area opened in year y == nouvelle_exploitee_ha
+    published = {r["annee"]: r["nouvelle_exploitee_ha"] for r in summary["surfaces"]}
+    for r in rows:
+        if abs(r["ouverture_annee_ha"] - published[r["a"]]) > 1e-6:
+            raise SystemExit(f"incohérence avec resume.json pour {r['a']}")
+    already = float((opening == first).sum() * cell_ha)
+    if abs(already - summary["surfaces"][0]["exploitee_cumulee_ha"]) > 1e-6:
+        raise SystemExit("incohérence de l'empreinte initiale")
+
+    cols = list(rows[0])
+    with (tmp / "evolution.csv").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(",".join(cols) + "\n")
+        for r in rows:
+            fh.write(",".join(f"{r[c]:.4f}" if isinstance(r[c], float) else str(r[c]) for c in cols) + "\n")
+    legend = {"annees": years, "couleurs_annees": YEAR_COLORS[:len(years)],
+              "changements": {str(k): {"nom": v[0], "couleur": v[1]} for k, v in CHANGE.items()},
+              "deja_exploite_ha": already, "transitions": rows}
+    (tmp / "evolution.json").write_text(json.dumps(legend, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    me = Path(__file__).resolve()
+    manifest = {
+        "derive_de": summary["run_id"],
+        "amendement_sha256": sha(CASE / "amendement-1.0.2.json"),
+        "code": {"path": str(me.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(me)},
+        "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+        "inputs": {p.name: sha(p) for p in list(srcs.values()) + [OUT / "domaine.geojson", OUT / "resume.json"]},
+        "outputs": {p.name: sha(p) for p in sorted(tmp.iterdir()) if p.is_file()},
+    }
+    (tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    final = OUT / "evolution"
+    if final.exists():
+        shutil.rmtree(final)
+    tmp.rename(final)
+    print(json.dumps({"derive_de": summary["run_id"], "fichiers": len(manifest["outputs"]), "deja_exploite_ha": round(already, 2)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

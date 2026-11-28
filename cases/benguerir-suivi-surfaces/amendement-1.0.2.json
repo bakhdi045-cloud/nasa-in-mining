@@ -1,0 +1,14 @@
+{
+  "version": "1.0.2",
+  "date": "2026-11-28",
+  "avant": "Rédigé avant le calcul des cartes d'évolution ; la classification publiée 20261128T132411882248Z n'est pas recalculée.",
+  "objet": "Sorties d'évolution pour les ingénieurs de planification minière à long terme, dérivées des cartes de classes publiées, sans nouvel apprentissage.",
+  "sorties": {
+    "annee-ouverture": "Pour chaque pixel du domaine, premier été où il est classé 2 ou 3 (empreinte exploitée). La valeur 2018 signifie « déjà exploité en 2018 ». Les surfaces par année de cette carte égalent exactement « nouvelle_exploitee_ha ».",
+    "annee-residus": "Premier été où le pixel est classé 3 (résidus).",
+    "changements-YYYY": "Transition entre l'été y−1 et l'été y, pixels observés les deux étés : 1 ouverture (hors exploitation → classes 2 ou 3) ; 2 mise en résidus (classe 2 → 3) ; 3 nivellement ou décapage (classe 3 → 2) ; 4 retour à « hors exploitation » (classes 2 ou 3 → 1 : réhabilitation ou erreur de classement) ; 5 installations nouvelles (autre → 4) ; 0 sans changement de ces types.",
+    "evolution.csv": "Surfaces en hectares de chaque transition et de chaque année d'ouverture, dans le domaine de comptage."
+  },
+  "inchange": "Classes, étiquettes, domaine et indicateurs du protocole 1.0.0 et de l'amendement 1.0.1.",
+  "limites": "Une seule erreur de classement suffit à créer une fausse ouverture ou un faux retour ; aucune règle de persistance n'est ajoutée ici, pour que les cartes restent cohérentes avec les surfaces publiées."
+}
