@@ -24,8 +24,8 @@ from nasa_in_mining.mining.export import write_geotiff  # noqa: E402
 
 CASE = ROOT / "cases/benguerir-suivi-surfaces"
 OUT = CASE / "output"
-# sequential ramp for years (light to dark, one hue family), opening year 2018 = already exploited (grey)
-YEAR_COLORS = ["#9aa3a6", "#fde0c5", "#facba6", "#f8b58b", "#f59e72", "#f2855d", "#ef6a4c", "#c8453a", "#8f2d2d"]
+# sequential ramp for years (one blue hue, light to dark, contrasting with the ochre ground); 2018 = already exploited (grey)
+YEAR_COLORS = ["#8d969a", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b", "#041f4a"]
 CHANGE = {1: ("Ouverture", "#e8590c"), 2: ("Mise en résidus", "#8f2d2d"), 3: ("Nivellement ou décapage", "#f2d675"),
           4: ("Retour à « hors exploitation »", "#2b8a3e"), 5: ("Installations nouvelles", "#1c5fd1")}
 
@@ -86,6 +86,9 @@ def main():
         img = np.zeros((*shape_, 4), "uint8")
         for k, (_, color) in CHANGE.items():
             img[ch == k] = rgba(color, 240)
+            one = np.zeros((*shape_, 4), "uint8")      # one image per change type, so that each can be shown or hidden
+            one[ch == k] = rgba(color, 240)
+            Image.fromarray(one).save(tmp / f"changements-{y}-{k}.png", optimize=True)
         Image.fromarray(img).save(tmp / f"changements-{y}.png", optimize=True)
         row = {"de": prev, "a": y, "observe_deux_etes_ha": float(both.sum() * cell_ha)}
         for k, (label, _) in CHANGE.items():
