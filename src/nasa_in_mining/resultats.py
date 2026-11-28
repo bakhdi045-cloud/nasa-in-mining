@@ -306,16 +306,20 @@ def _monitoring(root: Path) -> dict | None:
         return None
     rows = summary["surfaces"]
     first, last = rows[0], rows[-1]
+    # the cumulative footprint may start later than the series (fallback of amendment 1.0.4: earlier summers are indicative)
+    cum = [r for r in rows if r.get("exploitee_cumulee_ha") is not None]
     acc = summary["validation"]["exactitude_globale"]
     return {
         "id": "suivi-surfaces", "rang": "complement",
         "titre": "Suivi des surfaces de résidus et d’exploitation",
         "periode": {"debut": first["annee"], "fin": last["annee"], "libelle": f"Étés {first['annee']} à {last['annee']}"},
         "donnees": "Sentinel‑2 L2A à 10 m, composites d’été, forêt aléatoire sur étiquettes de photo‑interprétation",
-        "question": f"Quelle surface couvrent les résidus chaque année, et quelle surface a été exploitée depuis {first['annee']} ?",
+        "question": f"Quelle surface couvrent les résidus chaque année, et quelle surface a été exploitée depuis {cum[0]['annee']} ?",
         "constat": (f"Été {last['annee']} : {_num(last['residus_ha'], 0, False)} ha de résidus (stériles en cordons et verses) ; "
-                    f"surface exploitée cumulée de {_num(first['exploitee_cumulee_ha'], 0, False)} ha en {first['annee']} à "
-                    f"{_num(last['exploitee_cumulee_ha'], 0, False)} ha en {last['annee']}. Cohérence avec les étiquettes en validation croisée : "
+                    f"surface exploitée cumulée de {_num(cum[0]['exploitee_cumulee_ha'], 0, False)} ha en {cum[0]['annee']} à "
+                    f"{_num(cum[-1]['exploitee_cumulee_ha'], 0, False)} ha en {cum[-1]['annee']}"
+                    + (f" (étés {first['annee']}–{cum[0]['annee'] - 1} indicatifs, hors cumul)" if cum[0] is not first else "")
+                    + ". Cohérence avec les étiquettes en validation croisée : "
                     f"{_num(100 * acc, 0, False)} %."),
         "statut": {"donnees": "Données réelles", "calcul": "Calcul terminé ; étiquettes de l’agent non vérifiées par une personne",
                    "comparaison": "Validation croisée par groupes sur les étiquettes, sans échantillon de référence indépendant",

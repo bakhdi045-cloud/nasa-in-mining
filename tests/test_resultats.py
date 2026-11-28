@@ -44,6 +44,11 @@ class RealInventory(unittest.TestCase):
         self.assertEqual(e["run_id"], summary["run_id"])
         self.assertIn(f"{last['residus_ha']:.0f} ha de résidus", e["constat"])
         self.assertIn("non vérifiées", e["statut"]["calcul"])
+        self.assertEqual(e["periode"]["debut"], summary["annees"][0])
+        cum = [r for r in summary["surfaces"] if r["exploitee_cumulee_ha"] is not None]
+        self.assertIn(f"en {cum[0]['annee']} à", e["constat"])
+        if cum[0]["annee"] != summary["annees"][0]:          # indicative summers outside the cumulative footprint are stated
+            self.assertIn("indicatifs, hors cumul", e["constat"])
 
     def test_no_result_claims_field_validation(self):
         for e in self.items.values():

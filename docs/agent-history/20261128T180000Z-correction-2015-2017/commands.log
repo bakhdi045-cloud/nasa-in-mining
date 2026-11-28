@@ -1,0 +1,16 @@
+# Commandes réellement exécutées (28 novembre 2026, heures UTC approximatives), depuis la racine du dépôt
+17:20Z  diagnostic des ouvertures (scripts de travail hors dépôt) : persistance, taille des taches, classe 2015 des pixels ouverts, planches d'images 2015–2025
+17:52Z  .venv/Scripts/python.exe scripts/build_zones_controle.py -> 6 zones ; examen visuel des zones 2 et 3
+17:55Z  git commit amendement-1.0.4.json, zones-controle-1.0.4.{tif,json}, build_zones_controle.py -> c36879c
+17:58Z  étiquettes agent-3 (21 rectangles, vérification des distances aux zones) ; PYTHONPATH=src python -m unittest tests.test_cumul -> 3/3
+18:00Z  git commit étiquettes, run_suivi_surfaces.py, render_suivi_evolution.py, cumul.py, test_cumul.py -> ac62534
+18:00Z  .venv/Scripts/python.exe scripts/run_suivi_surfaces.py --publish -> 20261128T180027934467Z, critère du raccord non satisfait, écrit dans runs/ (logs/run_suivi_surfaces.log)
+18:17Z  copie des résumés du calcul 1.0.3 dans historique/20261128T163659827801Z (cmp avec git show HEAD : identiques)
+18:18Z  git commit mode de repli -> 7832187 ; premier lancement du repli : erreur d'affichage avant publication (rien publié) ; correctif -> 184dabc
+18:31Z  .venv/Scripts/python.exe scripts/run_suivi_surfaces.py --publish --repli 20261128T180027934467Z -> 20261128T183104713208Z publié (logs/run_repli.log)
+18:43Z  comparaison des classes avec le calcul 1.0.3 -> 11/11 identiques (logs/comparaison-classes-1.0.3.log)
+18:43Z  .venv/Scripts/python.exe scripts/render_suivi_evolution.py -> 88 fichiers (logs/render_suivi_evolution.log)
+18:44Z  npx playwright test -> 25/26 (entrée du suivi absente de la vue d'ensemble) ; correctif resultats.py et test ; -> 26/26
+18:46Z  serveur local 8811 ; captures ; corrections d'affichage (graphiques sur la série cumulée, libellés « hors cumul ») ; serveur arrêté
+18:48Z  npm test -> 44/44 ; npx playwright test -> 26/26 (logs/e2e.log) ; python -m unittest tests.test_resultats tests.test_cumul -> 10/10
+18:49Z  vérification des manifestes -> 31/31 et 88/88 (logs/manifestes.log)

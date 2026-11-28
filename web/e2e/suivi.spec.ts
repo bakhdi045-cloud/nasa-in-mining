@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const ha = (v: number) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(v);
 const km2 = (v: number) => `${new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v / 100)} km²`;
-type Row = { annee: number; residus_ha: number; exploitee_cumulee_ha: number; nouvelle_exploitee_ha: number | null; remaniee_lisse_ha: number };
+type Row = { annee: number; residus_ha: number; exploitee_cumulee_ha: number | null; nouvelle_exploitee_ha: number | null; remaniee_lisse_ha: number };
 
 async function serious(page: Page) {
   const axe = await new AxeBuilder({ page }).analyze();
@@ -17,8 +17,11 @@ test("l’application s’ouvre sur l’outil de suivi des travaux ; vue génér
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Suivi des travaux miniers à Benguerir");
   await expect(page.getByRole("link", { name: "Suivi des travaux" })).toHaveAttribute("aria-current", "page");
-  await expect(page.getByText(`Surface exploitée cumulée, été ${last.annee}`).locator("..")).toContainText(km2(last.exploitee_cumulee_ha));
-  const rate = (last.exploitee_cumulee_ha - first.exploitee_cumulee_ha) / (rows.length - 1);
+  await expect(page.getByText(`Surface exploitée cumulée, été ${last.annee}`).locator("..")).toContainText(km2(last.exploitee_cumulee_ha!));
+  // mean of the published yearly openings (confirmed openings only; summers out of the cumulative series have none)
+  const opened = rows.map((r) => r.nouvelle_exploitee_ha).filter((v): v is number => v !== null);
+  const rate = opened.reduce((x, v) => x + v, 0) / opened.length;
+  expect(first.annee).toBe(summary.annees[0]);
   await expect(page.getByText("Rythme moyen d’ouverture").locator("..")).toContainText(`${ha(rate)} ha/an`);
   await expect(page.getByText(`Surface de résidus, été ${last.annee}`).locator("..")).toContainText(km2(last.residus_ha));
   await expect(page.locator("figure.sc")).toHaveCount(2);
@@ -83,15 +86,20 @@ test("cartes d’évolution : la carte, la légende et les mesures suivent l’�
 
   // opening year: legend areas equal the published yearly openings
   await page.getByRole("radio", { name: /Année d’ouverture/ }).check();
-  await expect(side.getByText(`Déjà exploité en ${years[0]}`).locator("..")).toContainText(`${ha(evo.deja_exploite_ha)} ha`);
-  for (const r of rows.slice(1)) await expect(side.locator("li", { hasText: new RegExp(`^${r.annee}`) })).toContainText(`${ha(r.nouvelle_exploitee_ha!)} ha`);
+  const openYears: number[] = evo.annees_ouverture ?? years;
+  await expect(side.getByText(`Déjà exploité en ${openYears[0]}`).locator("..")).toContainText(`${ha(evo.deja_exploite_ha)} ha`);
+  for (const y of openYears.slice(1)) {
+    const r = rows.find((x) => x.annee === y)!;
+    await expect(side.locator("li", { hasText: new RegExp(`^${y}`) })).toContainText(r.nouvelle_exploitee_ha === null ? "à confirmer" : `${ha(r.nouvelle_exploitee_ha)} ha`);
+  }
 
   // compare two summers with the curtain
   await page.getByRole("radio", { name: /Comparer deux étés/ }).check();
   await page.getByRole("slider", { name: "Été à droite du rideau" }).press("End");
   await page.getByRole("combobox", { name: "Été à gauche" }).selectOption(String(years[0]));
   const a = rows[0], z = rows[rows.length - 1];
-  await expect(side.getByText("Exploitée cumulée").locator("..")).toContainText(`${ha(a.exploitee_cumulee_ha)} → ${ha(z.exploitee_cumulee_ha)} ha`);
+  await expect(side.getByText("Exploitée cumulée").locator("..")).toContainText(a.exploitee_cumulee_ha === null
+    ? "comparée à partir de" : `${ha(a.exploitee_cumulee_ha)} → ${ha(z.exploitee_cumulee_ha!)} ha`);
   const curtain = page.getByRole("slider", { name: "Position du rideau" });
   await curtain.focus();
   await curtain.press("ArrowRight");
@@ -122,7 +130,16 @@ test("courbes de suivi et données : cinq courbes, tableaux et fichiers téléch
   if (summary.raccord_2018) {
     const bridge = page.getByRole("table", { name: /Été 2018, mêmes dates, deux catalogues/ });
     await expect(bridge.getByRole("row", { name: /^Résidus/ })).toContainText(ha(summary.raccord_2018.residus_ha.planetary_computer));
-    await expect(page.getByText(/Critère fixé avant le calcul/)).toContainText(summary.raccord_2018.satisfait ? "satisfait" : "non satisfait");
+    if (summary.repli) {
+      // fallback of amendment 1.0.4: the corrected calculation and its failed criteria are stated, the indicative summers stay out of the cumul
+      await expect(page.getByRole("heading", { name: "Correction tentée, puis repli (amendement 1.0.4)" })).toBeVisible();
+      await expect(page.getByText(summary.repli.apres_calcul)).toBeVisible();
+      const surfaces = page.getByRole("table", { name: /Surfaces par été/ });
+      for (const r of summary.surfaces.filter((x: { exploitee_cumulee_ha: number | null }) => x.exploitee_cumulee_ha === null))
+        await expect(surfaces.getByRole("row", { name: new RegExp(`^${r.annee}`) })).toContainText("hors cumul");
+    } else {
+      await expect(page.getByText(/Critère fixé avant le calcul/)).toContainText(summary.raccord_2018.satisfait ? "satisfait" : "non satisfait");
+    }
   }
   expect(await serious(page)).toEqual([]);
 

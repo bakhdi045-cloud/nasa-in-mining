@@ -1,0 +1,20 @@
+run 20261128T180027934467Z criteres {'raccord': False, 'zones_controle': True, 'validation_croisee': True, 'tous': False}
+residus_ha {'earth_search': 3998.54, 'planetary_computer': 3999.83, 'ecart_relatif': 0.0}
+exploitee_annee_ha {'earth_search': 4559.65, 'planetary_computer': 4319.91, 'ecart_relatif': -0.053}
+lisse_ha {'earth_search': 561.11, 'planetary_computer': 320.08, 'ecart_relatif': -0.43}
+accord 0.948
+zones 0.523 {'1': (0.85, 2015), '2': (0.37, 2016), '3': (0.18, 2016), '4': (0.47, 2016), '5': (0.4, 2016), '6': (0.43, 2016)}
+CV 0.786 {'serie': (82148, 0.788), 'ancien': (26670, 0.713), 'raccord': (19411, 0.876)}
+{'1': 0.87, '2': 0.53, '3': 0.85, '4': 0.33}
+a_confirmer 96
+2015 4131 175 353 3816 None
+2016 3922 204 804 4193 378
+2017 4240 331 559 4668 474
+2018 4271 750 689 5011 344
+2019 4438 890 646 5147 136
+2020 3943 426 848 5213 66
+2021 4361 973 667 5368 155
+2022 3403 1219 525 5406 38
+2023 3954 1091 654 5460 54
+2024 4503 694 1205 5579 118
+2025 4629 708 989 5579 None

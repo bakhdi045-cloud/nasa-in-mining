@@ -19,10 +19,10 @@ const evolution: Evolution = {
     "4": { nom: "Retour", couleur: "#777" }, "5": { nom: "Installations nouvelles", couleur: "#6250d6" } },
 };
 
-function mockApi(status = 200, s: Summary = summary) {
+function mockApi(status = 200, s: Summary = summary, e: Evolution = evolution) {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
     if (status !== 200) return new Response("{}", { status });
-    return new Response(JSON.stringify(String(url).includes("evolution") ? evolution : s), { status: 200 });
+    return new Response(JSON.stringify(String(url).includes("evolution") ? e : s), { status: 200 });
   });
 }
 
@@ -44,6 +44,46 @@ describe("outil de suivi des travaux", () => {
     expect(screen.getByText("Surface exploitée cumulée, été 2020").parentElement).toHaveTextContent("18,00 km²");
     expect(screen.getByText("Rythme moyen d’ouverture").parentElement).toHaveTextContent("150 ha/an");
     expect(screen.getByAltText("Année d’ouverture de chaque secteur exploité")).toHaveAttribute("src", "/api/suivi/evolution/annee-ouverture.png");
+  });
+
+  it("ouverture confirmée sur deux étés : le dernier été reste à confirmer et n’entre pas dans le rythme", async () => {
+    const confirmed: Summary = { ...summary, regle_cumul: "deux étés", a_confirmer: { annee: 2020, surface_ha: 80 },
+      surfaces: [year(2018, 1000, 1500, null), year(2019, 1100, 1650, 150), year(2020, 1250, 1650, null)] };
+    const evo: Evolution = { ...evolution, a_confirmer_ha: 80, transitions: [tr(2018, 2019), { ...tr(2019, 2020), ouverture_annee_ha: null }] };
+    mockApi(200, confirmed, evo);
+    render(<SuiviSurfaces />);
+    await screen.findByRole("tab", { name: "Vue générale" });
+    expect(screen.getByText("Rythme moyen d’ouverture").parentElement).toHaveTextContent("150 ha/an");
+    expect(screen.getByText("+ 80 ha détectés en 2020, à confirmer")).toBeInTheDocument();
+    expect(screen.getByText(/Déjà exploité en 2018/).parentElement).not.toHaveTextContent("à confirmer");
+    fireEvent.click(screen.getByRole("tab", { name: "Données et méthode" }));
+    const table = screen.getByRole("table", { name: /Surfaces par été/ });
+    expect(within(table).getByRole("row", { name: /^2020/ })).toHaveTextContent("à confirmer (80)");
+    expect(screen.getByText(/à condition de l’être encore l’été observé suivant/)).toBeInTheDocument();
+  });
+
+  it("repli : étés indicatifs hors de l’empreinte cumulée, correction non publiée expliquée", async () => {
+    const indicative = { ...year(2018, 1000, 0, null), exploitee_cumulee_ha: null };
+    const fallback: Summary = { ...summary, regle_cumul: "deux étés", a_confirmer: { annee: 2020, surface_ha: 30 },
+      scenes_par_annee: { "2018": [{ id: "x", date: "2018-07-12", catalogue: "planetary-computer" }] },
+      repli: { apres_calcul: "RUN-CORRIGE", debut_cumul: 2019, definition: "Modèle 1.0.3, empreinte à partir de 2019.",
+        calcul_corrige: { criteres: { raccord: false, tous: false }, raccord: { residus_ha: 0, exploitee_annee_ha: -0.053, lisse_ha: -0.43 },
+          zones_controle: 0.52, validation_croisee: 0.786, ouvertures_ha: { "2018": null } } },
+      surfaces: [indicative, year(2019, 1100, 1650, null), year(2020, 1250, 1650, null)] };
+    const evo: Evolution = { ...evolution, debut_cumul: 2019, annees_ouverture: [2019, 2020], couleurs_annees: ["#888", "#00f"], deja_exploite_ha: 1650,
+      a_confirmer_ha: 30, transitions: [{ ...tr(2018, 2019), ouverture_annee_ha: null }, { ...tr(2019, 2020), ouverture_annee_ha: null }] };
+    window.history.replaceState(null, "", "/?vue=cartes&couche=ouverture");
+    mockApi(200, fallback, evo);
+    render(<SuiviSurfaces />);
+    const side = await screen.findByRole("complementary", { name: "Légende et mesures" });
+    expect(within(side).getByText("Déjà exploité en 2019").parentElement).toHaveTextContent(/1\s650 ha/);
+    expect(within(side).queryByText(/2018/)).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Données et méthode" }));
+    const table = screen.getByRole("table", { name: /Surfaces par été/ });
+    expect(within(table).getByRole("row", { name: /^2018/ })).toHaveTextContent("hors cumul");
+    expect(screen.getByRole("heading", { name: "Correction tentée, puis repli (amendement 1.0.4)" })).toBeInTheDocument();
+    expect(screen.getByText(/RUN-CORRIGE/).parentElement).toHaveTextContent("−5,3 %");
+    expect(screen.getByText(/sont des cartes indicatives/)).toBeInTheDocument();
   });
 
   it("onglets au clavier, état dans l’URL, et carte des changements de l’année", async () => {

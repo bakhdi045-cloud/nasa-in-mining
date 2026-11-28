@@ -1,0 +1,55 @@
+composites et variables…
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2015 : 0.9965 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2016 : 0.9937 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2017 : 0.9942 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2018 : 1.0000 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2019 : 1.0000 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2020 : 0.9915 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2021 : 1.0000 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2022 : 0.7846 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2023 : 1.0000 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2024 : 1.0000 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2025 : 1.0000 de pixels valides
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:98: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+échantillon : 82148 pixels, 56 rectangles, 56 groupes
+validation croisée : exactitude 0.789
+c:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:124: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  union = unary_union([reproject(to_utm, shape(f["geometry"])) for f in data["features"]]).buffer(1500)
+  2015 : résidus 2974 ha, cumulée — ha, ouverte —
+  2016 : résidus 3130 ha, cumulée — ha, ouverte —
+  2017 : résidus 4125 ha, cumulée — ha, ouverte —
+  2018 : résidus 4083 ha, cumulée 4459 ha, ouverte —
+  2019 : résidus 4329 ha, cumulée 4657 ha, ouverte 198
+  2020 : résidus 3630 ha, cumulée 4744 ha, ouverte 87
+  2021 : résidus 4294 ha, cumulée 4974 ha, ouverte 231
+  2022 : résidus 3152 ha, cumulée 5006 ha, ouverte 32
+  2023 : résidus 3881 ha, cumulée 5084 ha, ouverte 78
+  2024 : résidus 4578 ha, cumulée 5231 ha, ouverte 146
+  2025 : résidus 4611 ha, cumulée 5231 ha, ouverte —
+zones de contrôle : 0.0% classés miniers en 2015 ; critères {'raccord': False, 'zones_controle': False, 'validation_croisee': True, 'tous': False}
+raccord 2018 : accord 0.940, résidus -3.267%, empreinte -9.371%, lisse -71.417%, critère NON satisfait
+{"run_id": "20261128T183104713208Z", "out": "cases\\benguerir-suivi-surfaces\\output", "exactitude_cv": 0.7885401957442665, "criteres": {"raccord": false, "zones_controle": false, "validation_croisee": true, "tous": false}, "duree_s": 662.5}
+exit 0

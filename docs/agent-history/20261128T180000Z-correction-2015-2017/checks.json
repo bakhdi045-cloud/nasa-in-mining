@@ -1,0 +1,19 @@
+{
+  "tache": "Correction des ouvertures 2016–2019 (amendement 1.0.4) : réentraînement tenté, puis repli",
+  "date": "2026-11-28",
+  "branche": "feature/robustesse-benguerir",
+  "commits": {"amendement_et_zones": "c36879c", "etiquettes_apprentissage_regle": "ac62534", "mode_repli": "7832187", "progression": "184dabc", "publication_interface_passation": "commit suivant 184dabc"},
+  "calcul_corrige_non_publie": {"run_id": "20261128T180027934467Z", "criteres": {"raccord": false, "zones_controle": true, "validation_croisee": true},
+    "raccord_ecarts": {"residus": "+0,0 %", "empreinte": "−5,3 % (limite ±5 %)", "lisse": "−43 % (limite ±20 %)"}, "zones_controle": "52,3 % (seuil 50 %)", "validation_croisee": 0.786},
+  "calcul_publie_repli": {"run_id": "20261128T183104713208Z", "classes_identiques_au_calcul_1_0_3": "11 / 11", "debut_cumul": 2018,
+    "ouvertures_ha": {"2019": 198, "2020": 87, "2021": 231, "2022": 32, "2023": 78, "2024": 146, "2025": "à confirmer : 109"}, "rythme_moyen_ha_an": 129},
+  "controles": [
+    {"nom": "manifeste de la classification", "resultat": "31 / 31, code_dirty false", "statut": "ok"},
+    {"nom": "manifeste des cartes d'évolution", "resultat": "88 / 88, cohérence avec resume.json vérifiée par le script", "statut": "ok"},
+    {"nom": "python tests.test_resultats + tests.test_cumul", "resultat": "10 / 10", "statut": "ok"},
+    {"nom": "vitest", "resultat": "44 / 44", "statut": "ok"},
+    {"nom": "playwright e2e", "resultat": "26 / 26", "statut": "ok"},
+    {"nom": "typecheck et build", "resultat": "ok", "statut": "ok"}
+  ],
+  "nature": "Calcul terminé sur données réelles ; étiquettes de l'agent non relues ; critères de publication fixés avant le calcul et appliqués sans modification ; aucune validation terrain."
+}
