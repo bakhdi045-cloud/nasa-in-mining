@@ -26,8 +26,9 @@ CASE = ROOT / "cases/benguerir-suivi-surfaces"
 OUT = CASE / "output"
 # sequential ramp for years (one blue hue, light to dark, contrasting with the ochre ground); 2018 = already exploited (grey)
 YEAR_COLORS = ["#8d969a", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b", "#041f4a"]
-CHANGE = {1: ("Ouverture", "#e8590c"), 2: ("Mise en résidus", "#8f2d2d"), 3: ("Nivellement ou décapage", "#f2d675"),
-          4: ("Retour à « hors exploitation »", "#2b8a3e"), 5: ("Installations nouvelles", "#1c5fd1")}
+# same hue per quantity as the curves of the interface (palette checked with the dataviz validator)
+CHANGE = {1: ("Ouverture", "#2a78d6"), 2: ("Mise en résidus", "#eb6834"), 3: ("Nivellement ou décapage", "#1baf7a"),
+          4: ("Retour à « hors exploitation »", "#7a7f82"), 5: ("Installations nouvelles", "#6250d6")}
 
 
 def sha(p: Path) -> str:
