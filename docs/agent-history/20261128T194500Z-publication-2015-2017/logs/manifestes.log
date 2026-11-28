@@ -1,0 +1,4 @@
+cases\benguerir-suivi-surfaces\output 32 / 32 conformes ; hors manifeste : ['publication.json'] ; run 20261128T190229003129Z ; dirty False
+cases\benguerir-suivi-surfaces\output\evolution 82 / 82 conformes ; hors manifeste : aucun ; run 20261128T190229003129Z ; dirty None
+publication.json : True sha dans le manifeste d'évolution : True
+copie identique au calcul : True

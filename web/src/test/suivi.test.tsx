@@ -19,9 +19,10 @@ const evolution: Evolution = {
     "4": { nom: "Retour", couleur: "#777" }, "5": { nom: "Installations nouvelles", couleur: "#6250d6" } },
 };
 
-function mockApi(status = 200, s: Summary = summary, e: Evolution = evolution) {
+function mockApi(status = 200, s: Summary = summary, e: Evolution = evolution, pub: unknown = null) {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
     if (status !== 200) return new Response("{}", { status });
+    if (String(url).includes("publication")) return pub ? new Response(JSON.stringify(pub), { status: 200 }) : new Response("", { status: 404 });
     return new Response(JSON.stringify(String(url).includes("evolution") ? e : s), { status: 200 });
   });
 }
@@ -105,6 +106,29 @@ describe("outil de suivi des travaux", () => {
     expect(screen.getByText(/Raccord des catalogues en 2019 \(contrôle indépendant/)).toHaveTextContent("non satisfait");
   });
 
+  it("publication décidée après le contrôle : surface lisse et changements masqués, décision affichée", async () => {
+    const pub = { run_id: "RUN-TEST", amendement: "1.0.6", nature: "Décision prise APRÈS avoir vu le résultat.", decideur: "Propriétaire", raison: "L’empreinte respecte sa limite.",
+      masque: { annees: [2018], grandeurs: ["remaniee_lisse_ha"], types_de_changement: [2, 3], transitions: [2019] },
+      avertissements: ["Les ouvertures de 2019 restent à vérifier."] };
+    const evo: Evolution = { ...evolution, transitions: [{ ...tr(2018, 2019), t2_ha: null, t3_ha: null }, tr(2019, 2020)] };
+    window.history.replaceState(null, "", "/?vue=cartes&couche=changements&annee=2019");
+    mockApi(200, summary, evo, pub);
+    render(<SuiviSurfaces />);
+    const side = await screen.findByRole("complementary", { name: "Légende et mesures" });
+    expect(within(side).getByRole("checkbox", { name: /Mise en résidus/ })).toBeDisabled();
+    expect(within(side).getByText("Mise en résidus").parentElement).toHaveTextContent("non publié");
+    expect(screen.queryByAltText(/Mise en résidus, été 2018 → 2019/)).toBeNull();
+    expect(screen.getByAltText("Ouverture, été 2018 → 2019")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: /État du site/ }));
+    fireEvent.keyDown(screen.getByRole("slider", { name: "Été affiché" }), { key: "Home" });
+    expect(within(side).getByText("Surface remaniée lisse").parentElement).toHaveTextContent("non publié");
+    expect(within(side).getByText(/Surface minière, type non publié/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Données et méthode" }));
+    expect(within(screen.getByRole("table", { name: /Surfaces par été/ })).getByRole("row", { name: /^2018/ })).toHaveTextContent("non publié");
+    expect(screen.getByText(/Publication décidée après le contrôle \(amendement 1\.0\.6\)/)).toBeInTheDocument();
+    expect(screen.getByText("Les ouvertures de 2019 restent à vérifier.")).toBeInTheDocument();
+  });
+
   it("onglets au clavier, état dans l’URL, et carte des changements de l’année", async () => {
     mockApi();
     render(<SuiviSurfaces />);
@@ -147,7 +171,7 @@ describe("outil de suivi des travaux", () => {
     mockApi(200, added);
     render(<SuiviSurfaces />);
     const side = await screen.findByRole("complementary", { name: "Légende et mesures" });
-    expect(within(side).getByText(/Été sans étiquettes, images d’un autre catalogue/)).toBeInTheDocument();
+    expect(within(side).getByText(/images d’un autre catalogue/)).toBeInTheDocument();
     expect(screen.getByText("Composite Sentinel‑2 des 12 juil., 10 sept. (catalogue Planetary Computer)")).toBeInTheDocument();
     expect(screen.getByAltText("Composite Sentinel‑2 en couleurs naturelles, été 2018")).toHaveAttribute("src", "/api/suivi/fond-ete-2018.png");
     fireEvent.click(screen.getByRole("tab", { name: "Données et méthode" }));

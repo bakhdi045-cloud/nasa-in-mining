@@ -1,0 +1,7 @@
+# Commandes réellement exécutées (28 novembre 2026, heures UTC approximatives), depuis la racine du dépôt
+19:30Z  git commit amendement-1.0.6.json, publish_suivi_run.py, render_suivi_evolution.py -> f87a970
+19:31Z  .venv/Scripts/python.exe scripts/publish_suivi_run.py 20261128T190229003129Z --amendement 1.0.6 (logs/publish.log)
+19:31Z  .venv/Scripts/python.exe scripts/render_suivi_evolution.py -> 82 fichiers (logs/render_suivi_evolution.log)
+19:33Z  interface, inventaire et tests ; npm test -> 46/46 ; npx playwright test -> 26/26 ; python -m unittest tests.test_resultats tests.test_cumul -> 10/10
+19:38Z  serveur local 8811 ; captures ; corrections de libellés (étés ajoutés, sens de l'écart de la surface lisse) ; tests relancés : 46/46, 26/26 (logs/e2e.log), 10/10 ; serveur arrêté
+19:41Z  vérification des manifestes et de la copie -> 32/32, 82/82, publication.json cité (logs/manifestes.log)

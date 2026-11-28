@@ -309,6 +309,9 @@ def _monitoring(root: Path) -> dict | None:
     # the cumulative footprint may start later than the series (fallback of amendment 1.0.4: earlier summers are indicative)
     cum = [r for r in rows if r.get("exploitee_cumulee_ha") is not None]
     acc = summary["validation"]["exactitude_globale"]
+    publication = _json(base / "publication.json")          # decision taken after the result (amendment 1.0.6)
+    after = (f" ; publié par décision a posteriori (amendement {publication['amendement']}), un critère fixé à l’avance n’étant pas satisfait"
+             if publication and publication.get("run_id") == summary.get("run_id") else "")
     return {
         "id": "suivi-surfaces", "rang": "complement",
         "titre": "Suivi des surfaces de résidus et d’exploitation",
@@ -321,7 +324,7 @@ def _monitoring(root: Path) -> dict | None:
                     + (f" (étés {first['annee']}–{cum[0]['annee'] - 1} indicatifs, hors cumul)" if cum[0] is not first else "")
                     + ". Cohérence avec les étiquettes en validation croisée : "
                     f"{_num(100 * acc, 0, False)} %."),
-        "statut": {"donnees": "Données réelles", "calcul": "Calcul terminé ; étiquettes de l’agent non vérifiées par une personne",
+        "statut": {"donnees": "Données réelles", "calcul": "Calcul terminé ; étiquettes de l’agent non vérifiées par une personne" + after,
                    "comparaison": "Validation croisée par groupes sur les étiquettes, sans échantillon de référence indépendant",
                    "validation": NO_FIELD},
         "run_id": summary.get("run_id"),

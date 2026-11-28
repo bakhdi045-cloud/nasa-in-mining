@@ -81,7 +81,7 @@ export function fondUrl(s: Summary, y: number) {
 export function autreCatalogue(s: Summary, y: number) {
   return (s.scenes_par_annee?.[String(y)] ?? []).some((x) => x.catalogue !== "earth-search");
 }
-export interface Transition { de: number; a: number; observe_deux_etes_ha: number; t1_ha: number; t2_ha: number; t3_ha: number; t4_ha: number; t5_ha: number; ouverture_annee_ha: number | null }
+export interface Transition { de: number; a: number; observe_deux_etes_ha: number; t1_ha: number; t2_ha: number | null; t3_ha: number | null; t4_ha: number; t5_ha: number; ouverture_annee_ha: number | null }
 export interface Evolution {
   annees: number[];
   couleurs_annees: string[];
@@ -92,7 +92,19 @@ export interface Evolution {
   debut_cumul?: number;
   annees_ouverture?: number[];
   couleurs_annees_residus?: string[];
+  couleur_classe_2_masquee?: string;
   transitions: Transition[];
+}
+
+/** publication rule decided after the result of the calculation (amendment 1.0.6) */
+export interface Publication {
+  run_id: string; amendement: string; nature: string; decideur: string; raison: string;
+  masque: { annees: number[]; grandeurs: string[]; types_de_changement: number[]; transitions: number[] };
+  avertissements: string[];
+}
+export function isPublication(x: unknown): x is Publication {
+  const p = x as Publication;
+  return !!p && typeof p.run_id === "string" && Array.isArray(p.masque?.annees) && Array.isArray(p.masque?.transitions);
 }
 
 export function isSummary(x: unknown): x is Summary {
@@ -183,6 +195,7 @@ function Swatch({ color, line = false }: { color: string; line?: boolean }) {
 export function SuiviSurfaces() {
   const [data, setData] = useState<Summary | null>(null);
   const [evo, setEvo] = useState<Evolution | null>(null);
+  const [pub, setPub] = useState<Publication | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [st, setSt] = useState<UrlState>(readState);
@@ -195,10 +208,12 @@ export function SuiviSurfaces() {
     const c = new AbortController();
     setError(null);
     const get = async (u: string) => { const r = await fetch(u, { signal: c.signal, cache: "no-cache" }); if (!r.ok) throw new Error(`${u} : HTTP ${r.status}`); return r.json() as Promise<unknown>; };
-    Promise.all([get(API + "resume.json"), get(EVO + "evolution.json")]).then(([s, e]) => {
+    // the publication rule is optional: a calculation published under its own criteria has none
+    const optional = async (u: string) => { try { const r = await fetch(u, { signal: c.signal, cache: "no-cache" }); return r.ok ? await r.json() as unknown : null; } catch { return null; } };
+    Promise.all([get(API + "resume.json"), get(EVO + "evolution.json"), optional(API + "publication.json")]).then(([s, e, pb]) => {
       if (!isSummary(s)) throw new Error("format du résumé non reconnu");
       if (!isEvolution(e)) throw new Error("format des cartes d’évolution non reconnu");
-      setData(s); setEvo(e);
+      setData(s); setEvo(e); setPub(isPublication(pb) && pb.run_id === s.run_id ? pb : null);
     }).catch((e) => { if (!c.signal.aborted) setError(String(e.message ?? e)); });
     return () => c.abort();
   }, [attempt]);
@@ -246,6 +261,10 @@ export function SuiviSurfaces() {
     return `Composite Sentinel‑2 des ${sc.map((x) => jour(x.date)).join(", ")}${autreCatalogue(data, y) ? " (catalogue Planetary Computer)" : ""}`;
   };
   const anciens = years.filter((y) => autreCatalogue(data, y));
+  const lisseMasquee = (y: number) => !!pub?.masque.annees.includes(y);
+  const typeMasque = (a: number, k: string | number) => !!pub && pub.masque.transitions.includes(a) && pub.masque.types_de_changement.includes(Number(k));
+  const legendClasses = (y: number) => DISPLAY_CLASSES.map((c) => (c.k === 2 && lisseMasquee(y)
+    ? { ...c, label: "Surface minière, type non publié (lisse ou résidus mal séparés cet été)", color: evo.couleur_classe_2_masquee ?? "#b8b0a3" } : c));
   const rac = data.raccord_2018;
   const harm = data.harmonisation ?? null;
   // the bridge that decides publication (2019 with the harmonisation of amendment 1.0.5), and the one shown first
@@ -317,7 +336,7 @@ export function SuiviSurfaces() {
             { id: "tend", label: "Tendance linéaire", color: "var(--c-exploitee)", dashed: true, values: cumYears.map((y) => (y <= stats.cumLast ? stats.trendCum.at(y) : null)) },
           ]} minZero={false} note={`Pente de la tendance : ${signed(stats.trendCum.slope)} ha/an sur ${cumFirst}–${stats.cumLast} ; elle décrit le passé et ne constitue pas une prévision.${rupture}${pendingNote}`} />
           <BarChart title="Surface nouvellement ouverte chaque année" unit="ha" years={openYears} color="var(--c-exploitee)"
-            values={openValues} mean={stats.rate} note={(rupture ? rupture.trim() + (repli ? "" : " Les ouvertures de " + anciens.slice(1).concat(anciens[anciens.length - 1] + 1).join(", ") + " sont à lire avec prudence.") : "") + pendingNote || undefined} />
+            values={openValues} mean={stats.rate} note={(rupture ? rupture.trim() + (repli ? "" : " Les ouvertures de " + anciens.slice(1).concat(anciens[anciens.length - 1] + 1).join(", ") + " sont à lire avec prudence.") : "") + pendingNote + (pub ? " " + pub.avertissements[0] : "") || undefined} />
         </div>
       </div>
       <section className="tool-howto" aria-labelledby="howto">
@@ -340,7 +359,7 @@ export function SuiviSurfaces() {
       <Layer src={`${EVO}affichage-classes-${year}.png`} alt={`Classes calculées pour l’été ${year}`} style={{ opacity: opacity / 100 }} />
     </> : st.couche === "changements" ? <>
       <Layer src={fondUrl(data, changeYear)} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${changeYear}`} />
-      {[...types].sort().map((k) => <Layer key={k} src={`${EVO}changements-${changeYear}-${k}.png`} alt={`${evo.changements[k].nom}, été ${changeYear - 1} → ${changeYear}`} />)}
+      {[...types].sort().filter((k) => !typeMasque(changeYear, k)).map((k) => <Layer key={k} src={`${EVO}changements-${changeYear}-${k}.png`} alt={`${evo.changements[k].nom}, été ${changeYear - 1} → ${changeYear}`} />)}
     </> : st.couche === "ouverture" || st.couche === "residus" ? <>
       <Layer src={fondUrl(data, last)} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${last}`} />
       <Layer src={`${EVO}annee-${st.couche === "ouverture" ? "ouverture" : "residus"}.png`} alt={st.couche === "ouverture" ? "Année d’ouverture de chaque secteur exploité" : "Année d’apparition des résidus"} />
@@ -398,23 +417,27 @@ export function SuiviSurfaces() {
         <aside className="tool-side" aria-label="Légende et mesures">
           {st.couche === "classes" ? <>
             <h2>Été {year}</h2>
-            <ul className="tool-legend">{DISPLAY_CLASSES.map((c) => <li key={c.k}><Swatch color={c.color} />{c.label}</li>)}
+            <ul className="tool-legend">{legendClasses(year).map((c) => <li key={c.k}><Swatch color={c.color} />{c.label}</li>)}
               <li><Swatch color="transparent" />Hors exploitation (non coloré)</li></ul>
             <dl className="tool-measures">
               <div><dt>Résidus</dt><dd>{ha0.format(row.residus_ha)} ha</dd></div>
-              <div><dt>Surface remaniée lisse</dt><dd>{ha0.format(row.remaniee_lisse_ha)} ha</dd></div>
+              <div><dt>Surface remaniée lisse</dt><dd>{lisseMasquee(year) ? "non publié" : `${ha0.format(row.remaniee_lisse_ha)} ha`}</dd></div>
               <div><dt>Installations et stocks</dt><dd>{ha0.format(row.classe_4_ha)} ha</dd></div>
               <div><dt>Exploitée cumulée depuis {cumFirst}</dt><dd>{row.exploitee_cumulee_ha === null ? "hors cumul (été indicatif)" : `${ha0.format(row.exploitee_cumulee_ha)} ha`}</dd></div>
             </dl>
-            {autreCatalogue(data, year) ? <p className="notice small">Été sans étiquettes, images d’un autre catalogue : le modèle appris sur 2018–2025 y est appliqué tel quel. Voir « Raccord des catalogues » dans Données et méthode.</p> : null}
+            {autreCatalogue(data, year) ? <p className="notice small">{data.harmonisation
+              ? "Images d’un autre catalogue, corrigées pour l’écart entre catalogues ; quelques rectangles d’étiquettes sur cet été."
+              : "Été sans étiquettes, images d’un autre catalogue : le modèle appris sur 2018–2025 y est appliqué tel quel."} Voir « Raccord des catalogues » dans Données et méthode.</p> : null}
             {row.domaine_observe_ha < 0.95 * data.domaine_ha ? <p className="notice small">{pct.format(row.domaine_observe_ha / data.domaine_ha)} du domaine observé (nuages ou ombres) : surfaces sous‑estimées.</p> : null}
           </> : null}
           {st.couche === "changements" && t ? <>
             <h2>Été {changeYear - 1} → {changeYear}</h2>
             <fieldset className="tool-types"><legend>Types de changement</legend>
               {Object.entries(evo.changements).map(([k, c]) => (
-                <label key={k}><input type="checkbox" checked={types.has(k)} onChange={(e) => setTypes((s) => { const n = new Set(s); if (e.target.checked) n.add(k); else n.delete(k); return n; })} />
-                  <Swatch color={c.couleur} /><span>{c.nom}</span><b>{ha0.format(t[`t${k}_ha` as keyof Transition] as number)} ha</b></label>
+                <label key={k}><input type="checkbox" checked={types.has(k) && !typeMasque(changeYear, k)} disabled={typeMasque(changeYear, k)}
+                  onChange={(e) => setTypes((s) => { const n = new Set(s); if (e.target.checked) n.add(k); else n.delete(k); return n; })} />
+                  <Swatch color={c.couleur} /><span>{c.nom}</span>
+                  <b>{typeMasque(changeYear, k) || t[`t${k}_ha` as keyof Transition] === null ? "non publié" : `${ha0.format(t[`t${k}_ha` as keyof Transition] as number)} ha`}</b></label>
               ))}
             </fieldset>
             <p className="small muted">« Ouverture » compte aussi la réouverture de secteurs déjà exploités ; {t.ouverture_annee_ha === null ? <>les ouvertures de cet été seront confirmées l’été prochain ({ha0.format(evo.a_confirmer_ha ?? 0)} ha détectés).</> : <>la surface ouverte pour la première fois (confirmée) est de {ha0.format(t.ouverture_annee_ha)} ha.</>}
@@ -431,7 +454,8 @@ export function SuiviSurfaces() {
           </> : null}
           {st.couche === "comparer" ? <>
             <h2>{avec} ↔ {year}</h2>
-            <ul className="tool-legend">{DISPLAY_CLASSES.map((c) => <li key={c.k}><Swatch color={c.color} />{c.label}</li>)}</ul>
+            <ul className="tool-legend">{DISPLAY_CLASSES.map((c) => <li key={c.k}><Swatch color={c.color} />{c.label}</li>)}
+              {lisseMasquee(avec) || lisseMasquee(year) ? <li><Swatch color={evo.couleur_classe_2_masquee ?? "#b8b0a3"} />Surface minière, type non publié ({[avec, year].filter(lisseMasquee).join(", ")})</li> : null}</ul>
             <dl className="tool-measures">
               <div><dt>Résidus</dt><dd>{ha0.format(other.residus_ha)} → {ha0.format(row.residus_ha)} ha</dd><dd className="small">{signed(row.residus_ha - other.residus_ha)} ha</dd></div>
               {other.exploitee_cumulee_ha !== null && row.exploitee_cumulee_ha !== null
@@ -458,7 +482,7 @@ export function SuiviSurfaces() {
       <LineChart title="Surfaces par type, chaque été" unit="ha" years={years} series={[
         { id: "res", label: "Résidus", color: "var(--c-residus)", values: residus },
         { id: "resma", label: "Résidus, moyenne 3 ans", color: "var(--c-residus)", dashed: true, values: movingAverage(residus) },
-        { id: "lisse", label: "Surface lisse", color: "var(--c-lisse)", values: surf.map((r) => r.remaniee_lisse_ha) },
+        { id: "lisse", label: "Surface lisse", color: "var(--c-lisse)", values: surf.map((r) => (lisseMasquee(r.annee) ? null : r.remaniee_lisse_ha)) },
         { id: "inst", label: "Installations", color: "var(--c-install)", values: surf.map((r) => r.classe_4_ha) },
       ]} note="Les variations d’une année à l’autre mêlent évolution réelle et erreurs de classement (2020 ; 2022, observé à 89 %) : la moyenne sur 3 ans montre la tendance." />
       <LineChart title="Changements entre deux étés consécutifs" unit="ha" years={years.slice(1)} series={[
@@ -489,7 +513,7 @@ export function SuiviSurfaces() {
           <thead><tr><th scope="col">Été</th><th scope="col">Résidus</th><th scope="col">Remaniée lisse</th><th scope="col">Installations</th>
             <th scope="col">Exploitée cumulée</th><th scope="col">Ouverte dans l’année</th><th scope="col">Domaine observé</th></tr></thead>
           <tbody>{surf.map((r) => (
-            <tr key={r.annee}><th scope="row">{r.annee}</th><td>{ha0.format(r.residus_ha)}</td><td>{ha0.format(r.remaniee_lisse_ha)}</td><td>{ha0.format(r.classe_4_ha)}</td>
+            <tr key={r.annee}><th scope="row">{r.annee}</th><td>{ha0.format(r.residus_ha)}</td><td>{lisseMasquee(r.annee) ? "non publié" : ha0.format(r.remaniee_lisse_ha)}</td><td>{ha0.format(r.classe_4_ha)}</td>
               <td>{r.exploitee_cumulee_ha === null ? "hors cumul" : ha0.format(r.exploitee_cumulee_ha)}</td><td>{r.nouvelle_exploitee_ha !== null ? ha0.format(r.nouvelle_exploitee_ha) : pending && r.annee === pending.annee ? `à confirmer (${ha0.format(pending.surface_ha)})` : "—"}</td>
               <td className={r.domaine_observe_ha < 0.95 * data.domaine_ha ? "tool-warn" : undefined}>{pct.format(r.domaine_observe_ha / data.domaine_ha)}</td></tr>
           ))}</tbody>
@@ -500,7 +524,7 @@ export function SuiviSurfaces() {
           <caption>Changements entre deux étés consécutifs (hectares, pixels observés les deux étés)</caption>
           <thead><tr><th scope="col">Intervalle</th>{Object.values(evo.changements).map((c) => <th key={c.nom} scope="col">{c.nom}</th>)}<th scope="col">Première ouverture</th></tr></thead>
           <tbody>{evo.transitions.map((x) => (
-            <tr key={x.a}><th scope="row">{x.de} → {x.a}</th><td>{ha0.format(x.t1_ha)}</td><td>{ha0.format(x.t2_ha)}</td><td>{ha0.format(x.t3_ha)}</td>
+            <tr key={x.a}><th scope="row">{x.de} → {x.a}</th><td>{ha0.format(x.t1_ha)}</td><td>{x.t2_ha === null ? "non publié" : ha0.format(x.t2_ha)}</td><td>{x.t3_ha === null ? "non publié" : ha0.format(x.t3_ha)}</td>
               <td>{ha0.format(x.t4_ha)}</td><td>{ha0.format(x.t5_ha)}</td><td>{x.ouverture_annee_ha !== null ? ha0.format(x.ouverture_annee_ha) : x.a === last && pending ? "à confirmer" : "hors cumul"}</td></tr>
           ))}</tbody>
         </table>
@@ -548,8 +572,8 @@ export function SuiviSurfaces() {
             );
           })}
           <p>{repli ? "Mesure du modèle publié ; les étés de l’autre catalogue restent hors de l’empreinte cumulée. " : ""}Le raccord mesure l’effet du catalogue, pas l’exactitude des classes de ces étés.</p>
-          {lisse && Math.abs(lisse.b / lisse.a - 1) > 0.2 ? <p className="notice small">Avec l’autre catalogue, le modèle sous‑estime fortement la surface remaniée lisse :
-            pour {anciens.join(", ")}, la surface lisse et l’empreinte sont probablement trop faibles.{repli ? " C’est pourquoi ces étés ne servent qu’à la lecture des cartes." : " Une partie de l’ouverture comptée en " + (anciens[anciens.length - 1] + 1) + " peut venir du changement de catalogue."}</p> : null}
+          {lisse && Math.abs(lisse.b / lisse.a - 1) > 0.2 ? <p className="notice small">Avec l’autre catalogue, le modèle {lisse.b < lisse.a ? "sous‑estime" : "surestime"} fortement la surface remaniée lisse :
+            pour {anciens.join(", ")}, la surface lisse est probablement trop {lisse.b < lisse.a ? "faible" : "élevée"}{pub ? " ; elle n’est donc pas publiée pour ces étés" : ""}.{repli ? " C’est pourquoi ces étés ne servent qu’à la lecture des cartes." : " Une partie de l’ouverture comptée en " + (anciens[anciens.length - 1] + 1) + " peut venir du changement de catalogue."}</p> : null}
         </> : null}
         {repli ? <>
           <h2 id="repli">Correction tentée, puis repli (amendement 1.0.4)</h2>
@@ -560,9 +584,14 @@ export function SuiviSurfaces() {
             et la surface lisse {pctSigned(repli.calcul_corrige.raccord.lisse_ha)} (limite ±20 %). Il n’est donc pas publié.</p>
           <p>Repli appliqué : {repli.definition}</p>
         </> : null}
+        {pub ? <>
+          <h2 id="publication">Décision de publication (amendement {pub.amendement})</h2>
+          <p className="notice"><strong>Publication décidée après le contrôle (amendement {pub.amendement}).</strong> {pub.nature} {pub.raison}
+            {" "}Masqué : surface remaniée lisse des étés {pub.masque.annees.join(", ")}, et mise en résidus et nivellement des changements qui les touchent.</p>
+        </> : null}
         {data.criteres && !repli ? <>
           <h2 id="criteres">Critères de publication (amendement {data.harmonisation ? "1.0.5" : "1.0.4"})</h2>
-          <p>Fixés avant le calcul ; ce modèle n’est publié que s’ils sont tous satisfaits.</p>
+          <p>Fixés avant le calcul{pub ? " ; tous ne sont pas satisfaits, voir la décision de publication ci‑dessus." : " ; ce modèle n’est publié que s’ils sont tous satisfaits."}</p>
           <ul>
             <li>Raccord des catalogues en {decisiveYear}{decisiveYear === 2019 ? " (contrôle indépendant de la correction), hors de tout rectangle d’étiquettes" : ", hors des rectangles d’étiquettes"} :
               {" "}{data.criteres.raccord ? "satisfait" : "non satisfait"}.</li>
@@ -575,6 +604,7 @@ export function SuiviSurfaces() {
         </> : null}
         <h2>Limites à connaître avant de planifier</h2>
         <ul>
+          {pub?.avertissements.map((a) => <li key={a}>{a}</li>)}
           <li>Les étiquettes ({data.etiquettes_version}) sont celles de l’agent de programmation ; elles doivent être relues par l’équipe avant tout usage.</li>
           <li>À 10 m, une fosse ouverte et un remblai nivelé se ressemblent : ils sont réunis dans « surface remaniée lisse ».</li>
           <li>Les surfaces ne sont pas corrigées des erreurs de classement : aucun échantillon de référence indépendant n’existe encore.</li>

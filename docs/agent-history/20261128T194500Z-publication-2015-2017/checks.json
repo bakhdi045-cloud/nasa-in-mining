@@ -1,0 +1,17 @@
+{
+  "tache": "Publication de 2015–2017 par décision a posteriori du propriétaire (amendement 1.0.6)",
+  "date": "2026-11-28",
+  "branche": "feature/robustesse-benguerir",
+  "commits": {"amendement_et_scripts": "f87a970", "publication_interface_passation": "commit suivant f87a970"},
+  "calcul_publie": "20261128T190229003129Z",
+  "decision": "a posteriori : critère du raccord 2019 non satisfait (surface lisse +24,7 % pour ±20 %) ; empreinte +2,7 % et résidus +0,4 % dans leurs limites",
+  "masquage": {"surface_lisse": [2015, 2016, 2017], "types_de_changement_2_3_transitions": [2016, 2017, 2018]},
+  "controles": [
+    {"nom": "manifeste du calcul", "resultat": "32 / 32, copie identique à runs/, code_dirty false", "statut": "ok"},
+    {"nom": "manifeste des cartes d'évolution", "resultat": "82 / 82, publication.json cité par SHA-256", "statut": "ok"},
+    {"nom": "vitest", "resultat": "46 / 46", "statut": "ok"},
+    {"nom": "playwright e2e", "resultat": "26 / 26", "statut": "ok"},
+    {"nom": "python tests.test_resultats + tests.test_cumul", "resultat": "10 / 10", "statut": "ok"}
+  ],
+  "nature": "Calcul terminé sur données réelles ; publication décidée après le résultat et déclarée comme telle ; étiquettes de l'agent non relues ; aucune validation terrain."
+}

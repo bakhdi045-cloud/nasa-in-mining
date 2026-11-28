@@ -49,6 +49,9 @@ class RealInventory(unittest.TestCase):
         self.assertIn(f"en {cum[0]['annee']} à", e["constat"])
         if cum[0]["annee"] != summary["annees"][0]:          # indicative summers outside the cumulative footprint are stated
             self.assertIn("indicatifs, hors cumul", e["constat"])
+        pub = CASES / "benguerir-suivi-surfaces/output/publication.json"
+        if pub.exists():                                     # a publication decided after the result is never hidden
+            self.assertIn("décision a posteriori", e["statut"]["calcul"])
 
     def test_no_result_claims_field_validation(self):
         for e in self.items.values():

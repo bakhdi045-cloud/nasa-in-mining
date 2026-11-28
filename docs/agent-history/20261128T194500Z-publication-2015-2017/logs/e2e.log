@@ -1,0 +1,45 @@
+﻿
+Running 26 tests using 4 workers
+
+npx.cmd : (node:32356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:440
++ ... 2>&1 | Select-String "Tests |×"; npx.cmd playwright test 2>&1 | Tee-O ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:32356) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [desktop] › e2e\opera-history.spec.ts:3:1 › the 2020–2025 atlas serves computed maps and GeoTIFFs (2.9s)
+  ok  1 [desktop] › e2e\optique.spec.ts:3:1 › le relief ASTER conserve ses dates et affiche le résultat des contrôles (3.2s)
+  ok  5 [desktop] › e2e\opera-history.spec.ts:23:1 › the atlas zooms, pans and retains the view across layers (1.3s)
+  ok  6 [desktop] › e2e\optique.spec.ts:19:1 › le comparateur autonome conserve ses cartes et ses commandes (3.5s)
+  ok  7 [desktop] › e2e\portfolio.spec.ts:3:1 › ouvrir le résultat du printemps depuis l’atlas (2.7s)
+  ok  9 [desktop] › e2e\portfolio.spec.ts:14:1 › le rapport relie les résultats aux cartes de la bonne année (1.6s)
+  ok  4 [desktop] › e2e\journey.spec.ts:21:1 › cas historique : accessibilité et clavier sur ordinateur (11.4s)
+  ok 10 [desktop] › e2e\public-pilot.spec.ts:3:1 › the public pilot serves real map layers, dates and optical context (3.7s)
+  ok  3 [desktop] › e2e\frise.spec.ts:20:1 › étude NISAR : la carte, la légende et la surface signalée suivent la fenêtre (12.2s)
+  ok  8 [desktop] › e2e\optique.spec.ts:45:1 › images, mesures et acquisitions dans la navigation de l’application (7.3s)
+  ok 14 [desktop] › e2e\robustesse.spec.ts:4:1 › the six-summer graph comes first and the results are reachable with the keyboard (1.2s)
+  ok 12 [desktop] › e2e\frise.spec.ts:52:1 › cas v2 : la carte, la légende et les mesures suivent la paire ; les paires écartées sont sautées (6.7s)
+  ok 13 [desktop] › e2e\resultats.spec.ts:4:1 › vue d’ensemble : tous les résultats publiés, au clavier sur ordinateur (10.9s)
+  ok 15 [desktop] › e2e\study.spec.ts:21:1 › étude de surface : cinq étapes et accessibilité sur ordinateur (9.9s)
+  ok 16 [desktop] › e2e\frise.spec.ts:80:1 › pilote 2025 : la carte de variation, sa légende et les mesures du jour suivent la date (6.9s)
+  ok 17 [desktop] › e2e\suivi.spec.ts:13:1 › l’application s’ouvre sur l’outil de suivi des travaux ; vue générale et onglets au clavier (6.5s)
+  ok 19 [desktop] › e2e\frise.spec.ts:106:1 › images optiques : les images, la légende et les surfaces suivent la période (5.2s)
+  ok 11 [desktop] › e2e\journey.spec.ts:55:1 › values, dates and shareable state match the recorded run, offline (19.6s)
+  ok 21 [desktop] › e2e\frise.spec.ts:139:1 › atlas 2020–2025 : la carte choisie, sa légende, les dates et les mesures suivent l’été (4.9s)
+  ok 22 [desktop] › e2e\journey.spec.ts:85:1 › print view keeps a static map with legend, dates and sources (5.4s)
+  ok 20 [desktop] › e2e\suivi.spec.ts:46:1 › cartes d’évolution : la carte, la légende et les mesures suivent l’été et la couche choisis (9.0s)
+  ok 23 [desktop] › e2e\volumes.spec.ts:6:1 › volumes : les hypothèses de terrain se modifient à la souris et au clavier, le scénario suit (4.8s)
+  ok 24 [desktop] › e2e\suivi.spec.ts:118:1 › courbes de suivi et données : cinq courbes, tableaux et fichiers téléchargeables (4.8s)
+  ok 18 [desktop] › e2e\study.spec.ts:40:1 › surface study: numbers, dependencies and pending states match the recorded run; files are served (24.3s)
+  ok 25 [desktop] › e2e\study.spec.ts:65:1 › surface study: the v2 case stays readable and its optical dependency is stated (1.8s)
+  ok 26 [desktop] › e2e\study.spec.ts:75:1 › surface study: print keeps the map snapshot, limits and sources (3.6s)
+
+  26 passed (1.0m)

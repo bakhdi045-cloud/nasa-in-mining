@@ -1,0 +1,40 @@
+{
+ "run_id": "20261128T190229003129Z",
+ "amendement": "1.0.6",
+ "amendement_sha256": "c77c8d0a5d4bddfadc6be73a5b1a86bc8180f59c32a6d44376468ed040f4cb9e",
+ "nature": "Décision prise APRÈS avoir vu le résultat du calcul 20261128T190229003129Z (amendement 1.0.5). Elle n'a donc pas la valeur d'un critère fixé à l'avance et doit être lue comme une décision a posteriori.",
+ "decideur": "Propriétaire du projet (réponse « Oui » du 28 novembre 2026 à la proposition de l'agent : option A).",
+ "raison": "L'empreinte exploitée (classes 2 et 3 réunies), d'où viennent l'empreinte cumulée et les ouvertures, et la surface de résidus respectent leurs limites sur l'année de contrôle indépendante. Seule la répartition entre surface lisse et résidus à l'intérieur de l'empreinte dépasse sa limite.",
+ "criteres_du_calcul": {
+  "raccord": false,
+  "zones_controle": true,
+  "validation_croisee": true,
+  "raccord_decisif": 2019,
+  "tous": false
+ },
+ "masque": {
+  "annees": [
+   2015,
+   2016,
+   2017
+  ],
+  "grandeurs": [
+   "remaniee_lisse_ha",
+   "classe_2_ha"
+  ],
+  "types_de_changement": [
+   2,
+   3
+  ],
+  "transitions": [
+   2016,
+   2017,
+   2018
+  ]
+ },
+ "avertissements": [
+  "Les ouvertures 2016 et 2017 (356 et 435 ha) restent environ quatre fois supérieures à la moyenne 2019–2024 (92 ha/an) : expansion réelle ou reste de biais, que seule une vérification indépendante peut trancher.",
+  "Les étiquettes restent celles de l'agent, non relues par une personne ; aucune validation terrain."
+ ],
+ "code_commit": "f87a9706d06dfd316a54283713079dfa2c647fa3"
+}

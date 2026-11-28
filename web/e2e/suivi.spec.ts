@@ -49,7 +49,9 @@ test("cartes d’évolution : la carte, la légende et les mesures suivent l’�
   const rows: Row[] = summary.surfaces;
   const years: number[] = summary.annees;
   for (const f of ["annee-ouverture.png", "annee-residus.png", "annee-ouverture.tif", "evolution.csv", "manifest.json",
-    ...years.map((y) => `affichage-classes-${y}.png`), ...years.slice(1).flatMap((y) => [`changements-${y}.tif`, ...[1, 2, 3, 4, 5].map((k) => `changements-${y}-${k}.png`)])]) {
+    ...years.map((y) => `affichage-classes-${y}.png`), ...years.slice(1).flatMap((y) => [`changements-${y}.tif`, ...[1, 2, 3, 4, 5]
+      .filter((k) => !(evo.masque?.transitions.includes(y) && evo.masque.types_de_changement.includes(k)))   // not published (amendment 1.0.6)
+      .map((k) => `changements-${y}-${k}.png`)])]) {
     expect((await request.head("/api/suivi/evolution/" + f)).ok(), f).toBeTruthy();
   }
 
@@ -61,7 +63,7 @@ test("cartes d’évolution : la carte, la légende et les mesures suivent l’�
     await expect(page.getByAltText(`Composite Sentinel‑2 en couleurs naturelles, été ${r.annee}`)).toHaveAttribute("src", fond);
     expect((await request.head(fond)).ok(), fond).toBeTruthy();
     const added = (summary.scenes_par_annee?.[String(r.annee)] ?? []).some((s: { catalogue: string }) => s.catalogue !== "earth-search");
-    await expect(side.getByText(/Été sans étiquettes, images d’un autre catalogue/)).toHaveCount(added ? 1 : 0);
+    await expect(side.getByText(/[Ii]mages d’un autre catalogue/)).toHaveCount(added ? 1 : 0);
     await expect(side.getByRole("heading", { level: 2 })).toHaveText(`Été ${r.annee}`);
     await expect(side.getByText("Résidus", { exact: true }).locator("..")).toContainText(`${ha(r.residus_ha)} ha`);
     await expect(page).toHaveURL(new RegExp(`annee=${r.annee}`));
@@ -127,6 +129,17 @@ test("courbes de suivi et données : cinq courbes, tableaux et fichiers téléch
   expect((await request.get("/api/suivi/../etiquettes.json")).ok()).toBeFalsy();
   // catalogue bridge of the added summers: the table shows the published measurements
   const summary = await (await request.get("/api/suivi/resume.json")).json();
+  const pubResp = await request.get("/api/suivi/publication.json");
+  if (pubResp.ok()) {
+    // a publication decided after the result is stated, and the masked quantities are not shown
+    const pub = await pubResp.json();
+    expect(pub.run_id).toBe(summary.run_id);
+    await expect(page.getByText(`Publication décidée après le contrôle (amendement ${pub.amendement}).`)).toBeVisible();
+    const table = page.getByRole("table", { name: /Surfaces par été/ });
+    for (const y of pub.masque.annees) await expect(table.getByRole("row", { name: new RegExp(`^${y}`) })).toContainText("non publié");
+    for (const y of pub.masque.transitions)
+      await expect(page.getByRole("table", { name: /Changements entre deux étés consécutifs/ }).getByRole("row", { name: new RegExp(`→ ${y}`) })).toContainText("non publié");
+  }
   if (summary.raccord_2018) {
     const bridge = page.getByRole("table", { name: /Été 2018, mêmes dates, deux catalogues/ });
     await expect(bridge.getByRole("row", { name: /^Résidus/ })).toContainText(ha(summary.raccord_2018.residus_ha.planetary_computer));
