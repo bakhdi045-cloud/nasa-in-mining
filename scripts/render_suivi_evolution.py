@@ -29,6 +29,7 @@ YEAR_COLORS = ["#8d969a", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5",
 # same hue per quantity as the curves of the interface (palette checked with the dataviz validator)
 CHANGE = {1: ("Ouverture", "#2a78d6"), 2: ("Mise en résidus", "#eb6834"), 3: ("Nivellement ou décapage", "#1baf7a"),
           4: ("Retour à « hors exploitation »", "#7a7f82"), 5: ("Installations nouvelles", "#6250d6")}
+DISPLAY = {2: "#1baf7a", 3: "#eb6834", 4: "#6250d6"}   # surface remaniée lisse, résidus, installations
 
 
 def sha(p: Path) -> str:
@@ -72,6 +73,13 @@ def main():
             img[arr == y] = rgba(YEAR_COLORS[min(i, len(YEAR_COLORS) - 1)])
         Image.fromarray(img).save(tmp / f"{name}.png", optimize=True)
 
+    # display copies of the yearly class maps in the colours of the curves (the published class maps are unchanged)
+    for y in years:
+        img = np.zeros((*shape_, 4), "uint8")
+        for k, color in DISPLAY.items():
+            img[classes[y] == k] = rgba(color, 225)
+        Image.fromarray(img).save(tmp / f"affichage-classes-{y}.png", optimize=True)
+
     rows = []
     for prev, y in zip(years, years[1:]):
         a, b = classes[prev], classes[y]
@@ -111,7 +119,7 @@ def main():
         fh.write(",".join(cols) + "\n")
         for r in rows:
             fh.write(",".join(f"{r[c]:.4f}" if isinstance(r[c], float) else str(r[c]) for c in cols) + "\n")
-    legend = {"annees": years, "couleurs_annees": YEAR_COLORS[:len(years)],
+    legend = {"annees": years, "couleurs_annees": YEAR_COLORS[:len(years)], "couleurs_classes": {str(k): v for k, v in DISPLAY.items()},
               "changements": {str(k): {"nom": v[0], "couleur": v[1]} for k, v in CHANGE.items()},
               "deja_exploite_ha": already, "transitions": rows}
     (tmp / "evolution.json").write_text(json.dumps(legend, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
