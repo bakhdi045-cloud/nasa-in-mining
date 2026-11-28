@@ -1,0 +1,19 @@
+{
+  "version": "1.0.1",
+  "date": "2026-11-28",
+  "avant": "Rédigé après examen visuel des composites 2018 et 2025 à 10 m, avant toute étiquette et tout calcul.",
+  "modification": {
+    "classe_2": {
+      "ancien_nom": "Fosse et front actif",
+      "nom": "Surface remaniée claire et lisse",
+      "definition": "Fond de fosse, front d'avancement, aire décapée ou remblai nivelé : surface minière claire sans cordons visibles.",
+      "raison": "À 10 m, un fond de fosse ouvert et un remblai nivelé sont tous deux clairs et lisses ; la photo-interprétation ne permet pas de les séparer de façon fiable. Les fronts actifs se reconnaissent en bandes blanches étroites au contact des terrains intacts (visible en 2018), mais ces bandes sont trop peu nombreuses pour une classe à part."
+    }
+  },
+  "indicateurs": {
+    "residus_ha": "Surface classée « Résidus (stériles en cordons et verses) » l'année y : résidus visibles par leur texture ; les remblais nivelés sont comptés en classe 2.",
+    "remaniee_lisse_ha": "Surface classée 2 l'année y.",
+    "exploitee_cumulee_ha": "Inchangé : classes 2 ou 3 au moins une année entre 2018 et y.",
+    "nouvelle_exploitee_ha": "Inchangé : accroissement annuel de l'empreinte cumulée, proxy de la surface nouvellement ouverte à l'extraction."
+  }
+}
