@@ -1,0 +1,48 @@
+{
+ "calcul": "20261128T195551431314Z",
+ "code_commit": "0cd0b9808d6a28cd46ed1a1b72209d7ac41f0bac",
+ "code_dirty": false,
+ "code": [
+  {
+   "path": "scripts/run_secteurs_reconnaissance.py",
+   "sha256": "fa3915e09734431e6d657e2248f729e6bba5226fc3e677c3a733fec49388b897"
+  },
+  {
+   "path": "src/nasa_in_mining/mining/secteurs.py",
+   "sha256": "5d739bb4baf699a4436a1eed0f765a8dac0c63523a045de025cca6b2213fe1b2"
+  }
+ ],
+ "protocole_sha256": "357b6ff9f40e9e67980be39c3c6e4d7794e1d2067fed8a656bfcf62a270fea29",
+ "inputs": {
+  "calcul_source": "20261128T190229003129Z",
+  "classes-2015.tif": "417c7b38f418f170486a8efd746c2b64407afb18acbd7e5c4e5ab96f7d9a13ba",
+  "classes-2016.tif": "c440375b33b78538e8d5108a3086864264510c2184af370b000dd515695d0354",
+  "classes-2017.tif": "396759613ccd9c4532ec96d632093bef49a9c230793c5442a930331cba9ad796",
+  "classes-2018.tif": "ad17dbdfa94a48550b4513b278eed1a81a470949e68e220ed0d52cae5de1513e",
+  "classes-2019.tif": "243632f100e87fc9069e2648a3d7fe70fa83ca748ccf1ff459d559a51be1dfc6",
+  "classes-2020.tif": "c0fc29230ae2bcdec6a7321241b7852d2a183781b7eb89f70d48383786b19378",
+  "classes-2021.tif": "8c53fc619ee85193f3bafc68acb83531cc47a71944d0b0675f4977c918a693df",
+  "classes-2022.tif": "26b34110af92cb853b595b7a8b360db4a782c4b1725960f75c5d8faa5d73ae09",
+  "classes-2023.tif": "ebe7b42a02d904b8a4be3abfd19a94a55d88307cd3b7daa670c117d042fcac5f",
+  "classes-2024.tif": "9b6d23e4575dc642e8346f1f0e46a9c187d480de90009ab85ec638e840e5dced",
+  "classes-2025.tif": "8aa36f6497397919d1289e4a195e3347efacafb3b4a0c3f737249a23216dc230",
+  "domaine.geojson": "2e974b3017c721e878327eae96d18587049bf3bdcec42ae29f80e3d37591dce2",
+  "resume.json": "568d7f201041b02d81b989a190bcf9a2c601a1fde2af68052c9fe93210f9e4ca",
+  "reference": "bf22567:20261128T163659827801Z"
+ },
+ "outputs": {
+  "relecture-aveugle.csv": "b3b5b127de5e696bc4907fc6523dff893e9784c03b1da5d796e46d4be096615c",
+  "secteurs.csv": "959145947ad6c95c039a34d79c66e5824b2991b526072c3bea2b872433841fa9",
+  "secteurs.geojson": "a2fefd858204b520cc090021e47a29a4a511c718c541afd5fabfd202816c5b64",
+  "secteurs.json": "800101538fba8b9b488b2c79e5d4a611e4c50d2f984e95da2a8a53845fc6e8e9",
+  "test-retrospectif/coupure2024-S500-L09-C09.png": "c5034ce6de6b8db877b2e8013d10c1e69cf038a71b93fc7d1c21631eb65ebb9b",
+  "test-retrospectif/coupure2024-S500-L09-C10.png": "dc515935eb6004f542dd7290532f74b8e1f93039733f17c2bebca51ccdc45e1c",
+  "test-retrospectif/coupure2024-S500-L15-C14.png": "141f40eaccaaae6d9b30d0895100efbb9cc5ac1720aabd1eea25db8da952400c",
+  "test-retrospectif/coupure2024-S500-L17-C12.png": "7bd034ce97b3a6643713e69ef2b5b1517050c04c9f52754b9033ca7141479bbd",
+  "test-retrospectif/coupure2024-S500-L17-C13.png": "cbe42488834a86c0b13e86198a65435a5743b4aad12baf8606f566cde1d7bcdd",
+  "test-retrospectif/coupure2024-S500-L19-C17.png": "e03170e11b1f694aa4fe9ed2ef8a03a27311dfcddd38a0043dc137f0981cfc76",
+  "test-retrospectif/coupure2024-S500-L24-C19.png": "74367800a99a2fa0a986b2ac2e608e280c54d6f46bde5b221d2caa811a748f93",
+  "test-retrospectif/coupure2024-S500-L25-C20.png": "57d86ac7e50e7f1ac562c5f6d74ea553d65afc371a85d928ec47969623f173db"
+ },
+ "duree_s": 36.1
+}

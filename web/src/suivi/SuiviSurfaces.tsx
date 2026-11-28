@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNod
 import { DateTimeline } from "../components/DateTimeline";
 import { SiteNav } from "../components/SiteNav";
 import { BarChart, LineChart, linearTrend, movingAverage } from "./charts";
+import { fondUrl, Layer, MapFrame, Swatch } from "./mapParts";
+import { Secteurs } from "./Secteurs";
 
 const API = "/api/suivi/";
 const EVO = API + "evolution/";
-const OPT = "/historique/optique/";
 const ha0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
 const n2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 0 });
@@ -73,10 +74,7 @@ function lisseOf(r: Raccord): { a: number; b: number } | null {
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const jour = (iso: string) => `${Number(iso.slice(8, 10))} ${MOIS[Number(iso.slice(5, 7)) - 1]}`;
 /** background image of a summer: the optical atlas, or the composite published with the classification */
-export function fondUrl(s: Summary, y: number) {
-  const f = s.fonds?.[String(y)];
-  return f ? API + f : `${OPT}ete-${y}.png`;
-}
+export { fondUrl };
 /** summers whose images come from another catalogue than the one of the labelled years */
 export function autreCatalogue(s: Summary, y: number) {
   return (s.scenes_par_annee?.[String(y)] ?? []).some((x) => x.catalogue !== "earth-search");
@@ -120,11 +118,11 @@ export function isEvolution(x: unknown): x is Evolution {
 }
 
 /* ------------------------------------------------------------------ state in the URL */
-export type Vue = "generale" | "cartes" | "courbes" | "donnees";
+export type Vue = "generale" | "cartes" | "courbes" | "secteurs" | "donnees";
 export type Couche = "classes" | "changements" | "ouverture" | "residus" | "comparer";
 const VUES: { id: Vue; label: string }[] = [
   { id: "generale", label: "Vue générale" }, { id: "cartes", label: "Cartes d’évolution" },
-  { id: "courbes", label: "Courbes de suivi" }, { id: "donnees", label: "Données et méthode" },
+  { id: "courbes", label: "Courbes de suivi" }, { id: "secteurs", label: "Secteurs à reconnaître" }, { id: "donnees", label: "Données et méthode" },
 ];
 const COUCHES: { id: Couche; label: string; aide: string }[] = [
   { id: "classes", label: "État du site", aide: "Résidus, surfaces remaniées et installations de l’été choisi" },
@@ -133,16 +131,17 @@ const COUCHES: { id: Couche; label: string; aide: string }[] = [
   { id: "residus", label: "Année des résidus", aide: "Premier été où chaque secteur est couvert de résidus" },
   { id: "comparer", label: "Comparer deux étés", aide: "Rideau entre deux états du site" },
 ];
-interface UrlState { vue: Vue; couche: Couche; annee: number | null; avec: number | null }
+interface UrlState { vue: Vue; couche: Couche; annee: number | null; avec: number | null; secteur: string | null }
 function readState(): UrlState {
   const q = new URLSearchParams(window.location.search);
   const vue = VUES.some((v) => v.id === q.get("vue")) ? (q.get("vue") as Vue) : "generale";
   const couche = COUCHES.some((c) => c.id === q.get("couche")) ? (q.get("couche") as Couche) : "classes";
-  return { vue, couche, annee: Number(q.get("annee")) || null, avec: Number(q.get("avec")) || null };
+  return { vue, couche, annee: Number(q.get("annee")) || null, avec: Number(q.get("avec")) || null, secteur: q.get("secteur") };
 }
 function writeState(s: UrlState) {
   const q = new URLSearchParams();
   if (s.vue !== "generale") q.set("vue", s.vue);
+  if (s.vue === "secteurs" && s.secteur) q.set("secteur", s.secteur);
   if (s.vue === "cartes") { q.set("couche", s.couche); if (s.annee) q.set("annee", String(s.annee)); if (s.couche === "comparer" && s.avec) q.set("avec", String(s.avec)); }
   const str = q.toString();
   window.history.replaceState(null, "", `${window.location.pathname}${str ? `?${str}` : ""}`);
@@ -176,20 +175,6 @@ const DISPLAY_CLASSES = [
   { k: 2, label: "Surface remaniée claire et lisse (fosse, front, aire nivelée)", color: "var(--c-lisse)" },
   { k: 4, label: "Installations et stocks", color: "var(--c-install)" },
 ];
-
-function MapFrame({ children, label, zoom }: { children: ReactNode; label: string; zoom: number }) {
-  return (
-    <div className="tool-map__viewport" tabIndex={0} role="region" aria-label={`${label} ; flèches pour défiler après agrandissement`}>
-      <div className="tool-map__plane" style={{ height: `${zoom * 100}%` }}>{children}</div>
-    </div>
-  );
-}
-const Layer = ({ src, alt = "", className, style }: { src: string; alt?: string; className?: string; style?: React.CSSProperties }) =>
-  <img src={src} alt={alt} aria-hidden={alt ? undefined : true} width={1632} height={2032} className={className} style={style} />;
-
-function Swatch({ color, line = false }: { color: string; line?: boolean }) {
-  return <span className={line ? "tool-swatch tool-swatch--line" : "tool-swatch"} style={{ background: color }} />;
-}
 
 /* ------------------------------------------------------------------ page */
 export function SuiviSurfaces() {
@@ -625,7 +610,8 @@ export function SuiviSurfaces() {
     </>
   );
 
-  const panels: Record<Vue, ReactNode> = { generale: overview, cartes: maps, courbes: curves, donnees: donnees };
+  const panels: Record<Vue, ReactNode> = { generale: overview, cartes: maps, courbes: curves, donnees: donnees,
+    secteurs: <Secteurs summary={data} selectedId={st.secteur} onSelect={(id) => set({ secteur: id })} /> };
   return (
     <Shell first={first} tabs={<Tabs value={st.vue} onChange={(v) => set({ vue: v })} />}>
       <div role="tabpanel" id={`panel-${st.vue}`} aria-labelledby={`tab-${st.vue}`} className="tool-panel">{panels[st.vue]}</div>

@@ -1,0 +1,75 @@
+calcul principal (500 m, 2018–2025)…
+sensibilité (400 m, 750 m, modèle de référence)…
+test rétrospectif (coupure 2024)…
+{
+ "calcul": "20261128T195551431314Z",
+ "A": {
+  "secteurs": [
+   "S500-L09-C10",
+   "S500-L22-C17",
+   "S500-L13-C12",
+   "S500-L15-C14",
+   "S500-L19-C17"
+  ],
+  "situations_couvertes": 3,
+  "situations": [
+   "E",
+   "P",
+   "T"
+  ],
+  "paires_contigues": 0,
+  "distance_plus_proche_voisin_km": 1.61,
+  "verses_dernier_ete_ha": 94.2,
+  "score_P_ha": 73.2,
+  "score_E_ha": 6.3,
+  "score_T_ha": 29.2,
+  "raison_incomplete": null
+ },
+ "B": {
+  "secteurs": [
+   "S500-L09-C10",
+   "S500-L09-C11",
+   "S500-L12-C14",
+   "S500-L15-C16",
+   "S500-L17-C12"
+  ],
+  "situations_couvertes": 1,
+  "situations": [
+   "P"
+  ],
+  "paires_contigues": 1,
+  "distance_plus_proche_voisin_km": 1.37,
+  "verses_dernier_ete_ha": 125.0,
+  "score_P_ha": 117.3,
+  "score_E_ha": 0.1,
+  "score_T_ha": 3.0
+ },
+ "C": {
+  "situations_couvertes": {
+   "mediane": 2.0,
+   "q1": 2.0,
+   "q3": 2.0,
+   "min": 0.0,
+   "max": 3.0
+  },
+  "paires_contigues": {
+   "mediane": 0.0,
+   "q1": 0.0,
+   "q3": 0.0,
+   "min": 0.0,
+   "max": 3.0
+  },
+  "verses_dernier_ete_ha": {
+   "mediane": 66.3,
+   "q1": 52.6,
+   "q3": 80.0,
+   "min": 4.3,
+   "max": 122.1
+  },
+  "part_trois_situations": 0.1728
+ },
+ "controles": {
+  "reproductible": true,
+  "independant_2025": true
+ }
+}

@@ -1,0 +1,20 @@
+manifeste : 12 / 12 code 0cd0b98 dirty False source 20261128T190229003129Z
+calcul 20261128T195551431314Z | secteurs exportés 706 omis hors domaine 647
+bilan raster {'grille': 33162.24, 'raster': 33162.24} | domaine {'grille': 15779.77, 'domaine': 15779.77} | identifiants uniques True | reproductible True
+ verses 2018 {'grille': 4245.65, 'raster': 4245.65, 'resume_json': 4245.65}
+ verses 2019 {'grille': 4448.35, 'raster': 4448.35, 'resume_json': 4448.35}
+ verses 2020 {'grille': 3935.53, 'raster': 3935.53, 'resume_json': 3935.53}
+ verses 2021 {'grille': 4357.83, 'raster': 4357.83, 'resume_json': 4357.83}
+ verses 2022 {'grille': 3369.97, 'raster': 3369.97, 'resume_json': 3369.97}
+ verses 2023 {'grille': 3994.56, 'raster': 3994.56, 'resume_json': 3994.56}
+ verses 2024 {'grille': 4589.27, 'raster': 4589.27, 'resume_json': 4589.27}
+ verses 2025 {'grille': 4666.45, 'raster': 4666.45, 'resume_json': 4666.45}
+ observable 2018 {'grille': 15779.77, 'raster': 15779.77}
+ observable 2019 {'grille': 15779.69, 'raster': 15779.69}
+ observable 2020 {'grille': 15512.27, 'raster': 15512.27}
+ observable 2021 {'grille': 15779.73, 'raster': 15779.73}
+ observable 2022 {'grille': 14078.73, 'raster': 14078.73}
+ observable 2023 {'grille': 15779.77, 'raster': 15779.77}
+ observable 2024 {'grille': 15779.65, 'raster': 15779.65}
+ observable 2025 {'grille': 15779.77, 'raster': 15779.77}
+indépendance 2025 : True

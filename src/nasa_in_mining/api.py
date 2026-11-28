@@ -7,6 +7,7 @@ GET|HEAD /api/cases/{case_id}/files/{path}[?run=] -> a layer, export or zones fi
 GET /api/studies, /api/studies/{study_id}[?run=], /api/studies/{study_id}/files/{path} -> the surface-change study (contract 3.0)
 GET /api/suivi/{path}                             -> published surface-monitoring maps and areas (Sentinel-2, random forest)
 GET /api/resultats                                -> every published Benguerir result with its finding, status and evidence
+GET /api/secteurs/{path}                          -> sectors to examine for a waste-dump reconnaissance (grid, selection, exports)
 A run is listed only if its folder holds a VERIFIED marker written by the pipeline after verification. The web
 interface is served from MINING_WEB_DIST when it exists. No computation is triggered and no external resource is
 needed: the API works offline on recorded results. Errors are JSON: {"error": <code>, "message": <text>}.
@@ -168,6 +169,14 @@ def create_app(cases_root: str | Path | None = None, web_dist: str | Path | None
         target = (base / path).resolve()
         if base not in target.parents or not target.is_file():
             raise ApiError(404, "file_not_found", "No published surface-monitoring file at this path")
+        return FileResponse(target, headers={"Cache-Control": "no-cache"})
+
+    @app.api_route("/api/secteurs/{path:path}", methods=["GET", "HEAD"])
+    def sectors_file(path: str):
+        base = (root / "benguerir-secteurs-reconnaissance" / "output").resolve()
+        target = (base / path).resolve()
+        if base not in target.parents or not target.is_file():
+            raise ApiError(404, "file_not_found", "No published sector file at this path")
         return FileResponse(target, headers={"Cache-Control": "no-cache"})
 
     @app.api_route("/historique/robustesse/{path:path}", methods=["GET", "HEAD"])

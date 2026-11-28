@@ -1,0 +1,20 @@
+{
+  "reviewed_commit": "0cd0b98",
+  "checks": [
+    {"command": "PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe scripts/run_secteurs_reconnaissance.py", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/run_secteurs.log", "notes": "calcul 20261128T195551431314Z ; bilans des surfaces, unicité, reproductibilité et indépendance de 2025 vérifiés dans le script"},
+    {"command": "vérification du manifeste et des bilans (script de travail)", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/verifications.log", "notes": "12/12 fichiers conformes ; code_dirty false"},
+    {"command": "PYTHONPATH=src .venv/Scripts/python.exe -m unittest tests.test_secteurs tests.test_resultats tests.test_cumul", "cwd": ".", "status": "passed", "exit_code": 0, "log": "logs/python-tests.log", "notes": "18 tests (dont tests synthétiques nommés comme tels)"},
+    {"command": "npx tsc --noEmit -p . ; npm run build", "cwd": "web", "status": "passed", "exit_code": 0, "log": null, "notes": "typecheck et build"},
+    {"command": "npm test -- --run", "cwd": "web", "status": "passed", "exit_code": 0, "log": null, "notes": "46/46"},
+    {"command": "npx playwright test", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/e2e.log", "notes": "28/28 dont e2e/secteurs.spec.ts (2 parcours)"},
+    {"command": "serveur local 8811 + Playwright MCP, captures", "cwd": ".", "status": "passed", "exit_code": 0, "log": "captures/", "notes": "vérification visuelle sur ordinateur ; serveur arrêté ensuite"},
+    {"command": "relecture humaine à l'aveugle", "cwd": ".", "status": "not_run", "exit_code": null, "log": null, "notes": "feuille fournie : cases/benguerir-secteurs-reconnaissance/output/relecture-aveugle.csv"}
+  ],
+  "runs": [
+    {"id": "20261128T195551431314Z", "published": true, "code_commit": "0cd0b98", "source": "20261128T190229003129Z",
+     "selection_A": ["S500-L09-C10", "S500-L22-C17", "S500-L13-C12", "S500-L15-C14", "S500-L19-C17"],
+     "comparison": "A : 3 situations, 0 paire contiguë, 94 ha de verses 2025 ; B : 1 situation, 1 paire, 125 ha ; hasard : médiane 2 situations, 17 % des tirages à 3"},
+    {"id": "20261128T194920408303Z", "published": false, "code_commit": "c7ad1aa (code non commité)", "comparison": "essai de développement, même sélection ; écrasé"},
+    {"id": "20261128T195122174359Z", "published": false, "code_commit": "6a399cb", "comparison": "même sélection ; écrasé par l'export allégé"}
+  ]
+}

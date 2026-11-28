@@ -608,3 +608,45 @@ html { scroll-behavior: smooth; }
   .tool-side { position: static; }
 }
 @media print { .tool-tabs, .tool-map__controls, .tool-layers { display: none; } }
+
+/* ---- sectors to examine (reconnaissance campaign) ---- */
+.sect-intro { max-width: 92ch; margin-bottom: 1rem; }
+.sect-intro__lead { border-left: 4px solid var(--c-residus); padding: 0.4rem 0.8rem; background: var(--panel); }
+.sect-small { font-size: 0.86rem; color: var(--ink-2); }
+.sect-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(24rem, 1fr); gap: 1.4rem; align-items: start; }
+.sect-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sect-svg rect { fill: transparent; }
+.sect-svg__all { stroke: rgba(255, 255, 255, 0.55); stroke-width: 3; cursor: pointer; }
+.sect-svg__all:hover { fill: rgba(255, 255, 255, 0.18); }
+.sect-svg__b { stroke: #fff; stroke-width: 6; stroke-dasharray: 14 10; }
+.sect-svg__a { cursor: pointer; outline: none; }
+.sect-svg__a rect { stroke-width: 10; fill: rgba(255, 255, 255, 0.06); }
+.sect-svg__a text { font: 700 64px/1 system-ui, sans-serif; fill: #fff; stroke: #172126; stroke-width: 6px; paint-order: stroke; }
+.sect-svg__a.is-current rect { stroke-width: 16; fill: rgba(255, 255, 255, 0.16); }
+.sect-svg__a:focus-visible rect { stroke: #fff !important; stroke-width: 18; }
+.sect-svg__current { stroke: #fff; stroke-width: 12; }
+.sect-legend { margin-top: 0.5rem; }
+.sect-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.35rem; }
+.sect-list button { display: grid; width: 100%; text-align: left; font: inherit; padding: 0.45rem 0.7rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.sect-list button span { font-size: 0.86rem; color: var(--ink-2); }
+.sect-list button[aria-pressed="true"] { border-color: var(--c-exploitee); box-shadow: inset 0 0 0 1px var(--c-exploitee); }
+.sect-side { max-height: none; }
+.sect-card h2 { margin: 0.1rem 0 0.2rem; font-size: 1.45rem; }
+.sect-card__kicker { margin: 0; font-size: 0.86rem; color: var(--ink-2); }
+.sect-card__situation { display: flex; align-items: center; gap: 0.45rem; font-weight: 650; margin: 0 0 0.5rem; }
+.sect-card__measures dd { font-size: 1rem; }
+.sect-views__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.sect-views__head h3 { font-size: 1.05rem; margin: 0.6rem 0 0.3rem; }
+.sect-views { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.sect-views figure { margin: 0; }
+.sect-views figcaption { font-size: 0.84rem; margin-top: 0.25rem; }
+.sect-crop { position: relative; overflow: hidden; background: #25343a; border: 1px solid var(--rule); }
+.sect-crop img { image-rendering: pixelated; }
+.sect-crop__frame { position: absolute; border: 2px solid #00e5ff; box-shadow: 0 0 0 1px #172126; pointer-events: none; }
+.sect-card__disagree ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.sect-card__question { margin-top: 0.8rem; padding: 0.6rem 0.8rem; border: 2px solid var(--c-exploitee); border-radius: 6px; }
+.sect-card__question h3 { font-size: 1rem; margin: 0 0 0.3rem; }
+.sect-card__question p { margin: 0; font-weight: 600; }
+.sect-card__notes { padding-left: 1.1rem; }
+.linkish { font: inherit; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 1100px) { .sect-layout { grid-template-columns: minmax(0, 1fr); } }

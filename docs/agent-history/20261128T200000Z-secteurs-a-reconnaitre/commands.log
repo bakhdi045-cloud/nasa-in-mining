@@ -1,0 +1,11 @@
+# Commandes réellement exécutées (28 novembre 2026, heures UTC approximatives), depuis la racine du dépôt
+19:42Z  git status ; git log ; lecture AGENTS.md, README, docs/AGENT_HANDOFF.md, dernière passation
+19:43Z  comparaison des classes publiées (20261128T190229003129Z) et de référence (20261128T163659827801Z, git show bf22567) -> logs/difference-calculs.log
+19:45Z  git commit protocole.json -> c7ad1aa (avant tout classement)
+19:49Z  essai de développement du calcul (code non commité) -> 20261128T194920408303Z ; examen visuel des planches 2024/2025
+19:50Z  PYTHONPATH=src python -m unittest tests.test_secteurs -> 8/8 après correction d'un test synthétique
+19:51Z  git commit secteurs.py, run_secteurs_reconnaissance.py, test_secteurs.py -> 6a399cb ; calcul -> 20261128T195122174359Z
+19:53Z  route /api/secteurs, onglet, styles ; npm run build ; serveur 8811 ; capture
+19:55Z  git commit export allégé -> 0cd0b98 ; PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe scripts/run_secteurs_reconnaissance.py -> 20261128T195551431314Z (logs/run_secteurs.log)
+19:56Z  cd web ; npx tsc --noEmit ; npm run build ; npm test -> 46/46 ; npx playwright test -> 28/28 (logs/e2e.log)
+19:58Z  captures (carte et fiche) ; serveur arrêté ; vérifications (logs/verifications.log) ; python -m unittest -> 18/18
