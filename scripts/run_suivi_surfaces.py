@@ -1,7 +1,8 @@
 """Benguerir surface monitoring: yearly land-cover maps of the mine from Sentinel-2 summer composites by a random forest.
 
 Protocol: cases/benguerir-suivi-surfaces/protocole.json (1.0.0) and amendement-1.0.1.json, fixed before labels and
-computation. Labels: cases/benguerir-suivi-surfaces/etiquettes.json (agent photo-interpretation, not reviewed by a person).
+computation; amendement-1.0.3.json adds the summers 2015–2017 (Planetary Computer scenes, scenes-anciennes.json, fetched by
+scripts/fetch_suivi_etes_anciens.py) and the 2018 catalogue bridge, with the same model. Labels: cases/benguerir-suivi-surfaces/etiquettes.json (agent photo-interpretation, not reviewed by a person).
 Inputs: the checksummed Sentinel-2 crops of the optical run (.cache/benguerir-optique) and its scene list.
 
 Run from the repository root:  .venv/Scripts/python.exe scripts/run_suivi_surfaces.py [--publish]
@@ -37,6 +38,8 @@ from nasa_in_mining.mining.export import write_geotiff  # noqa: E402
 CASE = ROOT / "cases/benguerir-suivi-surfaces"
 CACHE = ROOT / ".cache/benguerir-optique"
 SCENES = ROOT / "cases/benguerir-optique/scenes.json"
+OLD_SCENES = CASE / "scenes-anciennes.json"            # summers 2015–2017 and the 2018 bridge (amendment 1.0.3)
+BRIDGE_MAX = 0.10                                      # publication criterion of the 2018 bridge (relative area difference)
 OPTICAL_MANIFEST = ROOT / "cases/benguerir-opera-history/output/optique/manifest.json"
 MAUS = ROOT / "cases/benguerir-opera-robustness/inputs/maus2022_mining_polygons_clip.geojson"
 SEED = 20261128
@@ -127,12 +130,15 @@ def main():
     x0, y0 = grid["emprise"][0], grid["emprise"][3]
     transform = from_origin(x0, y0, grid["pas_m"], grid["pas_m"])
     shape_ = tuple(grid["forme"])
-    scenes = [s for s in json.loads(SCENES.read_text(encoding="utf-8")) if s["role"] == "composite"]
+    scenes = [{**s, "catalogue": "earth-search"} for s in json.loads(SCENES.read_text(encoding="utf-8")) if s["role"] == "composite"]
+    old = json.loads(OLD_SCENES.read_text(encoding="utf-8"))
+    bridge = [s for s in old if s["role"] == "raccord-2018"]
+    scenes = sorted(scenes + [s for s in old if s["role"] == "composite"], key=lambda s: (s["year"], s["date"]))
     years = sorted({s["year"] for s in scenes})
     # inputs must be the checksummed crops of the optical run
     known = json.loads((CACHE / f"{scenes[0]['id']}.json").read_text(encoding="utf-8"))
     inputs = {}
-    for s in scenes:
+    for s in scenes + bridge:
         meta = json.loads((CACHE / f"{s['id']}.json").read_text(encoding="utf-8"))
         digest = sha(CACHE / f"{s['id']}.npz")
         if digest != meta["sha256"]:
@@ -152,6 +158,7 @@ def main():
     for y in years:
         feats[y], valid[y] = features_for_year([s for s in scenes if s["year"] == y])
         print(f"  {y} : {valid[y].mean():.4f} de pixels valides", flush=True)
+    bridge_feats, bridge_valid = features_for_year(bridge)
 
     # two rectangles of the same year must not overlap: shared pixels would leak across validation folds
     rects = labels["rectangles"]
@@ -202,14 +209,27 @@ def main():
     cell_ha = grid["pas_m"] ** 2 / 10_000
     rows, footprint = [], np.zeros(shape_, bool)
     previous = None
-    for y in years:
-        f, ok = feats[y], valid[y]
+
+    def classify(f, ok):
         cls = np.zeros(shape_, "uint8")
         flat = f.reshape(len(FEATURES), -1).T
         idx = np.flatnonzero(ok.ravel())
         for chunk in np.array_split(idx, max(1, len(idx) // 400_000)):
             cls.ravel()[chunk] = clf.predict(flat[chunk])
-        cls = majority(cls, ok)
+        return majority(cls, ok)
+
+    by_year, fonds = {}, {}
+    for y in years:
+        f, ok = feats[y], valid[y]
+        cls = by_year[y] = classify(f, ok)
+        if any(s["catalogue"] != "earth-search" for s in scenes if s["year"] == y):
+            # natural colours of the added summers, with the stretch of the optical atlas (DN / 4000, square root)
+            img = np.zeros((*shape_, 4), "uint8")
+            for j, band in enumerate((2, 1, 0)):
+                img[..., j] = np.round(255 * np.sqrt(np.clip(np.nan_to_num(f[band]) * 10000 / 4000, 0, 1))).astype("uint8")
+            img[..., 3] = np.isfinite(f[0]) * 255
+            fonds[str(y)] = f"fond-ete-{y}.png"
+            Image.fromarray(img).save(tmp / fonds[str(y)], optimize=True)
         observed = ok & dom
         mined = observed & np.isin(cls, (2, 3))
         footprint |= mined
@@ -230,6 +250,28 @@ def main():
         row["nouvelle_exploitee_ha"] = new
         rows.append(row)
         print(f"  {y} : résidus {row['residus_ha']:.0f} ha, cumulée {row['exploitee_cumulee_ha']:.0f} ha", flush=True)
+    # 2018 bridge: same dates and same model, scenes of the other catalogue (amendment 1.0.3)
+    ref, alt = by_year[2018], classify(bridge_feats, bridge_valid)
+    common = (ref > 0) & (alt > 0) & dom
+
+    def area(c, ks):
+        return float((np.isin(c, ks) & common).sum() * cell_ha)
+    passage = [[float(((ref == a) & (alt == b) & common).sum() * cell_ha) for b in CLASSES] for a in CLASSES]
+    raccord = {"scenes": [s["id"] for s in bridge], "pixels_communs_ha": float(common.sum() * cell_ha),
+               "accord_pixels": float(((ref == alt) & common).sum() / common.sum()),
+               "residus_ha": {"earth_search": area(ref, (3,)), "planetary_computer": area(alt, (3,))},
+               "exploitee_annee_ha": {"earth_search": area(ref, (2, 3)), "planetary_computer": area(alt, (2, 3))},
+               "passage_ha": {"ordre": sorted(CLASSES), "lignes_earth_search_colonnes_planetary_computer": passage}}
+    for k in ("residus_ha", "exploitee_annee_ha"):
+        v = raccord[k]
+        v["ecart_relatif"] = (v["planetary_computer"] - v["earth_search"]) / v["earth_search"]
+    raccord["critere"] = f"|écart relatif| ≤ {BRIDGE_MAX:.0%} pour les résidus et l'empreinte de l'année"
+    raccord["satisfait"] = all(abs(raccord[k]["ecart_relatif"]) <= BRIDGE_MAX for k in ("residus_ha", "exploitee_annee_ha"))
+    write_geotiff(tmp / "raccord-2018-classes.tif", alt, transform, 32629, nodata=0,
+                  tags={"classes": json.dumps(CLASSES, ensure_ascii=False), "scenes": ",".join(raccord["scenes"]), "run_id": run_id})
+    print(f"raccord 2018 : accord {raccord['accord_pixels']:.3f}, résidus {raccord['residus_ha']['ecart_relatif']:+.3%}, "
+          f"empreinte {raccord['exploitee_annee_ha']['ecart_relatif']:+.3%}, critère {'satisfait' if raccord['satisfait'] else 'NON satisfait'}", flush=True)
+
     write_geotiff(tmp / "empreinte-cumulee.tif", footprint.astype("uint8"), transform, 32629, nodata=None,
                   tags={"definition": "classes 2 ou 3 au moins une année", "run_id": run_id})
     domain_png = np.zeros((*shape_, 4), "uint8"); domain_png[~dom] = (16, 23, 26, 110)
@@ -242,13 +284,16 @@ def main():
         fh.write(",".join(cols) + "\n")
         for r in rows:
             fh.write(",".join("" if r[c] is None else (f"{r[c]:.4f}" if isinstance(r[c], float) else str(r[c])) for c in cols) + "\n")
-    code = [Path(__file__).resolve()]
+    code = [Path(__file__).resolve(), ROOT / "scripts/fetch_suivi_etes_anciens.py"]
     summary = {
         "run_id": run_id, "nature": "carte par apprentissage sur étiquettes de l'agent, non vérifiée par une personne",
         "protocole_sha256": sha(CASE / "protocole.json"), "amendement_sha256": sha(CASE / "amendement-1.0.1.json"),
+        "amendements_sha256": {v: sha(CASE / f"amendement-{v}.json") for v in ("1.0.1", "1.0.3")},
         "etiquettes_version": labels["version"], "etiquettes_sha256": sha(CASE / "etiquettes.json"),
         "calcul_optique": json.loads(OPTICAL_MANIFEST.read_text(encoding="utf-8"))["run_id"],
-        "annees": years, "classes": CLASSES, "grille": grid, "domaine_ha": float(dom.sum() * cell_ha),
+        "annees": years, "classes": CLASSES,
+        "scenes_par_annee": {str(y): [{"id": s["id"], "date": s["date"], "catalogue": s["catalogue"]} for s in scenes if s["year"] == y] for y in years},
+        "fonds": fonds, "raccord_2018": raccord, "grille": grid, "domaine_ha": float(dom.sum() * cell_ha),
         "validation": validation, "importance_variables": importance, "surfaces": rows,
         "duree_s": round(time.time() - t0, 1),
     }
@@ -256,12 +301,17 @@ def main():
     outputs = {p.name: sha(p) for p in sorted(tmp.iterdir()) if p.is_file()}
     dirty = bool(git("status", "--porcelain", "--", *[str(c.relative_to(ROOT)) for c in code],
                      "cases/benguerir-suivi-surfaces/protocole.json", "cases/benguerir-suivi-surfaces/amendement-1.0.1.json",
-                     "cases/benguerir-suivi-surfaces/etiquettes.json"))
+                     "cases/benguerir-suivi-surfaces/etiquettes.json", "cases/benguerir-suivi-surfaces/amendement-1.0.3.json",
+                     "cases/benguerir-suivi-surfaces/scenes-anciennes.json"))
     manifest = {"run_id": run_id, "code_commit": git("rev-parse", "HEAD"), "code_dirty": dirty,
                 "code": [{"path": str(c.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(c)} for c in code],
-                "inputs": {"scenes": inputs, "etiquettes.json": sha(CASE / "etiquettes.json"), "maus2022": sha(MAUS)},
+                "inputs": {"scenes": inputs, "etiquettes.json": sha(CASE / "etiquettes.json"), "scenes-anciennes.json": sha(OLD_SCENES),
+                           "maus2022": sha(MAUS)},
                 "outputs": outputs}
     (tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.publish and not raccord["satisfait"]:
+        out = CASE / f"runs/{run_id}"                    # amendment 1.0.3: the added summers are not published
+        print("critère du raccord 2018 non satisfait : calcul écrit dans runs/, rien n'est publié", flush=True)
     if out.exists():
         shutil.rmtree(out)
     tmp.rename(out)
