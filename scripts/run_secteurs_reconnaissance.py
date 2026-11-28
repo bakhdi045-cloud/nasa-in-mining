@@ -339,7 +339,11 @@ def main():
         "controles": checks,
         "secteurs": sectors,
     }
-    (tmp / "secteurs.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    # exports keep the sectors that touch the research domain (the area balance above is checked on the full grid)
+    sectors = [s for s in sectors if s["surface_domaine_ha"] > 0]
+    result["secteurs"] = sectors
+    result["secteurs_hors_domaine_omis"] = len(main_res["sectors"]) - len(sectors)
+    (tmp / "secteurs.json").write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 
     cols_csv = ["id", "ligne", "colonne", "longitude", "latitude", "x_utm", "y_utm", "surface_totale_ha", "surface_domaine_ha",
                 *[f"observable_{y}_ha" for y in YEARS], *[f"verses_{y}_ha" for y in YEARS], "premiere_observation_verses", "deja_visible_2018",
