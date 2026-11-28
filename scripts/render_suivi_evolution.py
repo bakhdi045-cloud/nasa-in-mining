@@ -1,6 +1,6 @@
 """Evolution maps for long-term mine planning, derived from the published yearly class maps (no new learning).
 
-Amendment: cases/benguerir-suivi-surfaces/amendement-1.0.2.json. Reads cases/benguerir-suivi-surfaces/output/classes-YYYY.tif
+Amendments: cases/benguerir-suivi-surfaces/amendement-1.0.2.json (evolution outputs) and 1.0.3 (summers 2015–2017). Reads cases/benguerir-suivi-surfaces/output/classes-YYYY.tif
 and domaine.geojson, writes output/evolution/ with its own manifest that references the class maps by SHA-256.
 
 Run from the repository root:  .venv/Scripts/python.exe scripts/render_suivi_evolution.py
@@ -24,8 +24,22 @@ from nasa_in_mining.mining.export import write_geotiff  # noqa: E402
 
 CASE = ROOT / "cases/benguerir-suivi-surfaces"
 OUT = CASE / "output"
-# sequential ramp for years (one blue hue, light to dark, contrasting with the ochre ground); 2018 = already exploited (grey)
-YEAR_COLORS = ["#8d969a", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b", "#041f4a"]
+# sequential ramp for years (one blue hue, light to dark, contrasting with the ochre ground); first year = already exploited (grey)
+GREY = "#8d969a"
+BLUES = ["#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b", "#041f4a"]
+
+
+def year_colors(n):
+    """Grey for the first year, then n - 1 blues spread evenly along the ramp (linear in RGB between its stops)."""
+    stops = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in BLUES], float)
+    out = [GREY]
+    for t in np.linspace(0, len(BLUES) - 1, n - 1) if n > 2 else [0.0][: n - 1]:
+        i = min(int(t), len(BLUES) - 2)
+        c = stops[i] + (t - i) * (stops[i + 1] - stops[i])
+        out.append("#" + "".join(f"{int(round(v)):02x}" for v in c))
+    return out
+
+
 # same hue per quantity as the curves of the interface (palette checked with the dataviz validator)
 CHANGE = {1: ("Ouverture", "#2a78d6"), 2: ("Mise en résidus", "#eb6834"), 3: ("Nivellement ou décapage", "#1baf7a"),
           4: ("Retour à « hors exploitation »", "#7a7f82"), 5: ("Installations nouvelles", "#6250d6")}
@@ -45,6 +59,7 @@ def main():
     summary = json.loads((OUT / "resume.json").read_text(encoding="utf-8"))
     years = summary["annees"]
     first = years[0]
+    YEAR_COLORS = year_colors(len(years))
     srcs = {y: OUT / f"classes-{y}.tif" for y in years}
     with rasterio.open(srcs[first]) as ds:
         transform, shape_ = ds.transform, (ds.height, ds.width)
@@ -70,7 +85,7 @@ def main():
         write_geotiff(tmp / f"{name}.tif", arr, transform, 32629, nodata=0, tags={"definition": "premier été", "run_classes": summary["run_id"]})
         img = np.zeros((*shape_, 4), "uint8")
         for i, y in enumerate(years):
-            img[arr == y] = rgba(YEAR_COLORS[min(i, len(YEAR_COLORS) - 1)])
+            img[arr == y] = rgba(YEAR_COLORS[i])
         Image.fromarray(img).save(tmp / f"{name}.png", optimize=True)
 
     # display copies of the yearly class maps in the colours of the curves (the published class maps are unchanged)
@@ -127,6 +142,7 @@ def main():
     manifest = {
         "derive_de": summary["run_id"],
         "amendement_sha256": sha(CASE / "amendement-1.0.2.json"),
+        "amendements_sha256": {v: sha(CASE / f"amendement-{v}.json") for v in ("1.0.2", "1.0.3")},
         "code": {"path": str(me.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(me)},
         "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
         "inputs": {p.name: sha(p) for p in list(srcs.values()) + [OUT / "domaine.geojson", OUT / "resume.json"]},
