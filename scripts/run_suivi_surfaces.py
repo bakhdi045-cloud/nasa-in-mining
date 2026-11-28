@@ -3,7 +3,8 @@
 Protocol: cases/benguerir-suivi-surfaces/protocole.json (1.0.0) and amendement-1.0.1.json, fixed before labels and
 computation; amendement-1.0.3.json adds the summers 2015–2017 (Planetary Computer scenes, scenes-anciennes.json, fetched by
 scripts/fetch_suivi_etes_anciens.py) and the 2018 catalogue bridge; amendement-1.0.4.json adds training samples on
-2015–2017 and on the 2018 bridge composite, a two-summer confirmation of the cumulative footprint and publication criteria.
+2015–2017 and on the 2018 bridge composite, a two-summer confirmation of the cumulative footprint and publication criteria;
+amendement-1.0.5.json harmonises the Planetary Computer reflectance on the Earth Search series (fitted on 2018, checked on 2019).
 Labels: cases/benguerir-suivi-surfaces/etiquettes.json (agent photo-interpretation, not reviewed by a person).
 Inputs: the checksummed Sentinel-2 crops of the optical run (.cache/benguerir-optique) and its scene list.
 
@@ -64,17 +65,24 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def read_scene(scene_id: str):
-    """Reflectance on the 10 m grid; SWIR repeated from 20 m; NaN where SCL is not 4, 5 or 6 or a band is empty."""
+BANDS = ("blue", "green", "red", "nir", "swir16", "swir22")
+
+
+def read_scene(scene_id: str, harm: dict | None = None):
+    """Reflectance on the 10 m grid; SWIR repeated from 20 m; NaN where SCL is not 4, 5 or 6 or a band is empty.
+    `harm` (amendment 1.0.5): per-band gain and offset applied to a scene of the other catalogue."""
     with np.load(CACHE / f"{scene_id}.npz", allow_pickle=False) as raw:
         clear = np.repeat(np.repeat(np.isin(raw["scl"], (4, 5, 6)), 2, 0), 2, 1)
         bands = []
-        for name in ("blue", "green", "red", "nir", "swir16", "swir22"):
+        for name in BANDS:
             data = raw[name]
             if data.shape != clear.shape:
                 data = np.repeat(np.repeat(data, 2, 0), 2, 1)
             clear &= data > 0
-            bands.append(data.astype("float32") / 10000)
+            refl = data.astype("float32") / 10000
+            if harm is not None:
+                refl = np.float32(harm[name]["gain"]) * refl + np.float32(harm[name]["decalage"])
+            bands.append(refl)
     stack = np.stack(bands)
     stack[:, ~clear] = np.nan
     return stack
@@ -86,11 +94,34 @@ def local_std(a, size):
     return np.sqrt(np.clip(m2 - m * m, 0, None))
 
 
-def features_for_year(rows):
+def fit_harmonisation(pairs):
+    """Amendment 1.0.5: per band, least-squares line through the matched percentiles 1–99 of the reflectance of the other
+    catalogue (x) and of the Earth Search series (y), on pixels clear in both versions of the same dates."""
+    xs, ys = {b: [] for b in BANDS}, {b: [] for b in BANDS}
+    for es_id, pc_id in pairs:
+        with np.load(CACHE / f"{es_id}.npz", allow_pickle=False) as a, np.load(CACHE / f"{pc_id}.npz", allow_pickle=False) as b:
+            clear20 = np.isin(a["scl"], (4, 5, 6)) & np.isin(b["scl"], (4, 5, 6))
+            for name in BANDS:
+                x, y = b[name], a[name]
+                clear = clear20 if x.shape == clear20.shape else np.repeat(np.repeat(clear20, 2, 0), 2, 1)
+                ok = clear & (x > 0) & (y > 0)
+                xs[name].append(x[ok].astype("float32") / 10000)
+                ys[name].append(y[ok].astype("float32") / 10000)
+    q = np.arange(1, 100)
+    out = {}
+    for name in BANDS:
+        px, py = np.percentile(np.concatenate(xs[name]), q), np.percentile(np.concatenate(ys[name]), q)
+        gain, offset = np.polyfit(px, py, 1)
+        out[name] = {"gain": float(gain), "decalage": float(offset), "pixels": int(sum(len(v) for v in xs[name])),
+                     "residu_max_quantiles": float(np.max(np.abs(gain * px + offset - py)))}
+    return out
+
+
+def features_for_year(rows, harm=None):
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="All-NaN slice encountered")
         warnings.filterwarnings("ignore", message="Degrees of freedom")
-        scenes = [read_scene(r["id"]) for r in rows]
+        scenes = [read_scene(r["id"], harm if r.get("catalogue", "earth-search") != "earth-search" else None) for r in rows]
         stack = np.stack(scenes)                                  # date, band, row, col
         n = np.isfinite(stack[:, 0]).sum(0)
         comp = np.nanmedian(stack, axis=0)
@@ -159,12 +190,13 @@ def main():
     scenes = [{**s, "catalogue": "earth-search"} for s in json.loads(SCENES.read_text(encoding="utf-8")) if s["role"] == "composite"]
     old = json.loads(OLD_SCENES.read_text(encoding="utf-8"))
     bridge = [s for s in old if s["role"] == "raccord-2018"]
+    bridge19 = [s for s in old if s["role"] == "raccord-2019"]      # amendment 1.0.5: independent check of the harmonisation
     scenes = sorted(scenes + [s for s in old if s["role"] == "composite"], key=lambda s: (s["year"], s["date"]))
     years = sorted({s["year"] for s in scenes})
     # inputs must be the checksummed crops of the optical run
     known = json.loads((CACHE / f"{scenes[0]['id']}.json").read_text(encoding="utf-8"))
     inputs = {}
-    for s in scenes + bridge:
+    for s in scenes + bridge + bridge19:
         meta = json.loads((CACHE / f"{s['id']}.json").read_text(encoding="utf-8"))
         digest = sha(CACHE / f"{s['id']}.npz")
         if digest != meta["sha256"]:
@@ -179,12 +211,18 @@ def main():
         shutil.rmtree(tmp)
     tmp.mkdir(parents=True)
 
+    harm = None
+    if not repli:
+        es18 = {s["date"]: s["id"] for s in scenes if s["year"] == 2018 and s["catalogue"] == "earth-search"}
+        harm = fit_harmonisation([(es18[b["date"]], b["id"]) for b in bridge])
+        print("harmonisation : " + ", ".join(f"{k} ×{v['gain']:.3f} {v['decalage']:+.4f}" for k, v in harm.items()), flush=True)
     print("composites et variables…", flush=True)
     feats, valid = {}, {}
     for y in years:
-        feats[y], valid[y] = features_for_year([s for s in scenes if s["year"] == y])
+        feats[y], valid[y] = features_for_year([s for s in scenes if s["year"] == y], harm)
         print(f"  {y} : {valid[y].mean():.4f} de pixels valides", flush=True)
-    bridge_feats, bridge_valid = features_for_year(bridge)
+    bridge_feats, bridge_valid = features_for_year(bridge, harm)
+    bridge19_feats, bridge19_valid = features_for_year(bridge19, harm)
 
     # two rectangles of the same year must not overlap: shared pixels would leak across validation folds
     rects = labels["rectangles"]
@@ -298,31 +336,43 @@ def main():
               f"ouverte {fmt(row['nouvelle_exploitee_ha'])}", flush=True)
     a_confirmer = {"annee": years[-1], "surface_ha": float(pending.sum() * cell_ha),
                    "definition": "classé 2 ou 3 pour la première fois au dernier été ; à confirmer l'été suivant"}
-    # 2018 bridge: same dates and same model, scenes of the other catalogue (amendment 1.0.3)
-    ref, alt = by_year[2018], classify(bridge_feats, bridge_valid)
-    outside = np.ones(shape_, bool)
-    for rect in labels["rectangles"]:
-        if rect["annee"] == 2018:
-            c0, r0, c1, r1 = rect["box"]
-            outside[r0:r1, c0:c1] = False
-    common = (ref > 0) & (alt > 0) & dom & outside       # amendment 1.0.4: pixels outside every 2018 label rectangle
+    def bridge_report(year, rows_b, alt, years_excluded, pixels):
+        """Same dates and same model, scenes of the other catalogue, against the published classes of `year`."""
+        ref = by_year[year]
+        outside = np.ones(shape_, bool)
+        for rect in labels["rectangles"]:
+            if rect["annee"] in years_excluded:
+                c0, r0, c1, r1 = rect["box"]
+                outside[r0:r1, c0:c1] = False
+        common = (ref > 0) & (alt > 0) & dom & outside
 
-    def area(c, ks):
-        return float((np.isin(c, ks) & common).sum() * cell_ha)
-    passage = [[float(((ref == a) & (alt == b) & common).sum() * cell_ha) for b in CLASSES] for a in CLASSES]
-    raccord = {"scenes": [s["id"] for s in bridge], "pixels_communs_ha": float(common.sum() * cell_ha),
-               "accord_pixels": float(((ref == alt) & common).sum() / common.sum()),
-               "residus_ha": {"earth_search": area(ref, (3,)), "planetary_computer": area(alt, (3,))},
-               "exploitee_annee_ha": {"earth_search": area(ref, (2, 3)), "planetary_computer": area(alt, (2, 3))},
-               "lisse_ha": {"earth_search": area(ref, (2,)), "planetary_computer": area(alt, (2,))},
-               "pixels": "domaine observé dans les deux versions, hors des rectangles d'étiquettes de 2018",
-               "passage_ha": {"ordre": sorted(CLASSES), "lignes_earth_search_colonnes_planetary_computer": passage}}
-    for k in BRIDGE_MAX:
-        v = raccord[k]
-        v["ecart_relatif"] = (v["planetary_computer"] - v["earth_search"]) / v["earth_search"]
-    raccord["critere"] = ("|écart relatif| ≤ 10 % pour les résidus, ≤ 5 % pour l'empreinte de l'année et ≤ 20 % pour la surface remaniée lisse, "
-                          "hors des rectangles d'étiquettes de 2018")
-    raccord["satisfait"] = all(abs(raccord[k]["ecart_relatif"]) <= m for k, m in BRIDGE_MAX.items())
+        def area(c, ks):
+            return float((np.isin(c, ks) & common).sum() * cell_ha)
+        passage = [[float(((ref == a) & (alt == b) & common).sum() * cell_ha) for b in CLASSES] for a in CLASSES]
+        rep_ = {"scenes": [s["id"] for s in rows_b], "pixels_communs_ha": float(common.sum() * cell_ha),
+                "accord_pixels": float(((ref == alt) & common).sum() / common.sum()),
+                "residus_ha": {"earth_search": area(ref, (3,)), "planetary_computer": area(alt, (3,))},
+                "exploitee_annee_ha": {"earth_search": area(ref, (2, 3)), "planetary_computer": area(alt, (2, 3))},
+                "lisse_ha": {"earth_search": area(ref, (2,)), "planetary_computer": area(alt, (2,))},
+                "pixels": pixels, "harmonise": harm is not None,
+                "passage_ha": {"ordre": sorted(CLASSES), "lignes_earth_search_colonnes_planetary_computer": passage}}
+        for k in BRIDGE_MAX:
+            v = rep_[k]
+            v["ecart_relatif"] = (v["planetary_computer"] - v["earth_search"]) / v["earth_search"]
+        rep_["critere"] = ("|écart relatif| ≤ 10 % pour les résidus, ≤ 5 % pour l'empreinte de l'année et ≤ 20 % pour la surface remaniée lisse, "
+                           + pixels)
+        rep_["satisfait"] = all(abs(rep_[k]["ecart_relatif"]) <= m for k, m in BRIDGE_MAX.items())
+        print(f"raccord {year} : accord {rep_['accord_pixels']:.3f}, résidus {rep_['residus_ha']['ecart_relatif']:+.3%}, "
+              f"empreinte {rep_['exploitee_annee_ha']['ecart_relatif']:+.3%}, lisse {rep_['lisse_ha']['ecart_relatif']:+.3%}, "
+              f"critère {'satisfait' if rep_['satisfait'] else 'NON satisfait'}", flush=True)
+        return rep_
+
+    # 2018 bridge (amendments 1.0.3–1.0.4; with 1.0.5 the harmonisation is fitted on it, so it no longer decides)
+    alt = classify(bridge_feats, bridge_valid)
+    raccord = bridge_report(2018, bridge, alt, {2018}, "hors des rectangles d'étiquettes de 2018")
+    # 2019 bridge (amendment 1.0.5): independent year, outside every labelled place
+    alt19 = classify(bridge19_feats, bridge19_valid)
+    raccord19 = bridge_report(2019, bridge19, alt19, set(years), "hors de tout rectangle d'étiquettes")
 
     # control zones: surfaces already reworked in 2015 according to the photo-interpretation (amendment 1.0.4)
     zones = rasterio.open(ZONES).read(1)
@@ -335,14 +385,14 @@ def main():
     controle = {"zones_decisives": list(ZONES_GATED), "seuil": ZONES_MIN,
                 "part_miniere_premier_ete": float((gated & mined0).sum() / gated.sum()), "par_zone": par_zone}
     controle["satisfait"] = controle["part_miniere_premier_ete"] >= ZONES_MIN
-    criteres = {"raccord": raccord["satisfait"], "zones_controle": controle["satisfait"], "validation_croisee": overall >= CV_MIN}
-    criteres["tous"] = all(criteres.values())
+    decisive = raccord if repli else raccord19
+    criteres = {"raccord": decisive["satisfait"], "zones_controle": controle["satisfait"], "validation_croisee": overall >= CV_MIN,
+                "raccord_decisif": 2018 if repli else 2019}
+    criteres["tous"] = all(v for k, v in criteres.items() if k != "raccord_decisif")
     print(f"zones de contrôle : {controle['part_miniere_premier_ete']:.1%} classés miniers en {first} ; critères {criteres}", flush=True)
-    write_geotiff(tmp / "raccord-2018-classes.tif", alt, transform, 32629, nodata=0,
-                  tags={"classes": json.dumps(CLASSES, ensure_ascii=False), "scenes": ",".join(raccord["scenes"]), "run_id": run_id})
-    print(f"raccord 2018 : accord {raccord['accord_pixels']:.3f}, résidus {raccord['residus_ha']['ecart_relatif']:+.3%}, "
-          f"empreinte {raccord['exploitee_annee_ha']['ecart_relatif']:+.3%}, lisse {raccord['lisse_ha']['ecart_relatif']:+.3%}, "
-          f"critère {'satisfait' if raccord['satisfait'] else 'NON satisfait'}", flush=True)
+    for name, arr, rr in (("raccord-2018-classes.tif", alt, raccord), ("raccord-2019-classes.tif", alt19, raccord19)):
+        write_geotiff(tmp / name, arr, transform, 32629, nodata=0,
+                      tags={"classes": json.dumps(CLASSES, ensure_ascii=False), "scenes": ",".join(rr["scenes"]), "run_id": run_id})
 
     write_geotiff(tmp / "empreinte-cumulee.tif", footprint.astype("uint8"), transform, 32629, nodata=None,
                   tags={"definition": "classes 2 ou 3 deux étés observés de suite (amendement 1.0.4)", "run_id": run_id})
@@ -360,7 +410,8 @@ def main():
     summary = {
         "run_id": run_id, "nature": "carte par apprentissage sur étiquettes de l'agent, non vérifiée par une personne",
         "protocole_sha256": sha(CASE / "protocole.json"), "amendement_sha256": sha(CASE / "amendement-1.0.1.json"),
-        "amendements_sha256": {v: sha(CASE / f"amendement-{v}.json") for v in ("1.0.1", "1.0.3", "1.0.4")},
+        "amendements_sha256": {v: sha(CASE / f"amendement-{v}.json") for v in ("1.0.1", "1.0.3", "1.0.4", "1.0.5")},
+        "harmonisation": harm, "raccord_2019": raccord19,
         "regle_cumul": "Ouverture confirmée : classes 2 ou 3 l'été y et au prochain été observé (amendement 1.0.4).",
         "a_confirmer": a_confirmer, "zones_controle": controle, "criteres": criteres,
         "etiquettes_version": labels["version"], "etiquettes_sha256": sha(LABELS), "repli": repli,
@@ -378,6 +429,7 @@ def main():
                      "cases/benguerir-suivi-surfaces/etiquettes.json", "cases/benguerir-suivi-surfaces/amendement-1.0.3.json",
                      "cases/benguerir-suivi-surfaces/etiquettes-agent-2.json",
                      "cases/benguerir-suivi-surfaces/scenes-anciennes.json", "cases/benguerir-suivi-surfaces/amendement-1.0.4.json",
+                     "cases/benguerir-suivi-surfaces/amendement-1.0.5.json",
                      "cases/benguerir-suivi-surfaces/zones-controle-1.0.4.tif", "src/nasa_in_mining/mining/cumul.py"))
     manifest = {"run_id": run_id, "code_commit": git("rev-parse", "HEAD"), "code_dirty": dirty,
                 "code": [{"path": str(c.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(c)} for c in code],

@@ -1,4 +1,5 @@
-"""Select and cache the Sentinel-2 scenes of the summers 2015–2017 and of the 2018 catalogue bridge (amendment 1.0.3).
+"""Select and cache the Sentinel-2 scenes of the summers 2015–2017 and of the 2018 catalogue bridge (amendment 1.0.3),
+and of the 2019 bridge that checks the harmonisation of amendment 1.0.5.
 
 Source: Microsoft Planetary Computer, collection sentinel-2-l2a (anonymous). The short-lived SAS token is requested at
 read time, kept in memory and never written or printed; the scene list and the cache keys hold the unsigned URLs.
@@ -98,11 +99,11 @@ def select_year(year):
     return rows
 
 
-def select_bridge():
-    """The Planetary Computer versions of the three dates of the published 2018 composite."""
-    dates = [s["date"] for s in load(SCENES_ATLAS) if s["year"] == 2018 and s["role"] == "composite"]
-    pool = {it["properties"]["datetime"][:10]: it for it in items("2018-06-01", "2018-08-31") if it["properties"]["platform"] == "Sentinel-2A"}
-    return [row(2018, d, "raccord-2018", pool[d]) for d in dates]
+def select_bridge(year=2018):
+    """The Planetary Computer versions of the three dates of the published composite of `year` (2018: amendment 1.0.3; 2019: 1.0.5)."""
+    dates = [s["date"] for s in load(SCENES_ATLAS) if s["year"] == year and s["role"] == "composite"]
+    pool = {it["properties"]["datetime"][:10]: it for it in items(f"{year}-06-01", f"{year}-08-31") if it["properties"]["platform"] == "Sentinel-2A"}
+    return [row(year, d, f"raccord-{year}", pool[d]) for d in dates]
 
 
 def collect(r, extent, offline, token):
@@ -142,6 +143,11 @@ def main():
     args = ap.parse_args()
     if OUT.exists():
         rows = load(OUT)
+        if not any(r["role"] == "raccord-2019" for r in rows):      # amendment 1.0.5: independent check of the harmonisation
+            if args.offline:
+                raise SystemExit("raccord 2019 absent")
+            rows += select_bridge(2019)
+            save(OUT, rows)
     else:
         if args.offline:
             raise SystemExit("sélection absente")
