@@ -61,7 +61,10 @@ def main():
     summary = json.loads((OUT / "resume.json").read_text(encoding="utf-8"))
     years = summary["annees"]
     first = years[0]
-    YEAR_COLORS = year_colors(len(years))
+    # fallback of amendment 1.0.4: the cumulative footprint (and the opening map) starts later than the series
+    start = (summary.get("repli") or {}).get("debut_cumul", first)
+    cum_years = [y for y in years if y >= start]
+    open_colors, residue_colors = year_colors(len(cum_years)), year_colors(len(years))
     srcs = {y: OUT / f"classes-{y}.tif" for y in years}
     with rasterio.open(srcs[first]) as ds:
         transform, shape_ = ds.transform, (ds.height, ds.width)
@@ -77,21 +80,22 @@ def main():
 
     # opening year (confirmed over two observed summers, amendment 1.0.4) and first residue year (0 = never), in the counting domain
     observed = {y: (classes[y] > 0) & dom for y in years}
-    opening = confirmed_opening(classes, observed)
-    pending = first_detection_last_summer(classes, observed)
+    opening = confirmed_opening({y: classes[y] for y in cum_years}, {y: observed[y] for y in cum_years})
+    pending = first_detection_last_summer({y: classes[y] for y in cum_years}, {y: observed[y] for y in cum_years})
     residue = np.zeros(shape_, "uint16")
     for y in years:
         residue[(residue == 0) & observed[y] & (classes[y] == 3)] = y
     write_geotiff(tmp / "ouverture-a-confirmer.tif", pending.astype("uint8"), transform, 32629, nodata=None,
                   tags={"definition": f"classé 2 ou 3 pour la première fois à l'été {years[-1]}, à confirmer", "run_classes": summary["run_id"]})
-    for name, arr, definition in (("annee-ouverture", opening, "premier été d'une ouverture confirmée l'été observé suivant"),
-                                  ("annee-residus", residue, "premier été classé résidus")):
+    for name, arr, definition, ys, colors in (
+            ("annee-ouverture", opening, f"premier été d'une ouverture confirmée l'été observé suivant, à partir de {start}", cum_years, open_colors),
+            ("annee-residus", residue, "premier été classé résidus", years, residue_colors)):
         write_geotiff(tmp / f"{name}.tif", arr, transform, 32629, nodata=0, tags={"definition": definition, "run_classes": summary["run_id"]})
         img = np.zeros((*shape_, 4), "uint8")
-        for i, y in enumerate(years):
-            img[arr == y] = rgba(YEAR_COLORS[i])
+        for i, y in enumerate(ys):
+            img[arr == y] = rgba(colors[i])
         if name == "annee-ouverture":                  # openings of the last summer, still to be confirmed, in its colour
-            img[pending] = rgba(YEAR_COLORS[-1])
+            img[pending] = rgba(colors[-1])
         Image.fromarray(img).save(tmp / f"{name}.png", optimize=True)
 
     # display copies of the yearly class maps in the colours of the curves (the published class maps are unchanged)
@@ -123,7 +127,7 @@ def main():
         row = {"de": prev, "a": y, "observe_deux_etes_ha": float(both.sum() * cell_ha)}
         for k, (label, _) in CHANGE.items():
             row[f"t{k}_ha"] = float((ch == k).sum() * cell_ha)
-        row["ouverture_annee_ha"] = None if y == years[-1] else float((opening == y).sum() * cell_ha)
+        row["ouverture_annee_ha"] = None if y <= start or y == years[-1] else float((opening == y).sum() * cell_ha)
         rows.append(row)
 
     # consistency with the published indicator: area opened in year y == nouvelle_exploitee_ha
@@ -134,8 +138,8 @@ def main():
             raise SystemExit(f"incohérence avec resume.json pour {r['a']}")
     if abs(float(pending.sum() * cell_ha) - summary["a_confirmer"]["surface_ha"]) > 1e-6:
         raise SystemExit("incohérence de l'ouverture à confirmer")
-    already = float((opening == first).sum() * cell_ha)
-    if abs(already - summary["surfaces"][0]["exploitee_cumulee_ha"]) > 1e-6:
+    already = float((opening == start).sum() * cell_ha)
+    if abs(already - next(r for r in summary["surfaces"] if r["annee"] == start)["exploitee_cumulee_ha"]) > 1e-6:
         raise SystemExit("incohérence de l'empreinte initiale")
 
     cols = list(rows[0])
@@ -143,7 +147,8 @@ def main():
         fh.write(",".join(cols) + "\n")
         for r in rows:
             fh.write(",".join("" if r[c] is None else f"{r[c]:.4f}" if isinstance(r[c], float) else str(r[c]) for c in cols) + "\n")
-    legend = {"annees": years, "couleurs_annees": YEAR_COLORS[:len(years)], "couleurs_classes": {str(k): v for k, v in DISPLAY.items()},
+    legend = {"annees": years, "debut_cumul": start, "annees_ouverture": cum_years, "couleurs_annees": open_colors,
+              "couleurs_annees_residus": residue_colors, "couleurs_classes": {str(k): v for k, v in DISPLAY.items()},
               "changements": {str(k): {"nom": v[0], "couleur": v[1]} for k, v in CHANGE.items()},
               "deja_exploite_ha": already, "a_confirmer_ha": float(pending.sum() * cell_ha),
               "regle_ouverture": "ouverture confirmée : classes 2 ou 3 l'été y et au prochain été observé (amendement 1.0.4)", "transitions": rows}

@@ -9,6 +9,8 @@ Inputs: the checksummed Sentinel-2 crops of the optical run (.cache/benguerir-op
 
 Run from the repository root:  .venv/Scripts/python.exe scripts/run_suivi_surfaces.py [--publish]
 Without --publish the result is written to a fresh folder under cases/benguerir-suivi-surfaces/runs/.
+Fallback of amendment 1.0.4 (only after a run whose criteria failed):  ... run_suivi_surfaces.py --publish --repli <run_id>
+model of amendment 1.0.3 (labels etiquettes-agent-2.json, no bridge samples), two-summer rule, cumulative footprint from 2018.
 """
 import argparse
 import hashlib
@@ -48,6 +50,7 @@ ZONES = CASE / "zones-controle-1.0.4.tif"              # control zones of amendm
 BRIDGE_MAX = {"residus_ha": 0.10, "exploitee_annee_ha": 0.05, "lisse_ha": 0.20}
 ZONES_GATED, ZONES_MIN = (1, 4, 5, 6), 0.50
 CV_MIN = 0.75
+REPLI_START = 2018                                     # fallback: cumulative footprint from the first summer of the single-catalogue series
 OPTICAL_MANIFEST = ROOT / "cases/benguerir-opera-history/output/optique/manifest.json"
 MAUS = ROOT / "cases/benguerir-opera-robustness/inputs/maus2022_mining_polygons_clip.geojson"
 SEED = 20261128
@@ -130,10 +133,25 @@ def git(*args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--repli", metavar="RUN_ID", help="fallback of amendment 1.0.4 after the failed run RUN_ID")
     args = ap.parse_args()
+    repli = None
+    if args.repli:
+        failed = json.loads((CASE / "runs" / args.repli / "resume.json").read_text(encoding="utf-8"))
+        if failed.get("criteres", {}).get("tous") is not False:
+            raise SystemExit("le repli n'est permis qu'après un calcul dont les critères de l'amendement 1.0.4 ont échoué")
+        repli = {"apres_calcul": args.repli, "debut_cumul": REPLI_START, "etiquettes": "etiquettes-agent-2.json",
+                 "definition": "Modèle de l'amendement 1.0.3 (étiquettes agent-2, sans copies du raccord) ; ouverture confirmée sur deux étés ; "
+                               "empreinte cumulée à partir de 2018 ; étés 2015–2017 publiés comme cartes indicatives, hors cumul.",
+                 "calcul_corrige": {"criteres": failed["criteres"],
+                                    "raccord": {k: failed["raccord_2018"][k]["ecart_relatif"] for k in ("residus_ha", "exploitee_annee_ha", "lisse_ha")},
+                                    "zones_controle": failed["zones_controle"]["part_miniere_premier_ete"],
+                                    "validation_croisee": failed["validation"]["exactitude_globale"],
+                                    "ouvertures_ha": {str(r["annee"]): r["nouvelle_exploitee_ha"] for r in failed["surfaces"]}}}
+    LABELS = CASE / ("etiquettes-agent-2.json" if repli else "etiquettes.json")
     t0 = time.time()
     protocol = json.loads((CASE / "protocole.json").read_text(encoding="utf-8"))
-    labels = json.loads((CASE / "etiquettes.json").read_text(encoding="utf-8"))
+    labels = json.loads(LABELS.read_text(encoding="utf-8"))
     grid = protocol["grille"]
     x0, y0 = grid["emprise"][0], grid["emprise"][3]
     transform = from_origin(x0, y0, grid["pas_m"], grid["pas_m"])
@@ -193,7 +211,7 @@ def main():
 
     for rect in labels["rectangles"]:
         sample(feats[rect["annee"]], rect, "ancien" if rect["annee"] < 2018 else "serie")
-        if rect["annee"] == 2018:
+        if rect["annee"] == 2018 and not repli:
             sample(bridge_feats, rect, "raccord")        # same terrain, same dates, other catalogue (amendment 1.0.4)
     X, yv, groups, origin = np.concatenate(X), np.concatenate(yv), np.concatenate(groups), np.concatenate(origin)
     print(f"échantillon : {len(yv)} pixels, {len(labels['rectangles'])} rectangles, {len(group_ids)} groupes", flush=True)
@@ -222,7 +240,7 @@ def main():
                   "pixels": int(len(yv)), "exactitude_globale": overall, "par_classe": per_class,
                   "matrice_confusion": {"ordre": labels_order, "lignes_reference_colonnes_prediction": cm.tolist()},
                   "par_origine": {name: dict(zip(("pixels", "exactitude", "par_classe"), (int((origin == v).sum()), *scores(origin == v)[2:0:-1])))
-                                  for name, v in ORIG.items()},
+                                  for name, v in ORIG.items() if (origin == v).any()},
                   "portee": "Cohérence avec les étiquettes de l'agent sur des secteurs non vus ; ce n'est pas une exactitude terrain."}
     print(f"validation croisée : exactitude {validation['exactitude_globale']:.3f}", flush=True)
 
@@ -267,13 +285,14 @@ def main():
         rows.append(row)
     # cumulative footprint, two-summer confirmation (amendment 1.0.4)
     observed_by_year = {y: (by_year[y] > 0) & dom for y in years}
-    opening = confirmed_opening(by_year, observed_by_year)
-    pending = first_detection_last_summer(by_year, observed_by_year)
+    cum_years = [y for y in years if not repli or y >= REPLI_START]
+    opening = confirmed_opening({y: by_year[y] for y in cum_years}, {y: observed_by_year[y] for y in cum_years})
+    pending = first_detection_last_summer({y: by_year[y] for y in cum_years}, {y: observed_by_year[y] for y in cum_years})
     footprint = opening > 0
     for row in rows:
         y = row["annee"]
-        row["exploitee_cumulee_ha"] = float(((opening > 0) & (opening <= y)).sum() * cell_ha)
-        row["nouvelle_exploitee_ha"] = None if y in (years[0], years[-1]) else float((opening == y).sum() * cell_ha)
+        row["exploitee_cumulee_ha"] = None if y < cum_years[0] else float(((opening > 0) & (opening <= y)).sum() * cell_ha)
+        row["nouvelle_exploitee_ha"] = None if y <= cum_years[0] or y == years[-1] else float((opening == y).sum() * cell_ha)
         print(f"  {y} : résidus {row['residus_ha']:.0f} ha, cumulée {row['exploitee_cumulee_ha']:.0f} ha, "
               f"ouverte {row['nouvelle_exploitee_ha'] if row['nouvelle_exploitee_ha'] is None else round(row['nouvelle_exploitee_ha'])}", flush=True)
     a_confirmer = {"annee": years[-1], "surface_ha": float(pending.sum() * cell_ha),
@@ -343,7 +362,7 @@ def main():
         "amendements_sha256": {v: sha(CASE / f"amendement-{v}.json") for v in ("1.0.1", "1.0.3", "1.0.4")},
         "regle_cumul": "Ouverture confirmée : classes 2 ou 3 l'été y et au prochain été observé (amendement 1.0.4).",
         "a_confirmer": a_confirmer, "zones_controle": controle, "criteres": criteres,
-        "etiquettes_version": labels["version"], "etiquettes_sha256": sha(CASE / "etiquettes.json"),
+        "etiquettes_version": labels["version"], "etiquettes_sha256": sha(LABELS), "repli": repli,
         "calcul_optique": json.loads(OPTICAL_MANIFEST.read_text(encoding="utf-8"))["run_id"],
         "annees": years, "classes": CLASSES,
         "scenes_par_annee": {str(y): [{"id": s["id"], "date": s["date"], "catalogue": s["catalogue"]} for s in scenes if s["year"] == y] for y in years},
@@ -356,16 +375,17 @@ def main():
     dirty = bool(git("status", "--porcelain", "--", *[str(c.relative_to(ROOT)) for c in code],
                      "cases/benguerir-suivi-surfaces/protocole.json", "cases/benguerir-suivi-surfaces/amendement-1.0.1.json",
                      "cases/benguerir-suivi-surfaces/etiquettes.json", "cases/benguerir-suivi-surfaces/amendement-1.0.3.json",
+                     "cases/benguerir-suivi-surfaces/etiquettes-agent-2.json",
                      "cases/benguerir-suivi-surfaces/scenes-anciennes.json", "cases/benguerir-suivi-surfaces/amendement-1.0.4.json",
                      "cases/benguerir-suivi-surfaces/zones-controle-1.0.4.tif", "src/nasa_in_mining/mining/cumul.py"))
     manifest = {"run_id": run_id, "code_commit": git("rev-parse", "HEAD"), "code_dirty": dirty,
                 "code": [{"path": str(c.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(c)} for c in code],
-                "inputs": {"scenes": inputs, "etiquettes.json": sha(CASE / "etiquettes.json"), "scenes-anciennes.json": sha(OLD_SCENES),
+                "inputs": {"scenes": inputs, LABELS.name: sha(LABELS), "scenes-anciennes.json": sha(OLD_SCENES),
                            "zones-controle-1.0.4.tif": sha(ZONES), "cumul.py": sha(ROOT / "src/nasa_in_mining/mining/cumul.py"),
                            "maus2022": sha(MAUS)},
                 "outputs": outputs}
     (tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
-    if args.publish and not criteres["tous"]:
+    if args.publish and not criteres["tous"] and not repli:
         out = CASE / f"runs/{run_id}"                    # amendment 1.0.4: nothing is published unless every criterion holds
         print("critères de l'amendement 1.0.4 non satisfaits : calcul écrit dans runs/, rien n'est publié", flush=True)
     if out.exists():
