@@ -46,6 +46,7 @@ def year_colors(n):
 CHANGE = {1: ("Ouverture", "#2a78d6"), 2: ("Mise en résidus", "#eb6834"), 3: ("Nivellement ou décapage", "#1baf7a"),
           4: ("Retour à « hors exploitation »", "#7a7f82"), 5: ("Installations nouvelles", "#6250d6")}
 DISPLAY = {2: "#1baf7a", 3: "#eb6834", 4: "#6250d6"}   # surface remaniée lisse, résidus, installations
+MASKED_CLASS_2 = "#b8b0a3"   # amendment 1.0.6: class 2 of a masked summer, "surface minière, type non publié"
 
 
 def sha(p: Path) -> str:
@@ -59,6 +60,14 @@ def rgba(hexcolor: str, alpha: int = 230):
 
 def main():
     summary = json.loads((OUT / "resume.json").read_text(encoding="utf-8"))
+    # publication rule decided after the result (amendment 1.0.6): masked summers and change types
+    pub_path = OUT / "publication.json"
+    publication = json.loads(pub_path.read_text(encoding="utf-8")) if pub_path.exists() else None
+    if publication and publication["run_id"] != summary["run_id"]:
+        raise SystemExit("publication.json ne correspond pas au calcul publié")
+    masked_years = set(publication["masque"]["annees"]) if publication else set()
+    masked_transitions = set(publication["masque"]["transitions"]) if publication else set()
+    masked_types = set(publication["masque"]["types_de_changement"]) if publication else set()
     years = summary["annees"]
     first = years[0]
     # fallback of amendment 1.0.4: the cumulative footprint (and the opening map) starts later than the series
@@ -102,7 +111,7 @@ def main():
     for y in years:
         img = np.zeros((*shape_, 4), "uint8")
         for k, color in DISPLAY.items():
-            img[classes[y] == k] = rgba(color, 225)
+            img[classes[y] == k] = rgba(MASKED_CLASS_2 if (k == 2 and y in masked_years) else color, 225)
         Image.fromarray(img).save(tmp / f"affichage-classes-{y}.png", optimize=True)
 
     rows = []
@@ -115,10 +124,15 @@ def main():
         ch[both & (a == 3) & (b == 2)] = 3
         ch[both & np.isin(a, (2, 3)) & (b == 1)] = 4
         ch[both & (a != 4) & (b == 4)] = 5
+        hidden = masked_types if y in masked_transitions else set()
+        for k in hidden:                                # not published (amendment 1.0.6): neither mapped nor counted
+            ch[ch == k] = 0
         write_geotiff(tmp / f"changements-{y}.tif", ch, transform, 32629, nodata=None,
                       tags={"classes": json.dumps({k: v[0] for k, v in CHANGE.items()}, ensure_ascii=False), "de": prev, "a": y})
         img = np.zeros((*shape_, 4), "uint8")
         for k, (_, color) in CHANGE.items():
+            if k in hidden:
+                continue
             img[ch == k] = rgba(color, 240)
             one = np.zeros((*shape_, 4), "uint8")      # one image per change type, so that each can be shown or hidden
             one[ch == k] = rgba(color, 240)
@@ -126,7 +140,7 @@ def main():
         Image.fromarray(img).save(tmp / f"changements-{y}.png", optimize=True)
         row = {"de": prev, "a": y, "observe_deux_etes_ha": float(both.sum() * cell_ha)}
         for k, (label, _) in CHANGE.items():
-            row[f"t{k}_ha"] = float((ch == k).sum() * cell_ha)
+            row[f"t{k}_ha"] = None if k in hidden else float((ch == k).sum() * cell_ha)
         row["ouverture_annee_ha"] = None if y <= start or y == years[-1] else float((opening == y).sum() * cell_ha)
         rows.append(row)
 
@@ -147,7 +161,8 @@ def main():
         fh.write(",".join(cols) + "\n")
         for r in rows:
             fh.write(",".join("" if r[c] is None else f"{r[c]:.4f}" if isinstance(r[c], float) else str(r[c]) for c in cols) + "\n")
-    legend = {"annees": years, "debut_cumul": start, "annees_ouverture": cum_years, "couleurs_annees": open_colors,
+    legend = {"annees": years, "debut_cumul": start, "masque": publication["masque"] if publication else None,
+              "couleur_classe_2_masquee": MASKED_CLASS_2, "annees_ouverture": cum_years, "couleurs_annees": open_colors,
               "couleurs_annees_residus": residue_colors, "couleurs_classes": {str(k): v for k, v in DISPLAY.items()},
               "changements": {str(k): {"nom": v[0], "couleur": v[1]} for k, v in CHANGE.items()},
               "deja_exploite_ha": already, "a_confirmer_ha": float(pending.sum() * cell_ha),
@@ -161,7 +176,7 @@ def main():
         "code": {"path": str(me.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(me)},
         "code_partage": {"path": "src/nasa_in_mining/mining/cumul.py", "sha256": sha(ROOT / "src/nasa_in_mining/mining/cumul.py")},
         "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
-        "inputs": {p.name: sha(p) for p in list(srcs.values()) + [OUT / "domaine.geojson", OUT / "resume.json"]},
+        "inputs": {p.name: sha(p) for p in list(srcs.values()) + [OUT / "domaine.geojson", OUT / "resume.json"] + ([pub_path] if publication else [])},
         "outputs": {p.name: sha(p) for p in sorted(tmp.iterdir()) if p.is_file()},
     }
     (tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")

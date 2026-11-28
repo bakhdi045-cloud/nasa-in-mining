@@ -1,0 +1,26 @@
+{
+  "version": "1.0.6",
+  "date": "2026-11-28",
+  "nature": "Décision prise APRÈS avoir vu le résultat du calcul 20261128T190229003129Z (amendement 1.0.5). Elle n'a donc pas la valeur d'un critère fixé à l'avance et doit être lue comme une décision a posteriori.",
+  "decideur": "Propriétaire du projet (réponse « Oui » du 28 novembre 2026 à la proposition de l'agent : option A).",
+  "objet": "Publier la série 2015–2025 du calcul 20261128T190229003129Z (correction des catalogues, étiquettes agent-3, ouverture confirmée sur deux étés, empreinte cumulée à partir de 2015) malgré l'échec d'un critère de l'amendement 1.0.5.",
+  "constat": {
+    "raccord_2019": "Résidus +0,4 % (limite 10 %), empreinte de l'année +2,7 % (limite 5 %), surface remaniée lisse +24,7 % (limite 20 %, échec).",
+    "zones_controle": "53,3 % (seuil 50 %).",
+    "validation_croisee": "0,797 (seuil 0,75)."
+  },
+  "raison": "L'empreinte exploitée (classes 2 et 3 réunies), d'où viennent l'empreinte cumulée et les ouvertures, et la surface de résidus respectent leurs limites sur l'année de contrôle indépendante. Seule la répartition entre surface lisse et résidus à l'intérieur de l'empreinte dépasse sa limite.",
+  "masquage": {
+    "annees": [2015, 2016, 2017],
+    "grandeurs": "Surface remaniée lisse (classe 2) de ces étés : non affichée, remplacée par « non publié ».",
+    "cartes": "Sur les cartes de classes de ces étés, la classe 2 est dessinée dans une teinte neutre « surface minière, type non publié ».",
+    "changements": "Pour les transitions qui touchent ces étés (2015→2016, 2016→2017, 2017→2018), les types « mise en résidus » (2→3) et « nivellement » (3→2), qui dépendent de la séparation entre classes 2 et 3, ne sont ni cartographiés ni comptés.",
+    "fichiers": "Les GeoTIFF de classes du calcul restent complets et inchangés (ils portent leur propre manifeste) ; le masquage est une règle d'affichage et de publication décrite dans output/publication.json."
+  },
+  "inchange": "Classes, modèle, harmonisation, règle de cumul et chiffres du calcul 20261128T190229003129Z ; aucun recalcul.",
+  "avertissements": [
+    "Les ouvertures 2016 et 2017 (356 et 435 ha) restent environ quatre fois supérieures à la moyenne 2019–2024 (92 ha/an) : expansion réelle ou reste de biais, que seule une vérification indépendante peut trancher.",
+    "Les étiquettes restent celles de l'agent, non relues par une personne ; aucune validation terrain."
+  ],
+  "historique": "Les résumés du repli précédemment publié (20261128T183104713208Z, amendement 1.0.4) sont conservés dans cases/benguerir-suivi-surfaces/historique/."
+}
