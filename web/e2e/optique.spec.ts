@@ -87,7 +87,12 @@ test("images, mesures et acquisitions dans la navigation de l’application", as
   await page.getByRole("link", { name: "Images optiques de Benguerir" }).click();
   await expect(page).toHaveURL(/\/optique$/);
   await page.getByRole("link", { name: "Vue d’ensemble", exact: true }).click();
-  await expect(page.locator(".masthead__tagline")).toContainText("2018 à 2026");
+  // the period of the overview spans the published results (the surface monitoring starts in 2015 since amendment 1.0.3)
+  const inventory = await (await request.get("/api/resultats")).json();
+  const items: { periode: { debut: number; fin: number } }[] = inventory.resultats ?? inventory;
+  const span = `${Math.min(...items.map((e) => e.periode.debut))} à ${Math.max(...items.map((e) => e.periode.fin))}`;
+  expect(span).toBe("2015 à 2026");
+  await expect(page.locator(".masthead__tagline")).toContainText(span);
   await page.getByRole("link", { name: "Ouvrir « Comparateur optique de Benguerir »" }).click();
   await expect(page).toHaveURL(/\/optique$/);
 });

@@ -54,7 +54,11 @@ test("cartes d’évolution : la carte, la légende et les mesures suivent l’�
   const side = page.getByRole("complementary", { name: "Légende et mesures" });
   const state = async (r: Row) => {
     await expect(page.getByAltText(`Classes calculées pour l’été ${r.annee}`)).toHaveAttribute("src", `/api/suivi/evolution/affichage-classes-${r.annee}.png`);
-    await expect(page.getByAltText(`Composite Sentinel‑2 en couleurs naturelles, été ${r.annee}`)).toHaveAttribute("src", `/historique/optique/ete-${r.annee}.png`);
+    const fond = summary.fonds?.[String(r.annee)] ? `/api/suivi/${summary.fonds[String(r.annee)]}` : `/historique/optique/ete-${r.annee}.png`;
+    await expect(page.getByAltText(`Composite Sentinel‑2 en couleurs naturelles, été ${r.annee}`)).toHaveAttribute("src", fond);
+    expect((await request.head(fond)).ok(), fond).toBeTruthy();
+    const added = (summary.scenes_par_annee?.[String(r.annee)] ?? []).some((s: { catalogue: string }) => s.catalogue !== "earth-search");
+    await expect(side.getByText(/Été sans étiquettes, images d’un autre catalogue/)).toHaveCount(added ? 1 : 0);
     await expect(side.getByRole("heading", { level: 2 })).toHaveText(`Été ${r.annee}`);
     await expect(side.getByText("Résidus", { exact: true }).locator("..")).toContainText(`${ha(r.residus_ha)} ha`);
     await expect(page).toHaveURL(new RegExp(`annee=${r.annee}`));
@@ -102,16 +106,24 @@ test("cartes d’évolution : la carte, la légende et les mesures suivent l’�
 });
 
 test("courbes de suivi et données : cinq courbes, tableaux et fichiers téléchargeables", async ({ page, request }) => {
+  const evo = await (await request.get("/api/suivi/evolution/evolution.json")).json();
   await page.goto("/?vue=courbes");
   await expect(page.locator("figure.sc")).toHaveCount(5);
   await expect(page.getByText("Surface exploitée cumulée et tendance")).toBeVisible();
   await expect(page.getByText(/Pente : [+−]\d/)).toBeVisible();
   await page.getByRole("tab", { name: "Données et méthode" }).click();
-  await expect(page.getByRole("table", { name: /Changements entre deux étés consécutifs/ }).locator("tbody tr")).toHaveCount(7);
+  await expect(page.getByRole("table", { name: /Changements entre deux étés consécutifs/ }).locator("tbody tr")).toHaveCount(evo.transitions.length);
   for (const href of await page.locator(".tool-files a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute("href")!))) {
     expect((await request.head(href)).ok(), href).toBeTruthy();
   }
   expect((await request.get("/api/suivi/../etiquettes.json")).ok()).toBeFalsy();
+  // catalogue bridge of the added summers: the table shows the published measurements
+  const summary = await (await request.get("/api/suivi/resume.json")).json();
+  if (summary.raccord_2018) {
+    const bridge = page.getByRole("table", { name: /Été 2018, mêmes dates, deux catalogues/ });
+    await expect(bridge.getByRole("row", { name: /^Résidus/ })).toContainText(ha(summary.raccord_2018.residus_ha.planetary_computer));
+    await expect(page.getByText(/Critère fixé avant le calcul/)).toContainText(summary.raccord_2018.satisfait ? "satisfait" : "non satisfait");
+  }
   expect(await serious(page)).toEqual([]);
 
   // the studies stay one click away on the second line of the navigation

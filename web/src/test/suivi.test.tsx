@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { isEvolution, isSummary, SuiviSurfaces, type Evolution, type Summary } from "../suivi/SuiviSurfaces";
+import { autreCatalogue, fondUrl, isEvolution, isSummary, SuiviSurfaces, type Evolution, type Summary } from "../suivi/SuiviSurfaces";
 import { linearTrend, movingAverage } from "../suivi/charts";
 
 const year = (annee: number, residus: number, cumul: number, nouvelle: number | null, observe = 5000) => ({
@@ -19,10 +19,10 @@ const evolution: Evolution = {
     "4": { nom: "Retour", couleur: "#777" }, "5": { nom: "Installations nouvelles", couleur: "#6250d6" } },
 };
 
-function mockApi(status = 200) {
+function mockApi(status = 200, s: Summary = summary) {
   vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
     if (status !== 200) return new Response("{}", { status });
-    return new Response(JSON.stringify(String(url).includes("evolution") ? evolution : summary), { status: 200 });
+    return new Response(JSON.stringify(String(url).includes("evolution") ? evolution : s), { status: 200 });
   });
 }
 
@@ -71,6 +71,33 @@ describe("outil de suivi des travaux", () => {
     expect(within(side).getByText("Résidus").parentElement).toHaveTextContent("+250 ha");
     expect(screen.getByAltText("Classes de l’été 2018 (à gauche du rideau)")).toBeInTheDocument();
     expect(screen.getByAltText("Classes de l’été 2020 (à droite du rideau)")).toBeInTheDocument();
+  });
+
+  it("été ajouté d’un autre catalogue : fond publié avec la classification, avertissement et raccord", async () => {
+    const scene = (date: string, catalogue: string) => ({ id: "S-" + date, date, catalogue });
+    const added: Summary = { ...summary, fonds: { "2018": "fond-ete-2018.png" },
+      scenes_par_annee: { "2018": [scene("2018-07-12", "planetary-computer"), scene("2018-09-10", "planetary-computer")], "2019": [scene("2019-06-21", "earth-search")], "2020": [scene("2020-07-15", "earth-search")] },
+      raccord_2018: { scenes: ["a"], accord_pixels: 0.93, residus_ha: { earth_search: 1000, planetary_computer: 1040, ecart_relatif: 0.04 },
+        exploitee_annee_ha: { earth_search: 1400, planetary_computer: 1386, ecart_relatif: -0.01 }, critere: "|écart relatif| ≤ 10 %", satisfait: true,
+        passage_ha: { ordre: [1, 2, 3, 4], lignes_earth_search_colonnes_planetary_computer: [[900, 0, 10, 5], [20, 100, 280, 0], [30, 0, 900, 10], [0, 0, 0, 50]] } } };
+    expect(fondUrl(added, 2018)).toBe("/api/suivi/fond-ete-2018.png");
+    expect(fondUrl(added, 2019)).toBe("/historique/optique/ete-2019.png");
+    expect(autreCatalogue(added, 2018)).toBe(true);
+    expect(autreCatalogue(added, 2019)).toBe(false);
+    window.history.replaceState(null, "", "/?vue=cartes&couche=classes&annee=2018");
+    mockApi(200, added);
+    render(<SuiviSurfaces />);
+    const side = await screen.findByRole("complementary", { name: "Légende et mesures" });
+    expect(within(side).getByText(/Été sans étiquettes, images d’un autre catalogue/)).toBeInTheDocument();
+    expect(screen.getByText("Composite Sentinel‑2 des 12 juil., 10 sept. (catalogue Planetary Computer)")).toBeInTheDocument();
+    expect(screen.getByAltText("Composite Sentinel‑2 en couleurs naturelles, été 2018")).toHaveAttribute("src", "/api/suivi/fond-ete-2018.png");
+    fireEvent.click(screen.getByRole("tab", { name: "Données et méthode" }));
+    const bridge = screen.getByRole("table", { name: /Été 2018, mêmes dates, deux catalogues/ });
+    expect(within(bridge).getByRole("row", { name: /^Résidus/ })).toHaveTextContent("+4 %");
+    expect(screen.getByText(/Pixels classés de la même façon/)).toHaveTextContent("93 %");
+    expect(screen.getByText(/Les étés 2018 n’ont pas d’étiquettes/)).toBeInTheDocument();
+    expect(within(bridge).getByRole("row", { name: /Surface remaniée lisse/ })).toHaveTextContent("−75 %");
+    expect(screen.getByText(/le modèle sous‑estime fortement la surface remaniée lisse/)).toBeInTheDocument();
   });
 
   it("explique un échec de chargement", async () => {

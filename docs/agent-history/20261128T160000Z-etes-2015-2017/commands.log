@@ -1,0 +1,16 @@
+# Commandes réellement exécutées (28 novembre 2026, heures UTC approximatives), depuis la racine du dépôt
+15:55Z  sondage des catalogues (scripts de travail hors dépôt) : Earth Search sentinel-2-l2a 2015–2017 sur 29SPR -> 0, 0, 9 (S2B seulement) ; Planetary Computer -> 5, 13, 20 scènes ; orbite 137 vérifiée pour 2018–2025
+16:05Z  git commit amendement-1.0.3.json -> d133cce (avant téléchargement de pixels)
+16:08Z  .venv/Scripts/python.exe scripts/fetch_suivi_etes_anciens.py -> 12 scènes recadrées (logs/fetch.log)
+16:10Z  comparaison radiométrique 2018 Earth Search / Planetary Computer (script de travail) : écarts médians de 0 à 0,0125 en réflectance
+16:12Z  git commit scripts/run_suivi_surfaces.py scripts/fetch_suivi_etes_anciens.py scenes-anciennes.json -> 70300f0
+16:13Z  copie des résumés du calcul 20261128T132411882248Z dans cases/benguerir-suivi-surfaces/historique/ (cmp avec git show HEAD : identiques)
+16:24Z  .venv/Scripts/python.exe scripts/run_suivi_surfaces.py --publish -> 20261128T163659827801Z, 775,5 s (logs/run_suivi_surfaces.log)
+16:38Z  comparaison des classes 2018–2025 avec l'ancien calcul -> 8/8 identiques (logs/comparaison-2018-2025.log)
+16:38Z  git commit scripts/render_suivi_evolution.py -> 6623b3a ; .venv/Scripts/python.exe scripts/render_suivi_evolution.py -> 87 fichiers (logs/render_suivi_evolution.log)
+16:40Z  cd web ; npm.cmd test -- --run ; npx tsc --noEmit ; npm.cmd run build
+16:50Z  npx.cmd playwright test -> 25/26 (période de la vue d'ensemble écrite en dur : 2018 à 2026) ; test rendu dépendant de /api/resultats
+16:53Z  npx.cmd playwright test -> 26/26
+16:55Z  serveur local 8811 (python -m nasa_in_mining serve) ; captures ; serveur arrêté
+16:57Z  npm.cmd test -> 42/42 ; npx.cmd playwright test -> 26/26 (logs/e2e.log) ; python -m unittest tests.test_resultats -> 7/7
+16:58Z  vérification des manifestes -> 31/31 et 87/87 (logs/manifestes.log)

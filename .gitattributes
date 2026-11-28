@@ -2,3 +2,4 @@
 cases/benguerir-opera-robustness/** -text
 cases/benguerir-opera-history/output/portfolio/** -text
 cases/benguerir-suivi-surfaces/output/** -text
+cases/benguerir-suivi-surfaces/historique/** -text

@@ -1,0 +1,21 @@
+{
+  "tache": "Ajout des étés 2015–2017 au suivi des surfaces (amendement 1.0.3)",
+  "date": "2026-11-28",
+  "branche": "feature/robustesse-benguerir",
+  "commits": {"amendement": "d133cce", "scripts_et_scenes": "70300f0", "rampe_des_annees": "6623b3a", "publication_interface_passation": "voir git log après 6623b3a"},
+  "calcul_publie": "20261128T163659827801Z",
+  "calcul_precedent_conserve": "20261128T132411882248Z (cases/benguerir-suivi-surfaces/historique/ ; rasters dans Git au commit a46e062)",
+  "controles": [
+    {"nom": "classes 2018–2025 identiques au calcul précédent", "resultat": "8 / 8", "statut": "ok"},
+    {"nom": "validation croisée identique", "resultat": "0,789 (objet validation identique)", "statut": "ok"},
+    {"nom": "raccord 2018, critère fixé avant le calcul", "resultat": "résidus −2,4 %, empreinte −8,8 %, accord 94,1 %", "statut": "satisfait"},
+    {"nom": "raccord 2018, surface remaniée lisse (hors critère)", "resultat": "434 → 137 ha (−68,6 %)", "statut": "biais signalé dans l'interface"},
+    {"nom": "manifeste de la classification", "resultat": "31 / 31, code_dirty false", "statut": "ok"},
+    {"nom": "manifeste des cartes d'évolution", "resultat": "87 / 87, cohérence interne vérifiée par le script", "statut": "ok"},
+    {"nom": "vitest", "resultat": "42 / 42", "statut": "ok"},
+    {"nom": "playwright e2e", "resultat": "26 / 26", "statut": "ok"},
+    {"nom": "python tests.test_resultats", "resultat": "7 / 7", "statut": "ok"},
+    {"nom": "typecheck et build", "resultat": "ok", "statut": "ok"}
+  ],
+  "nature": "Calcul terminé sur données réelles ; étiquettes de l'agent non relues ; aucune étiquette 2015–2017 ; aucune validation terrain."
+}

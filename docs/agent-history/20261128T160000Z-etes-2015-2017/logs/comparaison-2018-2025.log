@@ -1,0 +1,35 @@
+2018 identique
+2019 identique
+2020 identique
+2021 identique
+2022 identique
+2023 identique
+2024 identique
+2025 identique
+classes 2018-2025 identiques pixel a pixel : 8 / 8
+validation identique : True
+2015 2974 45 316 cum 3019 nouv None obs 0.994 | ancien cum None 
+2016 3130 93 878 cum 3763 nouv 744 obs 0.988 | ancien cum None 
+2017 4125 106 387 cum 4540 nouv 777 obs 0.989 | ancien cum None 
+2018 4083 545 457 cum 4915 nouv 375 obs 1.0 | ancien cum 4629 res identique
+2019 4329 611 588 cum 5221 nouv 305 obs 1.0 | ancien cum 5110 res identique
+2020 3630 266 1021 cum 5275 nouv 55 obs 0.983 | ancien cum 5176 res identique
+2021 4294 744 652 cum 5443 nouv 168 obs 1.0 | ancien cum 5378 res identique
+2022 3152 1071 632 cum 5512 nouv 69 obs 0.892 | ancien cum 5454 res identique
+2023 3881 847 716 cum 5551 nouv 39 obs 1.0 | ancien cum 5496 res identique
+2024 4578 453 1280 cum 5691 nouv 140 obs 1.0 | ancien cum 5644 res identique
+2025 4611 496 953 cum 5796 nouv 105 obs 1.0 | ancien cum 5753 res identique
+Traceback (most recent call last):
+  File "C:\Users\Elite\AppData\Local\Temp\claude\6067f39704285852\f519c787-66c4-43d1-abc9-ffdb666f4697\scratchpad\cmp_classes.py", line 23, in <module>
+    print(json.dumps(s["raccord_2018"], ensure_ascii=False, indent=1))
+  File "C:\Users\Elite\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2264' in position 952: character maps to <undefined>
+{'scenes': ['S2A_MSIL2A_20180616T110621_R137_T29SPR_20201011T224453', 'S2A_MSIL2A_20180716T110621_R137_T29SPR_20201011T162434', 'S2A_MSIL2A_20180815T110651_R137_T29SPR_20201011T020128'], 'pixels_communs_ha': 15635.33, 'accord_pixels': 0.9405736879234401, 'residus_ha': {'earth_search': 4052.6600000000003, 'planetary_computer': 3954.64, 'ecart_relatif': -0.024186583626556492}, 'exploitee_annee_ha': {'earth_search': 4486.55, 'planetary_computer': 4091.0, 'ecart_relatif': -0.0881635109382488}, 'critere': "|écart relatif| ≤ 10% pour les résidus et l'empreinte de l'année", 'satisfait': True}
+[10571, 1, 23, 99]
+[11, 122, 290, 11]
+[370, 14, 3627, 42]
+[54, 0, 14, 387]
+{'2015': 'fond-ete-2015.png', '2016': 'fond-ete-2016.png', '2017': 'fond-ete-2017.png'}
+[{'id': 'S2A_MSIL2A_20150712T111036_R137_T29SPR_20210411T150152', 'date': '2015-07-12', 'catalogue': 'planetary-computer'}, {'id': 'S2A_MSIL2A_20150821T111056_R137_T29SPR_20210412T000839', 'date': '2015-08-21', 'catalogue': 'planetary-computer'}, {'id': 'S2A_MSIL2A_20150910T111106_R137_T29SPR_20210412T074204', 'date': '2015-09-10', 'catalogue': 'planetary-computer'}]

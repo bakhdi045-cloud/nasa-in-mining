@@ -1,5 +1,8 @@
 {
  "annees": [
+  2015,
+  2016,
+  2017,
   2018,
   2019,
   2020,
@@ -12,12 +15,15 @@
  "couleurs_annees": [
   "#8d969a",
   "#c6dbef",
-  "#9ecae1",
-  "#6baed6",
-  "#4292c6",
-  "#2171b5",
-  "#08519c",
-  "#08306b"
+  "#a7cee4",
+  "#82badb",
+  "#5da5d1",
+  "#3e8ec4",
+  "#2575b7",
+  "#105ca4",
+  "#084286",
+  "#072c64",
+  "#041f4a"
  ],
  "couleurs_classes": {
   "2": "#1baf7a",
@@ -46,8 +52,41 @@
    "couleur": "#6250d6"
   }
  },
- "deja_exploite_ha": 4628.7,
+ "deja_exploite_ha": 3018.92,
  "transitions": [
+  {
+   "de": 2015,
+   "a": 2016,
+   "observe_deux_etes_ha": 15557.550000000001,
+   "t1_ha": 668.75,
+   "t2_ha": 27.060000000000002,
+   "t3_ha": 65.31,
+   "t4_ha": 342.77,
+   "t5_ha": 665.27,
+   "ouverture_annee_ha": 744.4
+  },
+  {
+   "de": 2016,
+   "a": 2017,
+   "observe_deux_etes_ha": 15502.79,
+   "t1_ha": 898.04,
+   "t2_ha": 61.81,
+   "t3_ha": 57.57,
+   "t4_ha": 77.09,
+   "t5_ha": 140.95000000000002,
+   "ouverture_annee_ha": 776.69
+  },
+  {
+   "de": 2017,
+   "a": 2018,
+   "observe_deux_etes_ha": 15609.45,
+   "t1_ha": 380.86,
+   "t2_ha": 30.740000000000002,
+   "t3_ha": 333.43,
+   "t4_ha": 163.84,
+   "t5_ha": 252.12,
+   "ouverture_annee_ha": 375.40000000000003
+  },
   {
    "de": 2018,
    "a": 2019,
@@ -57,7 +96,7 @@
    "t3_ha": 304.76,
    "t4_ha": 88.05,
    "t5_ha": 320.62,
-   "ouverture_annee_ha": 481.11
+   "ouverture_annee_ha": 305.29
   },
   {
    "de": 2019,
@@ -68,7 +107,7 @@
    "t3_ha": 155.61,
    "t4_ha": 559.42,
    "t5_ha": 666.84,
-   "ouverture_annee_ha": 65.9
+   "ouverture_annee_ha": 54.660000000000004
   },
   {
    "de": 2020,
@@ -79,7 +118,7 @@
    "t3_ha": 326.43,
    "t4_ha": 11.34,
    "t5_ha": 281.32,
-   "ouverture_annee_ha": 202.01
+   "ouverture_annee_ha": 167.51
   },
   {
    "de": 2021,
@@ -90,7 +129,7 @@
    "t3_ha": 626.47,
    "t4_ha": 288.19,
    "t5_ha": 357.67,
-   "ouverture_annee_ha": 76.39
+   "ouverture_annee_ha": 69.09
   },
   {
    "de": 2022,
@@ -101,7 +140,7 @@
    "t3_ha": 292.82,
    "t4_ha": 177.93,
    "t5_ha": 363.23,
-   "ouverture_annee_ha": 41.910000000000004
+   "ouverture_annee_ha": 38.78
   },
   {
    "de": 2023,
@@ -112,7 +151,7 @@
    "t3_ha": 189.06,
    "t4_ha": 63.34,
    "t5_ha": 857.6800000000001,
-   "ouverture_annee_ha": 148.19
+   "ouverture_annee_ha": 140.46
   },
   {
    "de": 2024,
@@ -123,7 +162,7 @@
    "t3_ha": 282.16,
    "t4_ha": 159.0,
    "t5_ha": 443.1,
-   "ouverture_annee_ha": 108.9
+   "ouverture_annee_ha": 104.99000000000001
   }
  ]
 }

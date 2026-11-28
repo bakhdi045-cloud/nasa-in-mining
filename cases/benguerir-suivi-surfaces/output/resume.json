@@ -1,12 +1,19 @@
 {
- "run_id": "20261128T132411882248Z",
+ "run_id": "20261128T163659827801Z",
  "nature": "carte par apprentissage sur étiquettes de l'agent, non vérifiée par une personne",
  "protocole_sha256": "41e934daaf7782c6aa39abbeafe38a1152d384a8f9ea14a08201bc4211d4ca59",
  "amendement_sha256": "fa3f8869005ebf4894cf17d202a81aa7f1ad9017c21466df34ac7c5d8126fb8c",
+ "amendements_sha256": {
+  "1.0.1": "fa3f8869005ebf4894cf17d202a81aa7f1ad9017c21466df34ac7c5d8126fb8c",
+  "1.0.3": "6b2cf0f171af9ae3722fd677ec69b301af3b7e2fba5cc0f0e3ba64e26d245a0f"
+ },
  "etiquettes_version": "agent-2",
  "etiquettes_sha256": "308f2468fcd4ec63c2ca0df68d72677c13bad2cb4035e2972f5415af23a22b07",
  "calcul_optique": "S2-ef920fa68d4d18ae",
  "annees": [
+  2015,
+  2016,
+  2017,
   2018,
   2019,
   2020,
@@ -21,6 +28,255 @@
   "2": "Surface remaniée claire et lisse",
   "3": "Résidus (stériles en cordons et verses)",
   "4": "Installations et stocks"
+ },
+ "scenes_par_annee": {
+  "2015": [
+   {
+    "id": "S2A_MSIL2A_20150712T111036_R137_T29SPR_20210411T150152",
+    "date": "2015-07-12",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20150821T111056_R137_T29SPR_20210412T000839",
+    "date": "2015-08-21",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20150910T111106_R137_T29SPR_20210412T074204",
+    "date": "2015-09-10",
+    "catalogue": "planetary-computer"
+   }
+  ],
+  "2016": [
+   {
+    "id": "S2A_MSIL2A_20160606T110622_R137_T29SPR_20210211T170226",
+    "date": "2016-06-06",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20160716T110622_R137_T29SPR_20210212T050649",
+    "date": "2016-07-16",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20160805T110622_R137_T29SPR_20210212T112124",
+    "date": "2016-08-05",
+    "catalogue": "planetary-computer"
+   }
+  ],
+  "2017": [
+   {
+    "id": "S2A_MSIL2A_20170621T110651_R137_T29SPR_20210210T003850",
+    "date": "2017-06-21",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20170721T110621_R137_T29SPR_20210210T121213",
+    "date": "2017-07-21",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20170820T110651_R137_T29SPR_20210201T061803",
+    "date": "2017-08-20",
+    "catalogue": "planetary-computer"
+   }
+  ],
+  "2018": [
+   {
+    "id": "S2A_29SPR_20180616_1_L2A",
+    "date": "2018-06-16",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20180716_1_L2A",
+    "date": "2018-07-16",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20180815_0_L2A",
+    "date": "2018-08-15",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2019": [
+   {
+    "id": "S2A_29SPR_20190621_2_L2A",
+    "date": "2019-06-21",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20190721_1_L2A",
+    "date": "2019-07-21",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20190820_1_L2A",
+    "date": "2019-08-20",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2020": [
+   {
+    "id": "S2A_29SPR_20200615_0_L2A",
+    "date": "2020-06-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20200715_0_L2A",
+    "date": "2020-07-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20200814_1_L2A",
+    "date": "2020-08-14",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2021": [
+   {
+    "id": "S2A_29SPR_20210620_1_L2A",
+    "date": "2021-06-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20210720_1_L2A",
+    "date": "2021-07-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20210809_3_L2A",
+    "date": "2021-08-09",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2022": [
+   {
+    "id": "S2A_29SPR_20220615_0_L2A",
+    "date": "2022-06-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20220715_0_L2A",
+    "date": "2022-07-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20220814_0_L2A",
+    "date": "2022-08-14",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2023": [
+   {
+    "id": "S2A_29SPR_20230620_0_L2A",
+    "date": "2023-06-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20230720_0_L2A",
+    "date": "2023-07-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20230819_0_L2A",
+    "date": "2023-08-19",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2024": [
+   {
+    "id": "S2A_29SPR_20240614_0_L2A",
+    "date": "2024-06-14",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20240714_0_L2A",
+    "date": "2024-07-14",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20240813_0_L2A",
+    "date": "2024-08-13",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2025": [
+   {
+    "id": "S2A_29SPR_20250621_1_L2A",
+    "date": "2025-06-21",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20250711_1_L2A",
+    "date": "2025-07-11",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20250820_1_L2A",
+    "date": "2025-08-20",
+    "catalogue": "earth-search"
+   }
+  ]
+ },
+ "fonds": {
+  "2015": "fond-ete-2015.png",
+  "2016": "fond-ete-2016.png",
+  "2017": "fond-ete-2017.png"
+ },
+ "raccord_2018": {
+  "scenes": [
+   "S2A_MSIL2A_20180616T110621_R137_T29SPR_20201011T224453",
+   "S2A_MSIL2A_20180716T110621_R137_T29SPR_20201011T162434",
+   "S2A_MSIL2A_20180815T110651_R137_T29SPR_20201011T020128"
+  ],
+  "pixels_communs_ha": 15635.33,
+  "accord_pixels": 0.9405736879234401,
+  "residus_ha": {
+   "earth_search": 4052.6600000000003,
+   "planetary_computer": 3954.64,
+   "ecart_relatif": -0.024186583626556492
+  },
+  "exploitee_annee_ha": {
+   "earth_search": 4486.55,
+   "planetary_computer": 4091.0,
+   "ecart_relatif": -0.0881635109382488
+  },
+  "passage_ha": {
+   "ordre": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "lignes_earth_search_colonnes_planetary_computer": [
+    [
+     10570.64,
+     0.65,
+     22.87,
+     99.38
+    ],
+    [
+     10.98,
+     121.58,
+     290.45,
+     10.88
+    ],
+    [
+     369.63,
+     13.77,
+     3627.13,
+     42.13
+    ],
+    [
+     53.86,
+     0.36,
+     14.19,
+     386.83
+    ]
+   ]
+  },
+  "critere": "|écart relatif| ≤ 10% pour les résidus et l'empreinte de l'année",
+  "satisfait": true
  },
  "grille": {
   "epsg": 32629,
@@ -131,6 +387,42 @@
  },
  "surfaces": [
   {
+   "annee": 2015,
+   "domaine_observe_ha": 15690.57,
+   "classe_1_ha": 12355.41,
+   "classe_2_ha": 44.78,
+   "classe_3_ha": 2974.14,
+   "classe_4_ha": 316.24,
+   "residus_ha": 2974.14,
+   "remaniee_lisse_ha": 44.78,
+   "exploitee_cumulee_ha": 3018.92,
+   "nouvelle_exploitee_ha": null
+  },
+  {
+   "annee": 2016,
+   "domaine_observe_ha": 15591.75,
+   "classe_1_ha": 11491.29,
+   "classe_2_ha": 92.83,
+   "classe_3_ha": 3130.04,
+   "classe_4_ha": 877.59,
+   "residus_ha": 3130.04,
+   "remaniee_lisse_ha": 92.83,
+   "exploitee_cumulee_ha": 3763.32,
+   "nouvelle_exploitee_ha": 744.4
+  },
+  {
+   "annee": 2017,
+   "domaine_observe_ha": 15609.45,
+   "classe_1_ha": 10990.79,
+   "classe_2_ha": 106.07000000000001,
+   "classe_3_ha": 4125.2300000000005,
+   "classe_4_ha": 387.36,
+   "residus_ha": 4125.2300000000005,
+   "remaniee_lisse_ha": 106.07000000000001,
+   "exploitee_cumulee_ha": 4540.01,
+   "nouvelle_exploitee_ha": 776.69
+  },
+  {
    "annee": 2018,
    "domaine_observe_ha": 15779.77,
    "classe_1_ha": 10693.59,
@@ -139,8 +431,8 @@
    "classe_4_ha": 457.48,
    "residus_ha": 4083.27,
    "remaniee_lisse_ha": 545.4300000000001,
-   "exploitee_cumulee_ha": 4628.7,
-   "nouvelle_exploitee_ha": null
+   "exploitee_cumulee_ha": 4915.41,
+   "nouvelle_exploitee_ha": 375.40000000000003
   },
   {
    "annee": 2019,
@@ -151,8 +443,8 @@
    "classe_4_ha": 588.48,
    "residus_ha": 4329.36,
    "remaniee_lisse_ha": 610.63,
-   "exploitee_cumulee_ha": 5109.81,
-   "nouvelle_exploitee_ha": 481.11
+   "exploitee_cumulee_ha": 5220.7,
+   "nouvelle_exploitee_ha": 305.29
   },
   {
    "annee": 2020,
@@ -163,8 +455,8 @@
    "classe_4_ha": 1021.01,
    "residus_ha": 3629.94,
    "remaniee_lisse_ha": 265.75,
-   "exploitee_cumulee_ha": 5175.71,
-   "nouvelle_exploitee_ha": 65.9
+   "exploitee_cumulee_ha": 5275.36,
+   "nouvelle_exploitee_ha": 54.660000000000004
   },
   {
    "annee": 2021,
@@ -175,8 +467,8 @@
    "classe_4_ha": 652.45,
    "residus_ha": 4293.8,
    "remaniee_lisse_ha": 743.66,
-   "exploitee_cumulee_ha": 5377.72,
-   "nouvelle_exploitee_ha": 202.01
+   "exploitee_cumulee_ha": 5442.87,
+   "nouvelle_exploitee_ha": 167.51
   },
   {
    "annee": 2022,
@@ -187,8 +479,8 @@
    "classe_4_ha": 631.57,
    "residus_ha": 3152.0,
    "remaniee_lisse_ha": 1071.3,
-   "exploitee_cumulee_ha": 5454.11,
-   "nouvelle_exploitee_ha": 76.39
+   "exploitee_cumulee_ha": 5511.96,
+   "nouvelle_exploitee_ha": 69.09
   },
   {
    "annee": 2023,
@@ -199,8 +491,8 @@
    "classe_4_ha": 716.1,
    "residus_ha": 3881.25,
    "remaniee_lisse_ha": 847.14,
-   "exploitee_cumulee_ha": 5496.02,
-   "nouvelle_exploitee_ha": 41.910000000000004
+   "exploitee_cumulee_ha": 5550.74,
+   "nouvelle_exploitee_ha": 38.78
   },
   {
    "annee": 2024,
@@ -211,8 +503,8 @@
    "classe_4_ha": 1280.1200000000001,
    "residus_ha": 4577.88,
    "remaniee_lisse_ha": 453.45,
-   "exploitee_cumulee_ha": 5644.21,
-   "nouvelle_exploitee_ha": 148.19
+   "exploitee_cumulee_ha": 5691.2,
+   "nouvelle_exploitee_ha": 140.46
   },
   {
    "annee": 2025,
@@ -223,9 +515,9 @@
    "classe_4_ha": 953.12,
    "residus_ha": 4610.53,
    "remaniee_lisse_ha": 496.44,
-   "exploitee_cumulee_ha": 5753.11,
-   "nouvelle_exploitee_ha": 108.9
+   "exploitee_cumulee_ha": 5796.1900000000005,
+   "nouvelle_exploitee_ha": 104.99000000000001
   }
  ],
- "duree_s": 477.6
+ "duree_s": 775.5
 }

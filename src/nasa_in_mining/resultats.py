@@ -312,7 +312,7 @@ def _monitoring(root: Path) -> dict | None:
         "titre": "Suivi des surfaces de résidus et d’exploitation",
         "periode": {"debut": first["annee"], "fin": last["annee"], "libelle": f"Étés {first['annee']} à {last['annee']}"},
         "donnees": "Sentinel‑2 L2A à 10 m, composites d’été, forêt aléatoire sur étiquettes de photo‑interprétation",
-        "question": "Quelle surface couvrent les résidus chaque année, et quelle surface a été exploitée depuis 2018 ?",
+        "question": f"Quelle surface couvrent les résidus chaque année, et quelle surface a été exploitée depuis {first['annee']} ?",
         "constat": (f"Été {last['annee']} : {_num(last['residus_ha'], 0, False)} ha de résidus (stériles en cordons et verses) ; "
                     f"surface exploitée cumulée de {_num(first['exploitee_cumulee_ha'], 0, False)} ha en {first['annee']} à "
                     f"{_num(last['exploitee_cumulee_ha'], 0, False)} ha en {last['annee']}. Cohérence avec les étiquettes en validation croisée : "

@@ -10,6 +10,7 @@ const ha0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
 const n2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 0 });
 const km2 = (ha: number) => `${n2.format(ha / 100)} km²`;
+const pctSigned = (v: number) => `${v >= 0 ? "+" : "−"}${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(Math.abs(100 * v))} %`;
 const signed = (v: number) => `${v >= 0 ? "+" : "−"}${ha0.format(Math.abs(v))}`;
 
 export interface SurfaceYear {
@@ -33,6 +34,30 @@ export interface Summary {
   validation: { exactitude_globale: number; pixels: number; par_classe: Record<string, ClassScore>; portee: string;
     matrice_confusion: { ordre: number[]; lignes_reference_colonnes_prediction: number[][] } };
   importance_variables: Record<string, number>;
+  /** natural-colour backgrounds published with the classification (summers not covered by the optical atlas) */
+  fonds?: Record<string, string>;
+  scenes_par_annee?: Record<string, { id: string; date: string; catalogue: string }[]>;
+  raccord_2018?: Raccord;
+}
+interface Raccord {
+  scenes: string[];
+  accord_pixels: number;
+  residus_ha: { earth_search: number; planetary_computer: number; ecart_relatif: number };
+  exploitee_annee_ha: { earth_search: number; planetary_computer: number; ecart_relatif: number };
+  passage_ha?: { ordre: number[]; lignes_earth_search_colonnes_planetary_computer: number[][] };
+  critere: string;
+  satisfait: boolean;
+}
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const jour = (iso: string) => `${Number(iso.slice(8, 10))} ${MOIS[Number(iso.slice(5, 7)) - 1]}`;
+/** background image of a summer: the optical atlas, or the composite published with the classification */
+export function fondUrl(s: Summary, y: number) {
+  const f = s.fonds?.[String(y)];
+  return f ? API + f : `${OPT}ete-${y}.png`;
+}
+/** summers whose images come from another catalogue than the one of the labelled years */
+export function autreCatalogue(s: Summary, y: number) {
+  return (s.scenes_par_annee?.[String(y)] ?? []).some((x) => x.catalogue !== "earth-search");
 }
 export interface Transition { de: number; a: number; observe_deux_etes_ha: number; t1_ha: number; t2_ha: number; t3_ha: number; t4_ha: number; t5_ha: number; ouverture_annee_ha: number }
 export interface Evolution {
@@ -182,6 +207,24 @@ export function SuiviSurfaces() {
   const surf = data.surfaces;
   const tr = (y: number) => evo.transitions.find((t) => t.a === y);
   const yearsFrom = (from: number) => years.filter((y) => y >= from);
+  const imagesDe = (y: number) => {
+    const sc = data.scenes_par_annee?.[String(y)];
+    if (!sc?.length) return "Composite Sentinel‑2 de juin à août";
+    return `Composite Sentinel‑2 des ${sc.map((x) => jour(x.date)).join(", ")}${autreCatalogue(data, y) ? " (catalogue Planetary Computer)" : ""}`;
+  };
+  const anciens = years.filter((y) => autreCatalogue(data, y));
+  const rac = data.raccord_2018;
+  const homogeneRows = surf.filter((r) => !autreCatalogue(data, r.annee));
+  const homogene = anciens.length && homogeneRows.length > 1 ? {
+    from: homogeneRows[0].annee,
+    rate: (homogeneRows[homogeneRows.length - 1].exploitee_cumulee_ha - homogeneRows[0].exploitee_cumulee_ha) / (homogeneRows.length - 1),
+  } : null;
+  // smooth reworked surface (class 2) in both versions of 2018, from the transition matrix of the bridge
+  const lisse = rac?.passage_ha ? (() => {
+    const m = rac.passage_ha.lignes_earth_search_colonnes_planetary_computer, i = rac.passage_ha.ordre.indexOf(2);
+    return i < 0 ? null : { a: m[i].reduce((x, v) => x + v, 0), b: m.reduce((x, r) => x + r[i], 0) };
+  })() : null;
+  const rupture = rac && anciens.length ? ` Rupture de catalogue entre ${anciens[anciens.length - 1]} et ${anciens[anciens.length - 1] + 1} : à dates égales, l’empreinte de l’année ressort ${pctSigned(rac.exploitee_annee_ha.ecart_relatif)} avec l’ancien catalogue.` : "";
   const frise = (label: string, from: number, value: number, onChange: (y: number) => void, detail?: string) => (
     <DateTimeline label={label} unit="year" lanes={[{ id: "ete", label: "Été" }]} stepMs={1800} detail={detail}
       items={yearsFrom(from).map((a) => ({ id: String(a), start: `${a}-06-15`, end: `${a}-08-15`, lane: "ete", label: `Été ${a}`, short: String(a) }))}
@@ -195,7 +238,8 @@ export function SuiviSurfaces() {
         <div className="tool-kpi tool-kpi--exploitee"><dt>Surface exploitée cumulée, été {last}</dt><dd>{km2(stats.z.exploitee_cumulee_ha)}</dd>
           <dd className="tool-kpi__sub">{signed(stats.z.exploitee_cumulee_ha - stats.a.exploitee_cumulee_ha)} ha depuis {first} ({km2(stats.a.exploitee_cumulee_ha)})</dd></div>
         <div className="tool-kpi tool-kpi--exploitee"><dt>Rythme moyen d’ouverture</dt><dd>{ha0.format(stats.rate)} <span>ha/an</span></dd>
-          <dd className="tool-kpi__sub">de {ha0.format(stats.minOpen)} à {ha0.format(stats.maxOpen)} ha selon l’année ; maximum en {stats.maxOpenYear}</dd></div>
+          <dd className="tool-kpi__sub">de {ha0.format(stats.minOpen)} à {ha0.format(stats.maxOpen)} ha selon l’année ; maximum en {stats.maxOpenYear}</dd>
+          {homogene ? <dd className="tool-kpi__sub">{ha0.format(homogene.rate)} ha/an sur {homogene.from}–{last}, série d’un seul catalogue</dd> : null}</div>
         <div className="tool-kpi tool-kpi--residus"><dt>Surface de résidus, été {last}</dt><dd>{km2(stats.z.residus_ha)}</dd>
           <dd className="tool-kpi__sub">tendance {first}–{last} : {signed(stats.trendRes.slope)} ha/an</dd></div>
         <div className="tool-kpi tool-kpi--residus"><dt>Part de l’empreinte couverte de résidus</dt><dd>{pct.format(stats.cover)}</dd>
@@ -207,7 +251,7 @@ export function SuiviSurfaces() {
           <a href="?vue=cartes&couche=ouverture" onClick={(e) => { e.preventDefault(); set({ vue: "cartes", couche: "ouverture" }); }} className="tool-overview__link"
             aria-label="Ouvrir la carte des années d’ouverture dans les cartes d’évolution">
             <div className="tool-map__static">
-              <Layer src={`${OPT}ete-${last}.png`} alt={`Composite Sentinel‑2, été ${last}`} />
+              <Layer src={fondUrl(data, last)} alt={`Composite Sentinel‑2, été ${last}`} />
               <Layer src={`${EVO}annee-ouverture.png`} alt="Année d’ouverture de chaque secteur exploité" />
               <Layer src={`${API}hors-domaine.png`} className="tool-map__mask" />
             </div>
@@ -218,9 +262,9 @@ export function SuiviSurfaces() {
           <LineChart title="Surface exploitée cumulée" unit="ha" years={years} series={[
             { id: "cum", label: "Exploitée cumulée", color: "var(--c-exploitee)", values: surf.map((r) => r.exploitee_cumulee_ha) },
             { id: "tend", label: "Tendance linéaire", color: "var(--c-exploitee)", dashed: true, values: years.map((y) => stats.trendCum.at(y)) },
-          ]} minZero={false} note={`Pente de la tendance : ${signed(stats.trendCum.slope)} ha/an sur ${first}–${last} ; elle décrit le passé et ne constitue pas une prévision.`} />
+          ]} minZero={false} note={`Pente de la tendance : ${signed(stats.trendCum.slope)} ha/an sur ${first}–${last} ; elle décrit le passé et ne constitue pas une prévision.${rupture}`} />
           <BarChart title="Surface nouvellement ouverte chaque année" unit="ha" years={years.slice(1)} color="var(--c-exploitee)"
-            values={surf.slice(1).map((r) => r.nouvelle_exploitee_ha)} mean={stats.rate} />
+            values={surf.slice(1).map((r) => r.nouvelle_exploitee_ha)} mean={stats.rate} note={rupture ? rupture.trim() + " Les ouvertures de " + anciens.slice(1).concat(anciens[anciens.length - 1] + 1).join(", ") + " sont à lire avec prudence." : undefined} />
         </div>
       </div>
       <section className="tool-howto" aria-labelledby="howto">
@@ -239,19 +283,19 @@ export function SuiviSurfaces() {
   const t = tr(changeYear);
   const layerLabel = COUCHES.find((c) => c.id === st.couche)!.label;
   const mapImages = st.couche === "classes" ? <>
-      <Layer src={`${OPT}ete-${year}.png`} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${year}`} />
+      <Layer src={fondUrl(data, year)} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${year}`} />
       <Layer src={`${EVO}affichage-classes-${year}.png`} alt={`Classes calculées pour l’été ${year}`} style={{ opacity: opacity / 100 }} />
     </> : st.couche === "changements" ? <>
-      <Layer src={`${OPT}ete-${changeYear}.png`} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${changeYear}`} />
+      <Layer src={fondUrl(data, changeYear)} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${changeYear}`} />
       {[...types].sort().map((k) => <Layer key={k} src={`${EVO}changements-${changeYear}-${k}.png`} alt={`${evo.changements[k].nom}, été ${changeYear - 1} → ${changeYear}`} />)}
     </> : st.couche === "ouverture" || st.couche === "residus" ? <>
-      <Layer src={`${OPT}ete-${last}.png`} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${last}`} />
+      <Layer src={fondUrl(data, last)} alt={`Composite Sentinel‑2 en couleurs naturelles, été ${last}`} />
       <Layer src={`${EVO}annee-${st.couche === "ouverture" ? "ouverture" : "residus"}.png`} alt={st.couche === "ouverture" ? "Année d’ouverture de chaque secteur exploité" : "Année d’apparition des résidus"} />
     </> : <>
-      <Layer src={`${OPT}ete-${avec}.png`} alt={`Composite, été ${avec}`} />
+      <Layer src={fondUrl(data, avec)} alt={`Composite, été ${avec}`} />
       <Layer src={`${EVO}affichage-classes-${avec}.png`} alt={`Classes de l’été ${avec} (à gauche du rideau)`} style={{ opacity: opacity / 100 }} />
       <div className="tool-map__right" style={{ clipPath: `inset(0 0 0 ${rideau}%)` }}>
-        <Layer src={`${OPT}ete-${year}.png`} alt={`Composite, été ${year}`} />
+        <Layer src={fondUrl(data, year)} alt={`Composite, été ${year}`} />
         <Layer src={`${EVO}affichage-classes-${year}.png`} alt={`Classes de l’été ${year} (à droite du rideau)`} style={{ opacity: opacity / 100 }} />
       </div>
       <i className="tool-map__divider" style={{ left: `${rideau}%` }} />
@@ -268,7 +312,7 @@ export function SuiviSurfaces() {
           </label>
         ))}
       </fieldset>
-      {st.couche === "classes" ? frise("Été affiché", first, year, (y) => set({ annee: y }), "Composite Sentinel‑2 de juin à août") : null}
+      {st.couche === "classes" ? frise("Été affiché", first, year, (y) => set({ annee: y }), imagesDe(year)) : null}
       {st.couche === "changements" ? frise("Changements jusqu’à l’été", years[1], changeYear, (y) => set({ annee: y }), `Depuis l’été ${changeYear - 1}`) : null}
       {st.couche === "comparer" ? frise("Été à droite du rideau", first, year, (y) => set({ annee: y }), `Comparé à l’été ${avec}, à gauche`) : null}
       <div className="tool-maps">
@@ -309,6 +353,7 @@ export function SuiviSurfaces() {
               <div><dt>Installations et stocks</dt><dd>{ha0.format(row.classe_4_ha)} ha</dd></div>
               <div><dt>Exploitée cumulée depuis {first}</dt><dd>{ha0.format(row.exploitee_cumulee_ha)} ha</dd></div>
             </dl>
+            {autreCatalogue(data, year) ? <p className="notice small">Été sans étiquettes, images d’un autre catalogue : le modèle appris sur 2018–2025 y est appliqué tel quel. Voir « Raccord des catalogues » dans Données et méthode.</p> : null}
             {row.domaine_observe_ha < 0.95 * data.domaine_ha ? <p className="notice small">{pct.format(row.domaine_observe_ha / data.domaine_ha)} du domaine observé (nuages ou ombres) : surfaces sous‑estimées.</p> : null}
           </> : null}
           {st.couche === "changements" && t ? <>
@@ -352,9 +397,9 @@ export function SuiviSurfaces() {
       <LineChart title="Surface exploitée cumulée et tendance" unit="ha" years={years} minZero={false} series={[
         { id: "cum", label: "Exploitée cumulée", color: "var(--c-exploitee)", values: surf.map((r) => r.exploitee_cumulee_ha) },
         { id: "tend", label: "Tendance linéaire", color: "var(--c-exploitee)", dashed: true, values: years.map((y) => stats.trendCum.at(y)) },
-      ]} note={`Pente : ${signed(stats.trendCum.slope)} ha/an. L’empreinte cumulée ne peut que croître ; elle accumule aussi les fausses détections isolées.`} />
+      ]} note={`Pente : ${signed(stats.trendCum.slope)} ha/an. L’empreinte cumulée ne peut que croître ; elle accumule aussi les fausses détections isolées.${rupture}`} />
       <BarChart title="Surface ouverte pour la première fois, par année" unit="ha" years={years.slice(1)} color="var(--c-exploitee)"
-        values={surf.slice(1).map((r) => r.nouvelle_exploitee_ha)} mean={stats.rate} note={`Déjà exploité à l’été ${first} : ${ha0.format(evo.deja_exploite_ha)} ha.`} />
+        values={surf.slice(1).map((r) => r.nouvelle_exploitee_ha)} mean={stats.rate} note={`Déjà exploité à l’été ${first} : ${ha0.format(evo.deja_exploite_ha)} ha.${rupture}`} />
       <LineChart title="Surfaces par type, chaque été" unit="ha" years={years} series={[
         { id: "res", label: "Résidus", color: "var(--c-residus)", values: residus },
         { id: "resma", label: "Résidus, moyenne 3 ans", color: "var(--c-residus)", dashed: true, values: movingAverage(residus) },
@@ -378,6 +423,7 @@ export function SuiviSurfaces() {
     ["Année d’ouverture (GeoTIFF)", EVO + "annee-ouverture.tif"], ["Année des résidus (GeoTIFF)", EVO + "annee-residus.tif"],
     ["Empreinte cumulée (GeoTIFF)", API + "empreinte-cumulee.tif"], ["Domaine de comptage (GeoJSON)", API + "domaine.geojson"],
     ["Résumé et validation (JSON)", API + "resume.json"], ["Manifeste de la classification", API + "manifest.json"], ["Manifeste des cartes d’évolution", EVO + "manifest.json"],
+    ...(rac ? [["Raccord 2018 : classes d’après l’autre catalogue (GeoTIFF)", API + "raccord-2018-classes.tif"] as [string, string]] : []),
   ];
   const donnees = (
     <>
@@ -419,11 +465,31 @@ export function SuiviSurfaces() {
         <p>Chaque été, une forêt aléatoire (300 arbres) classe chaque pixel Sentinel‑2 de 10 m d’après six bandes, cinq indices et la texture locale.
           Elle apprend sur des rectangles tracés par photo‑interprétation. Les cartes d’évolution sont dérivées des cartes annuelles, sans nouvel apprentissage.
           L’optique a été préférée au radar : à 10 m, elle distingue la nature des surfaces, alors que la rétrodiffusion radar à 30 m mêle rugosité et humidité.</p>
+        {rac && anciens.length ? <>
+          <h2 id="raccord">Raccord des catalogues (été 2018)</h2>
+          <p>Les étés {anciens[0]}–{anciens[anciens.length - 1]} viennent du catalogue Planetary Computer : le catalogue des autres étés n’a pas d’images Sentinel‑2A
+            de ces années. Pour mesurer l’effet de ce changement, l’été 2018 a été recalculé à partir des mêmes dates prises dans ce catalogue et classé avec le même modèle.</p>
+          <table className="tool-table tool-table--small">
+            <caption>Été 2018, mêmes dates, deux catalogues (hectares, pixels observés dans les deux versions)</caption>
+            <thead><tr><th scope="col">Surface</th><th scope="col">Série publiée</th><th scope="col">Autre catalogue</th><th scope="col">Écart</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Résidus</th><td>{ha0.format(rac.residus_ha.earth_search)}</td><td>{ha0.format(rac.residus_ha.planetary_computer)}</td><td>{pctSigned(rac.residus_ha.ecart_relatif)}</td></tr>
+              <tr><th scope="row">Empreinte de l’année (lisse + résidus)</th><td>{ha0.format(rac.exploitee_annee_ha.earth_search)}</td><td>{ha0.format(rac.exploitee_annee_ha.planetary_computer)}</td><td>{pctSigned(rac.exploitee_annee_ha.ecart_relatif)}</td></tr>
+              {lisse ? <tr><th scope="row">Surface remaniée lisse</th><td>{ha0.format(lisse.a)}</td><td>{ha0.format(lisse.b)}</td><td className={Math.abs(lisse.b / lisse.a - 1) > 0.1 ? "tool-warn" : undefined}>{pctSigned(lisse.b / lisse.a - 1)}</td></tr> : null}
+            </tbody>
+          </table>
+          <p>Pixels classés de la même façon : <strong>{pct.format(rac.accord_pixels)}</strong>. Critère fixé avant le calcul : {rac.critere} — {rac.satisfait ? "satisfait" : "non satisfait"}.
+            Le raccord mesure l’effet du catalogue, pas l’exactitude des classes de ces étés.</p>
+          {lisse && Math.abs(lisse.b / lisse.a - 1) > 0.1 ? <p className="notice small">Avec l’autre catalogue, le modèle sous‑estime fortement la surface remaniée lisse et une partie de l’empreinte :
+            pour {anciens.join(", ")}, la surface lisse et l’empreinte sont probablement trop faibles. Une partie de l’ouverture comptée en 2018 vient donc du changement de catalogue,
+            pas des travaux. Les résidus sont plus stables ({pctSigned(rac.residus_ha.ecart_relatif)}).</p> : null}
+        </> : null}
         <h2>Limites à connaître avant de planifier</h2>
         <ul>
           <li>Les étiquettes ({data.etiquettes_version}) sont celles de l’agent de programmation ; elles doivent être relues par l’équipe avant tout usage.</li>
           <li>À 10 m, une fosse ouverte et un remblai nivelé se ressemblent : ils sont réunis dans « surface remaniée lisse ».</li>
           <li>Les surfaces ne sont pas corrigées des erreurs de classement : aucun échantillon de référence indépendant n’existe encore.</li>
+          {anciens.length ? <li>Les étés {anciens.join(", ")} n’ont pas d’étiquettes : le modèle y est appliqué par transfert. Une erreur de classement en {first} reste dans l’empreinte cumulée de toutes les années suivantes.</li> : null}
           <li>Un secteur ouvert puis remblayé entre deux étés n’est vu que par son état final ; les volumes et tonnages restent hors de portée de ces cartes.</li>
         </ul>
         <h2>Fichiers</h2>
@@ -437,7 +503,7 @@ export function SuiviSurfaces() {
 
   const panels: Record<Vue, ReactNode> = { generale: overview, cartes: maps, courbes: curves, donnees: donnees };
   return (
-    <Shell tabs={<Tabs value={st.vue} onChange={(v) => set({ vue: v })} />}>
+    <Shell first={first} tabs={<Tabs value={st.vue} onChange={(v) => set({ vue: v })} />}>
       <div role="tabpanel" id={`panel-${st.vue}`} aria-labelledby={`tab-${st.vue}`} className="tool-panel">{panels[st.vue]}</div>
     </Shell>
   );
@@ -456,14 +522,14 @@ function YearLegend({ evo, withAreas = false, residus = false }: { evo: Evolutio
   );
 }
 
-function Shell({ children, tabs }: { children: ReactNode; tabs?: ReactNode }) {
+function Shell({ children, tabs, first }: { children: ReactNode; tabs?: ReactNode; first?: number }) {
   return (
     <>
       <header className="masthead masthead--tool">
         <a className="skip" href="#main">Aller au contenu</a>
         <div className="masthead__top"><SiteNav current="suivi" /></div>
         <h1 className="masthead__title">Suivi des travaux miniers à Benguerir</h1>
-        <p className="masthead__tagline">Surfaces exploitées et résidus, été par été depuis 2018, d’après les images Sentinel‑2 classées par apprentissage automatique.</p>
+        <p className="masthead__tagline">Surfaces exploitées et résidus, été par été{first ? ` depuis ${first}` : ""}, d’après les images Sentinel‑2 classées par apprentissage automatique.</p>
         <p className="presentation">Cartes provisoires : le modèle apprend sur des étiquettes tracées par l’agent de programmation, qu’aucune personne n’a encore vérifiées. Aucune donnée terrain ni de l’exploitant.</p>
         {tabs}
       </header>
