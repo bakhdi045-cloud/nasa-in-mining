@@ -1,6 +1,6 @@
 {
-  "version": "agent-2",
-  "statut": "Étiquettes provisoires tracées par l'agent de programmation par photo-interprétation des composites d'été à 10 m (ete-YYYY.png du calcul optique S2-ef920fa68d4d18ae). Non vérifiées par une personne ; aucune donnée terrain ni de l'exploitant.",
+  "version": "agent-3",
+  "statut": "Étiquettes provisoires tracées par l'agent de programmation par photo-interprétation des composites d'été à 10 m (ete-YYYY.png du calcul optique S2-ef920fa68d4d18ae ; fond-ete-YYYY.png pour 2015–2017). Non vérifiées par une personne ; aucune donnée terrain ni de l'exploitant.",
   "repere": "Rectangles en pixels de la grille de 10 m : [colonne min, ligne min, colonne max, ligne max], bornes max exclues ; colonne 0 = x 602280 m, ligne 0 = y 3579580 m (EPSG:32629).",
   "classes": {
     "1": "Hors exploitation",
@@ -680,7 +680,280 @@
         940
       ],
       "note": "aire claire et lisse"
+    },
+    {
+      "id": "e15A",
+      "annee": 2015,
+      "classe": 3,
+      "box": [
+        842,
+        690,
+        880,
+        780
+      ],
+      "note": "cordons de stériles en rangées, panneau nord",
+      "groupe": "lieu-A"
+    },
+    {
+      "id": "e15B",
+      "annee": 2015,
+      "classe": 3,
+      "box": [
+        970,
+        1310,
+        1030,
+        1380
+      ],
+      "note": "cordons de stériles en rangées, panneau sud",
+      "groupe": "lieu-B"
+    },
+    {
+      "id": "e15D",
+      "annee": 2015,
+      "classe": 3,
+      "box": [
+        440,
+        475,
+        465,
+        505
+      ],
+      "note": "verses en terrasses, bordure ouest du lobe nord",
+      "groupe": "lieu-D"
+    },
+    {
+      "id": "e15G",
+      "annee": 2015,
+      "classe": 2,
+      "box": [
+        960,
+        1050,
+        968,
+        1130
+      ],
+      "note": "bande blanche de front",
+      "groupe": "a01"
+    },
+    {
+      "id": "e15H",
+      "annee": 2015,
+      "classe": 4,
+      "box": [
+        200,
+        1255,
+        235,
+        1300
+      ],
+      "note": "complexe industriel à l'ouest",
+      "groupe": "c15"
+    },
+    {
+      "id": "e15I",
+      "annee": 2015,
+      "classe": 1,
+      "box": [
+        1340,
+        1000,
+        1400,
+        1060
+      ],
+      "note": "steppe et collines à l'est",
+      "groupe": "lieu-I"
+    },
+    {
+      "id": "e15J",
+      "annee": 2015,
+      "classe": 1,
+      "box": [
+        280,
+        845,
+        330,
+        895
+      ],
+      "note": "steppe à l'ouest",
+      "groupe": "lieu-J"
+    },
+    {
+      "id": "e16A",
+      "annee": 2016,
+      "classe": 3,
+      "box": [
+        842,
+        690,
+        880,
+        780
+      ],
+      "note": "cordons de stériles en rangées, panneau nord",
+      "groupe": "lieu-A"
+    },
+    {
+      "id": "e16B",
+      "annee": 2016,
+      "classe": 3,
+      "box": [
+        970,
+        1310,
+        1030,
+        1380
+      ],
+      "note": "cordons de stériles en rangées, panneau sud",
+      "groupe": "lieu-B"
+    },
+    {
+      "id": "e16D",
+      "annee": 2016,
+      "classe": 3,
+      "box": [
+        440,
+        475,
+        465,
+        505
+      ],
+      "note": "verses en terrasses, bordure ouest du lobe nord",
+      "groupe": "lieu-D"
+    },
+    {
+      "id": "e16G",
+      "annee": 2016,
+      "classe": 2,
+      "box": [
+        960,
+        1050,
+        968,
+        1130
+      ],
+      "note": "bande blanche de front",
+      "groupe": "a01"
+    },
+    {
+      "id": "e16H",
+      "annee": 2016,
+      "classe": 4,
+      "box": [
+        200,
+        1255,
+        235,
+        1300
+      ],
+      "note": "complexe industriel à l'ouest",
+      "groupe": "c15"
+    },
+    {
+      "id": "e16I",
+      "annee": 2016,
+      "classe": 1,
+      "box": [
+        1340,
+        1000,
+        1400,
+        1060
+      ],
+      "note": "steppe et collines à l'est",
+      "groupe": "lieu-I"
+    },
+    {
+      "id": "e16J",
+      "annee": 2016,
+      "classe": 1,
+      "box": [
+        280,
+        845,
+        330,
+        895
+      ],
+      "note": "steppe à l'ouest",
+      "groupe": "lieu-J"
+    },
+    {
+      "id": "e17A",
+      "annee": 2017,
+      "classe": 3,
+      "box": [
+        842,
+        690,
+        880,
+        780
+      ],
+      "note": "cordons de stériles en rangées, panneau nord",
+      "groupe": "lieu-A"
+    },
+    {
+      "id": "e17B",
+      "annee": 2017,
+      "classe": 3,
+      "box": [
+        970,
+        1310,
+        1030,
+        1380
+      ],
+      "note": "cordons de stériles en rangées, panneau sud",
+      "groupe": "lieu-B"
+    },
+    {
+      "id": "e17D",
+      "annee": 2017,
+      "classe": 3,
+      "box": [
+        440,
+        475,
+        465,
+        505
+      ],
+      "note": "verses en terrasses, bordure ouest du lobe nord",
+      "groupe": "lieu-D"
+    },
+    {
+      "id": "e17G",
+      "annee": 2017,
+      "classe": 2,
+      "box": [
+        960,
+        1050,
+        968,
+        1130
+      ],
+      "note": "bande blanche de front",
+      "groupe": "a01"
+    },
+    {
+      "id": "e17H",
+      "annee": 2017,
+      "classe": 4,
+      "box": [
+        200,
+        1255,
+        235,
+        1300
+      ],
+      "note": "complexe industriel à l'ouest",
+      "groupe": "c15"
+    },
+    {
+      "id": "e17I",
+      "annee": 2017,
+      "classe": 1,
+      "box": [
+        1340,
+        1000,
+        1400,
+        1060
+      ],
+      "note": "steppe et collines à l'est",
+      "groupe": "lieu-I"
+    },
+    {
+      "id": "e17J",
+      "annee": 2017,
+      "classe": 1,
+      "box": [
+        280,
+        845,
+        330,
+        895
+      ],
+      "note": "steppe à l'ouest",
+      "groupe": "lieu-J"
     }
   ],
-  "revision": "agent-2 (28 novembre 2026) : après le calcul exploratoire 20261128T131329676046Z (exactitude croisée 0,74 ; classe « Installations » F1 0,03, sols naturels sombres pris pour des installations, moitié des surfaces lisses prises pour des résidus). Ajout de 16 rectangles ; aucun rectangle existant modifié. Version précédente : etiquettes-agent-1.json. Corrections d'erreurs de la version 1 : b25 (surface lisse) recouvrait b22 (résidus), ramené à [620,700,660,750] ; a03 recouvrait a02, ramené à [1065,1062,1088,1088] ; c05 réduit pour ne pas recouvrir b32. Règle ajoutée : deux rectangles d'une même année ne se recouvrent pas (contrôlé par le script)."
+  "revision": "agent-2 (28 novembre 2026) : après le calcul exploratoire 20261128T131329676046Z (exactitude croisée 0,74 ; classe « Installations » F1 0,03, sols naturels sombres pris pour des installations, moitié des surfaces lisses prises pour des résidus). Ajout de 16 rectangles ; aucun rectangle existant modifié. Version précédente : etiquettes-agent-1.json. Corrections d'erreurs de la version 1 : b25 (surface lisse) recouvrait b22 (résidus), ramené à [620,700,660,750] ; a03 recouvrait a02, ramené à [1065,1062,1088,1088] ; c05 réduit pour ne pas recouvrir b32. Règle ajoutée : deux rectangles d'une même année ne se recouvrent pas (contrôlé par le script). | agent-3 (28 novembre 2026, amendement 1.0.4) : ajout de 21 rectangles sur les composites 2015, 2016 et 2017 (fond-ete-YYYY.png, catalogue Planetary Computer), sept lieux repris chaque été après vérification visuelle que la surface ne change pas entre 2015 et 2017 ; tracés après examen des classes du calcul 1.0.3 et du diagnostic des ouvertures 2016–2017 ; aucun rectangle à moins de 20 pixels d'une zone de contrôle ; aucun rectangle existant modifié. Champ « groupe » : rectangles d'un même lieu réunis dans un seul groupe de validation croisée (les lieux G et H rejoignent a01 et c15, qu'ils recouvrent en partie). Version précédente : etiquettes-agent-2.json."
 }

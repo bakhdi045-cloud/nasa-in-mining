@@ -1,6 +1,7 @@
 """Evolution maps for long-term mine planning, derived from the published yearly class maps (no new learning).
 
-Amendments: cases/benguerir-suivi-surfaces/amendement-1.0.2.json (evolution outputs) and 1.0.3 (summers 2015–2017). Reads cases/benguerir-suivi-surfaces/output/classes-YYYY.tif
+Amendments: cases/benguerir-suivi-surfaces/amendement-1.0.2.json (evolution outputs), 1.0.3 (summers 2015–2017) and 1.0.4
+(opening confirmed over two observed summers, shared with run_suivi_surfaces.py through nasa_in_mining.mining.cumul). Reads cases/benguerir-suivi-surfaces/output/classes-YYYY.tif
 and domaine.geojson, writes output/evolution/ with its own manifest that references the class maps by SHA-256.
 
 Run from the repository root:  .venv/Scripts/python.exe scripts/render_suivi_evolution.py
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / "src"))
 from nasa_in_mining.mining.export import write_geotiff  # noqa: E402
+from nasa_in_mining.mining.cumul import confirmed_opening, first_detection_last_summer  # noqa: E402
 
 CASE = ROOT / "cases/benguerir-suivi-surfaces"
 OUT = CASE / "output"
@@ -73,19 +75,23 @@ def main():
         shutil.rmtree(tmp)
     tmp.mkdir()
 
-    # opening year and first residue year (0 = never), inside the counting domain
-    opening = np.zeros(shape_, "uint16")
+    # opening year (confirmed over two observed summers, amendment 1.0.4) and first residue year (0 = never), in the counting domain
+    observed = {y: (classes[y] > 0) & dom for y in years}
+    opening = confirmed_opening(classes, observed)
+    pending = first_detection_last_summer(classes, observed)
     residue = np.zeros(shape_, "uint16")
     for y in years:
-        c = classes[y]
-        observed = (c > 0) & dom
-        opening[(opening == 0) & observed & np.isin(c, (2, 3))] = y
-        residue[(residue == 0) & observed & (c == 3)] = y
-    for name, arr in (("annee-ouverture", opening), ("annee-residus", residue)):
-        write_geotiff(tmp / f"{name}.tif", arr, transform, 32629, nodata=0, tags={"definition": "premier été", "run_classes": summary["run_id"]})
+        residue[(residue == 0) & observed[y] & (classes[y] == 3)] = y
+    write_geotiff(tmp / "ouverture-a-confirmer.tif", pending.astype("uint8"), transform, 32629, nodata=None,
+                  tags={"definition": f"classé 2 ou 3 pour la première fois à l'été {years[-1]}, à confirmer", "run_classes": summary["run_id"]})
+    for name, arr, definition in (("annee-ouverture", opening, "premier été d'une ouverture confirmée l'été observé suivant"),
+                                  ("annee-residus", residue, "premier été classé résidus")):
+        write_geotiff(tmp / f"{name}.tif", arr, transform, 32629, nodata=0, tags={"definition": definition, "run_classes": summary["run_id"]})
         img = np.zeros((*shape_, 4), "uint8")
         for i, y in enumerate(years):
             img[arr == y] = rgba(YEAR_COLORS[i])
+        if name == "annee-ouverture":                  # openings of the last summer, still to be confirmed, in its colour
+            img[pending] = rgba(YEAR_COLORS[-1])
         Image.fromarray(img).save(tmp / f"{name}.png", optimize=True)
 
     # display copies of the yearly class maps in the colours of the curves (the published class maps are unchanged)
@@ -117,14 +123,17 @@ def main():
         row = {"de": prev, "a": y, "observe_deux_etes_ha": float(both.sum() * cell_ha)}
         for k, (label, _) in CHANGE.items():
             row[f"t{k}_ha"] = float((ch == k).sum() * cell_ha)
-        row["ouverture_annee_ha"] = float((opening == y).sum() * cell_ha)
+        row["ouverture_annee_ha"] = None if y == years[-1] else float((opening == y).sum() * cell_ha)
         rows.append(row)
 
     # consistency with the published indicator: area opened in year y == nouvelle_exploitee_ha
     published = {r["annee"]: r["nouvelle_exploitee_ha"] for r in summary["surfaces"]}
     for r in rows:
-        if abs(r["ouverture_annee_ha"] - published[r["a"]]) > 1e-6:
+        if (r["ouverture_annee_ha"] is None) != (published[r["a"]] is None) or (
+                r["ouverture_annee_ha"] is not None and abs(r["ouverture_annee_ha"] - published[r["a"]]) > 1e-6):
             raise SystemExit(f"incohérence avec resume.json pour {r['a']}")
+    if abs(float(pending.sum() * cell_ha) - summary["a_confirmer"]["surface_ha"]) > 1e-6:
+        raise SystemExit("incohérence de l'ouverture à confirmer")
     already = float((opening == first).sum() * cell_ha)
     if abs(already - summary["surfaces"][0]["exploitee_cumulee_ha"]) > 1e-6:
         raise SystemExit("incohérence de l'empreinte initiale")
@@ -133,17 +142,19 @@ def main():
     with (tmp / "evolution.csv").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(",".join(cols) + "\n")
         for r in rows:
-            fh.write(",".join(f"{r[c]:.4f}" if isinstance(r[c], float) else str(r[c]) for c in cols) + "\n")
+            fh.write(",".join("" if r[c] is None else f"{r[c]:.4f}" if isinstance(r[c], float) else str(r[c]) for c in cols) + "\n")
     legend = {"annees": years, "couleurs_annees": YEAR_COLORS[:len(years)], "couleurs_classes": {str(k): v for k, v in DISPLAY.items()},
               "changements": {str(k): {"nom": v[0], "couleur": v[1]} for k, v in CHANGE.items()},
-              "deja_exploite_ha": already, "transitions": rows}
+              "deja_exploite_ha": already, "a_confirmer_ha": float(pending.sum() * cell_ha),
+              "regle_ouverture": "ouverture confirmée : classes 2 ou 3 l'été y et au prochain été observé (amendement 1.0.4)", "transitions": rows}
     (tmp / "evolution.json").write_text(json.dumps(legend, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     me = Path(__file__).resolve()
     manifest = {
         "derive_de": summary["run_id"],
         "amendement_sha256": sha(CASE / "amendement-1.0.2.json"),
-        "amendements_sha256": {v: sha(CASE / f"amendement-{v}.json") for v in ("1.0.2", "1.0.3")},
+        "amendements_sha256": {v: sha(CASE / f"amendement-{v}.json") for v in ("1.0.2", "1.0.3", "1.0.4")},
         "code": {"path": str(me.relative_to(ROOT)).replace("\\", "/"), "sha256": sha(me)},
+        "code_partage": {"path": "src/nasa_in_mining/mining/cumul.py", "sha256": sha(ROOT / "src/nasa_in_mining/mining/cumul.py")},
         "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
         "inputs": {p.name: sha(p) for p in list(srcs.values()) + [OUT / "domaine.geojson", OUT / "resume.json"]},
         "outputs": {p.name: sha(p) for p in sorted(tmp.iterdir()) if p.is_file()},
