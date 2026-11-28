@@ -1,0 +1,36 @@
+{
+  "version": "1.0.5",
+  "date": "2026-11-28",
+  "avant": "Rédigé après le calcul corrigé non publié 20261128T180027934467Z et le repli publié 20261128T183104713208Z (amendement 1.0.4), avant tout téléchargement des scènes 2019 de l'autre catalogue et tout calcul.",
+  "objet": "Réintégrer les étés 2015–2017 dans l'empreinte cumulée (demande du propriétaire du projet, 28 novembre 2026), en corrigeant l'écart radiométrique entre catalogues au lieu de compter sur les seules étiquettes.",
+  "hypotheses": {
+    "H1_ecart_lineaire": "L'écart entre le catalogue Planetary Computer (Sen2Cor, baseline 02.12) et la série Earth Search est, pour chaque bande, une transformation linéaire de la réflectance (gain et décalage), la même pour toutes les dates traitées en 02.12. Justification : toutes les scènes Planetary Computer utilisées (2015–2019) portent la même baseline 02.12, produite en 2020–2021 par le même traitement.",
+    "H2_stabilite": "Cette transformation, estimée sur 2018, s'applique à 2015–2017. Elle est contrôlée sur une année indépendante (2019), non utilisée pour l'estimer.",
+    "H3_terrain": "Sans donnée terrain ni de l'exploitant, les zones de contrôle 1, 4, 5 et 6 sont tenues pour déjà remaniées en 2015 d'après la photo-interprétation (amendement 1.0.4).",
+    "parametres_supposes": "Aucun paramètre minier externe (densité, épaisseur, tonnage) n'intervient : l'étude reste une mesure de surfaces."
+  },
+  "harmonisation": {
+    "donnees": "Les trois dates de 2018 présentes dans les deux catalogues (16 juin, 16 juillet, 15 août 2018). Pour chaque bande, pixels de l'emprise clairs dans les deux versions (SCL 4, 5 ou 6) et non nuls.",
+    "methode": "Appariement des quantiles : percentiles 1 à 99 de la réflectance Planetary Computer et de la réflectance Earth Search, les trois dates réunies ; droite des moindres carrés des seconds sur les premiers (gain, décalage). Insensible aux petits décalages géométriques entre les deux traitements.",
+    "application": "Réflectance corrigée = gain × réflectance + décalage, appliquée à toutes les scènes Planetary Computer (étés 2015–2017 et raccords 2018 et 2019) avant le calcul des variables. Les scènes Earth Search ne changent pas.",
+    "publie": "Gains et décalages par bande dans resume.json."
+  },
+  "apprentissage": "Inchangé par rapport au calcul corrigé de l'amendement 1.0.4 : étiquettes agent-3 et copies des rectangles 2018 sur le composite de raccord 2018 (harmonisé), un lieu = un groupe de validation croisée.",
+  "raccord_2019": {
+    "objet": "Contrôle indépendant de l'harmonisation.",
+    "donnees": "Scènes Planetary Computer des trois mêmes dates que le composite 2019 publié (21 juin, 21 juillet, 20 août 2019), harmonisées, classées avec le même modèle et comparées aux classes 2019 issues d'Earth Search.",
+    "pixels": "Domaine observé dans les deux versions, hors de tout rectangle d'étiquettes de toutes les années (aucun lieu d'apprentissage)."
+  },
+  "criteres_publication": {
+    "1_raccord_2019": "|écart relatif| ≤ 10 % pour les résidus, ≤ 5 % pour l'empreinte de l'année (classes 2 ou 3) et ≤ 20 % pour la surface remaniée lisse : seuils identiques à ceux de l'amendement 1.0.4, appliqués à 2019.",
+    "2_zones_controle": "Inchangé : au moins 50 % de la surface observée en 2015 des zones 1, 4, 5 et 6 classée 2 ou 3 en 2015.",
+    "3_validation_croisee": "Inchangé : exactitude globale ≥ 0,75.",
+    "decision": "Publication de la série 2015–2025 (empreinte cumulée à partir de 2015, règle des deux étés) si les trois critères sont satisfaits. Sinon, rien n'est publié et le repli de l'amendement 1.0.4 reste en ligne.",
+    "raccord_2018": "Toujours calculé et publié, mais non décisif : l'harmonisation y est estimée."
+  },
+  "limites": [
+    "H1 et H2 sont des hypothèses : le raccord 2019 les contrôle sur une seule année et sur les mêmes trois dates d'été.",
+    "Les étiquettes restent celles de l'agent, non relues par une personne.",
+    "Les écarts entre catalogues propres à une date (aérosols) ne sont pas corrigés par une transformation commune."
+  ]
+}
