@@ -1,0 +1,74 @@
+{
+ "source": "cases/benguerir-suivi-surfaces/output/evolution/annee-ouverture.tif (calcul 20261128T163659827801Z)",
+ "source_sha256": "b27bbd2de5552bf0eed9a0769944b7275f8dfba402f49dbcdc433f9d7a986797",
+ "raster": "zones-controle-1.0.4.tif",
+ "raster_sha256": "f411cfc899b05fd71e62173feabcdf3ca01b5d3ab5c80956060ec8422b16aadf",
+ "zones": [
+  {
+   "id": 1,
+   "annee_ouverture_1_0_3": 2016,
+   "surface_ha": 31.560000000000002,
+   "box": [
+    772,
+    948,
+    850,
+    1038
+   ]
+  },
+  {
+   "id": 2,
+   "annee_ouverture_1_0_3": 2016,
+   "surface_ha": 23.05,
+   "box": [
+    980,
+    674,
+    1114,
+    778
+   ]
+  },
+  {
+   "id": 3,
+   "annee_ouverture_1_0_3": 2016,
+   "surface_ha": 20.32,
+   "box": [
+    1134,
+    1381,
+    1169,
+    1622
+   ]
+  },
+  {
+   "id": 4,
+   "annee_ouverture_1_0_3": 2017,
+   "surface_ha": 46.42,
+   "box": [
+    736,
+    997,
+    837,
+    1099
+   ]
+  },
+  {
+   "id": 5,
+   "annee_ouverture_1_0_3": 2017,
+   "surface_ha": 43.33,
+   "box": [
+    645,
+    946,
+    790,
+    1000
+   ]
+  },
+  {
+   "id": 6,
+   "annee_ouverture_1_0_3": 2017,
+   "surface_ha": 26.69,
+   "box": [
+    727,
+    879,
+    814,
+    942
+   ]
+  }
+ ]
+}

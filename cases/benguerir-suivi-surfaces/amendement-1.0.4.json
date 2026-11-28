@@ -1,0 +1,41 @@
+{
+  "version": "1.0.4",
+  "date": "2026-11-28",
+  "avant": "Rédigé après le calcul publié 20261128T163659827801Z (amendement 1.0.3) et son diagnostic, avant les nouvelles étiquettes et avant tout calcul du modèle amendé.",
+  "objet": "Corriger la sous-détection des surfaces minières sur les images 2015–2017 et l'accumulation des erreurs ponctuelles dans l'empreinte cumulée (demande du propriétaire du projet, 28 novembre 2026).",
+  "diagnostic": {
+    "ouvertures_2016_2017": "744 et 777 ha « ouverts » en 2016 et 2017, dont 669 et 724 ha classés « hors exploitation » en 2015. Les plus grandes zones ont le même aspect de 2015 à 2025 (anciens cordons en rangées) : surfaces déjà remaniées, non reconnues sur les images de l'autre catalogue.",
+    "raccord_2018": "À dates égales, l'autre catalogue fait passer 370 ha de résidus en « hors exploitation » et réduit la surface lisse de 69 %.",
+    "ouvertures_ponctuelles": "Seuls 30 % des pixels « ouverts » en 2019 sont encore miniers l'été suivant : un pixel classé minier une seule fois entre aujourd'hui dans l'empreinte cumulée."
+  },
+  "apprentissage": {
+    "raccord": "Les rectangles d'étiquettes de 2018 sont aussi échantillonnés sur le composite 2018 de l'autre catalogue (mêmes dates, même terrain). Chaque copie appartient au même groupe de validation croisée que son rectangle d'origine, pour qu'aucun pixel ne serve à la fois à l'apprentissage et au contrôle.",
+    "etiquettes_2015_2017": "Version agent-3 : ajout de rectangles sur les composites 2015, 2016 et 2017 (fond-ete-YYYY.png), par photo-interprétation de l'agent, sans modifier les rectangles existants. Au moins les classes 1 et 3 chaque année, et les classes 2 et 4 là où elles se reconnaissent. Aucun rectangle ne touche une zone de contrôle ni ne s'en approche à moins de 20 pixels. Ces rectangles sont tracés après avoir vu les classes du calcul 1.0.3, ce qui est déclaré ici.",
+    "inchange": "Classes, variables, forêt aléatoire (300 arbres, min_samples_leaf 2, classes équilibrées), graine, plafond de 1 500 pixels par rectangle, filtre majoritaire 3 × 3, domaine de comptage."
+  },
+  "regle_cumul": {
+    "definition": "Un pixel entre dans l'empreinte exploitée l'été y s'il est classé 2 ou 3 l'été y et aussi au prochain été où il est observé. L'année d'ouverture est le premier été y qui remplit cette condition.",
+    "dernier_ete": "Pour le dernier été de la série, la confirmation n'existe pas encore : les pixels classés 2 ou 3 pour la première fois sont publiés à part comme « ouverture à confirmer » et n'entrent pas dans l'empreinte cumulée ; nouvelle_exploitee_ha est nulle pour cet été.",
+    "inchange": "Les cartes de classes annuelles, les surfaces de résidus, de surface lisse et d'installations, et les cartes de changements entre deux étés consécutifs ne sont pas filtrées. La carte de l'année des résidus garde la règle 1.0.2."
+  },
+  "zones_controle": {
+    "fichier": "zones-controle-1.0.4.tif et zones-controle-1.0.4.json, produits par scripts/build_zones_controle.py à partir de la carte d'ouverture du calcul 1.0.3 : les trois plus grandes zones ouvertes en 2016 puis en 2017.",
+    "examen_visuel": "Zones 1, 4, 5 et 6 : anciens cordons en rangées au même aspect de 2015 à 2025, donc déjà remaniés en 2015. Zones 2 et 3 : aspect partiellement modifié entre 2015 et 2018 (surface claire qui s'étend, bande claire le long d'une piste) ; elles sont seulement décrites."
+  },
+  "criteres_publication": {
+    "1_raccord": "Été 2018, pixels du domaine observés dans les deux versions et hors de tout rectangle d'étiquettes de 2018 : |écart relatif| ≤ 10 % pour les résidus, ≤ 5 % pour l'empreinte de l'année (classes 2 ou 3) et ≤ 20 % pour la surface remaniée lisse.",
+    "2_zones_controle": "Au moins 50 % de la surface observée en 2015 des zones 1, 4, 5 et 6 classée 2 ou 3 en 2015.",
+    "3_validation_croisee": "Exactitude globale en validation croisée par groupes d'au moins 0,75 (0,789 avant amendement).",
+    "decision": "Publication si les trois critères sont satisfaits. Sinon, rien n'est publié de ce modèle et le calcul reste dans runs/."
+  },
+  "repli": "Si un critère échoue, le modèle 1.0.3 reste publié ; un calcul de repli appliquerait la règle de cumul ci-dessus en faisant partir l'empreinte cumulée de 2018, les étés 2015–2017 restant affichés comme cartes indicatives hors cumul.",
+  "indicateurs_rapportes_non_decisifs": {
+    "liste": "Ouvertures 2016 et 2017 comparées à la moyenne 2019–2024 ; scores de validation croisée sur les seuls rectangles 2015–2017 ; zones 2 et 3 ; écarts des surfaces 2018–2025 par rapport au calcul 1.0.3.",
+    "raison": "Les ouvertures annuelles sont le résultat cherché : en faire un critère reviendrait à choisir le modèle d'après le chiffre attendu."
+  },
+  "limites": [
+    "Les étiquettes restent celles de l'agent, non relues par une personne ; les nouvelles le sont après examen du calcul 1.0.3.",
+    "Le nouveau modèle reclasse aussi 2018–2025 : toutes les surfaces publiées peuvent changer.",
+    "La règle de cumul retarde d'un été la prise en compte d'une ouverture réelle et ignore une surface ouverte puis remblayée en moins d'un an."
+  ]
+}
