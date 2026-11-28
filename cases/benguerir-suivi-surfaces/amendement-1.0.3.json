@@ -1,0 +1,42 @@
+{
+  "version": "1.0.3",
+  "date": "2026-11-28",
+  "avant": "Rédigé après consultation des seules métadonnées des catalogues (dates, satellites, orbites, nuages de tuile), avant tout téléchargement de pixels 2015–2017 et tout calcul.",
+  "objet": "Ajouter les étés 2015, 2016 et 2017 à la série annuelle (demande du propriétaire du projet, 28 novembre 2026).",
+  "source": {
+    "catalogue": "Microsoft Planetary Computer, collection sentinel-2-l2a (accès anonyme ; jeton SAS de courte durée gardé en mémoire, jamais écrit).",
+    "raison": "Le catalogue Earth Search utilisé pour 2018–2025 ne contient aucune scène de la tuile 29SPR en été 2015 et 2016 et, en 2017, seulement Sentinel‑2B (vérifié le 28 novembre 2026).",
+    "traitement": "Baseline 02.12 (Sen2Cor, retraitement 2020–2021), identique pour toutes les scènes 2015–2018 de ce catalogue sur la tuile. Pas de décalage additif pour les baselines < 04.00 : réflectance = DN / 10000, comme pour la série 2018–2025.",
+    "harmonisation": "Aucune correction radiométrique. La série 2018–2025 mélange déjà les baselines 02.08 à 05.11 sans correction ; l'effet du catalogue est mesuré par le raccord 2018 ci-dessous."
+  },
+  "selection": {
+    "regle_inchangee": "Sentinel‑2A uniquement, tuile 29SPR, ancres 15 juin, 15 juillet et 15 août, rayon ±6 jours ; choisir la plus faible fraction nuageuse de tuile, puis la plus proche de l'ancre, puis l'identifiant.",
+    "ajouts_pour_2015_2017": [
+      "Orbite relative 137 uniquement (celle de toutes les scènes 2018–2025) : même géométrie de visée.",
+      "Scène admissible seulement si la fraction nuageuse de tuile est ≤ 20 %.",
+      "Si une ancre n'a aucune scène admissible à ±6 jours, élargir à ±16 jours, entre le 1er juin et le 30 septembre, sans reprendre une scène déjà choisie.",
+      "Si une ancre reste sans scène (été 2015 : Sentinel‑2A n'acquiert la tuile qu'à partir du 12 juillet), la remplacer par l'ancre du 15 septembre (±6 jours), saison encore sèche à Benguerir."
+    ],
+    "raison": "Avant juillet 2017, un seul satellite : la règle d'origine aurait retenu en 2016 des scènes couvertes à 78–90 % et, en 2015, aucune scène de juin."
+  },
+  "raccord_2018": {
+    "objet": "Mesurer l'effet du changement de catalogue sur les surfaces, à dates identiques.",
+    "methode": "Recalculer l'été 2018 à partir des scènes Planetary Computer des trois mêmes dates que la série publiée (16 juin, 16 juillet, 15 août 2018), le classer avec le même modèle, et comparer aux classes 2018 issues d'Earth Search, sur les pixels du domaine observés dans les deux versions.",
+    "mesures": "Accord pixel à pixel ; écart relatif des surfaces de résidus (classe 3) et de l'empreinte exploitée de l'année (classes 2 ou 3) ; matrice de passage entre classes.",
+    "critere": "Les étés 2015–2017 ne sont publiés que si les deux écarts relatifs de surface sont ≤ 10 % en valeur absolue. Sinon, le calcul reste dans runs/ et une correction exigerait un nouvel amendement.",
+    "portee": "Le raccord isole l'effet du catalogue et du traitement ; il ne mesure ni l'exactitude des classes ni le transfert du modèle aux années sans étiquettes."
+  },
+  "modele": "Inchangé : mêmes étiquettes (2018–2025, version agent-2), mêmes variables, même graine. Le modèle est le même que celui de la série publiée ; les classes 2018–2025 doivent rester identiques pixel à pixel.",
+  "indicateurs": {
+    "exploitee_cumulee_ha": "Classes 2 ou 3 au moins une année entre la première année de la série (2015) et y. La surface « déjà exploitée » de référence devient celle de 2015.",
+    "nouvelle_exploitee_ha": "Accroissement annuel de l'empreinte cumulée, défini dès 2016.",
+    "residus_ha et remaniee_lisse_ha": "Inchangés."
+  },
+  "fonds": "Composites en couleurs naturelles des étés 2015–2017 rendus avec le même étirement que l'atlas optique (médiane des trois dates, DN / 4000, racine carrée, masque à deux dates claires).",
+  "historique": "Les résumés et manifestes du calcul publié précédent (20261128T132411882248Z, série 2018–2025) sont conservés dans cases/benguerir-suivi-surfaces/historique/ ; ses rasters restent dans l'historique Git.",
+  "limites": [
+    "Aucune étiquette sur 2015–2017 : le modèle y est appliqué par transfert, sans contrôle d'exactitude propre à ces années.",
+    "Une erreur de classement en 2015 entre dans l'empreinte cumulée de toutes les années suivantes.",
+    "L'été 2015 repose sur des dates de juillet à septembre, un mois plus tard que les autres étés."
+  ]
+}
