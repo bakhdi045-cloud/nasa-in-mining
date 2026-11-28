@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-28",
+  "objet": "Outil de suivi des changements de surface à la mine de Benguerir : surface de résidus (stériles déposés) cumulée sur le site et surface exploitée, année par année, par classification d'images par apprentissage automatique.",
+  "decision": {
+    "choix": "optique",
+    "donnees": "Sentinel-2 L2A (tuile 29SPR), composites d'été 2018–2025 du calcul optique S2-ef920fa68d4d18ae, scènes natives en cache vérifiées par SHA-256",
+    "raisons": [
+      "Résolution : bleu, vert, rouge et proche infrarouge à 10 m, contre 30 m pour les produits radar OPERA RTC-S1 ; les cordons de stériles et les fronts mesurent quelques dizaines de mètres.",
+      "Séparabilité thématique : la nature du matériau (phosphate mis à nu, marne de recouvrement, sol naturel, végétation, bâti) se lit dans les bandes visibles et infrarouges courtes. La rétrodiffusion bande C mesure surtout la rugosité et l'humidité ; dans les études radar du projet, le signal mêle rugosité, humidité, dépôts et excavations sans les distinguer.",
+      "Étiquetage : toute étiquette d'apprentissage se trace par photo-interprétation d'images optiques ; avec le radar, il faudrait de toute façon l'optique pour étiqueter.",
+      "Archive : étés sans nuages à Benguerir (climat semi-aride), 32 scènes 2018–2025 déjà en cache ; extension possible à 2016–2017 (Sentinel-2) et avant 2015 (Landsat, 30 m).",
+      "Géométrie : pas de repliement ni d'ombre radar sur les talus des fosses."
+    ],
+    "radar_garde_pour": "Contrôle indépendant ultérieur des changements (insensible aux nuages et à l'éclairement) ; non utilisé dans les entrées de ce protocole."
+  },
+  "grille": { "epsg": 32629, "pas_m": 10, "emprise": [602280, 3559260, 618600, 3579580], "forme": [2032, 1632] },
+  "composite": "Par année, médiane par bande des trois scènes d'été du calcul optique (rôle « composite »), observations claires SCL 4, 5, 6, au moins deux dates. Bandes 10 m natives ; SWIR 20 m répétés sur la grille de 10 m. Réflectance = DN / 10000.",
+  "variables": [
+    "bleu, vert, rouge, proche infrarouge, SWIR 1,6 µm, SWIR 2,2 µm",
+    "NDVI ; (SWIR1,6 − PIR)/(SWIR1,6 + PIR) ; SWIR2,2 / SWIR1,6 ; (rouge − bleu)/(rouge + bleu) ; brillance moyenne",
+    "texture : écart-type local de la brillance en fenêtres 3×3 et 9×9 ; moyenne locale 9×9 ; amplitude du gradient",
+    "écart-type de la brillance entre les dates d'été (instabilité intra-saison)"
+  ],
+  "classes": {
+    "1": { "nom": "Hors exploitation", "definition": "Sol naturel, steppe, cultures, végétation, villages : surface non remaniée par la mine." },
+    "2": { "nom": "Fosse et front actif", "definition": "Fond de tranchée et front d'avancement mis à nu dans l'année : extraction en cours ou très récente." },
+    "3": { "nom": "Résidus (stériles déposés)", "definition": "Verses et cordons de stériles remis en place après extraction, y compris les verses extérieures ; surface couverte de résidus." },
+    "4": { "nom": "Installations et stocks", "definition": "Usine, stocks de minerai, pistes larges, bâti industriel, centrales solaires, bassins." }
+  },
+  "etiquettes": {
+    "source": "Rectangles tracés par photo-interprétation des composites d'été à 10 m, dans cases/benguerir-suivi-surfaces/etiquettes.json, chacun daté de l'année de l'image interprétée.",
+    "statut": "Version 1 produite par l'agent de programmation, non vérifiée par une personne. Aucune donnée terrain, aucune donnée de l'exploitant. À relire et corriger par l'équipe ; toute révision crée une nouvelle version du fichier et un nouveau calcul.",
+    "regle": "Un rectangle ne contient qu'une classe, de façon visuellement non ambiguë à 10 m ; les zones de transition ne sont pas étiquetées. Rectangles répartis sur plusieurs années et plusieurs secteurs, sols naturels clairs inclus pour éviter la confusion avec les fronts."
+  },
+  "modele": {
+    "algorithme": "Forêt aléatoire (scikit-learn RandomForestClassifier), 300 arbres, feuilles d'au moins 2 pixels, poids de classes équilibrés, graine 20261128",
+    "echantillonnage": "Au plus 1 500 pixels tirés au hasard par rectangle (graine fixe)",
+    "application": "Même modèle appliqué à chaque composite annuel 2018–2025, puis filtre majoritaire 3×3",
+    "validation": "Validation croisée par groupes : chaque rectangle est un groupe, 5 plis (GroupKFold) ; exactitude globale, rappel, précision et F1 par classe, matrice de confusion. Cette validation mesure la cohérence avec les étiquettes de l'agent, pas l'exactitude terrain."
+  },
+  "domaine": "Comptage des surfaces dans les polygones miniers de Maus et al. (2022) intersectant l'emprise, élargis de 1 500 m, découpés à l'emprise ; la carte complète reste publiée.",
+  "indicateurs": {
+    "residus_ha": "Surface classée « Résidus » l'année y dans le domaine.",
+    "fosse_ha": "Surface classée « Fosse et front actif » l'année y.",
+    "exploitee_cumulee_ha": "Surface classée « Fosse et front actif » ou « Résidus » au moins une année entre 2018 et y (empreinte remaniée cumulée).",
+    "nouvelle_exploitee_ha": "Accroissement annuel de la surface exploitée cumulée.",
+    "remarque": "Les résidus extérieurs déposés sur un sol vierge entrent dans l'empreinte cumulée ; une fosse ouverte et remblayée entre deux étés n'est vue que par son état final."
+  },
+  "limites_annoncees": [
+    "Étiquettes de l'agent non vérifiées : les surfaces sont provisoires.",
+    "Pas d'échantillon de référence indépendant : aucune estimation de surface corrigée des erreurs (Olofsson et al., 2014) n'est possible tant qu'un échantillon n'est pas interprété par une personne.",
+    "Différences radiométriques entre années (baselines, humidité) pouvant déplacer les frontières de classes."
+  ]
+}
