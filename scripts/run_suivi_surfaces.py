@@ -153,6 +153,14 @@ def main():
         feats[y], valid[y] = features_for_year([s for s in scenes if s["year"] == y])
         print(f"  {y} : {valid[y].mean():.4f} de pixels valides", flush=True)
 
+    # two rectangles of the same year must not overlap: shared pixels would leak across validation folds
+    rects = labels["rectangles"]
+    for i, a in enumerate(rects):
+        for b in rects[i + 1:]:
+            A, B = a["box"], b["box"]
+            if a["annee"] == b["annee"] and A[0] < B[2] and B[0] < A[2] and A[1] < B[3] and B[1] < A[3]:
+                raise SystemExit(f"rectangles qui se recouvrent : {a['id']} et {b['id']}")
+
     # training sample
     rng = np.random.default_rng(SEED)
     X, yv, groups = [], [], []

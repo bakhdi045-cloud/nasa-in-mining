@@ -1,5 +1,5 @@
 {
-  "version": "agent-1",
+  "version": "agent-2",
   "statut": "Étiquettes provisoires tracées par l'agent de programmation par photo-interprétation des composites d'été à 10 m (ete-YYYY.png du calcul optique S2-ef920fa68d4d18ae). Non vérifiées par une personne ; aucune donnée terrain ni de l'exploitant.",
   "repere": "Rectangles en pixels de la grille de 10 m : [colonne min, ligne min, colonne max, ligne max], bornes max exclues ; colonne 0 = x 602280 m, ligne 0 = y 3579580 m (EPSG:32629).",
   "classes": {
@@ -40,7 +40,7 @@
       "box": [
         1065,
         1062,
-        1105,
+        1088,
         1088
       ],
       "note": "aire décapée claire"
@@ -388,7 +388,7 @@
       "box": [
         620,
         700,
-        690,
+        660,
         750
       ],
       "note": "aire claire et lisse"
@@ -488,6 +488,199 @@
         800
       ],
       "note": "sol naturel clair à l'est"
+    },
+    {
+      "id": "c01",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        120,
+        1180,
+        200,
+        1240
+      ],
+      "note": "steppe à l'ouest"
+    },
+    {
+      "id": "c02",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        400,
+        1300,
+        500,
+        1380
+      ],
+      "note": "steppe au sud de la route"
+    },
+    {
+      "id": "c03",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        600,
+        1760,
+        750,
+        1880
+      ],
+      "note": "steppe au sud"
+    },
+    {
+      "id": "c04",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        800,
+        1800,
+        950,
+        1890
+      ],
+      "note": "steppe au sud"
+    },
+    {
+      "id": "c05",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        1252,
+        490,
+        1290,
+        560
+      ],
+      "note": "collines gris-bleu au nord-est"
+    },
+    {
+      "id": "c06",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        1450,
+        560,
+        1580,
+        690
+      ],
+      "note": "sols rougeâtres sombres au nord-est"
+    },
+    {
+      "id": "c07",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        1370,
+        630,
+        1420,
+        690
+      ],
+      "note": "sol naturel sombre"
+    },
+    {
+      "id": "c08",
+      "annee": 2025,
+      "classe": 1,
+      "box": [
+        1450,
+        740,
+        1580,
+        850
+      ],
+      "note": "sol naturel clair à l'est"
+    },
+    {
+      "id": "c09",
+      "annee": 2018,
+      "classe": 1,
+      "box": [
+        420,
+        560,
+        520,
+        640
+      ],
+      "note": "steppe à l'ouest"
+    },
+    {
+      "id": "c10",
+      "annee": 2018,
+      "classe": 1,
+      "box": [
+        660,
+        390,
+        780,
+        440
+      ],
+      "note": "collines naturelles au nord"
+    },
+    {
+      "id": "c11",
+      "annee": 2018,
+      "classe": 3,
+      "box": [
+        560,
+        620,
+        600,
+        700
+      ],
+      "note": "cordons de stériles, panneau nord (nivelés ensuite)"
+    },
+    {
+      "id": "c12",
+      "annee": 2018,
+      "classe": 3,
+      "box": [
+        620,
+        650,
+        700,
+        750
+      ],
+      "note": "cordons de stériles, panneau nord"
+    },
+    {
+      "id": "c13",
+      "annee": 2018,
+      "classe": 3,
+      "box": [
+        460,
+        410,
+        540,
+        470
+      ],
+      "note": "verses extérieures en terrasses, lobe nord"
+    },
+    {
+      "id": "c14",
+      "annee": 2025,
+      "classe": 4,
+      "box": [
+        240,
+        1105,
+        320,
+        1170
+      ],
+      "note": "centrale solaire ouest"
+    },
+    {
+      "id": "c15",
+      "annee": 2025,
+      "classe": 4,
+      "box": [
+        205,
+        1250,
+        285,
+        1315
+      ],
+      "note": "complexe industriel à l'ouest"
+    },
+    {
+      "id": "c16",
+      "annee": 2018,
+      "classe": 2,
+      "box": [
+        908,
+        905,
+        935,
+        940
+      ],
+      "note": "aire claire et lisse"
     }
-  ]
+  ],
+  "revision": "agent-2 (28 novembre 2026) : après le calcul exploratoire 20261128T131329676046Z (exactitude croisée 0,74 ; classe « Installations » F1 0,03, sols naturels sombres pris pour des installations, moitié des surfaces lisses prises pour des résidus). Ajout de 16 rectangles ; aucun rectangle existant modifié. Version précédente : etiquettes-agent-1.json. Corrections d'erreurs de la version 1 : b25 (surface lisse) recouvrait b22 (résidus), ramené à [620,700,660,750] ; a03 recouvrait a02, ramené à [1065,1062,1088,1088] ; c05 réduit pour ne pas recouvrir b32. Règle ajoutée : deux rectangles d'une même année ne se recouvrent pas (contrôlé par le script)."
 }
