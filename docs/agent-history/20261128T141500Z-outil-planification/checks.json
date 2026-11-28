@@ -1,0 +1,18 @@
+{
+  "start_sha": "60931a5",
+  "commits_before_handoff": ["8be1b01 amendement 1.0.2 et script", "4e8073b rampe bleue, image par type", "f4a75f3 couleurs alignées", "41a0b6a copies d'affichage des classes"],
+  "branch": "feature/robustesse-benguerir",
+  "delivery": "local only: no push, no pull request",
+  "derived_from_run": "20261128T132411882248Z",
+  "checks": [
+    {"command": "python scripts/render_suivi_evolution.py", "status": "passed", "exit_code": 0, "notes": "63 fichiers ; cohérence avec resume.json vérifiée par le script"},
+    {"command": "node scripts/validate_palette.js (dataviz)", "status": "passed", "exit_code": 0, "notes": "par graphique, clair et sombre"},
+    {"command": "npx tsc --noEmit ; npm run build", "cwd": "web", "status": "passed", "exit_code": 0},
+    {"command": "npx vitest run", "cwd": "web", "status": "passed", "exit_code": 0, "notes": "41/41 after fixing the URL year and moving one app test to /etude"},
+    {"command": "npm run e2e (first)", "cwd": "web", "status": "failed", "exit_code": 1, "notes": "test assumed the right-hand summer of the curtain"},
+    {"command": "npm run e2e (final)", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/e2e.log", "notes": "26/26, autonomous end, port free"},
+    {"command": "python -m unittest tests.test_resultats", "status": "passed", "exit_code": 0, "notes": "7/7"},
+    {"command": "python -m unittest discover -s tests", "status": "not_run", "exit_code": null}
+  ],
+  "remaining_limits": ["agent labels not reviewed", "no error-adjusted areas", "yearly residue noise", "linear trend is descriptive, not a forecast", "no volumes or tonnages"]
+}

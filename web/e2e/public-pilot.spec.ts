@@ -24,5 +24,5 @@ test("the public pilot serves real map layers, dates and optical context", async
 
   await expect(page.getByRole("group", { name: "Langue" })).toHaveCount(0);
   await page.getByRole("link", { name: "Étude NISAR", exact: true }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:8799/");
+  await expect(page).toHaveURL("http://127.0.0.1:8799/etude");
 });

@@ -141,6 +141,7 @@ describe("states without data", () => {
 
   it("explains an API error instead of showing an empty page", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ error: "case_not_found", message: "no recorded case" }), { status: 404 })));
+    window.history.replaceState(null, "", "/etude");   // the home page is now the planning tool; the study lives at /etude
     render(<App />);
     await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
     expect(screen.getByText("case_not_found")).toBeInTheDocument();

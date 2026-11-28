@@ -40,7 +40,7 @@ test("étude de surface : cinq étapes et accessibilité sur ordinateur", async 
 test("surface study: numbers, dependencies and pending states match the recorded run; files are served", async ({ page }) => {
   const external = await offline(page);
   const data = await study(page);
-  await page.goto("/");
+  await page.goto("/etude");
   // optical support is counted per distinct optical pair
   const strict = data.evidence.optical.find((e: { mode: string }) => e.mode === "strict");
   await expect(page.locator("#step-comparison")).toContainText(`${strict.n_unique_optical_pairs} couple(s) Sentinel-2 distinct(s)`);
@@ -74,7 +74,7 @@ test("surface study: the v2 case stays readable and its optical dependency is st
 
 test("surface study: print keeps the map snapshot, limits and sources", async ({ page }) => {
   await offline(page);
-  await page.goto("/");
+  await page.goto("/etude");
   await expect(page.locator(".map__canvas canvas")).toHaveCount(1);
   await page.waitForTimeout(1500);
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));

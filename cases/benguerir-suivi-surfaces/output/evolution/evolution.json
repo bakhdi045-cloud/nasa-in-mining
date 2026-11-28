@@ -1,0 +1,129 @@
+{
+ "annees": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "couleurs_annees": [
+  "#8d969a",
+  "#c6dbef",
+  "#9ecae1",
+  "#6baed6",
+  "#4292c6",
+  "#2171b5",
+  "#08519c",
+  "#08306b"
+ ],
+ "couleurs_classes": {
+  "2": "#1baf7a",
+  "3": "#eb6834",
+  "4": "#6250d6"
+ },
+ "changements": {
+  "1": {
+   "nom": "Ouverture",
+   "couleur": "#2a78d6"
+  },
+  "2": {
+   "nom": "Mise en résidus",
+   "couleur": "#eb6834"
+  },
+  "3": {
+   "nom": "Nivellement ou décapage",
+   "couleur": "#1baf7a"
+  },
+  "4": {
+   "nom": "Retour à « hors exploitation »",
+   "couleur": "#7a7f82"
+  },
+  "5": {
+   "nom": "Installations nouvelles",
+   "couleur": "#6250d6"
+  }
+ },
+ "deja_exploite_ha": 4628.7,
+ "transitions": [
+  {
+   "de": 2018,
+   "a": 2019,
+   "observe_deux_etes_ha": 15779.69,
+   "t1_ha": 426.17,
+   "t2_ha": 245.61,
+   "t3_ha": 304.76,
+   "t4_ha": 88.05,
+   "t5_ha": 320.62,
+   "ouverture_annee_ha": 481.11
+  },
+  {
+   "de": 2019,
+   "a": 2020,
+   "observe_deux_etes_ha": 15512.23,
+   "t1_ha": 54.96,
+   "t2_ha": 292.91,
+   "t3_ha": 155.61,
+   "t4_ha": 559.42,
+   "t5_ha": 666.84,
+   "ouverture_annee_ha": 65.9
+  },
+  {
+   "de": 2020,
+   "a": 2021,
+   "observe_deux_etes_ha": 15512.23,
+   "t1_ha": 623.21,
+   "t2_ha": 127.89,
+   "t3_ha": 326.43,
+   "t4_ha": 11.34,
+   "t5_ha": 281.32,
+   "ouverture_annee_ha": 202.01
+  },
+  {
+   "de": 2021,
+   "a": 2022,
+   "observe_deux_etes_ha": 14078.69,
+   "t1_ha": 91.71000000000001,
+   "t2_ha": 149.17000000000002,
+   "t3_ha": 626.47,
+   "t4_ha": 288.19,
+   "t5_ha": 357.67,
+   "ouverture_annee_ha": 76.39
+  },
+  {
+   "de": 2022,
+   "a": 2023,
+   "observe_deux_etes_ha": 14078.73,
+   "t1_ha": 186.93,
+   "t2_ha": 608.76,
+   "t3_ha": 292.82,
+   "t4_ha": 177.93,
+   "t5_ha": 363.23,
+   "ouverture_annee_ha": 41.910000000000004
+  },
+  {
+   "de": 2023,
+   "a": 2024,
+   "observe_deux_etes_ha": 15779.65,
+   "t1_ha": 336.12,
+   "t2_ha": 572.14,
+   "t3_ha": 189.06,
+   "t4_ha": 63.34,
+   "t5_ha": 857.6800000000001,
+   "ouverture_annee_ha": 148.19
+  },
+  {
+   "de": 2024,
+   "a": 2025,
+   "observe_deux_etes_ha": 15779.65,
+   "t1_ha": 161.29,
+   "t2_ha": 270.81,
+   "t3_ha": 282.16,
+   "t4_ha": 159.0,
+   "t5_ha": 443.1,
+   "ouverture_annee_ha": 108.9
+  }
+ ]
+}

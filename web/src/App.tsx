@@ -233,5 +233,8 @@ export default function App() {
   if (path === "/optique") return <OpticalStudy />;
   if (path === "/volumes") return <VolumesScenario />;
   if (path === "/suivi") return <SuiviSurfaces />;
-  return <RecordedCases />;
+  if (path === "/etude") return <RecordedCases />;
+  // the home page is the planning tool; former study links (/?pair=…, /?view=case…) keep opening the NISAR study
+  const legacy = ["case", "run", "pair", "layer", "view", "study", "lang"].some((k) => new URLSearchParams(window.location.search).has(k));
+  return path === "" && !legacy ? <SuiviSurfaces /> : <RecordedCases />;
 }

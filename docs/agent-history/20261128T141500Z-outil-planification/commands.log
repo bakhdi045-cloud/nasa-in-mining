@@ -1,0 +1,11 @@
+# Journal des commandes (UTC, 28 novembre 2026), racine du dépôt sauf mention
+13:55Z  lecture de l'état Git, de web/src/state.tsx (paramètres d'URL de l'étude) et des tests qui ouvrent « / »
+13:58Z  amendement-1.0.2.json et scripts/render_suivi_evolution.py ; git commit 8be1b01 avant calcul
+13:59Z  python scripts/render_suivi_evolution.py -> 20 fichiers, contrôle de cohérence avec resume.json OK (4 628,7 ha)
+14:01Z  aperçu des cartes : rampe pêche illisible sur le sol, installations bruitées -> rampe bleue, une image par type (4e8073b) ; recalcul -> 55 fichiers
+14:03Z  node validate_palette.js (skill dataviz) : 3 teintes chaudes en échec ; palette de référence par graphique validée clair et sombre ; couleurs des changements alignées (f4a75f3), copies d'affichage des classes (41a0b6a) ; recalcul -> 63 fichiers
+14:08Z  web : charts.tsx, SuiviSurfaces.tsx (4 onglets), SiteNav (2 niveaux), App (accueil = outil, /etude), styles ; npx tsc --noEmit ; npm run build
+14:20Z  serveur local 8811 ; contrôle visuel des onglets
+14:21Z  npx vitest run -> 1 échec (URL sans l'été affiché) ; correction ; 1 échec (test d'application sur « / ») ; /etude ; 41/41
+14:23Z  npm run e2e -> 25 passés, 1 échec (hypothèse du test sur l'été à droite du rideau) ; correction ; npm run e2e -> 26/26, exit 0, fin autonome ; logs/e2e.log
+14:25Z  python -m unittest tests.test_resultats -> 7/7 ; captures

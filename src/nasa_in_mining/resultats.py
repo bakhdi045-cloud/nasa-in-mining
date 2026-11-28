@@ -321,7 +321,7 @@ def _monitoring(root: Path) -> dict | None:
                    "comparaison": "Validation croisée par groupes sur les étiquettes, sans échantillon de référence indépendant",
                    "validation": NO_FIELD},
         "run_id": summary.get("run_id"),
-        "page": "/suivi",
+        "page": "/",
         "image": None,
         "preuves": _files(base, "/api/suivi/", [("Surfaces par année", "surfaces.csv"), (f"Classes {last['annee']}", f"classes-{last['annee']}.tif"),
                                                ("Empreinte cumulée", "empreinte-cumulee.tif"), ("Résumé et validation", "resume.json"),
