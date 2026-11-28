@@ -1,0 +1,60 @@
+harmonisation : blue ×1.103 -0.0164, green ×1.085 -0.0154, red ×1.069 -0.0155, nir ×1.049 -0.0123, swir16 ×1.021 -0.0045, swir22 ×1.012 -0.0035
+composites et variables…
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2015 : 0.9965 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2016 : 0.9937 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2017 : 0.9942 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2018 : 1.0000 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2019 : 1.0000 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2020 : 0.9915 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2021 : 1.0000 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2022 : 0.7846 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2023 : 1.0000 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2024 : 1.0000 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+  2025 : 1.0000 de pixels valides
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:129: RuntimeWarning: Mean of empty slice
+  bright_dates = np.nanmean(stack, axis=1)
+échantillon : 128229 pixels, 77 rectangles, 61 groupes
+validation croisée : exactitude 0.797
+C:\Users\Elite\Desktop\EMINES\nasa\codetw2\nasa-in-mining\scripts\run_suivi_surfaces.py:155: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  union = unary_union([reproject(to_utm, shape(f["geometry"])) for f in data["features"]]).buffer(1500)
+  2015 : résidus 4236 ha, cumulée 3907 ha, ouverte —
+  2016 : résidus 3918 ha, cumulée 4263 ha, ouverte 356
+  2017 : résidus 4269 ha, cumulée 4698 ha, ouverte 435
+  2018 : résidus 4246 ha, cumulée 4956 ha, ouverte 258
+  2019 : résidus 4448 ha, cumulée 5080 ha, ouverte 124
+  2020 : résidus 3936 ha, cumulée 5143 ha, ouverte 63
+  2021 : résidus 4358 ha, cumulée 5297 ha, ouverte 154
+  2022 : résidus 3370 ha, cumulée 5333 ha, ouverte 36
+  2023 : résidus 3995 ha, cumulée 5389 ha, ouverte 56
+  2024 : résidus 4589 ha, cumulée 5510 ha, ouverte 121
+  2025 : résidus 4666 ha, cumulée 5510 ha, ouverte —
+raccord 2018 : accord 0.960, résidus +1.761%, empreinte -0.777%, lisse -21.891%, critère NON satisfait
+raccord 2019 : accord 0.954, résidus +0.388%, empreinte +2.743%, lisse +24.712%, critère NON satisfait
+zones de contrôle : 53.3% classés miniers en 2015 ; critères {'raccord': False, 'zones_controle': True, 'validation_croisee': True, 'raccord_decisif': 2019, 'tous': False}
+critères de l'amendement 1.0.4 non satisfaits : calcul écrit dans runs/, rien n'est publié
+{"run_id": "20261128T190229003129Z", "out": "cases\\benguerir-suivi-surfaces\\runs\\20261128T190229003129Z", "exactitude_cv": 0.7966450646889549, "criteres": {"raccord": false, "zones_controle": true, "validation_croisee": true, "raccord_decisif": 2019, "tous": false}, "duree_s": 898.5}
+exit 0

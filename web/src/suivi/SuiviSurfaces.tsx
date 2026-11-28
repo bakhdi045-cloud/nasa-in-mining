@@ -41,11 +41,13 @@ export interface Summary {
   scenes_par_annee?: Record<string, { id: string; date: string; catalogue: string }[]>;
   raccord_2018?: Raccord;
   a_confirmer?: { annee: number; surface_ha: number };
+  harmonisation?: Record<string, { gain: number; decalage: number }> | null;
+  raccord_2019?: Raccord;
   repli?: { apres_calcul: string; debut_cumul: number; definition: string;
     calcul_corrige: { criteres: Record<string, boolean>; raccord: Record<string, number>; zones_controle: number; validation_croisee: number;
       ouvertures_ha: Record<string, number | null> } } | null;
   regle_cumul?: string;
-  criteres?: { raccord: boolean; zones_controle: boolean; validation_croisee: boolean; tous: boolean };
+  criteres?: { raccord: boolean; zones_controle: boolean; validation_croisee: boolean; tous: boolean; raccord_decisif?: number };
   zones_controle?: { zones_decisives: number[]; seuil: number; part_miniere_premier_ete: number; satisfait: boolean;
     par_zone: Record<string, { observe_ha: number; part_miniere_premier_ete: number; annee_ouverture_confirmee_majoritaire: number }> };
 }
@@ -58,6 +60,15 @@ interface Raccord {
   passage_ha?: { ordre: number[]; lignes_earth_search_colonnes_planetary_computer: number[][] };
   critere: string;
   satisfait: boolean;
+}
+const n3 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const BANDES: Record<string, string> = { blue: "bleu", green: "vert", red: "rouge", nir: "proche infrarouge", swir16: "SWIR 1,6 µm", swir22: "SWIR 2,2 µm" };
+/** smooth reworked surface (class 2) in both versions of a bridge, published directly or read from its transition matrix */
+function lisseOf(r: Raccord): { a: number; b: number } | null {
+  if (r.lisse_ha) return { a: r.lisse_ha.earth_search, b: r.lisse_ha.planetary_computer };
+  if (!r.passage_ha) return null;
+  const m = r.passage_ha.lignes_earth_search_colonnes_planetary_computer, i = r.passage_ha.ordre.indexOf(2);
+  return i < 0 ? null : { a: m[i].reduce((x, v) => x + v, 0), b: m.reduce((x, row) => x + row[i], 0) };
 }
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const jour = (iso: string) => `${Number(iso.slice(8, 10))} ${MOIS[Number(iso.slice(5, 7)) - 1]}`;
@@ -236,6 +247,14 @@ export function SuiviSurfaces() {
   };
   const anciens = years.filter((y) => autreCatalogue(data, y));
   const rac = data.raccord_2018;
+  const harm = data.harmonisation ?? null;
+  // the bridge that decides publication (2019 with the harmonisation of amendment 1.0.5), and the one shown first
+  const decisiveYear = data.criteres?.raccord_decisif ?? (data.raccord_2019 ? 2019 : 2018);
+  const ctl = decisiveYear === 2019 && data.raccord_2019 ? data.raccord_2019 : rac;
+  const bridges = [
+    ...(rac ? [{ r: rac, year: 2018, role: harm ? "année d’estimation de la correction" : "" }] : []),
+    ...(data.raccord_2019 ? [{ r: data.raccord_2019, year: 2019, role: "contrôle indépendant" }] : []),
+  ];
   const homogeneRows = surf.filter((r) => !autreCatalogue(data, r.annee));
   // openings inside the single-catalogue series (the first year of that series also carries the catalogue change)
   const homogeneOpen = homogeneRows.slice(1).filter((r) => r.nouvelle_exploitee_ha !== null);
@@ -254,11 +273,9 @@ export function SuiviSurfaces() {
   const openValues = openYears.map((y) => surf.find((r) => r.annee === y)!.nouvelle_exploitee_ha);
   const repli = data.repli;
   // smooth reworked surface (class 2) in both versions of 2018, from the transition matrix of the bridge
-  const lisse = rac?.lisse_ha ? { a: rac.lisse_ha.earth_search, b: rac.lisse_ha.planetary_computer } : rac?.passage_ha ? (() => {
-    const m = rac.passage_ha.lignes_earth_search_colonnes_planetary_computer, i = rac.passage_ha.ordre.indexOf(2);
-    return i < 0 ? null : { a: m[i].reduce((x, v) => x + v, 0), b: m.reduce((x, r) => x + r[i], 0) };
-  })() : null;
+  const lisse = ctl ? lisseOf(ctl) : null;
   const rupture = repli && anciens.length ? ` Étés ${anciens.join(", ")} : cartes indicatives, hors de l’empreinte cumulée (repli de l’amendement 1.0.4).`
+    : harm && ctl && anciens.length ? ` Étés ${anciens.join(", ")} : images d’un autre catalogue corrigées ; contrôle indépendant ${decisiveYear} : empreinte de l’année ${pctSigned(ctl.exploitee_annee_ha.ecart_relatif)}.`
     : rac && anciens.length ? ` Rupture de catalogue entre ${anciens[anciens.length - 1]} et ${anciens[anciens.length - 1] + 1} : à dates égales, l’empreinte de l’année ressort ${pctSigned(rac.exploitee_annee_ha.ecart_relatif)} avec l’ancien catalogue.` : "";
   const frise = (label: string, from: number, value: number, onChange: (y: number) => void, detail?: string) => (
     <DateTimeline label={label} unit="year" lanes={[{ id: "ete", label: "Été" }]} stepMs={1800} detail={detail}
@@ -462,6 +479,7 @@ export function SuiviSurfaces() {
     ["Empreinte cumulée (GeoTIFF)", API + "empreinte-cumulee.tif"], ["Domaine de comptage (GeoJSON)", API + "domaine.geojson"],
     ["Résumé et validation (JSON)", API + "resume.json"], ["Manifeste de la classification", API + "manifest.json"], ["Manifeste des cartes d’évolution", EVO + "manifest.json"],
     ...(rac ? [["Raccord 2018 : classes d’après l’autre catalogue (GeoTIFF)", API + "raccord-2018-classes.tif"] as [string, string]] : []),
+    ...(data.raccord_2019 ? [["Raccord 2019 : classes d’après l’autre catalogue (GeoTIFF)", API + "raccord-2019-classes.tif"] as [string, string]] : []),
   ];
   const donnees = (
     <>
@@ -505,23 +523,33 @@ export function SuiviSurfaces() {
           {data.regle_cumul ? " Un secteur compte comme ouvert l’été où il devient minier, à condition de l’être encore l’été observé suivant : les erreurs isolées d’un seul été n’entrent pas dans l’empreinte, et les ouvertures du dernier été restent à confirmer." : ""}{" "}
           L’optique a été préférée au radar : à 10 m, elle distingue la nature des surfaces, alors que la rétrodiffusion radar à 30 m mêle rugosité et humidité.</p>
         {rac && anciens.length ? <>
-          <h2 id="raccord">Raccord des catalogues (été 2018)</h2>
+          <h2 id="raccord">Raccord des catalogues</h2>
           <p>Les étés {anciens[0]}–{anciens[anciens.length - 1]} viennent du catalogue Planetary Computer : le catalogue des autres étés n’a pas d’images Sentinel‑2A
-            de ces années. Pour mesurer l’effet de ce changement, l’été 2018 a été recalculé à partir des mêmes dates prises dans ce catalogue et classé avec le même modèle.</p>
-          <table className="tool-table tool-table--small">
-            <caption>Été 2018, mêmes dates, deux catalogues (hectares, pixels observés dans les deux versions)</caption>
-            <thead><tr><th scope="col">Surface</th><th scope="col">Série publiée</th><th scope="col">Autre catalogue</th><th scope="col">Écart</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Résidus</th><td>{ha0.format(rac.residus_ha.earth_search)}</td><td>{ha0.format(rac.residus_ha.planetary_computer)}</td><td>{pctSigned(rac.residus_ha.ecart_relatif)}</td></tr>
-              <tr><th scope="row">Empreinte de l’année (lisse + résidus)</th><td>{ha0.format(rac.exploitee_annee_ha.earth_search)}</td><td>{ha0.format(rac.exploitee_annee_ha.planetary_computer)}</td><td>{pctSigned(rac.exploitee_annee_ha.ecart_relatif)}</td></tr>
-              {lisse ? <tr><th scope="row">Surface remaniée lisse</th><td>{ha0.format(lisse.a)}</td><td>{ha0.format(lisse.b)}</td><td className={Math.abs(lisse.b / lisse.a - 1) > 0.1 ? "tool-warn" : undefined}>{pctSigned(lisse.b / lisse.a - 1)}</td></tr> : null}
-            </tbody>
-          </table>
-          <p>Pixels classés de la même façon : <strong>{pct.format(rac.accord_pixels)}</strong>.{repli ? " Mesure du modèle publié ; les étés de l’autre catalogue restent hors de l’empreinte cumulée. " : ` Critère fixé avant le calcul : ${rac.critere} — ${rac.satisfait ? "satisfait" : "non satisfait"}. `}
-            Le raccord mesure l’effet du catalogue, pas l’exactitude des classes de ces étés.</p>
-          {lisse && Math.abs(lisse.b / lisse.a - 1) > 0.1 ? <p className="notice small">Avec l’autre catalogue, le modèle sous‑estime fortement la surface remaniée lisse et une partie de l’empreinte :
-            pour {anciens.join(", ")}, la surface lisse et l’empreinte sont probablement trop faibles.{repli ? " C’est pourquoi ces étés ne servent qu’à la lecture des cartes." : " Une partie de l’ouverture comptée en 2018 vient donc du changement de catalogue, pas des travaux."}
-            {" "}Les résidus sont plus stables ({pctSigned(rac.residus_ha.ecart_relatif)}).</p> : null}
+            de ces années. Pour mesurer l’effet de ce changement, des étés de la série sont recalculés à partir des mêmes dates prises dans ce catalogue et classés avec le même modèle.</p>
+          {harm ? <p>Correction appliquée (amendement 1.0.5) : pour chaque bande, réflectance corrigée = gain × réflectance + décalage, estimés sur les trois dates de 2018
+            présentes dans les deux catalogues ({Object.entries(harm).map(([b, v]) => `${BANDES[b] ?? b} ×${n3.format(v.gain)} ${v.decalage < 0 ? "−" : "+"}${n3.format(Math.abs(v.decalage))}`).join(" ; ")}).
+            L’été 2019, qui n’a pas servi à l’estimer, sert de contrôle indépendant.</p> : null}
+          {bridges.map(({ r, year, role }) => {
+            const ls = lisseOf(r);
+            return (
+              <div key={year}>
+                <table className="tool-table tool-table--small">
+                  <caption>Été {year}, mêmes dates, deux catalogues{role ? ` — ${role}` : ""} (hectares, pixels observés dans les deux versions)</caption>
+                  <thead><tr><th scope="col">Surface</th><th scope="col">Série publiée</th><th scope="col">Autre catalogue</th><th scope="col">Écart</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Résidus</th><td>{ha0.format(r.residus_ha.earth_search)}</td><td>{ha0.format(r.residus_ha.planetary_computer)}</td><td>{pctSigned(r.residus_ha.ecart_relatif)}</td></tr>
+                    <tr><th scope="row">Empreinte de l’année (lisse + résidus)</th><td>{ha0.format(r.exploitee_annee_ha.earth_search)}</td><td>{ha0.format(r.exploitee_annee_ha.planetary_computer)}</td><td>{pctSigned(r.exploitee_annee_ha.ecart_relatif)}</td></tr>
+                    {ls ? <tr><th scope="row">Surface remaniée lisse</th><td>{ha0.format(ls.a)}</td><td>{ha0.format(ls.b)}</td><td className={Math.abs(ls.b / ls.a - 1) > 0.2 ? "tool-warn" : undefined}>{pctSigned(ls.b / ls.a - 1)}</td></tr> : null}
+                  </tbody>
+                </table>
+                <p className="small">Pixels classés de la même façon : <strong>{pct.format(r.accord_pixels)}</strong>.
+                  {decisiveYear === year ? ` Critère fixé avant le calcul : ${r.critere} — ${r.satisfait ? "satisfait" : "non satisfait"}.` : ""}</p>
+              </div>
+            );
+          })}
+          <p>{repli ? "Mesure du modèle publié ; les étés de l’autre catalogue restent hors de l’empreinte cumulée. " : ""}Le raccord mesure l’effet du catalogue, pas l’exactitude des classes de ces étés.</p>
+          {lisse && Math.abs(lisse.b / lisse.a - 1) > 0.2 ? <p className="notice small">Avec l’autre catalogue, le modèle sous‑estime fortement la surface remaniée lisse :
+            pour {anciens.join(", ")}, la surface lisse et l’empreinte sont probablement trop faibles.{repli ? " C’est pourquoi ces étés ne servent qu’à la lecture des cartes." : " Une partie de l’ouverture comptée en " + (anciens[anciens.length - 1] + 1) + " peut venir du changement de catalogue."}</p> : null}
         </> : null}
         {repli ? <>
           <h2 id="repli">Correction tentée, puis repli (amendement 1.0.4)</h2>
@@ -533,10 +561,11 @@ export function SuiviSurfaces() {
           <p>Repli appliqué : {repli.definition}</p>
         </> : null}
         {data.criteres && !repli ? <>
-          <h2 id="criteres">Critères de publication (amendement 1.0.4)</h2>
+          <h2 id="criteres">Critères de publication (amendement {data.harmonisation ? "1.0.5" : "1.0.4"})</h2>
           <p>Fixés avant le calcul ; ce modèle n’est publié que s’ils sont tous satisfaits.</p>
           <ul>
-            <li>Raccord des catalogues en 2018, hors des rectangles d’étiquettes : {data.criteres.raccord ? "satisfait" : "non satisfait"}.</li>
+            <li>Raccord des catalogues en {decisiveYear}{decisiveYear === 2019 ? " (contrôle indépendant de la correction), hors de tout rectangle d’étiquettes" : ", hors des rectangles d’étiquettes"} :
+              {" "}{data.criteres.raccord ? "satisfait" : "non satisfait"}.</li>
             {data.zones_controle ? <li>Zones de contrôle déjà remaniées en {first} (zones {data.zones_controle.zones_decisives.join(", ")}) :
               {" "}{pct.format(data.zones_controle.part_miniere_premier_ete)} classées minières en {first}, seuil {pct.format(data.zones_controle.seuil)} — {data.zones_controle.satisfait ? "satisfait" : "non satisfait"}.</li> : null}
             <li>Validation croisée par groupes : {pct.format(data.validation.exactitude_globale)}, seuil 75 % — {data.criteres.validation_croisee ? "satisfait" : "non satisfait"}.</li>

@@ -1,0 +1,9 @@
+# Commandes réellement exécutées (28 novembre 2026, heures UTC approximatives), depuis la racine du dépôt
+18:55Z  vérification Planetary Computer : scènes 2019 et 2020 en baseline 02.12, 2021 en 03.00 (script de travail)
+18:57Z  git commit amendement-1.0.5.json -> d2594ca (avant téléchargement et calcul)
+18:58Z  .venv/Scripts/python.exe scripts/fetch_suivi_etes_anciens.py -> 3 scènes raccord-2019 ; relance --offline (logs/fetch.log)
+19:00Z  essai de fit_harmonisation sur les trois dates 2018 (gains 1,012 à 1,103)
+19:02Z  git commit run_suivi_surfaces.py, fetch_suivi_etes_anciens.py, scenes-anciennes.json ; copie des résumés du repli dans historique/
+19:02Z  .venv/Scripts/python.exe scripts/run_suivi_surfaces.py --publish -> 20261128T190229003129Z, critère du raccord 2019 non satisfait, écrit dans runs/ (logs/run_suivi_surfaces.log)
+19:05Z  interface : correction et raccords ; npm test -> 45/45
+19:20Z  npx playwright test -> 26/26 (logs/e2e.log) ; python -m unittest tests.test_resultats tests.test_cumul -> 10/10

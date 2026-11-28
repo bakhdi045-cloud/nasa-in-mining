@@ -1,0 +1,18 @@
+{
+  "tache": "Réintégration de 2015–2017 par correction des catalogues (amendement 1.0.5)",
+  "date": "2026-11-28",
+  "branche": "feature/robustesse-benguerir",
+  "commits": {"amendement": "d2594ca", "harmonisation_et_raccord_2019": "voir git log après d2594ca", "interface_tests_passation": "commit suivant"},
+  "calcul": {"run_id": "20261128T190229003129Z", "publie": false,
+    "raccord_2019_decisif": {"residus": "+0,4 % (≤ 10 %)", "empreinte": "+2,7 % (≤ 5 %)", "lisse": "+24,7 % (≤ 20 %) : échec"},
+    "raccord_2018_estimation": {"residus": "+1,8 %", "empreinte": "−0,8 %", "lisse": "−21,9 %"},
+    "zones_controle": "53,3 % (≥ 50 %)", "validation_croisee": 0.797},
+  "publication_en_ligne": "inchangée : repli 20261128T183104713208Z (amendement 1.0.4)",
+  "controles": [
+    {"nom": "output/ inchangé", "resultat": "git status vide sur cases/benguerir-suivi-surfaces/output", "statut": "ok"},
+    {"nom": "vitest", "resultat": "45 / 45", "statut": "ok"},
+    {"nom": "playwright e2e", "resultat": "26 / 26", "statut": "ok"},
+    {"nom": "python tests.test_resultats + tests.test_cumul", "resultat": "10 / 10", "statut": "ok"}
+  ],
+  "nature": "Calcul terminé sur données réelles ; critères fixés avant le calcul appliqués sans modification ; hypothèses H1–H3 déclarées ; aucune validation terrain."
+}

@@ -440,7 +440,7 @@ def main():
     (tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.publish and not criteres["tous"] and not repli:
         out = CASE / f"runs/{run_id}"                    # amendment 1.0.4: nothing is published unless every criterion holds
-        print("critères de l'amendement 1.0.4 non satisfaits : calcul écrit dans runs/, rien n'est publié", flush=True)
+        print("critères de publication non satisfaits : calcul écrit dans runs/, rien n'est publié", flush=True)
     if out.exists():
         shutil.rmtree(out)
     tmp.rename(out)

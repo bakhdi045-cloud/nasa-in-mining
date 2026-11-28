@@ -1,0 +1,805 @@
+{
+ "run_id": "20261128T190229003129Z",
+ "nature": "carte par apprentissage sur étiquettes de l'agent, non vérifiée par une personne",
+ "protocole_sha256": "41e934daaf7782c6aa39abbeafe38a1152d384a8f9ea14a08201bc4211d4ca59",
+ "amendement_sha256": "fa3f8869005ebf4894cf17d202a81aa7f1ad9017c21466df34ac7c5d8126fb8c",
+ "amendements_sha256": {
+  "1.0.1": "fa3f8869005ebf4894cf17d202a81aa7f1ad9017c21466df34ac7c5d8126fb8c",
+  "1.0.3": "6b2cf0f171af9ae3722fd677ec69b301af3b7e2fba5cc0f0e3ba64e26d245a0f",
+  "1.0.4": "7b84eb60d1bf2464e8f74319c5d7a92972439d6946eda51be29b74befa201e60",
+  "1.0.5": "2bdfe52f9fc490ab75956b475cd0d31449ddad8dfc628d571f712f473acbce8a"
+ },
+ "harmonisation": {
+  "blue": {
+   "gain": 1.1032173573714614,
+   "decalage": -0.016440878493682535,
+   "pixels": 9843772,
+   "residu_max_quantiles": 0.002857435488916815
+  },
+  "green": {
+   "gain": 1.0854161348128906,
+   "decalage": -0.015429166635659386,
+   "pixels": 9843772,
+   "residu_max_quantiles": 0.003515611603025215
+  },
+  "red": {
+   "gain": 1.069071596798764,
+   "decalage": -0.015524739399836446,
+   "pixels": 9843772,
+   "residu_max_quantiles": 0.0019019139655783723
+  },
+  "nir": {
+   "gain": 1.0490572390156285,
+   "decalage": -0.012265796235926586,
+   "pixels": 9843772,
+   "residu_max_quantiles": 0.001334470190792525
+  },
+  "swir16": {
+   "gain": 1.0211749420843932,
+   "decalage": -0.004488828071156482,
+   "pixels": 2460943,
+   "residu_max_quantiles": 0.0010478938553785122
+  },
+  "swir22": {
+   "gain": 1.0116198603687954,
+   "decalage": -0.003512772625744266,
+   "pixels": 2460943,
+   "residu_max_quantiles": 0.0008797089559352544
+  }
+ },
+ "raccord_2019": {
+  "scenes": [
+   "S2A_MSIL2A_20190621T110621_R137_T29SPR_20201006T045333",
+   "S2A_MSIL2A_20190721T110631_R137_T29SPR_20201005T172236",
+   "S2A_MSIL2A_20190820T110621_R137_T29SPR_20201005T023640"
+  ],
+  "pixels_communs_ha": 13083.44,
+  "accord_pixels": 0.954417951242181,
+  "residus_ha": {
+   "earth_search": 3525.07,
+   "planetary_computer": 3538.73,
+   "ecart_relatif": 0.00387510035261707
+  },
+  "exploitee_annee_ha": {
+   "earth_search": 3903.03,
+   "planetary_computer": 4010.09,
+   "ecart_relatif": 0.027429971073755503
+  },
+  "lisse_ha": {
+   "earth_search": 377.96,
+   "planetary_computer": 471.36,
+   "ecart_relatif": 0.2471160969414754
+  },
+  "pixels": "hors de tout rectangle d'étiquettes",
+  "harmonise": true,
+  "passage_ha": {
+   "ordre": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "lignes_earth_search_colonnes_planetary_computer": [
+    [
+     8391.48,
+     1.48,
+     120.62,
+     60.06
+    ],
+    [
+     0.72,
+     303.32,
+     73.13,
+     0.79
+    ],
+    [
+     45.09,
+     159.44,
+     3309.03,
+     11.51
+    ],
+    [
+     80.46000000000001,
+     7.12,
+     35.95,
+     483.24
+    ]
+   ]
+  },
+  "critere": "|écart relatif| ≤ 10 % pour les résidus, ≤ 5 % pour l'empreinte de l'année et ≤ 20 % pour la surface remaniée lisse, hors de tout rectangle d'étiquettes",
+  "satisfait": false
+ },
+ "regle_cumul": "Ouverture confirmée : classes 2 ou 3 l'été y et au prochain été observé (amendement 1.0.4).",
+ "a_confirmer": {
+  "annee": 2025,
+  "surface_ha": 92.99,
+  "definition": "classé 2 ou 3 pour la première fois au dernier été ; à confirmer l'été suivant"
+ },
+ "zones_controle": {
+  "zones_decisives": [
+   1,
+   4,
+   5,
+   6
+  ],
+  "seuil": 0.5,
+  "part_miniere_premier_ete": 0.5330405405405405,
+  "par_zone": {
+   "1": {
+    "observe_ha": 31.560000000000002,
+    "part_miniere_premier_ete": 0.8776932826362485,
+    "annee_ouverture_confirmee_majoritaire": 2015
+   },
+   "2": {
+    "observe_ha": 23.01,
+    "part_miniere_premier_ete": 0.4324206866579748,
+    "annee_ouverture_confirmee_majoritaire": 2016
+   },
+   "3": {
+    "observe_ha": 20.32,
+    "part_miniere_premier_ete": 0.18651574803149606,
+    "annee_ouverture_confirmee_majoritaire": 2016
+   },
+   "4": {
+    "observe_ha": 46.42,
+    "part_miniere_premier_ete": 0.4954760878931495,
+    "annee_ouverture_confirmee_majoritaire": 2015
+   },
+   "5": {
+    "observe_ha": 43.33,
+    "part_miniere_premier_ete": 0.3874913454881145,
+    "annee_ouverture_confirmee_majoritaire": 2016
+   },
+   "6": {
+    "observe_ha": 26.69,
+    "part_miniere_premier_ete": 0.4271262645185463,
+    "annee_ouverture_confirmee_majoritaire": 2016
+   }
+  },
+  "satisfait": true
+ },
+ "criteres": {
+  "raccord": false,
+  "zones_controle": true,
+  "validation_croisee": true,
+  "raccord_decisif": 2019,
+  "tous": false
+ },
+ "etiquettes_version": "agent-3",
+ "etiquettes_sha256": "856c96a44298a37470235089f8a2796883d7b345bab0b368e021c609fe7b0cbb",
+ "repli": null,
+ "calcul_optique": "S2-ef920fa68d4d18ae",
+ "annees": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "classes": {
+  "1": "Hors exploitation",
+  "2": "Surface remaniée claire et lisse",
+  "3": "Résidus (stériles en cordons et verses)",
+  "4": "Installations et stocks"
+ },
+ "scenes_par_annee": {
+  "2015": [
+   {
+    "id": "S2A_MSIL2A_20150712T111036_R137_T29SPR_20210411T150152",
+    "date": "2015-07-12",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20150821T111056_R137_T29SPR_20210412T000839",
+    "date": "2015-08-21",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20150910T111106_R137_T29SPR_20210412T074204",
+    "date": "2015-09-10",
+    "catalogue": "planetary-computer"
+   }
+  ],
+  "2016": [
+   {
+    "id": "S2A_MSIL2A_20160606T110622_R137_T29SPR_20210211T170226",
+    "date": "2016-06-06",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20160716T110622_R137_T29SPR_20210212T050649",
+    "date": "2016-07-16",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20160805T110622_R137_T29SPR_20210212T112124",
+    "date": "2016-08-05",
+    "catalogue": "planetary-computer"
+   }
+  ],
+  "2017": [
+   {
+    "id": "S2A_MSIL2A_20170621T110651_R137_T29SPR_20210210T003850",
+    "date": "2017-06-21",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20170721T110621_R137_T29SPR_20210210T121213",
+    "date": "2017-07-21",
+    "catalogue": "planetary-computer"
+   },
+   {
+    "id": "S2A_MSIL2A_20170820T110651_R137_T29SPR_20210201T061803",
+    "date": "2017-08-20",
+    "catalogue": "planetary-computer"
+   }
+  ],
+  "2018": [
+   {
+    "id": "S2A_29SPR_20180616_1_L2A",
+    "date": "2018-06-16",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20180716_1_L2A",
+    "date": "2018-07-16",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20180815_0_L2A",
+    "date": "2018-08-15",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2019": [
+   {
+    "id": "S2A_29SPR_20190621_2_L2A",
+    "date": "2019-06-21",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20190721_1_L2A",
+    "date": "2019-07-21",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20190820_1_L2A",
+    "date": "2019-08-20",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2020": [
+   {
+    "id": "S2A_29SPR_20200615_0_L2A",
+    "date": "2020-06-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20200715_0_L2A",
+    "date": "2020-07-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20200814_1_L2A",
+    "date": "2020-08-14",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2021": [
+   {
+    "id": "S2A_29SPR_20210620_1_L2A",
+    "date": "2021-06-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20210720_1_L2A",
+    "date": "2021-07-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20210809_3_L2A",
+    "date": "2021-08-09",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2022": [
+   {
+    "id": "S2A_29SPR_20220615_0_L2A",
+    "date": "2022-06-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20220715_0_L2A",
+    "date": "2022-07-15",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20220814_0_L2A",
+    "date": "2022-08-14",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2023": [
+   {
+    "id": "S2A_29SPR_20230620_0_L2A",
+    "date": "2023-06-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20230720_0_L2A",
+    "date": "2023-07-20",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20230819_0_L2A",
+    "date": "2023-08-19",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2024": [
+   {
+    "id": "S2A_29SPR_20240614_0_L2A",
+    "date": "2024-06-14",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20240714_0_L2A",
+    "date": "2024-07-14",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20240813_0_L2A",
+    "date": "2024-08-13",
+    "catalogue": "earth-search"
+   }
+  ],
+  "2025": [
+   {
+    "id": "S2A_29SPR_20250621_1_L2A",
+    "date": "2025-06-21",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20250711_1_L2A",
+    "date": "2025-07-11",
+    "catalogue": "earth-search"
+   },
+   {
+    "id": "S2A_29SPR_20250820_1_L2A",
+    "date": "2025-08-20",
+    "catalogue": "earth-search"
+   }
+  ]
+ },
+ "fonds": {
+  "2015": "fond-ete-2015.png",
+  "2016": "fond-ete-2016.png",
+  "2017": "fond-ete-2017.png"
+ },
+ "raccord_2018": {
+  "scenes": [
+   "S2A_MSIL2A_20180616T110621_R137_T29SPR_20201011T224453",
+   "S2A_MSIL2A_20180716T110621_R137_T29SPR_20201011T162434",
+   "S2A_MSIL2A_20180815T110651_R137_T29SPR_20201011T020128"
+  ],
+  "pixels_communs_ha": 14926.210000000001,
+  "accord_pixels": 0.9604869554964053,
+  "residus_ha": {
+   "earth_search": 3970.0,
+   "planetary_computer": 4039.9300000000003,
+   "ecart_relatif": 0.017614609571788488
+  },
+  "exploitee_annee_ha": {
+   "earth_search": 4447.2300000000005,
+   "planetary_computer": 4412.6900000000005,
+   "ecart_relatif": -0.007766632263229012
+  },
+  "lisse_ha": {
+   "earth_search": 477.23,
+   "planetary_computer": 372.76,
+   "ecart_relatif": -0.21890912138801003
+  },
+  "pixels": "hors des rectangles d'étiquettes de 2018",
+  "harmonise": true,
+  "passage_ha": {
+   "ordre": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "lignes_earth_search_colonnes_planetary_computer": [
+    [
+     9595.86,
+     1.17,
+     78.78,
+     72.28
+    ],
+    [
+     3.0100000000000002,
+     323.53000000000003,
+     146.25,
+     4.44
+    ],
+    [
+     105.85000000000001,
+     46.01,
+     3803.4,
+     14.74
+    ],
+    [
+     103.7,
+     2.05,
+     11.5,
+     613.64
+    ]
+   ]
+  },
+  "critere": "|écart relatif| ≤ 10 % pour les résidus, ≤ 5 % pour l'empreinte de l'année et ≤ 20 % pour la surface remaniée lisse, hors des rectangles d'étiquettes de 2018",
+  "satisfait": false
+ },
+ "grille": {
+  "epsg": 32629,
+  "pas_m": 10,
+  "emprise": [
+   602280,
+   3559260,
+   618600,
+   3579580
+  ],
+  "forme": [
+   2032,
+   1632
+  ]
+ },
+ "domaine_ha": 15779.77,
+ "validation": {
+  "methode": "GroupKFold 5 plis, un lieu = un groupe (rectangles d'un même lieu et leurs copies sur le composite du raccord réunis)",
+  "pixels": 128229,
+  "exactitude_globale": 0.7966450646889549,
+  "par_classe": {
+   "1": {
+    "nom": "Hors exploitation",
+    "pixels": 48000,
+    "rectangles": 24,
+    "precision": 0.8333083888348425,
+    "rappel": 0.9279583333333333,
+    "f1": 0.8780901312936167
+   },
+   "2": {
+    "nom": "Surface remaniée claire et lisse",
+    "pixels": 16479,
+    "rectangles": 8,
+    "precision": 0.6447625752953141,
+    "rappel": 0.500151708234723,
+    "f1": 0.5633244480896725
+   },
+   "3": {
+    "nom": "Résidus (stériles en cordons et verses)",
+    "pixels": 51750,
+    "rectangles": 24,
+    "precision": 0.8250467622695288,
+    "rappel": 0.8949565217391304,
+    "f1": 0.8585808963247903
+   },
+   "4": {
+    "nom": "Installations et stocks",
+    "pixels": 12000,
+    "rectangles": 5,
+    "precision": 0.5214200375490698,
+    "rappel": 0.25458333333333333,
+    "f1": 0.3421244190604177
+   }
+  },
+  "matrice_confusion": {
+   "ordre": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "lignes_reference_colonnes_prediction": [
+    [
+     44542,
+     183,
+     1172,
+     2103
+    ],
+    [
+     509,
+     8242,
+     7399,
+     329
+    ],
+    [
+     1423,
+     3641,
+     46314,
+     372
+    ],
+    [
+     6978,
+     717,
+     1250,
+     3055
+    ]
+   ]
+  },
+  "par_origine": {
+   "serie": {
+    "pixels": 82148,
+    "exactitude": 0.794955446267712,
+    "par_classe": {
+     "1": {
+      "nom": "Hors exploitation",
+      "pixels": 33000,
+      "rectangles": 22,
+      "precision": 0.8886278195488722,
+      "rappel": 0.9168484848484848,
+      "f1": 0.902517599331822
+     },
+     "2": {
+      "nom": "Surface remaniée claire et lisse",
+      "pixels": 10148,
+      "rectangles": 8,
+      "precision": 0.5482551143200962,
+      "rappel": 0.448955459203784,
+      "f1": 0.49366128507964024
+     },
+     "3": {
+      "nom": "Résidus (stériles en cordons et verses)",
+      "pixels": 31500,
+      "rectangles": 21,
+      "precision": 0.794280442804428,
+      "rappel": 0.8746666666666667,
+      "f1": 0.8325376201124072
+     },
+     "4": {
+      "nom": "Installations et stocks",
+      "pixels": 7500,
+      "rectangles": 5,
+      "precision": 0.5762446099568796,
+      "rappel": 0.392,
+      "f1": 0.46659260434851607
+     }
+    }
+   },
+   "ancien": {
+    "pixels": 26670,
+    "exactitude": 0.7335208098987627,
+    "par_classe": {
+     "1": {
+      "nom": "Hors exploitation",
+      "pixels": 9000,
+      "rectangles": 2,
+      "precision": 0.6321391095787738,
+      "rappel": 0.9371111111111111,
+      "f1": 0.7549906006624296
+     },
+     "2": {
+      "nom": "Surface remaniée claire et lisse",
+      "pixels": 1920,
+      "rectangles": 1,
+      "precision": 0.6128205128205129,
+      "rappel": 0.4979166666666667,
+      "f1": 0.5494252873563219
+     },
+     "3": {
+      "nom": "Résidus (stériles en cordons et verses)",
+      "pixels": 11250,
+      "rectangles": 3,
+      "precision": 0.9080895630191405,
+      "rappel": 0.8940444444444444,
+      "f1": 0.9010122726865537
+     },
+     "4": {
+      "nom": "Installations et stocks",
+      "pixels": 4500,
+      "rectangles": 1,
+      "precision": 0.16618497109826588,
+      "rappel": 0.025555555555555557,
+      "f1": 0.04429892141756549
+     }
+    }
+   },
+   "raccord": {
+    "pixels": 19411,
+    "exactitude": 0.8905259904178043,
+    "par_classe": {
+     "1": {
+      "nom": "Hors exploitation",
+      "pixels": 6000,
+      "rectangles": 4,
+      "precision": 0.9653579676674365,
+      "rappel": 0.9753333333333334,
+      "f1": 0.9703200132647987
+     },
+     "2": {
+      "nom": "Surface remaniée claire et lisse",
+      "pixels": 4411,
+      "rectangles": 4,
+      "precision": 0.937178166838311,
+      "rappel": 0.6189072772613919,
+      "f1": 0.7454942654287273
+     },
+     "3": {
+      "nom": "Résidus (stériles en cordons et verses)",
+      "pixels": 9000,
+      "rectangles": 6,
+      "precision": 0.8392633304406518,
+      "rappel": 0.9671111111111111,
+      "f1": 0.8986629497702752
+     },
+     "4": {
+      "nom": "Installations et stocks",
+      "pixels": 0,
+      "rectangles": 0,
+      "precision": 0.0,
+      "rappel": null,
+      "f1": null
+     }
+    }
+   }
+  },
+  "portee": "Cohérence avec les étiquettes de l'agent sur des secteurs non vus ; ce n'est pas une exactitude terrain."
+ },
+ "importance_variables": {
+  "moyenne9": 0.15415500101411855,
+  "swir16": 0.13240480896304568,
+  "texture9": 0.1166398986951003,
+  "swir_ratio": 0.0884651105090386,
+  "brillance": 0.07703856110268426,
+  "pir": 0.058670436812814905,
+  "texture3": 0.04812924603996943,
+  "vert": 0.045678927731805215,
+  "ndvi": 0.04083654518961508,
+  "swir22": 0.038715496282707436,
+  "rouge": 0.03865455659969259,
+  "bleu": 0.03854007525614215,
+  "swir_pir": 0.03734731662798689,
+  "rouge_bleu": 0.03316586812746091,
+  "instabilite": 0.02649218171191226,
+  "gradient": 0.025065969335905776
+ },
+ "surfaces": [
+  {
+   "annee": 2015,
+   "domaine_observe_ha": 15690.57,
+   "classe_1_ha": 10906.67,
+   "classe_2_ha": 206.1,
+   "classe_3_ha": 4235.51,
+   "classe_4_ha": 342.29,
+   "residus_ha": 4235.51,
+   "remaniee_lisse_ha": 206.1,
+   "exploitee_cumulee_ha": 3906.87,
+   "nouvelle_exploitee_ha": null
+  },
+  {
+   "annee": 2016,
+   "domaine_observe_ha": 15591.75,
+   "classe_1_ha": 10664.2,
+   "classe_2_ha": 270.92,
+   "classe_3_ha": 3918.31,
+   "classe_4_ha": 738.32,
+   "residus_ha": 3918.31,
+   "remaniee_lisse_ha": 270.92,
+   "exploitee_cumulee_ha": 4262.9400000000005,
+   "nouvelle_exploitee_ha": 356.07
+  },
+  {
+   "annee": 2017,
+   "domaine_observe_ha": 15609.45,
+   "classe_1_ha": 10422.31,
+   "classe_2_ha": 388.83,
+   "classe_3_ha": 4268.82,
+   "classe_4_ha": 529.49,
+   "residus_ha": 4268.82,
+   "remaniee_lisse_ha": 388.83,
+   "exploitee_cumulee_ha": 4698.34,
+   "nouvelle_exploitee_ha": 435.40000000000003
+  },
+  {
+   "annee": 2018,
+   "domaine_observe_ha": 15779.77,
+   "classe_1_ha": 10139.27,
+   "classe_2_ha": 661.83,
+   "classe_3_ha": 4245.65,
+   "classe_4_ha": 733.02,
+   "residus_ha": 4245.65,
+   "remaniee_lisse_ha": 661.83,
+   "exploitee_cumulee_ha": 4956.33,
+   "nouvelle_exploitee_ha": 257.99
+  },
+  {
+   "annee": 2019,
+   "domaine_observe_ha": 15779.69,
+   "classe_1_ha": 9882.69,
+   "classe_2_ha": 759.71,
+   "classe_3_ha": 4448.35,
+   "classe_4_ha": 688.94,
+   "residus_ha": 4448.35,
+   "remaniee_lisse_ha": 759.71,
+   "exploitee_cumulee_ha": 5080.05,
+   "nouvelle_exploitee_ha": 123.72
+  },
+  {
+   "annee": 2020,
+   "domaine_observe_ha": 15512.27,
+   "classe_1_ha": 10360.18,
+   "classe_2_ha": 325.31,
+   "classe_3_ha": 3935.53,
+   "classe_4_ha": 891.25,
+   "residus_ha": 3935.53,
+   "remaniee_lisse_ha": 325.31,
+   "exploitee_cumulee_ha": 5143.31,
+   "nouvelle_exploitee_ha": 63.26
+  },
+  {
+   "annee": 2021,
+   "domaine_observe_ha": 15779.73,
+   "classe_1_ha": 9800.81,
+   "classe_2_ha": 902.6700000000001,
+   "classe_3_ha": 4357.83,
+   "classe_4_ha": 718.42,
+   "residus_ha": 4357.83,
+   "remaniee_lisse_ha": 902.6700000000001,
+   "exploitee_cumulee_ha": 5297.33,
+   "nouvelle_exploitee_ha": 154.02
+  },
+  {
+   "annee": 2022,
+   "domaine_observe_ha": 14078.73,
+   "classe_1_ha": 8990.880000000001,
+   "classe_2_ha": 1171.8600000000001,
+   "classe_3_ha": 3369.9700000000003,
+   "classe_4_ha": 546.02,
+   "residus_ha": 3369.9700000000003,
+   "remaniee_lisse_ha": 1171.8600000000001,
+   "exploitee_cumulee_ha": 5333.08,
+   "nouvelle_exploitee_ha": 35.75
+  },
+  {
+   "annee": 2023,
+   "domaine_observe_ha": 15779.77,
+   "classe_1_ha": 10101.74,
+   "classe_2_ha": 985.21,
+   "classe_3_ha": 3994.56,
+   "classe_4_ha": 698.26,
+   "residus_ha": 3994.56,
+   "remaniee_lisse_ha": 985.21,
+   "exploitee_cumulee_ha": 5389.33,
+   "nouvelle_exploitee_ha": 56.25
+  },
+  {
+   "annee": 2024,
+   "domaine_observe_ha": 15779.65,
+   "classe_1_ha": 9385.69,
+   "classe_2_ha": 568.66,
+   "classe_3_ha": 4589.27,
+   "classe_4_ha": 1236.03,
+   "residus_ha": 4589.27,
+   "remaniee_lisse_ha": 568.66,
+   "exploitee_cumulee_ha": 5510.27,
+   "nouvelle_exploitee_ha": 120.94
+  },
+  {
+   "annee": 2025,
+   "domaine_observe_ha": 15779.77,
+   "classe_1_ha": 9484.67,
+   "classe_2_ha": 601.42,
+   "classe_3_ha": 4666.45,
+   "classe_4_ha": 1027.23,
+   "residus_ha": 4666.45,
+   "remaniee_lisse_ha": 601.42,
+   "exploitee_cumulee_ha": 5510.27,
+   "nouvelle_exploitee_ha": null
+  }
+ ],
+ "duree_s": 898.5
+}

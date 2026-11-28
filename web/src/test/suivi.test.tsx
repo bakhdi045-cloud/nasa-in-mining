@@ -86,6 +86,25 @@ describe("outil de suivi des travaux", () => {
     expect(screen.getByText(/sont des cartes indicatives/)).toBeInTheDocument();
   });
 
+  it("correction des catalogues : gains publiés, raccord 2019 décisif et raccord 2018 d’estimation", async () => {
+    const b = (es: number, pc: number) => ({ earth_search: es, planetary_computer: pc, ecart_relatif: pc / es - 1 });
+    const bridge = (ok: boolean, lisse: [number, number]) => ({ scenes: ["s"], accord_pixels: 0.95, residus_ha: b(1000, 1004), exploitee_annee_ha: b(1400, 1438),
+      lisse_ha: b(...lisse), critere: "|écart relatif| ≤ 20 % pour la surface lisse", satisfait: ok });
+    const corrected: Summary = { ...summary, scenes_par_annee: { "2018": [{ id: "x", date: "2018-07-12", catalogue: "planetary-computer" }] },
+      harmonisation: { blue: { gain: 1.1032, decalage: -0.0164 }, nir: { gain: 1.0491, decalage: -0.0123 } },
+      raccord_2018: bridge(false, [477, 373]), raccord_2019: bridge(false, [378, 471]),
+      criteres: { raccord: false, zones_controle: true, validation_croisee: true, tous: false, raccord_decisif: 2019 } };
+    window.history.replaceState(null, "", "/?vue=donnees");
+    mockApi(200, corrected);
+    render(<SuiviSurfaces />);
+    expect(await screen.findByText(/Correction appliquée \(amendement 1\.0\.5\)/)).toHaveTextContent("bleu ×1,103 −0,016");
+    const ctl = screen.getByRole("table", { name: /Été 2019, mêmes dates, deux catalogues — contrôle indépendant/ });
+    expect(within(ctl).getByRole("row", { name: /Surface remaniée lisse/ })).toHaveTextContent("+24,6 %");
+    expect(screen.getByRole("table", { name: /Été 2018, mêmes dates, deux catalogues — année d’estimation/ })).toBeInTheDocument();
+    expect(screen.getAllByText(/Critère fixé avant le calcul/)).toHaveLength(1);
+    expect(screen.getByText(/Raccord des catalogues en 2019 \(contrôle indépendant/)).toHaveTextContent("non satisfait");
+  });
+
   it("onglets au clavier, état dans l’URL, et carte des changements de l’année", async () => {
     mockApi();
     render(<SuiviSurfaces />);

@@ -138,7 +138,13 @@ test("courbes de suivi et données : cinq courbes, tableaux et fichiers téléch
       for (const r of summary.surfaces.filter((x: { exploitee_cumulee_ha: number | null }) => x.exploitee_cumulee_ha === null))
         await expect(surfaces.getByRole("row", { name: new RegExp(`^${r.annee}`) })).toContainText("hors cumul");
     } else {
-      await expect(page.getByText(/Critère fixé avant le calcul/)).toContainText(summary.raccord_2018.satisfait ? "satisfait" : "non satisfait");
+      // the bridge that decides publication (2019 when the catalogue correction of amendment 1.0.5 is applied)
+      const decisive = summary.criteres?.raccord_decisif === 2019 ? summary.raccord_2019 : summary.raccord_2018;
+      await expect(page.getByText(/Critère fixé avant le calcul/)).toContainText(decisive.satisfait ? "satisfait" : "non satisfait");
+      if (summary.raccord_2019) {
+        const ctl = page.getByRole("table", { name: /Été 2019, mêmes dates, deux catalogues — contrôle indépendant/ });
+        await expect(ctl.getByRole("row", { name: /^Résidus/ })).toContainText(ha(summary.raccord_2019.residus_ha.planetary_computer));
+      }
     }
   }
   expect(await serious(page)).toEqual([]);
