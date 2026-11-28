@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-28",
+  "nature": "Gel des règles d'un essai RÉTROSPECTIF. La série 2015–2025 a déjà été explorée par l'agent (cartes, diagnostics des ouvertures) avant la rédaction de ce protocole ; les règles ci-dessous sont fixées avant le premier classement des secteurs et ne seront pas modifiées après l'avoir vu. Toute modification ultérieure passera par une version 1.0.x datée.",
+  "decision_eclairee": "Choisir cinq secteurs à examiner lors d'une campagne de reconnaissance des verses (scénario étudiant, budget hypothétique), de façon à documenter à la fois des dépôts anciens persistants, des extensions récentes et des transitions difficiles à interpréter. Aucune conclusion sur la composition des matériaux, la stabilité géotechnique ou l'aptitude à la réhabilitation.",
+  "source": {
+    "calcul": "Classification publiée dans cases/benguerir-suivi-surfaces/output (identifiant lu dans resume.json et vérifié contre manifest.json, empreintes SHA-256 des GeoTIFF recopiées dans le manifeste des secteurs).",
+    "calcul_de_reference": "20261128T163659827801Z (amendement 1.0.3), lu dans l'historique Git (commit bf22567), utilisé seulement comme analyse de sensibilité au modèle.",
+    "classes": "1 hors exploitation ; 2 surface remaniée claire et lisse (peu fiable, F1 ≈ 0,5) ; 3 résidus — stériles en cordons et verses (« verses » dans ce protocole) ; 4 installations et stocks (peu fiable, F1 ≈ 0,3–0,5) ; 0 non observé.",
+    "domaine": "domaine.geojson publié (polygones de Maus et al. 2022 élargis de 1,5 km), rasterisé sur la grille des classes.",
+    "observation": "Un pixel est observé un été s'il est dans le domaine et que sa classe est non nulle (au moins deux dates claires dans le composite). Un pixel non observé n'est jamais compté comme absence de changement."
+  },
+  "periode": {
+    "analyse_principale": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "raison": "Même catalogue d'images (Earth Search) pour tous ces étés.",
+    "historique_indicatif": "Étés 2015–2017 (autre catalogue, corrigé ; raccord 2018 et contrôle 2019 publiés ; surface lisse non publiée) : surfaces de verses affichées à titre d'historique, sans rôle dans l'éligibilité, les situations ni la sélection."
+  },
+  "grille": {
+    "crs": "EPSG:32629",
+    "origine": "coin nord-ouest du raster des classes : x = 602 280 m, y = 3 579 580 m",
+    "pas_m": 500,
+    "pixels_par_maille": 50,
+    "identifiant": "S500-L{ligne:02d}-C{colonne:02d}, ligne et colonne comptées depuis l'origine (ligne vers le sud, colonne vers l'est) ; stable tant que l'origine et le pas ne changent pas.",
+    "bordure": "Les mailles coupées par le bord du raster gardent leur identifiant ; on distingue surface totale (dans le raster), surface dans le domaine et surface observable par été.",
+    "sensibilite": "Mêmes règles avec des mailles de 400 m et 750 m ; les seuils en hectares sont multipliés par le rapport des surfaces de maille."
+  },
+  "eligibilite": {
+    "surface_domaine": "Au moins 50 % de la surface nominale de la maille dans le domaine (12,5 ha à 500 m).",
+    "observation": "Au moins 6 des 8 étés « suffisamment observés » (surface observable ≥ 80 % de la surface dans le domaine), dont obligatoirement les deux derniers étés de la période.",
+    "pertinence": "Au moins 1 ha classé verses lors d'au moins un été de la période.",
+    "raison_exclusion": "La première règle non satisfaite, dans l'ordre ci-dessus, est enregistrée en clair."
+  },
+  "indicateurs_par_secteur": {
+    "verses_ha_par_ete": "Pixels observés classés 3, en hectares (1 pixel = 0,01 ha).",
+    "premiere_observation_verses": "Premier été où le secteur compte au moins 1 ha de verses observées.",
+    "deja_visible": "Libellé « déjà visible en 2018 » si le secteur compte au moins 1 ha de verses au premier été de la période.",
+    "persistance_pixel": "Pour un pixel classé 3 au premier été, part des étés suivants où il est observé ET classé 3.",
+    "verses_anciennes_persistantes_ha": "Pixels classés 3 au premier été et dans au moins 80 % des étés suivants où ils sont observés (au moins 5 étés observés après le premier).",
+    "extension_recente_ha": "Pixels dont le premier classement en 3 a lieu l'un des deux avant-derniers étés (2023 ou 2024 pour une fin en 2025), classés 3 au dernier été, et observés hors classe 3 au moins deux étés avant leur apparition.",
+    "passages_recents_vers_verses": "Pour chacune des deux dernières transitions (2023→2024, 2024→2025), surface des pixels observés aux deux dates passant d'une autre classe à 3, avec la surface observée aux deux dates (dénominateur).",
+    "alternance_ha": "Pixels observés au moins 6 étés qui changent au moins 3 fois entre « verses » et « autre classe » d'un été observé au suivant (aller, retour, aller).",
+    "cause_alternance": "Classe partenaire la plus fréquente de ces alternances (1, 2 ou 4), avec les interprétations possibles associées ; la part des alternances qui impliquent les classes peu fiables 2 ou 4 est publiée.",
+    "indice_alternance": "alternance_ha / surface observable moyenne du secteur.",
+    "coordonnees": "Centre de la maille en EPSG:32629 et en longitude/latitude WGS84.",
+    "dates_sources": "Dates des scènes Sentinel-2 de chaque été (resume.json)."
+  },
+  "situations": {
+    "P_depot_ancien_persistant": "verses_anciennes_persistantes_ha ≥ 5 ha. Score : verses_anciennes_persistantes_ha.",
+    "E_extension_recente": "extension_recente_ha ≥ 2 ha. Score : extension_recente_ha.",
+    "T_transition_difficile": "alternance_ha ≥ 2 ha et indice_alternance ≥ 10 %. Score : alternance_ha.",
+    "cumul": "Un secteur peut relever de plusieurs situations ; la sélection lui attribue celle pour laquelle il est choisi."
+  },
+  "selection_A": {
+    "regle": "Tours successifs dans l'ordre P, E, T, P, E. À chaque tour, choisir parmi les secteurs éligibles qui relèvent de la situation du tour, non encore choisis et non contigus aux choisis (distance de Tchebychev entre indices de maille ≥ 2 : ni côté ni coin commun), celui de plus grand score. Si aucun candidat n'existe pour la situation du tour, passer au tour suivant ; si aucun tour ne peut plus être servi, la sélection s'arrête et la raison est publiée.",
+    "departage": "Score décroissant, puis verses au dernier été décroissantes, puis identifiant croissant.",
+    "budget": 5
+  },
+  "references": {
+    "B_plus_grande_surface": "Les cinq secteurs éligibles ayant le plus d'hectares de verses au dernier été (départage par identifiant).",
+    "C_aleatoire": "10 000 tirages de cinq secteurs éligibles distincts, générateur numpy default_rng, graine 20261128."
+  },
+  "metriques_de_comparaison": {
+    "situations_couvertes": "Nombre de situations (P, E, T) dont au moins un des cinq secteurs relève (relève = remplit la condition de la situation, quel que soit le motif de son choix).",
+    "redondance_spatiale": "Nombre de paires de secteurs contigus (distance de Tchebychev ≤ 1) parmi les cinq ; distance moyenne au plus proche voisin en kilomètres, en complément.",
+    "hectares": "Somme des verses au dernier été ; sommes des scores P, E et T des cinq secteurs.",
+    "aleatoire": "Médiane, quartiles et part des tirages couvrant les trois situations."
+  },
+  "test_retrospectif": {
+    "coupure": "Indicateurs temporels recalculés avec les seuls étés 2018–2024 (dernier été = 2024 ; extensions = premier classement en 2022 ou 2023) ; sélections A et B reconstruites ; aucun fichier de 2025 ni produit dérivé de la série complète (cartes d'évolution, empreinte cumulée) n'est lu pour la sélection.",
+    "devenir_2025": "Pour chaque secteur choisi à la coupure, à partir des classes et des images de 2025 : verses 2024 → 2025, part des verses 2024 encore classées 3, part des pixels d'extension encore classés 3, poursuite des alternances (part des pixels en alternance qui changent encore entre 2024 et 2025), et examen visuel des composites 2024 et 2025 au même cadrage.",
+    "limite": "Le modèle de classification a appris sur des étiquettes de 2025 (et de 2018) : le test est rétrospectif et non une prévision indépendante. Aucune relecture humaine à l'aveugle n'a été réalisée ; une feuille de relecture sans mention des méthodes est fournie."
+  },
+  "exports": {
+    "csv": "Tous les secteurs évalués, indicateurs, éligibilité, situations, appartenance aux sélections A et B, version du protocole et identifiant du calcul.",
+    "geojson": "Mêmes propriétés ; géométries en longitude/latitude WGS84 (RFC 7946) ; surfaces calculées en EPSG:32629."
+  }
+}
