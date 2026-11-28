@@ -293,8 +293,9 @@ def main():
         y = row["annee"]
         row["exploitee_cumulee_ha"] = None if y < cum_years[0] else float(((opening > 0) & (opening <= y)).sum() * cell_ha)
         row["nouvelle_exploitee_ha"] = None if y <= cum_years[0] or y == years[-1] else float((opening == y).sum() * cell_ha)
-        print(f"  {y} : résidus {row['residus_ha']:.0f} ha, cumulée {row['exploitee_cumulee_ha']:.0f} ha, "
-              f"ouverte {row['nouvelle_exploitee_ha'] if row['nouvelle_exploitee_ha'] is None else round(row['nouvelle_exploitee_ha'])}", flush=True)
+        fmt = lambda v: "—" if v is None else f"{v:.0f}"  # noqa: E731
+        print(f"  {y} : résidus {row['residus_ha']:.0f} ha, cumulée {fmt(row['exploitee_cumulee_ha'])} ha, "
+              f"ouverte {fmt(row['nouvelle_exploitee_ha'])}", flush=True)
     a_confirmer = {"annee": years[-1], "surface_ha": float(pending.sum() * cell_ha),
                    "definition": "classé 2 ou 3 pour la première fois au dernier été ; à confirmer l'été suivant"}
     # 2018 bridge: same dates and same model, scenes of the other catalogue (amendment 1.0.3)
