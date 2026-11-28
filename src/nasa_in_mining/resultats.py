@@ -299,7 +299,37 @@ def _optical(root: Path) -> dict | None:
     }
 
 
-BUILDERS = (_robustness, _optical, _printemps, _atlas, _portfolio, _pilot, _study, _case)
+def _monitoring(root: Path) -> dict | None:
+    base = root / "benguerir-suivi-surfaces/output"
+    summary = _json(base / "resume.json")
+    if not summary or not summary.get("surfaces"):
+        return None
+    rows = summary["surfaces"]
+    first, last = rows[0], rows[-1]
+    acc = summary["validation"]["exactitude_globale"]
+    return {
+        "id": "suivi-surfaces", "rang": "complement",
+        "titre": "Suivi des surfaces de résidus et d’exploitation",
+        "periode": {"debut": first["annee"], "fin": last["annee"], "libelle": f"Étés {first['annee']} à {last['annee']}"},
+        "donnees": "Sentinel‑2 L2A à 10 m, composites d’été, forêt aléatoire sur étiquettes de photo‑interprétation",
+        "question": "Quelle surface couvrent les résidus chaque année, et quelle surface a été exploitée depuis 2018 ?",
+        "constat": (f"Été {last['annee']} : {_num(last['residus_ha'], 0, False)} ha de résidus (stériles en cordons et verses) ; "
+                    f"surface exploitée cumulée de {_num(first['exploitee_cumulee_ha'], 0, False)} ha en {first['annee']} à "
+                    f"{_num(last['exploitee_cumulee_ha'], 0, False)} ha en {last['annee']}. Cohérence avec les étiquettes en validation croisée : "
+                    f"{_num(100 * acc, 0, False)} %."),
+        "statut": {"donnees": "Données réelles", "calcul": "Calcul terminé ; étiquettes de l’agent non vérifiées par une personne",
+                   "comparaison": "Validation croisée par groupes sur les étiquettes, sans échantillon de référence indépendant",
+                   "validation": NO_FIELD},
+        "run_id": summary.get("run_id"),
+        "page": "/suivi",
+        "image": None,
+        "preuves": _files(base, "/api/suivi/", [("Surfaces par année", "surfaces.csv"), (f"Classes {last['annee']}", f"classes-{last['annee']}.tif"),
+                                               ("Empreinte cumulée", "empreinte-cumulee.tif"), ("Résumé et validation", "resume.json"),
+                                               ("Manifeste", "manifest.json")]),
+    }
+
+
+BUILDERS = (_robustness, _monitoring, _optical, _printemps, _atlas, _portfolio, _pilot, _study, _case)
 
 
 def inventory(root: Path) -> list[dict]:

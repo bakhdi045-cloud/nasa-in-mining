@@ -1,8 +1,9 @@
 /** Navigation shared by every view of the interface: the overview first, then each place where results are read. */
-export type SiteSection = "resultats" | "etude" | "pilote" | "atlas" | "optique" | "volumes";
+export type SiteSection = "resultats" | "etude" | "pilote" | "atlas" | "optique" | "volumes" | "suivi";
 
 const LINKS: { id: SiteSection; href: string; label: string }[] = [
   { id: "resultats", href: "/resultats", label: "Vue d’ensemble" },
+  { id: "suivi", href: "/suivi", label: "Suivi des surfaces" },
   { id: "etude", href: "/", label: "Étude NISAR" },
   { id: "pilote", href: "/pilot", label: "Pilote public 2025" },
   { id: "atlas", href: "/historique/", label: "Cartes radar 2020–2025" },

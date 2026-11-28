@@ -44,7 +44,8 @@ function ticks(t0: number, t1: number, unit: "month" | "year") {
   const out: { t: number; text: string }[] = [];
   const d = new Date(t0);
   if (unit === "year") {
-    for (let y = d.getUTCFullYear(); Date.UTC(y, 0, 1) <= t1; y++) if (Date.UTC(y, 0, 1) >= t0) out.push({ t: Date.UTC(y, 0, 1), text: String(y) });
+    // a year is labelled at mid-year, where summer acquisitions and summer-to-summer pairs sit
+    for (let y = d.getUTCFullYear(); Date.UTC(y, 6, 1) <= t1; y++) if (Date.UTC(y, 6, 1) >= t0) out.push({ t: Date.UTC(y, 6, 1), text: String(y) });
     return out;
   }
   let first = true;

@@ -1,0 +1,15 @@
+# Journal des commandes (UTC, 28 novembre 2026), racine du dépôt sauf mention
+12:55Z  git log / status ; lecture des passations volumes-radar et port-8000 ; inventaire de .cache (32 scènes Sentinel-2 2018–2025 en .npz, 10 m et 20 m) et des bibliothèques (scikit-learn absent)
+12:58Z  requête Overpass (miroir overpass.kumi.systems ; overpass-api.de refusé : certificat expiré) sur l'emprise -> 3 objets (carrière, bassin de rétention OCP, réservoir) : aucune étiquette publique de résidus
+13:00Z  lecture visuelle du composite ete-2025.png ; .venv python -m pip install scikit-learn==1.5.2 -> OK ; pyproject : extra « ia »
+13:02Z  protocole.json 1.0.0 (décision optique) ; git commit 4c567cb avant toute étiquette et tout calcul
+13:04Z  tuiles quadrillées des composites 2018 et 2025 ; amendement 1.0.1 (classe 2 = surface remaniée lisse) ; etiquettes.json agent-1 (41 rectangles, b05 retiré, b27 resserré après superposition)
+13:10Z  git commit 1c1956e (amendement, étiquettes, script)
+13:13Z  python scripts/run_suivi_surfaces.py -> exploratoire 20261128T131329676046Z, exit 0, 534 s, exactitude croisée 0,743 ; installations F1 0,03 ; logs/run_exploratoire.log
+13:22Z  étiquettes agent-2 (+16 rectangles ; recouvrements a02/a03, b22/b25, b32/c05 corrigés) ; contrôle de recouvrement ajouté au script ; route /api/suivi ; git commit 31ca557
+13:24Z  python scripts/run_suivi_surfaces.py --publish -> 20261128T132411882248Z, exit 0, 478 s, exactitude croisée 0,789, code_dirty false ; logs/publication.log
+13:25Z  palette du graphique validée (scripts/validate_palette.js du skill dataviz) : #007ea3/#c4482a clair, #2aa3c6/#d8603e sombre ; un premier essai #005d74 échouait (saturation)
+13:30Z  page /suivi, navigation, entrée /api/resultats ; npx tsc --noEmit ; npm run build ; contrôle visuel (graduations annuelles déplacées au 1er juillet)
+13:33Z  python -m unittest tests.test_resultats -> 7/7 ; npx vitest run -> 39/39
+13:34Z  npm run e2e -> 23 passés, 1 échec (sélecteur du test comptant aussi le tableau des scores) ; correction ; npm run e2e -> 24/24, exit 0, fin autonome ; logs/e2e.log
+13:36Z  python scripts/run_suivi_surfaces.py (reproduction, dossier runs/) ; logs/reproduction.log

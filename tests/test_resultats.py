@@ -37,6 +37,14 @@ class RealInventory(unittest.TestCase):
         expected = f"{float(r['difference_pp']):+.2f}".replace(".", ",")
         self.assertIn(expected + " point en VH", self.items["robustesse"]["constat"])
 
+    def test_monitoring_finding_matches_its_published_summary(self):
+        summary = json.loads((CASES / "benguerir-suivi-surfaces/output/resume.json").read_text(encoding="utf-8"))
+        e = self.items["suivi-surfaces"]
+        last = summary["surfaces"][-1]
+        self.assertEqual(e["run_id"], summary["run_id"])
+        self.assertIn(f"{last['residus_ha']:.0f} ha de résidus", e["constat"])
+        self.assertIn("non vérifiées", e["statut"]["calcul"])
+
     def test_no_result_claims_field_validation(self):
         for e in self.items.values():
             self.assertIn("Pas de validation terrain", e["statut"]["validation"])

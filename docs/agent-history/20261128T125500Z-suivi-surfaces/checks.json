@@ -1,0 +1,27 @@
+{
+  "start_sha": "fbb5c41003995af918acd9f49ba76ca3015e0cc8",
+  "commits_before_handoff": ["4c567cb protocole 1.0.0 (décision optique)", "1c1956e amendement 1.0.1, étiquettes agent-1, script", "31ca557 étiquettes agent-2, contrôle des recouvrements, route API"],
+  "branch": "feature/robustesse-benguerir",
+  "delivery": "local only: no push, no pull request",
+  "decision": "optique Sentinel-2 (voir protocole.json)",
+  "labels": "agent photo-interpretation (agent-2, 56 rectangles), not reviewed by a person",
+  "runs": [
+    {"id": "20261128T131329676046Z", "published": false, "labels": "agent-1", "cv_accuracy": 0.743, "note": "exploratoire ; résumé dans run-exploratoire/"},
+    {"id": "20261128T132411882248Z", "published": true, "labels": "agent-2", "code_commit": "31ca557", "code_dirty": false, "cv_accuracy": 0.789},
+    {"id": "20261128T133602067724Z", "published": false, "note": "reproduction : surfaces.csv, PNG et résumé identiques (hors run_id et durée) ; 9/9 GeoTIFF identiques pixel à pixel, seules les métadonnées run_id diffèrent"}
+  ],
+  "checks": [
+    {"command": ".venv/Scripts/python.exe -m pip install scikit-learn==1.5.2", "status": "passed", "exit_code": 0},
+    {"command": "curl Overpass (miroir) emprise du site", "status": "passed", "exit_code": 0, "notes": "3 objets ; overpass-api.de refusé (certificat expiré)"},
+    {"command": "python scripts/run_suivi_surfaces.py --publish", "status": "passed", "exit_code": 0, "log": "logs/publication.log"},
+    {"command": "python scripts/run_suivi_surfaces.py (reproduction)", "status": "passed", "exit_code": 0, "log": "logs/reproduction.log"},
+    {"command": "node scripts/validate_palette.js (skill dataviz)", "status": "passed", "exit_code": 0, "notes": "#007ea3,#c4482a light ; #2aa3c6,#d8603e dark ; first try #005d74 failed chroma"},
+    {"command": "python -m unittest tests.test_resultats", "status": "passed", "exit_code": 0, "notes": "7/7"},
+    {"command": "npx tsc --noEmit ; npm run build", "cwd": "web", "status": "passed", "exit_code": 0},
+    {"command": "npx vitest run", "cwd": "web", "status": "passed", "exit_code": 0, "notes": "39/39"},
+    {"command": "npm run e2e (first)", "cwd": "web", "status": "failed", "exit_code": 1, "notes": "test selector counted the score table too"},
+    {"command": "npm run e2e (final)", "cwd": "web", "status": "passed", "exit_code": 0, "log": "logs/e2e.log", "notes": "24/24, autonomous end, port free"},
+    {"command": "python -m unittest discover -s tests", "status": "not_run", "exit_code": null, "notes": "only the results test module was run"}
+  ],
+  "remaining_limits": ["labels by the agent, not reviewed", "no independent reference sample, no error-adjusted area", "year-to-year residue noise (2020, 2022 partly observed)", "cumulative footprint accumulates isolated false detections", "pit and levelled backfill merged at 10 m"]
+}

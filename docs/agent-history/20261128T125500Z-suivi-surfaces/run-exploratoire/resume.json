@@ -1,0 +1,231 @@
+{
+ "run_id": "20261128T131329676046Z",
+ "nature": "carte par apprentissage sur étiquettes de l'agent, non vérifiée par une personne",
+ "protocole_sha256": "41e934daaf7782c6aa39abbeafe38a1152d384a8f9ea14a08201bc4211d4ca59",
+ "amendement_sha256": "fa3f8869005ebf4894cf17d202a81aa7f1ad9017c21466df34ac7c5d8126fb8c",
+ "etiquettes_version": "agent-1",
+ "etiquettes_sha256": "5a93ab52b2777d160a762bc88432675ae3aae0b26db64edbc8389e5f231c3dde",
+ "calcul_optique": "S2-ef920fa68d4d18ae",
+ "annees": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "classes": {
+  "1": "Hors exploitation",
+  "2": "Surface remaniée claire et lisse",
+  "3": "Résidus (stériles en cordons et verses)",
+  "4": "Installations et stocks"
+ },
+ "grille": {
+  "epsg": 32629,
+  "pas_m": 10,
+  "emprise": [
+   602280,
+   3559260,
+   618600,
+   3579580
+  ],
+  "forme": [
+   2032,
+   1632
+  ]
+ },
+ "domaine_ha": 15779.77,
+ "validation": {
+  "methode": "GroupKFold 5 plis, un rectangle = un groupe",
+  "pixels": 59145,
+  "exactitude_globale": 0.7432411869135176,
+  "par_classe": {
+   "1": {
+    "nom": "Hors exploitation",
+    "pixels": 18000,
+    "rectangles": 12,
+    "precision": 0.8107565723459763,
+    "rappel": 0.8977777777777778,
+    "f1": 0.852051038700833
+   },
+   "2": {
+    "nom": "Surface remaniée claire et lisse",
+    "pixels": 9645,
+    "rectangles": 7,
+    "precision": 0.5847252326915721,
+    "rappel": 0.47547952306894764,
+    "f1": 0.5244739249771272
+   },
+   "3": {
+    "nom": "Résidus (stériles en cordons et verses)",
+    "pixels": 27000,
+    "rectangles": 18,
+    "precision": 0.7835097001763669,
+    "rappel": 0.8555925925925926,
+    "f1": 0.8179661497061115
+   },
+   "4": {
+    "nom": "Installations et stocks",
+    "pixels": 4500,
+    "rectangles": 3,
+    "precision": 0.05938494167550371,
+    "rappel": 0.024888888888888887,
+    "f1": 0.03507673034763545
+   }
+  },
+  "matrice_confusion": {
+   "ordre": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "lignes_reference_colonnes_prediction": [
+    [
+     16160,
+     231,
+     746,
+     863
+    ],
+    [
+     474,
+     4586,
+     4256,
+     329
+    ],
+    [
+     787,
+     2530,
+     23101,
+     582
+    ],
+    [
+     2511,
+     496,
+     1381,
+     112
+    ]
+   ]
+  },
+  "portee": "Cohérence avec les étiquettes de l'agent sur des secteurs non vus ; ce n'est pas une exactitude terrain."
+ },
+ "importance_variables": {
+  "moyenne9": 0.1381146503088831,
+  "swir16": 0.11760402478889947,
+  "swir_ratio": 0.09687591679655434,
+  "texture9": 0.07257597289726866,
+  "ndvi": 0.0698074043395372,
+  "pir": 0.06681358586940812,
+  "brillance": 0.057964393099293444,
+  "rouge": 0.056956079174427306,
+  "swir_pir": 0.05172527503076938,
+  "instabilite": 0.049161188443093404,
+  "bleu": 0.043139785165854025,
+  "rouge_bleu": 0.04229922872051384,
+  "vert": 0.039904777663588076,
+  "texture3": 0.03857073816645535,
+  "swir22": 0.036307490614782334,
+  "gradient": 0.022179488920672112
+ },
+ "surfaces": [
+  {
+   "annee": 2018,
+   "domaine_observe_ha": 15779.77,
+   "classe_1_ha": 10944.26,
+   "classe_2_ha": 454.55,
+   "classe_3_ha": 4253.33,
+   "classe_4_ha": 127.63000000000001,
+   "residus_ha": 4253.33,
+   "remaniee_lisse_ha": 454.55,
+   "exploitee_cumulee_ha": 4707.88,
+   "nouvelle_exploitee_ha": null
+  },
+  {
+   "annee": 2019,
+   "domaine_observe_ha": 15779.69,
+   "classe_1_ha": 10451.24,
+   "classe_2_ha": 513.42,
+   "classe_3_ha": 4453.6900000000005,
+   "classe_4_ha": 361.34000000000003,
+   "residus_ha": 4453.6900000000005,
+   "remaniee_lisse_ha": 513.42,
+   "exploitee_cumulee_ha": 5186.650000000001,
+   "nouvelle_exploitee_ha": 478.77
+  },
+  {
+   "annee": 2020,
+   "domaine_observe_ha": 15512.27,
+   "classe_1_ha": 10895.31,
+   "classe_2_ha": 260.5,
+   "classe_3_ha": 3588.51,
+   "classe_4_ha": 767.95,
+   "residus_ha": 3588.51,
+   "remaniee_lisse_ha": 260.5,
+   "exploitee_cumulee_ha": 5250.12,
+   "nouvelle_exploitee_ha": 63.47
+  },
+  {
+   "annee": 2021,
+   "domaine_observe_ha": 15779.73,
+   "classe_1_ha": 10287.28,
+   "classe_2_ha": 751.95,
+   "classe_3_ha": 4280.95,
+   "classe_4_ha": 459.55,
+   "residus_ha": 4280.95,
+   "remaniee_lisse_ha": 751.95,
+   "exploitee_cumulee_ha": 5445.8,
+   "nouvelle_exploitee_ha": 195.68
+  },
+  {
+   "annee": 2022,
+   "domaine_observe_ha": 14078.73,
+   "classe_1_ha": 9355.98,
+   "classe_2_ha": 1063.16,
+   "classe_3_ha": 3132.91,
+   "classe_4_ha": 526.6800000000001,
+   "residus_ha": 3132.91,
+   "remaniee_lisse_ha": 1063.16,
+   "exploitee_cumulee_ha": 5522.07,
+   "nouvelle_exploitee_ha": 76.27
+  },
+  {
+   "annee": 2023,
+   "domaine_observe_ha": 15779.77,
+   "classe_1_ha": 10358.75,
+   "classe_2_ha": 845.38,
+   "classe_3_ha": 3857.6,
+   "classe_4_ha": 718.04,
+   "residus_ha": 3857.6,
+   "remaniee_lisse_ha": 845.38,
+   "exploitee_cumulee_ha": 5563.6900000000005,
+   "nouvelle_exploitee_ha": 41.62
+  },
+  {
+   "annee": 2024,
+   "domaine_observe_ha": 15779.65,
+   "classe_1_ha": 9730.36,
+   "classe_2_ha": 439.64,
+   "classe_3_ha": 4584.36,
+   "classe_4_ha": 1025.29,
+   "residus_ha": 4584.36,
+   "remaniee_lisse_ha": 439.64,
+   "exploitee_cumulee_ha": 5714.58,
+   "nouvelle_exploitee_ha": 150.89000000000001
+  },
+  {
+   "annee": 2025,
+   "domaine_observe_ha": 15779.77,
+   "classe_1_ha": 9943.64,
+   "classe_2_ha": 494.64,
+   "classe_3_ha": 4608.97,
+   "classe_4_ha": 732.52,
+   "residus_ha": 4608.97,
+   "remaniee_lisse_ha": 494.64,
+   "exploitee_cumulee_ha": 5816.57,
+   "nouvelle_exploitee_ha": 101.99000000000001
+  }
+ ],
+ "duree_s": 534.2
+}
