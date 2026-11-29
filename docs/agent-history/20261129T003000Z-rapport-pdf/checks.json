@@ -1,0 +1,8 @@
+{
+  "reviewed_commit": "91f89bf",
+  "checks": [
+    {"command": "python scripts/build_rapport_suivi_pdf.py", "cwd": ".", "status": "passed", "exit_code": 0, "log": null, "notes": "PDF de 15 pages écrit dans docs/rapports/"},
+    {"command": "rendu pypdfium2 des 15 pages (scratchpad) et relecture visuelle", "cwd": ".", "status": "passed_with_intervention", "exit_code": 0, "log": null, "notes": "défauts de mise en page corrigés puis PDF régénéré"}
+  ],
+  "runs": []
+}
