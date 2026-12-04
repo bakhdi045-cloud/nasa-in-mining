@@ -1,31 +1,19 @@
-# Suite : cas minier Benguerir
+# Suite
 
-Question : « Quelles zones du site présentent un changement du signal radar entre les acquisitions étudiées ? »
+Ordre fixé après l'itération 2. Ne pas commencer une interprétation LOS ni un nouveau classifieur avant d'avoir une
+observation indépendante datée.
 
-## Entrées à obtenir
-
-1. Un périmètre GeoJSON WGS84 vérifié et sourcé. Le centroïde de l’ancien événement n’est pas une frontière.
-2. Des paires GUNW comparables : même géométrie/CRID, durées proches, cohérence exploitable et baseline disponible.
-3. Les couches nécessaires aux corrections, ou un relevé explicite de ce qui manque.
-4. Une comparaison indépendante datée : images optiques, relevés du site ou observations de terrain.
-
-## Développement à effectuer
-
-- Définir un objet `MiningCase` propre au nouveau projet, sans reprendre l’énumération des quatre cas historiques.
-- Produire un raster de changement et mesurer dans l’emprise vérifiée ; ne pas reprendre la surface d’un cercle
-  de 5 km en l’étiquetant « surface de la mine ».
-- Comparer aux zones témoins et au fond de scène. Une perte générale de cohérence ne prouve pas une excavation.
-- Documenter la sensibilité et l’incertitude sans convertir arbitrairement l’une en σ.
-- Produire cartes, masque de qualité, métadonnées de source, dates et limites. Les valeurs inconnues restent
-  inconnues ; une variation mesurée nulle est une vraie observation, pas un placeholder.
-- Ajouter ensuite une API et une interface FR/EN/AR, avec mode hors ligne à partir de résultats réellement enregistrés.
-
-## Critères de validation
-
-Une démonstration de traitement sur données synthétiques n’est pas une validation de Benguerir. Pour qualifier
-un cas réel : provenance des produits, emprise vérifiée, qualité suffisante, méthode d’incertitude explicite,
-comparaison indépendante et limites doivent être disponibles. La conclusion doit pouvoir être « aucune
-détection exploitable » sans devenir « site sûr » ni « mine inactive ».
-
-Les données volumineuses restent hors Git. Seuls des résultats et images dont la diffusion est autorisée,
-accompagnés de leur provenance, pourront alimenter une future démonstration.
+1. **Vérification de la zone Z1** (fiche dans l'interface et `exports/verification_sheets.md`) : images très haute
+   résolution datées encadrant les fenêtres, journal d'exploitation, visite datée, pluie et arrosage aux dates radar.
+   C'est la seule voie vers un niveau « validé indépendamment ».
+2. **Périmètre récent et sourcé**, indépendant des signalements radar (voir `docs/BOUNDARY.md`) ; conserver la version
+   2020 et comparer, sans agrandir le polygone pour englober les zones signalées.
+3. **Optique d'automne** : aucune comparaison stricte après le 9 septembre (scènes nuageuses aux dates radar). Chercher
+   d'autres images datées (Landsat 8/9, commerciales) avec les mêmes critères stricts.
+4. **Produits validés** : réinterroger `NISAR_L2_GUNW_V1` (vide au 2026-11-15) ; s'ils couvrent le site, les traiter
+   dans un lot séparé et comparer aux provisoires (même méthode, même périmètre).
+5. **GCOV (conditionnel)** : la rétrodiffusion (3 GCOV validés P05036 depuis le 25 octobre) pourrait aider à séparer
+   humidification et remaniement ; à n'ajouter qu'après le point 1 et avec ses propres témoins.
+6. **LOS (conditionnelle)** : soustraire l'écran ionosphérique fourni, corriger la troposphère, vérifier le signe sur un
+   point de contrôle ; seulement ensuite envisager une série temporelle sur pixels cohérents.
+7. **Accessibilité** : test avec lecteur d'écran (NVDA, VoiceOver) en arabe et en français.

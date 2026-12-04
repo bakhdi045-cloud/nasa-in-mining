@@ -1,0 +1,2840 @@
+{
+ "$defs": {
+  "Acquisition": {
+   "additionalProperties": false,
+   "properties": {
+    "pair_id": {
+     "title": "Pair Id",
+     "type": "string"
+    },
+    "granule_id": {
+     "title": "Granule Id",
+     "type": "string"
+    },
+    "collection": {
+     "title": "Collection",
+     "type": "string"
+    },
+    "crid": {
+     "title": "Crid",
+     "type": "string"
+    },
+    "maturity": {
+     "title": "Maturity",
+     "type": "string"
+    },
+    "geometry_id": {
+     "title": "Geometry Id",
+     "type": "string"
+    },
+    "direction": {
+     "enum": [
+      "ascending",
+      "descending"
+     ],
+     "title": "Direction",
+     "type": "string"
+    },
+    "track": {
+     "title": "Track",
+     "type": "integer"
+    },
+    "frame": {
+     "title": "Frame",
+     "type": "integer"
+    },
+    "reference_time": {
+     "title": "Reference Time",
+     "type": "string"
+    },
+    "secondary_time": {
+     "title": "Secondary Time",
+     "type": "string"
+    },
+    "span_days": {
+     "title": "Span Days",
+     "type": "integer"
+    },
+    "product_version": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Product Version"
+    },
+    "product_specification_version": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Product Specification Version"
+    },
+    "software_version": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Software Version"
+    },
+    "processing_datetime": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Processing Datetime"
+    },
+    "doi": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Doi"
+    },
+    "source_url": {
+     "title": "Source Url",
+     "type": "string"
+    },
+    "bytes_transferred": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Bytes Transferred"
+    },
+    "layers": {
+     "items": {
+      "$ref": "#/$defs/LayerFile"
+     },
+     "title": "Layers",
+     "type": "array"
+    },
+    "looks": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Looks",
+     "type": "object"
+    },
+    "coherence_qc": {
+     "$ref": "#/$defs/QualityCheck"
+    },
+    "phase_qc": {
+     "$ref": "#/$defs/QualityCheck"
+    }
+   },
+   "required": [
+    "pair_id",
+    "granule_id",
+    "collection",
+    "crid",
+    "maturity",
+    "geometry_id",
+    "direction",
+    "track",
+    "frame",
+    "reference_time",
+    "secondary_time",
+    "span_days",
+    "product_version",
+    "product_specification_version",
+    "software_version",
+    "processing_datetime",
+    "doi",
+    "source_url",
+    "bytes_transferred",
+    "layers",
+    "looks",
+    "coherence_qc",
+    "phase_qc"
+   ],
+   "title": "Acquisition",
+   "type": "object"
+  },
+  "Cluster": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "integer"
+    },
+    "area_km2": {
+     "title": "Area Km2",
+     "type": "number"
+    },
+    "centroid": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Centroid",
+     "type": "array"
+    },
+    "median_coherence": {
+     "title": "Median Coherence",
+     "type": "number"
+    },
+    "pairs_same_geometry_overlapping": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pairs Same Geometry Overlapping"
+    },
+    "pairs_same_geometry_observed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pairs Same Geometry Observed"
+    },
+    "retained_at_lower_quantile": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Retained At Lower Quantile"
+    }
+   },
+   "required": [
+    "id",
+    "area_km2",
+    "centroid",
+    "median_coherence"
+   ],
+   "title": "Cluster",
+   "type": "object"
+  },
+  "ControlDef": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label_key": {
+     "title": "Label Key",
+     "type": "string"
+    },
+    "description": {
+     "title": "Description",
+     "type": "string"
+    },
+    "pixels": {
+     "title": "Pixels",
+     "type": "integer"
+    },
+    "area_km2": {
+     "title": "Area Km2",
+     "type": "number"
+    },
+    "landcover_share": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "title": "Landcover Share",
+     "type": "object"
+    }
+   },
+   "required": [
+    "id",
+    "label_key",
+    "description",
+    "pixels",
+    "area_km2",
+    "landcover_share"
+   ],
+   "title": "ControlDef",
+   "type": "object"
+  },
+  "CrossGeometry": {
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "enum": [
+      "ok",
+      "unavailable"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "rule": {
+     "title": "Rule",
+     "type": "string"
+    },
+    "matches": {
+     "items": {
+      "$ref": "#/$defs/WindowMatch"
+     },
+     "title": "Matches",
+     "type": "array"
+    },
+    "unmatched": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Unmatched",
+     "type": "array"
+    },
+    "median_jaccard": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reason"
+    }
+   },
+   "required": [
+    "status",
+    "rule",
+    "matches",
+    "unmatched",
+    "median_jaccard"
+   ],
+   "title": "CrossGeometry",
+   "type": "object"
+  },
+  "Dossier": {
+   "additionalProperties": false,
+   "description": "Verification sheet for one zone: what was observed, what supports it, what else could explain it.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "centroid": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Centroid",
+     "type": "array"
+    },
+    "area_km2": {
+     "title": "Area Km2",
+     "type": "number"
+    },
+    "zone": {
+     "title": "Zone",
+     "type": "string"
+    },
+    "landcover": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Landcover"
+    },
+    "observation": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Observation",
+     "type": "object"
+    },
+    "evidence": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Evidence",
+     "type": "array"
+    },
+    "alternative_keys": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Alternative Keys",
+     "type": "array"
+    },
+    "to_collect_keys": {
+     "items": {
+      "type": "string"
+     },
+     "title": "To Collect Keys",
+     "type": "array"
+    },
+    "dates": {
+     "items": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "title": "Dates",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "centroid",
+    "area_km2",
+    "zone",
+    "landcover",
+    "observation",
+    "evidence",
+    "alternative_keys",
+    "to_collect_keys",
+    "dates"
+   ],
+   "title": "Dossier",
+   "type": "object"
+  },
+  "Export": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "format": {
+     "enum": [
+      "csv",
+      "geojson",
+      "geotiff",
+      "json",
+      "markdown"
+     ],
+     "title": "Format",
+     "type": "string"
+    },
+    "path": {
+     "title": "Path",
+     "type": "string"
+    },
+    "description_key": {
+     "title": "Description Key",
+     "type": "string"
+    },
+    "sha256": {
+     "title": "Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "format",
+    "path",
+    "description_key",
+    "sha256"
+   ],
+   "title": "Export",
+   "type": "object"
+  },
+  "FileRecord": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "title": "Path",
+     "type": "string"
+    },
+    "sha256": {
+     "title": "Sha256",
+     "type": "string"
+    },
+    "role": {
+     "title": "Role",
+     "type": "string"
+    },
+    "declared_sha256": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Declared Sha256"
+    }
+   },
+   "required": [
+    "path",
+    "sha256",
+    "role"
+   ],
+   "title": "FileRecord",
+   "type": "object"
+  },
+  "Finding": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "title": "Kind",
+     "type": "string"
+    },
+    "params": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Params",
+     "type": "object"
+    },
+    "evidence": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Evidence",
+     "type": "array"
+    },
+    "limit_keys": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Limit Keys",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "params",
+    "evidence"
+   ],
+   "title": "Finding",
+   "type": "object"
+  },
+  "GeometrySummary": {
+   "additionalProperties": false,
+   "properties": {
+    "geometry_id": {
+     "title": "Geometry Id",
+     "type": "string"
+    },
+    "direction": {
+     "title": "Direction",
+     "type": "string"
+    },
+    "track": {
+     "title": "Track",
+     "type": "integer"
+    },
+    "frame": {
+     "title": "Frame",
+     "type": "integer"
+    },
+    "crid": {
+     "title": "Crid",
+     "type": "string"
+    },
+    "n_pairs": {
+     "title": "N Pairs",
+     "type": "integer"
+    },
+    "n_pairs_analysed": {
+     "title": "N Pairs Analysed",
+     "type": "integer"
+    },
+    "recurrence": {
+     "items": {
+      "$ref": "#/$defs/Recurrence"
+     },
+     "title": "Recurrence",
+     "type": "array"
+    }
+   },
+   "required": [
+    "geometry_id",
+    "direction",
+    "track",
+    "frame",
+    "crid",
+    "n_pairs",
+    "n_pairs_analysed",
+    "recurrence"
+   ],
+   "title": "GeometrySummary",
+   "type": "object"
+  },
+  "Layer": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "observation",
+      "derived",
+      "reference",
+      "basemap"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "title_key": {
+     "title": "Title Key",
+     "type": "string"
+    },
+    "params": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Params",
+     "type": "object"
+    },
+    "url": {
+     "title": "Url",
+     "type": "string"
+    },
+    "corners": {
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "title": "Corners",
+     "type": "array"
+    },
+    "legend": {
+     "$ref": "#/$defs/Legend"
+    },
+    "date_start": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Date Start"
+    },
+    "date_end": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Date End"
+    },
+    "source_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Source Ids",
+     "type": "array"
+    },
+    "resolution_m": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Resolution M"
+    },
+    "export": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Export"
+    },
+    "display_note_key": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Display Note Key"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "title_key",
+    "url",
+    "corners",
+    "legend"
+   ],
+   "title": "Layer",
+   "type": "object"
+  },
+  "LayerFile": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "sha256": {
+     "title": "Sha256",
+     "type": "string"
+    },
+    "spacing_m": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Spacing M"
+    },
+    "units": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Units"
+    }
+   },
+   "required": [
+    "name",
+    "sha256"
+   ],
+   "title": "LayerFile",
+   "type": "object"
+  },
+  "Legend": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "continuous",
+      "categorical",
+      "rgb"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "unit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unit"
+    },
+    "vmin": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Vmin"
+    },
+    "vmax": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Vmax"
+    },
+    "cmap": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Cmap"
+    },
+    "stops": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Stops"
+    },
+    "levels": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Levels"
+    },
+    "classes": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Classes"
+    },
+    "class_keys": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Class Keys"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "Legend",
+   "type": "object"
+  },
+  "LosPair": {
+   "additionalProperties": false,
+   "properties": {
+    "pair_id": {
+     "title": "Pair Id",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "computed",
+      "not_computed",
+      "insufficient_data"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "phase_qc_ok": {
+     "title": "Phase Qc Ok",
+     "type": "boolean"
+    },
+    "control_sigma_cm": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "study_p05_cm": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "study_p95_cm": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "within_3sigma": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Within 3Sigma"
+    },
+    "layer_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Layer Id"
+    },
+    "sign_verified": {
+     "title": "Sign Verified",
+     "type": "boolean"
+    },
+    "interpreted": {
+     "const": false,
+     "default": false,
+     "title": "Interpreted",
+     "type": "boolean"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reason"
+    }
+   },
+   "required": [
+    "pair_id",
+    "status",
+    "phase_qc_ok",
+    "control_sigma_cm",
+    "study_p05_cm",
+    "study_p95_cm",
+    "within_3sigma",
+    "layer_id",
+    "sign_verified"
+   ],
+   "title": "LosPair",
+   "type": "object"
+  },
+  "Manifest": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "created_utc": {
+     "title": "Created Utc",
+     "type": "string"
+    },
+    "code_commit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Code Commit"
+    },
+    "code_dirty": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Code Dirty"
+    },
+    "python": {
+     "title": "Python",
+     "type": "string"
+    },
+    "packages": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Packages",
+     "type": "object"
+    },
+    "config_sha256": {
+     "title": "Config Sha256",
+     "type": "string"
+    },
+    "inputs": {
+     "items": {
+      "$ref": "#/$defs/FileRecord"
+     },
+     "title": "Inputs",
+     "type": "array"
+    },
+    "outputs": {
+     "items": {
+      "$ref": "#/$defs/FileRecord"
+     },
+     "title": "Outputs",
+     "type": "array"
+    },
+    "duration_s": {
+     "title": "Duration S",
+     "type": "number"
+    }
+   },
+   "required": [
+    "run_id",
+    "created_utc",
+    "code_commit",
+    "code_dirty",
+    "python",
+    "packages",
+    "config_sha256",
+    "inputs",
+    "outputs",
+    "duration_s"
+   ],
+   "title": "Manifest",
+   "type": "object"
+  },
+  "Measurement": {
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Value"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "measured",
+      "not_measured",
+      "unavailable",
+      "not_applicable"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "uncertainty": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Uncertainty"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reason"
+    }
+   },
+   "required": [
+    "value",
+    "unit",
+    "status"
+   ],
+   "title": "Measurement",
+   "type": "object"
+  },
+  "Method": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "version": {
+     "title": "Version",
+     "type": "string"
+    },
+    "observable_key": {
+     "title": "Observable Key",
+     "type": "string"
+    },
+    "parameters": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Parameters",
+     "type": "object"
+    },
+    "controls": {
+     "items": {
+      "$ref": "#/$defs/ControlDef"
+     },
+     "title": "Controls",
+     "type": "array"
+    },
+    "main_profile": {
+     "title": "Main Profile",
+     "type": "string"
+    },
+    "reused_modules": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Reused Modules",
+     "type": "array"
+    },
+    "steps": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Steps",
+     "type": "array"
+    },
+    "autocorrelation": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Autocorrelation",
+     "type": "object"
+    },
+    "block_size_justification": {
+     "title": "Block Size Justification",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "version",
+    "observable_key",
+    "parameters",
+    "controls",
+    "main_profile",
+    "reused_modules",
+    "steps",
+    "autocorrelation",
+    "block_size_justification"
+   ],
+   "title": "Method",
+   "type": "object"
+  },
+  "NextCheck": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "title": "Kind",
+     "type": "string"
+    },
+    "params": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Params",
+     "type": "object"
+    },
+    "because": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Because",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "params",
+    "because"
+   ],
+   "title": "NextCheck",
+   "type": "object"
+  },
+  "OpticalComparison": {
+   "additionalProperties": false,
+   "properties": {
+    "mode": {
+     "enum": [
+      "strict",
+      "exploratory"
+     ],
+     "title": "Mode",
+     "type": "string"
+    },
+    "max_gap_days": {
+     "title": "Max Gap Days",
+     "type": "number"
+    },
+    "status": {
+     "enum": [
+      "ok",
+      "no_scene_pair",
+      "insufficient_overlap"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reason"
+    },
+    "before_item": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Before Item"
+    },
+    "before_datetime": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Before Datetime"
+    },
+    "after_item": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "After Item"
+    },
+    "after_datetime": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "After Datetime"
+    },
+    "gap_days_before": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Gap Days Before"
+    },
+    "gap_days_after": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Gap Days After"
+    },
+    "radar_window": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Radar Window",
+     "type": "array"
+    },
+    "optical_window": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Optical Window"
+    },
+    "joint_observable_fraction": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "optical_threshold": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "table": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Table"
+    },
+    "p_optical_given_radar": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "p_optical_given_not_radar": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "association_ratio": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "jaccard": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "share_of_optical_change_in_radar_flags": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "ratio_with_unclassified_scl": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "control_median_d_mndwi": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "spectral_hypotheses": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Spectral Hypotheses"
+    }
+   },
+   "required": [
+    "mode",
+    "max_gap_days",
+    "status",
+    "radar_window",
+    "joint_observable_fraction",
+    "optical_threshold",
+    "p_optical_given_radar",
+    "p_optical_given_not_radar",
+    "association_ratio",
+    "jaccard",
+    "share_of_optical_change_in_radar_flags",
+    "ratio_with_unclassified_scl",
+    "control_median_d_mndwi"
+   ],
+   "title": "OpticalComparison",
+   "type": "object"
+  },
+  "OpticalScene": {
+   "additionalProperties": false,
+   "properties": {
+    "item_id": {
+     "title": "Item Id",
+     "type": "string"
+    },
+    "datetime": {
+     "title": "Datetime",
+     "type": "string"
+    },
+    "platform": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Platform"
+    },
+    "processing_baseline": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Processing Baseline"
+    },
+    "cloud_cover_pct_tile": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Cloud Cover Pct Tile"
+    },
+    "clear_fraction_study": {
+     "title": "Clear Fraction Study",
+     "type": "number"
+    },
+    "clear_fraction_control": {
+     "title": "Clear Fraction Control",
+     "type": "number"
+    },
+    "doubtful_fraction_study": {
+     "title": "Doubtful Fraction Study",
+     "type": "number"
+    },
+    "usable": {
+     "title": "Usable",
+     "type": "boolean"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reason"
+    }
+   },
+   "required": [
+    "item_id",
+    "datetime",
+    "platform",
+    "processing_baseline",
+    "cloud_cover_pct_tile",
+    "clear_fraction_study",
+    "clear_fraction_control",
+    "doubtful_fraction_study",
+    "usable"
+   ],
+   "title": "OpticalScene",
+   "type": "object"
+  },
+  "PairResult": {
+   "additionalProperties": false,
+   "properties": {
+    "pair_id": {
+     "title": "Pair Id",
+     "type": "string"
+    },
+    "geometry_id": {
+     "title": "Geometry Id",
+     "type": "string"
+    },
+    "direction": {
+     "enum": [
+      "ascending",
+      "descending"
+     ],
+     "title": "Direction",
+     "type": "string"
+    },
+    "reference_date": {
+     "title": "Reference Date",
+     "type": "string"
+    },
+    "secondary_date": {
+     "title": "Secondary Date",
+     "type": "string"
+    },
+    "span_days": {
+     "title": "Span Days",
+     "type": "integer"
+    },
+    "status": {
+     "enum": [
+      "ok",
+      "rejected_coherence_qc",
+      "insufficient_control",
+      "incompatible_grid"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "reasons": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Reasons",
+     "type": "array"
+    },
+    "main": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ZoneMetrics"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "zones": {
+     "items": {
+      "$ref": "#/$defs/ZoneMetrics"
+     },
+     "title": "Zones",
+     "type": "array"
+    },
+    "profiles": {
+     "items": {
+      "$ref": "#/$defs/Profile"
+     },
+     "title": "Profiles",
+     "type": "array"
+    },
+    "statistical": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "perimeter_sensitivity": {
+     "additionalProperties": {
+      "$ref": "#/$defs/Measurement"
+     },
+     "title": "Perimeter Sensitivity",
+     "type": "object"
+    },
+    "zone_stability": {
+     "additionalProperties": {
+      "$ref": "#/$defs/Measurement"
+     },
+     "title": "Zone Stability",
+     "type": "object"
+    },
+    "n_clusters": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "N Clusters"
+    },
+    "clusters_shown": {
+     "items": {
+      "$ref": "#/$defs/Cluster"
+     },
+     "title": "Clusters Shown",
+     "type": "array"
+    },
+    "layer_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Layer Ids",
+     "type": "array"
+    },
+    "optical": {
+     "items": {
+      "$ref": "#/$defs/OpticalComparison"
+     },
+     "title": "Optical",
+     "type": "array"
+    }
+   },
+   "required": [
+    "pair_id",
+    "geometry_id",
+    "direction",
+    "reference_date",
+    "secondary_date",
+    "span_days",
+    "status",
+    "reasons",
+    "main",
+    "zones",
+    "profiles",
+    "statistical",
+    "perimeter_sensitivity",
+    "zone_stability",
+    "n_clusters",
+    "clusters_shown",
+    "layer_ids",
+    "optical"
+   ],
+   "title": "PairResult",
+   "type": "object"
+  },
+  "PerimeterVersion": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "source": {
+     "title": "Source",
+     "type": "string"
+    },
+    "source_date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Source Date"
+    },
+    "area_km2": {
+     "title": "Area Km2",
+     "type": "number"
+    },
+    "used_as": {
+     "enum": [
+      "main",
+      "sensitivity",
+      "context"
+     ],
+     "title": "Used As",
+     "type": "string"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "source",
+    "source_date",
+    "area_km2",
+    "used_as",
+    "note"
+   ],
+   "title": "PerimeterVersion",
+   "type": "object"
+  },
+  "Processing": {
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "enum": [
+      "complete",
+      "partial",
+      "unavailable",
+      "failed"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "rule": {
+     "title": "Rule",
+     "type": "string"
+    },
+    "steps": {
+     "items": {
+      "$ref": "#/$defs/Step"
+     },
+     "title": "Steps",
+     "type": "array"
+    },
+    "blockers": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Blockers",
+     "type": "array"
+    }
+   },
+   "required": [
+    "status",
+    "rule",
+    "steps"
+   ],
+   "title": "Processing",
+   "type": "object"
+  },
+  "Profile": {
+   "additionalProperties": false,
+   "description": "Result of one (control, quantile) profile for one pair.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "control_id": {
+     "title": "Control Id",
+     "type": "string"
+    },
+    "quantile": {
+     "title": "Quantile",
+     "type": "number"
+    },
+    "threshold": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "calibration_rate": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "evaluation_rate": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "study_flagged_area_km2": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "study_flagged_fraction": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "ratio_to_evaluation_rate": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "exceeds_control": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Exceeds Control"
+    }
+   },
+   "required": [
+    "id",
+    "control_id",
+    "quantile",
+    "threshold",
+    "calibration_rate",
+    "evaluation_rate",
+    "study_flagged_area_km2",
+    "study_flagged_fraction",
+    "ratio_to_evaluation_rate",
+    "exceeds_control"
+   ],
+   "title": "Profile",
+   "type": "object"
+  },
+  "QualityCheck": {
+   "additionalProperties": false,
+   "properties": {
+    "ok": {
+     "title": "Ok",
+     "type": "boolean"
+    },
+    "reasons": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Reasons",
+     "type": "array"
+    },
+    "metrics": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Metrics",
+     "type": "object"
+    }
+   },
+   "required": [
+    "ok",
+    "reasons",
+    "metrics"
+   ],
+   "title": "QualityCheck",
+   "type": "object"
+  },
+  "Recurrence": {
+   "additionalProperties": false,
+   "properties": {
+    "geometry_id": {
+     "title": "Geometry Id",
+     "type": "string"
+    },
+    "span_days": {
+     "title": "Span Days",
+     "type": "integer"
+    },
+    "pair_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Pair Ids",
+     "type": "array"
+    },
+    "gaps": {
+     "items": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "title": "Gaps",
+     "type": "array"
+    },
+    "layer_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Layer Id"
+    },
+    "count_layer_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Count Layer Id"
+    },
+    "observed_pairs_min": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Observed Pairs Min"
+    },
+    "observed_pairs_max": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Observed Pairs Max"
+    },
+    "flagged_ever_km2": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "flagged_half_or_more_km2": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "disjoint_pairs": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Disjoint Pairs",
+     "type": "array"
+    },
+    "flagged_half_or_more_disjoint_km2": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "jaccard_adjacent_pairs": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "jaccard_pairs_two_apart": {
+     "$ref": "#/$defs/Measurement"
+    }
+   },
+   "required": [
+    "geometry_id",
+    "span_days",
+    "pair_ids",
+    "gaps",
+    "layer_id",
+    "count_layer_id",
+    "observed_pairs_min",
+    "observed_pairs_max",
+    "flagged_ever_km2",
+    "flagged_half_or_more_km2",
+    "disjoint_pairs",
+    "flagged_half_or_more_disjoint_km2",
+    "jaccard_adjacent_pairs",
+    "jaccard_pairs_two_apart"
+   ],
+   "title": "Recurrence",
+   "type": "object"
+  },
+  "Reference": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "optical_imagery",
+      "map",
+      "land_cover",
+      "documentation"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "provider": {
+     "title": "Provider",
+     "type": "string"
+    },
+    "license": {
+     "title": "License",
+     "type": "string"
+    },
+    "url": {
+     "title": "Url",
+     "type": "string"
+    },
+    "dates": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Dates",
+     "type": "array"
+    },
+    "supports_key": {
+     "title": "Supports Key",
+     "type": "string"
+    },
+    "cannot_support_key": {
+     "title": "Cannot Support Key",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "name",
+    "provider",
+    "license",
+    "url",
+    "supports_key",
+    "cannot_support_key"
+   ],
+   "title": "Reference",
+   "type": "object"
+  },
+  "Site": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "country": {
+     "title": "Country",
+     "type": "string"
+    },
+    "commodity": {
+     "title": "Commodity",
+     "type": "string"
+    },
+    "operator": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Operator"
+    },
+    "centroid": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Centroid",
+     "type": "array"
+    },
+    "description_key": {
+     "title": "Description Key",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "country",
+    "commodity",
+    "centroid",
+    "description_key"
+   ],
+   "title": "Site",
+   "type": "object"
+  },
+  "Step": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "required": {
+     "title": "Required",
+     "type": "boolean"
+    },
+    "status": {
+     "enum": [
+      "done",
+      "skipped",
+      "failed",
+      "unavailable",
+      "partial"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "message": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Message"
+    }
+   },
+   "required": [
+    "name",
+    "required",
+    "status"
+   ],
+   "title": "Step",
+   "type": "object"
+  },
+  "Uncertainty": {
+   "additionalProperties": false,
+   "description": "Statistical uncertainty of one measured value.",
+   "properties": {
+    "kind": {
+     "enum": [
+      "not_estimated",
+      "block_bootstrap_interval",
+      "empirical_sigma"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "low": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Low"
+    },
+    "high": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "High"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Value"
+    },
+    "level": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Level"
+    },
+    "method": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Method"
+    },
+    "block_m": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Block M"
+    },
+    "n_blocks": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "N Blocks"
+    },
+    "block_size_sensitivity": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "items": {
+         "type": "number"
+        },
+        "type": "array"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Block Size Sensitivity"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "Uncertainty",
+   "type": "object"
+  },
+  "ValidationItem": {
+   "additionalProperties": false,
+   "properties": {
+    "observable": {
+     "title": "Observable",
+     "type": "string"
+    },
+    "level": {
+     "enum": [
+      "not_computed",
+      "computed",
+      "internally_cross_checked",
+      "associated_with_independent_observation",
+      "independently_validated"
+     ],
+     "title": "Level",
+     "type": "string"
+    },
+    "criteria": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Criteria",
+     "type": "array"
+    },
+    "evidence_keys": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Evidence Keys",
+     "type": "array"
+    },
+    "missing_keys": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Missing Keys",
+     "type": "array"
+    }
+   },
+   "required": [
+    "observable",
+    "level",
+    "criteria",
+    "evidence_keys",
+    "missing_keys"
+   ],
+   "title": "ValidationItem",
+   "type": "object"
+  },
+  "WindowMatch": {
+   "additionalProperties": false,
+   "properties": {
+    "pair_a": {
+     "title": "Pair A",
+     "type": "string"
+    },
+    "pair_b": {
+     "title": "Pair B",
+     "type": "string"
+    },
+    "overlap_days": {
+     "title": "Overlap Days",
+     "type": "number"
+    },
+    "table": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "Table",
+     "type": "object"
+    },
+    "association_ratio": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "jaccard": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "p_b_given_a": {
+     "$ref": "#/$defs/Measurement"
+    }
+   },
+   "required": [
+    "pair_a",
+    "pair_b",
+    "overlap_days",
+    "table",
+    "association_ratio",
+    "jaccard",
+    "p_b_given_a"
+   ],
+   "title": "WindowMatch",
+   "type": "object"
+  },
+  "Zone": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "study_perimeter",
+      "control_ring",
+      "mapped_mining_outside_perimeter",
+      "exclusion"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "area_km2": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Area Km2"
+    },
+    "source": {
+     "title": "Source",
+     "type": "string"
+    },
+    "source_date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Source Date"
+    },
+    "license": {
+     "title": "License",
+     "type": "string"
+    },
+    "attribution": {
+     "title": "Attribution",
+     "type": "string"
+    },
+    "nature": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Nature"
+    }
+   },
+   "required": [
+    "id",
+    "role",
+    "area_km2",
+    "source",
+    "source_date",
+    "license",
+    "attribution"
+   ],
+   "title": "Zone",
+   "type": "object"
+  },
+  "ZoneMetrics": {
+   "additionalProperties": false,
+   "properties": {
+    "zone_id": {
+     "title": "Zone Id",
+     "type": "string"
+    },
+    "zone_area_km2": {
+     "title": "Zone Area Km2",
+     "type": "number"
+    },
+    "observable_area_km2": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "observable_fraction": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "flagged_area_km2": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "flagged_fraction": {
+     "$ref": "#/$defs/Measurement"
+    },
+    "median_coherence": {
+     "$ref": "#/$defs/Measurement"
+    }
+   },
+   "required": [
+    "zone_id",
+    "zone_area_km2",
+    "observable_area_km2",
+    "observable_fraction",
+    "flagged_area_km2",
+    "flagged_fraction",
+    "median_coherence"
+   ],
+   "title": "ZoneMetrics",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": "2.0",
+   "default": "2.0",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "case_id": {
+   "title": "Case Id",
+   "type": "string"
+  },
+  "run_id": {
+   "title": "Run Id",
+   "type": "string"
+  },
+  "data_nature": {
+   "enum": [
+    "real",
+    "synthetic"
+   ],
+   "title": "Data Nature",
+   "type": "string"
+  },
+  "presentation_level_key": {
+   "title": "Presentation Level Key",
+   "type": "string"
+  },
+  "question_key": {
+   "title": "Question Key",
+   "type": "string"
+  },
+  "user_key": {
+   "title": "User Key",
+   "type": "string"
+  },
+  "site": {
+   "$ref": "#/$defs/Site"
+  },
+  "zones": {
+   "items": {
+    "$ref": "#/$defs/Zone"
+   },
+   "title": "Zones",
+   "type": "array"
+  },
+  "perimeter_versions": {
+   "items": {
+    "$ref": "#/$defs/PerimeterVersion"
+   },
+   "title": "Perimeter Versions",
+   "type": "array"
+  },
+  "zones_url": {
+   "title": "Zones Url",
+   "type": "string"
+  },
+  "acquisitions": {
+   "items": {
+    "$ref": "#/$defs/Acquisition"
+   },
+   "title": "Acquisitions",
+   "type": "array"
+  },
+  "optical_scenes": {
+   "items": {
+    "$ref": "#/$defs/OpticalScene"
+   },
+   "title": "Optical Scenes",
+   "type": "array"
+  },
+  "optical_search": {
+   "additionalProperties": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "integer"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "title": "Optical Search",
+   "type": "object"
+  },
+  "method": {
+   "$ref": "#/$defs/Method"
+  },
+  "pairs": {
+   "items": {
+    "$ref": "#/$defs/PairResult"
+   },
+   "title": "Pairs",
+   "type": "array"
+  },
+  "geometries": {
+   "items": {
+    "$ref": "#/$defs/GeometrySummary"
+   },
+   "title": "Geometries",
+   "type": "array"
+  },
+  "cross_geometry": {
+   "$ref": "#/$defs/CrossGeometry"
+  },
+  "los": {
+   "items": {
+    "$ref": "#/$defs/LosPair"
+   },
+   "title": "Los",
+   "type": "array"
+  },
+  "layers": {
+   "items": {
+    "$ref": "#/$defs/Layer"
+   },
+   "title": "Layers",
+   "type": "array"
+  },
+  "exports": {
+   "items": {
+    "$ref": "#/$defs/Export"
+   },
+   "title": "Exports",
+   "type": "array"
+  },
+  "references": {
+   "items": {
+    "$ref": "#/$defs/Reference"
+   },
+   "title": "References",
+   "type": "array"
+  },
+  "validation": {
+   "items": {
+    "$ref": "#/$defs/ValidationItem"
+   },
+   "title": "Validation",
+   "type": "array"
+  },
+  "findings": {
+   "items": {
+    "$ref": "#/$defs/Finding"
+   },
+   "title": "Findings",
+   "type": "array"
+  },
+  "dossiers": {
+   "items": {
+    "$ref": "#/$defs/Dossier"
+   },
+   "title": "Dossiers",
+   "type": "array"
+  },
+  "next_checks": {
+   "items": {
+    "$ref": "#/$defs/NextCheck"
+   },
+   "title": "Next Checks",
+   "type": "array"
+  },
+  "limits": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Limits",
+   "type": "array"
+  },
+  "processing": {
+   "$ref": "#/$defs/Processing"
+  },
+  "manifest": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Manifest"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ },
+ "required": [
+  "case_id",
+  "run_id",
+  "data_nature",
+  "presentation_level_key",
+  "question_key",
+  "user_key",
+  "site",
+  "zones",
+  "perimeter_versions",
+  "zones_url",
+  "acquisitions",
+  "optical_scenes",
+  "optical_search",
+  "method",
+  "pairs",
+  "geometries",
+  "cross_geometry",
+  "los",
+  "layers",
+  "exports",
+  "references",
+  "validation",
+  "findings",
+  "dossiers",
+  "next_checks",
+  "limits",
+  "processing",
+  "manifest"
+ ],
+ "title": "MiningCase",
+ "type": "object"
+}

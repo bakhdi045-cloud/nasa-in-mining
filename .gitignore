@@ -17,3 +17,12 @@ outputs/
 *.npz
 *.zip
 !tests/fixtures/
+# web
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+.playwright-mcp/
+!cases/*/output/rasters/*.tif
+cases/*/runs/
+cases/*/output.*/
